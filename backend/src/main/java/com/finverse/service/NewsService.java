@@ -345,6 +345,20 @@ public class NewsService {
             );
     }
 
+    private String resolveBaseUrl() {
+        if (grokApiKey != null && grokApiKey.startsWith("gsk_") && grokBaseUrl.contains("api.x.ai")) {
+            return "https://api.groq.com/openai/v1";
+        }
+        return grokBaseUrl;
+    }
+
+    private String resolveModel() {
+        if (grokApiKey != null && grokApiKey.startsWith("gsk_") && ("grok-3-mini".equalsIgnoreCase(model) || "grok-beta".equalsIgnoreCase(model))) {
+            return "qwen/qwen3.8-27b";
+        }
+        return model;
+    }
+
     private String callGrok(String userMessage) {
         record GrokMessage(String role, String content) {}
         record GrokRequest(String model, List<GrokMessage> messages, boolean stream) {}
@@ -358,12 +372,14 @@ public class NewsService {
             new GrokMessage("user", userMessage)
         );
 
-        var body = new GrokRequest(model, messages, false);
+        String effectiveBaseUrl = resolveBaseUrl();
+        String effectiveModel = resolveModel();
+        var body = new GrokRequest(effectiveModel, messages, false);
 
         try {
             RestClient client = RestClient.create();
             GrokResponse response = client.post()
-                .uri(grokBaseUrl + "/chat/completions")
+                .uri(effectiveBaseUrl + "/chat/completions")
                 .header("Authorization", "Bearer " + grokApiKey)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(body)

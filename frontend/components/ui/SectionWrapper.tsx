@@ -15,6 +15,7 @@ export function SectionWrapper({
   containerSize = "xl",
   noPaddingTop = false,
   noPaddingBottom = false,
+  withGrid = false,
   className,
   children,
   ...props
@@ -30,6 +31,12 @@ export function SectionWrapper({
       )}
       {...props}
     >
+      {withGrid && (
+        <div
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(128,128,128,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(128,128,128,0.06)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_50%,#000_60%,transparent_100%)]"
+          aria-hidden="true"
+        />
+      )}
       <Container size={containerSize}>{children}</Container>
     </section>
   );

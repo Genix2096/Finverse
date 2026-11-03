@@ -5,7 +5,7 @@ import CommunityPageClient from "./_page";
 export const metadata: Metadata = {
   title: "Finance Community | FinVerse",
   description:
-    "Join thousands of FinVerse learners asking questions, sharing insights, and discussing personal finance, investing, taxes, and more.",
+    "Connect with the FinVerse learning community to ask questions, share insights, and discuss personal finance, investing, taxes, and more.",
   openGraph: {
     title: "Finance Community | FinVerse",
     description: "Ask questions, discuss financial concepts, and help fellow learners.",

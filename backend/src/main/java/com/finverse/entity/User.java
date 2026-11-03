@@ -53,6 +53,22 @@ public class User extends BaseEntity implements UserDetails {
     @Builder.Default
     private boolean active = true;
 
+    // ─── Legal Consent (Transient until database migration V26 applied) ───
+    @Transient
+    @Builder.Default
+    private Boolean termsAccepted = true;
+
+    @Transient
+    @Builder.Default
+    private Boolean privacyAccepted = true;
+
+    @Transient
+    private java.time.Instant consentTimestamp;
+
+    @Transient
+    @Builder.Default
+    private String policyVersion = "1.0";
+
     // ─── Convenience ─────────────────────────────────────────────
 
     public String getFullName() {

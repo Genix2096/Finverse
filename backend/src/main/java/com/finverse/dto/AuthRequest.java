@@ -31,6 +31,14 @@ public class AuthRequest {
         @NotBlank(message = "Password is required")
         @Size(min = 8, message = "Password must be at least 8 characters")
         private String password;
+
+        @jakarta.validation.constraints.AssertTrue(message = "You must agree to the Terms and Conditions.")
+        private boolean termsAccepted;
+
+        @jakarta.validation.constraints.AssertTrue(message = "You must acknowledge that you have read the Privacy Policy.")
+        private boolean privacyAccepted;
+
+        private String policyVersion = "1.0";
     }
 
     /**

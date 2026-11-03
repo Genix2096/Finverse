@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { navLinks, siteConfig } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useAuth } from "@/context/AuthContext";
 
 export function Navbar() {
@@ -79,6 +80,7 @@ export function Navbar() {
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center gap-3">
+              <ThemeToggle />
               {isAuthenticated ? (
                 <>
                   <Link href="/dashboard">
@@ -157,8 +159,14 @@ export function Navbar() {
                   ))}
                 </ul>
 
+                {/* Theme & CTA */}
+                <div className="flex items-center justify-between px-2 pt-2 border-t border-border">
+                  <span className="text-xs font-medium text-muted-foreground">Appearance</span>
+                  <ThemeToggle />
+                </div>
+
                 {/* Mobile CTA */}
-                <div className="mt-2 flex flex-col gap-3 pt-4 border-t border-border">
+                <div className="flex flex-col gap-3 pt-2">
                   {isAuthenticated ? (
                     <>
                       <Link href="/dashboard" onClick={() => setIsMobileOpen(false)}>

@@ -37,7 +37,7 @@ const statusConfig = {
 
 export function RoadmapPreviewSection() {
   return (
-    <SectionWrapper id="roadmap" className="bg-background">
+    <SectionWrapper id="roadmap" className="bg-secondary/30 border-y border-border/60">
       <SectionHeader
         badge="Learning Roadmap"
         title="Your path to"

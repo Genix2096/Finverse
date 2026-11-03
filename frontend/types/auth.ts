@@ -11,6 +11,10 @@ export interface UserProfile {
   level: number;
   role: UserRole;
   createdAt: string;
+  termsAccepted?: boolean;
+  privacyAccepted?: boolean;
+  consentTimestamp?: string;
+  policyVersion?: string;
 }
 
 // ─── Auth Requests ───────────────────────────────────────────────
@@ -19,6 +23,9 @@ export interface RegisterRequest {
   lastName: string;
   email: string;
   password: string;
+  termsAccepted: boolean;
+  privacyAccepted: boolean;
+  policyVersion?: string;
 }
 
 export interface LoginRequest {

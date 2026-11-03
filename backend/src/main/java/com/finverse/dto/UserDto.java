@@ -38,4 +38,8 @@ public class UserDto {
     private int level;
     private Role role;
     private LocalDateTime createdAt;
+    private Boolean termsAccepted;
+    private Boolean privacyAccepted;
+    private java.time.Instant consentTimestamp;
+    private String policyVersion;
 }

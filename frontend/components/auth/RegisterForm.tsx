@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Mail, User, ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { PasswordInput } from "./PasswordInput";
 import { ApiError } from "@/lib/api";
@@ -18,6 +19,8 @@ interface FieldErrors {
   email?: string;
   password?: string;
   confirmPassword?: string;
+  termsAccepted?: string;
+  privacyAccepted?: string;
   global?: string;
 }
 
@@ -30,6 +33,9 @@ export function RegisterForm() {
     email: "",
     password: "",
     confirmPassword: "",
+    termsAccepted: false,
+    privacyAccepted: false,
+    policyVersion: "1.0",
   });
 
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -38,6 +44,12 @@ export function RegisterForm() {
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: undefined, global: undefined }));
+  }
+
+  function handleCheckboxChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const { name, checked } = e.target;
+    setForm((f) => ({ ...f, [name]: checked }));
     setErrors((prev) => ({ ...prev, [name]: undefined, global: undefined }));
   }
 
@@ -53,6 +65,15 @@ export function RegisterForm() {
       errs.password = "Password must be at least 8 characters";
     if (form.password !== form.confirmPassword)
       errs.confirmPassword = "Passwords do not match";
+
+    // Mandatory Legal Consents
+    if (!form.termsAccepted) {
+      errs.termsAccepted = "You must agree to the Terms and Conditions.";
+    }
+    if (!form.privacyAccepted) {
+      errs.privacyAccepted = "You must acknowledge that you have read the Privacy Policy.";
+    }
+
     return errs;
   }
 
@@ -194,10 +215,76 @@ export function RegisterForm() {
         </p>
       )}
 
-      {/* Terms */}
-      <p className="text-xs text-muted-foreground text-center">
-        By creating an account you agree to our Terms and Privacy Policy.
-      </p>
+      {/* Mandatory Legal Consents */}
+      <div className="space-y-3 pt-1">
+        {/* Checkbox 1: Terms */}
+        <div className="space-y-1">
+          <label
+            htmlFor="reg-terms"
+            className="flex items-start gap-2.5 cursor-pointer text-xs text-foreground select-none"
+          >
+            <input
+              id="reg-terms"
+              name="termsAccepted"
+              type="checkbox"
+              checked={form.termsAccepted}
+              onChange={handleCheckboxChange}
+              disabled={loading}
+              className="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-2 focus:ring-ring focus:ring-offset-background cursor-pointer accent-[#FF6B35]"
+              required
+            />
+            <span className="leading-tight">
+              I agree to the{" "}
+              <Link
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80 focus:outline-none focus:ring-1 focus:ring-ring rounded-sm"
+              >
+                Terms and Conditions
+              </Link>
+              .
+            </span>
+          </label>
+          {errors.termsAccepted && (
+            <p className="text-xs text-destructive pl-6.5">{errors.termsAccepted}</p>
+          )}
+        </div>
+
+        {/* Checkbox 2: Privacy */}
+        <div className="space-y-1">
+          <label
+            htmlFor="reg-privacy"
+            className="flex items-start gap-2.5 cursor-pointer text-xs text-foreground select-none"
+          >
+            <input
+              id="reg-privacy"
+              name="privacyAccepted"
+              type="checkbox"
+              checked={form.privacyAccepted}
+              onChange={handleCheckboxChange}
+              disabled={loading}
+              className="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-2 focus:ring-ring focus:ring-offset-background cursor-pointer accent-[#FF6B35]"
+              required
+            />
+            <span className="leading-tight">
+              I acknowledge that I have read the{" "}
+              <Link
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80 focus:outline-none focus:ring-1 focus:ring-ring rounded-sm"
+              >
+                Privacy Policy
+              </Link>
+              .
+            </span>
+          </label>
+          {errors.privacyAccepted && (
+            <p className="text-xs text-destructive pl-6.5">{errors.privacyAccepted}</p>
+          )}
+        </div>
+      </div>
 
       {/* Submit */}
       <Button

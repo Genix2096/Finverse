@@ -36,8 +36,8 @@ export default function CommunityHeader() {
             transition={{ delay: 0.1 }}
             className="mt-2 text-muted-foreground text-xs sm:text-sm max-w-xl leading-relaxed"
           >
-            Join thousands of FinVerse learners asking questions, sharing insights,
-            and helping each other master personal finance.
+            Connect with FinVerse learners to ask questions, share insights,
+            and help each other master personal finance.
           </motion.p>
         </div>
 

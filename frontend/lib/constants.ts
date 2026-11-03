@@ -28,10 +28,7 @@ export const siteConfig: SiteConfig = {
     "AI finance tutor",
   ],
   social: {
-    twitter: "https://twitter.com/finverse",
-    github: "https://github.com/finverse",
-    linkedin: "https://linkedin.com/company/finverse",
-    discord: "https://discord.gg/finverse",
+    github: "https://github.com/Genix2096/Finverse",
   },
 };
 
@@ -49,10 +46,10 @@ export const navLinks: NavItem[] = [
 
 // ─── Hero Stats ───────────────────────────────────────────────────
 export const heroStats: Stat[] = [
-  { value: "50,000", label: "Active Learners", suffix: "+" },
-  { value: "200", label: "Finance Modules", suffix: "+" },
-  { value: "4.9", label: "Average Rating", suffix: "/5" },
-  { value: "95", label: "Financial Literacy Boost", suffix: "%" },
+  { value: "16", label: "Learning Categories", suffix: "" },
+  { value: "5", label: "Smart Calculators", suffix: "+" },
+  { value: "24/7", label: "AI Finance Tutor", suffix: "" },
+  { value: "100%", label: "Free Educational Access", suffix: "" },
 ];
 
 // ─── Features ────────────────────────────────────────────────────
@@ -107,7 +104,7 @@ export const features: Feature[] = [
     icon: "Users",
     title: "Community Forum",
     description:
-      "Connect with thousands of learners. Share insights, ask questions, and grow together in our vibrant community.",
+      "Connect with fellow learners. Share insights, ask questions, and grow together in our open community.",
     tag: "Community",
     color: "#EC4899",
   },
@@ -351,7 +348,7 @@ export const footerSections: FooterSection[] = [
   {
     title: "Platform",
     links: [
-      { label: "Learning Modules", href: "/learn" },
+      { label: "Learn", href: "/learn" },
       { label: "Roadmap", href: "/roadmap" },
       { label: "Calculators", href: "/calculators" },
       { label: "AI Tutor", href: "/ai-tutor" },
@@ -362,26 +359,13 @@ export const footerSections: FooterSection[] = [
     title: "Community",
     links: [
       { label: "Forum", href: "/community" },
-      { label: "Leaderboard", href: "/leaderboard" },
-      { label: "Events", href: "/events" },
-      { label: "Newsletter", href: "/newsletter" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Blog", href: "/blog" },
-      { label: "Careers", href: "/careers" },
-      { label: "Press", href: "/press" },
     ],
   },
   {
     title: "Legal",
     links: [
       { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-      { label: "Disclaimer", href: "/disclaimer" },
+      { label: "Terms and Conditions", href: "/terms" },
       { label: "Cookie Policy", href: "/cookies" },
     ],
   },
