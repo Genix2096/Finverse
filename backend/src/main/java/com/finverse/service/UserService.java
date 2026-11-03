@@ -37,7 +37,7 @@ public class UserService {
 
     @Transactional
     public User save(User user) {
-        return userRepository.save(user);
+        return userRepository.saveAndFlush(user);
     }
 
     // ─── Mapping ─────────────────────────────────────────────────
@@ -52,6 +52,10 @@ public class UserService {
             .level(user.getLevel())
             .role(user.getRole())
             .createdAt(user.getCreatedAt())
+            .termsAccepted(user.getTermsAccepted())
+            .privacyAccepted(user.getPrivacyAccepted())
+            .consentTimestamp(user.getConsentTimestamp())
+            .policyVersion(user.getPolicyVersion())
             .build();
     }
 }

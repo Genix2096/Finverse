@@ -53,6 +53,30 @@ public class User extends BaseEntity implements UserDetails {
     @Builder.Default
     private boolean active = true;
 
+    // ─── Legal Consent (V27 Persistent Columns) ───────────────────
+    @Column(name = "terms_accepted", nullable = false)
+    @Builder.Default
+    private Boolean termsAccepted = false;
+
+    @Column(name = "privacy_accepted", nullable = false)
+    @Builder.Default
+    private Boolean privacyAccepted = false;
+
+    @Column(name = "consent_timestamp")
+    private java.time.Instant consentTimestamp;
+
+    @Column(name = "policy_version", length = 20)
+    @Builder.Default
+    private String policyVersion = "1.0";
+
+    public boolean isTermsAccepted() {
+        return Boolean.TRUE.equals(termsAccepted);
+    }
+
+    public boolean isPrivacyAccepted() {
+        return Boolean.TRUE.equals(privacyAccepted);
+    }
+
     // ─── Convenience ─────────────────────────────────────────────
 
     public String getFullName() {

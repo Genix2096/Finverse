@@ -28,8 +28,10 @@ public class NewsScheduler {
     @EventListener(ApplicationReadyEvent.class)
     public void onStartup() {
         Thread.ofVirtual().name("news-startup-sync").start(() -> {
-            log.info("NewsScheduler: running initial news sync on startup…");
+            log.info("NewsScheduler: running initial news sync and reclassification on startup…");
             try {
+                int reclassified = newsService.reclassifyArticles();
+                log.info("NewsScheduler: reclassified {} existing articles into specific categories", reclassified);
                 int saved = newsService.syncNews();
                 log.info("NewsScheduler: startup sync complete — {} new articles saved", saved);
             } catch (Exception ex) {

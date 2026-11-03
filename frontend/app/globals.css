@@ -2,6 +2,8 @@
 
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ─── Tailwind v4 Theme Configuration ────────────────────────────── */
 @theme inline {
   --color-background: var(--background);
@@ -215,4 +217,26 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* ─── Custom Utility Classes ─────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #FF6B35 0%, #FFA07A 50%, #FF6B35 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.dark .glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }

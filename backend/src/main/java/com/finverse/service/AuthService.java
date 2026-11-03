@@ -32,28 +32,64 @@ public class AuthService {
     /**
      * Register a new user account.
      *
-     * @param request Registration details (firstName, lastName, email, password)
+     * <p>Consent Guarantee: The application registration flow prevents account creation
+     * unless both legal consent requirements are satisfied and successfully persisted.
+     *
+     * @param request Registration details (firstName, lastName, email, password, termsAccepted, privacyAccepted, policyVersion)
      * @return AuthResponse containing a JWT token and the new user's public profile
      */
     public AuthResponse register(AuthRequest.Register request) {
         log.debug("Attempting registration for email: {}", request.getEmail());
 
+        if (!request.isTermsAccepted() || !request.isPrivacyAccepted()) {
+            throw new FinVerseException(
+                "Registration requires explicit acceptance of Terms and Conditions and Privacy Policy.",
+                HttpStatus.BAD_REQUEST
+            );
+        }
+
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new FinVerseException("Email already exists.", HttpStatus.CONFLICT);
         }
 
+        java.time.Instant consentTime = java.time.Instant.now();
+        String policyVer = request.getPolicyVersion() != null && !request.getPolicyVersion().isBlank()
+                ? request.getPolicyVersion().trim()
+                : "1.0";
+
         User user = User.builder()
-            .firstName(request.getFirstName())
-            .lastName(request.getLastName())
+            .firstName(request.getFirstName().trim())
+            .lastName(request.getLastName().trim())
             .email(request.getEmail().toLowerCase().trim())
             .password(passwordEncoder.encode(request.getPassword()))
             .role(User.Role.USER)
+            .termsAccepted(true)
+            .privacyAccepted(true)
+            .consentTimestamp(consentTime)
+            .policyVersion(policyVer)
             .build();
 
-        User savedUser = userService.save(user);
-        String token   = jwtService.generateAccessToken(savedUser);
+        User savedUser;
+        try {
+            savedUser = userService.save(user);
+        } catch (org.springframework.dao.DataAccessException ex) {
+            log.error("Database persistence failure during user registration: {}", ex.getMessage(), ex);
+            throw new FinVerseException(
+                "Registration failed due to a database error while storing legal consent records. Please ensure schema migration V27 is applied.",
+                HttpStatus.INTERNAL_SERVER_ERROR
+            );
+        } catch (Exception ex) {
+            log.error("Unexpected error saving user with legal consent: {}", ex.getMessage(), ex);
+            throw new FinVerseException(
+                "Registration could not be completed. Please try again later.",
+                HttpStatus.INTERNAL_SERVER_ERROR
+            );
+        }
 
-        log.info("User registered successfully: {}", savedUser.getEmail());
+        String token = jwtService.generateAccessToken(savedUser);
+
+        log.info("User registered successfully with durable legal consent: {} [Terms={}, Privacy={}, Version={}, Timestamp={}]",
+                savedUser.getEmail(), savedUser.getTermsAccepted(), savedUser.getPrivacyAccepted(), policyVer, consentTime);
 
         return AuthResponse.builder()
             .token(token)

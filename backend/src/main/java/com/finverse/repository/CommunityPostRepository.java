@@ -19,13 +19,30 @@ public interface CommunityPostRepository extends JpaRepository<CommunityPost, UU
 
     @Query("SELECT p FROM CommunityPost p JOIN FETCH p.user JOIN FETCH p.category " +
            "WHERE p.deleted = false " +
-           "AND (:categoryId IS NULL OR p.category.id = :categoryId) " +
-           "AND (:search IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', :search, '%')) " +
-           "     OR LOWER(p.content) LIKE LOWER(CONCAT('%', :search, '%')))")
+           "AND (:categoryId IS NULL OR p.category.id = :categoryId)")
     Page<CommunityPost> findFeed(
+            @Param("categoryId") UUID categoryId,
+            Pageable pageable);
+
+    @Query("SELECT p FROM CommunityPost p JOIN FETCH p.user JOIN FETCH p.category " +
+           "WHERE p.deleted = false " +
+           "AND (:categoryId IS NULL OR p.category.id = :categoryId) " +
+           "AND (LOWER(p.title) LIKE CONCAT('%', :search, '%') " +
+           "     OR LOWER(p.content) LIKE CONCAT('%', :search, '%'))")
+    Page<CommunityPost> findFeedWithSearch(
             @Param("categoryId") UUID categoryId,
             @Param("search") String search,
             Pageable pageable);
+
+    default Page<CommunityPost> findFeed(
+            UUID categoryId,
+            String search,
+            Pageable pageable) {
+        if (search != null && !search.trim().isEmpty()) {
+            return findFeedWithSearch(categoryId, search.trim().toLowerCase(), pageable);
+        }
+        return findFeed(categoryId, pageable);
+    }
 
     @Query("SELECT p FROM CommunityPost p JOIN FETCH p.user JOIN FETCH p.category " +
            "WHERE p.deleted = false AND p.replyCount = 0 " +

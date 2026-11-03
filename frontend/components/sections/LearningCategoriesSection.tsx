@@ -36,7 +36,7 @@ const difficultyVariantMap: Record<
 
 export function LearningCategoriesSection() {
   return (
-    <SectionWrapper id="learning" className="bg-[#0A0A0A]" withGrid>
+    <SectionWrapper id="learning" className="bg-background" withGrid>
       <SectionHeader
         badge="Learning Paths"
         title="Choose your"
@@ -59,7 +59,7 @@ export function LearningCategoriesSection() {
             >
               <Link
                 href={`/learn/${category.id}`}
-                className="block group relative h-full overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.02)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(255,255,255,0.1)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.4)] cursor-pointer"
+                className="block group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-md dark:border-[rgba(255,255,255,0.06)] dark:bg-[rgba(255,255,255,0.02)] dark:hover:border-[rgba(255,255,255,0.12)] dark:hover:shadow-[0_8px_40px_rgba(0,0,0,0.4)] cursor-pointer"
                 style={{ textDecoration: "none", color: "inherit" }}
               >
                 {/* Background Gradient */}
@@ -88,16 +88,16 @@ export function LearningCategoriesSection() {
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="mb-2 text-lg font-semibold text-white group-hover:text-white transition-colors">
+                  <h3 className="mb-2 text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
                     {category.title}
                   </h3>
-                  <p className="mb-4 text-sm leading-relaxed text-[#71717A]">
+                  <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
                     {category.description}
                   </p>
 
                   {/* Footer Row */}
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-[#52525B]">
+                    <span className="text-xs text-muted-foreground">
                       {category.moduleCount} modules
                     </span>
                     <div
@@ -110,7 +110,7 @@ export function LearningCategoriesSection() {
                   </div>
 
                   {/* Progress Bar Decoration */}
-                  <div className="mt-4 h-px w-full bg-[rgba(255,255,255,0.04)]">
+                  <div className="mt-4 h-px w-full bg-border">
                     <div
                       className="h-px transition-all duration-700 group-hover:w-full"
                       style={{

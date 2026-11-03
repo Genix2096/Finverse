@@ -112,6 +112,20 @@ public class AgentExplanationService {
         );
     }
 
+    private String resolveBaseUrl() {
+        if (grokApiKey != null && grokApiKey.startsWith("gsk_") && grokBaseUrl.contains("api.x.ai")) {
+            return "https://api.groq.com/openai/v1";
+        }
+        return grokBaseUrl;
+    }
+
+    private String resolveModel() {
+        if (grokApiKey != null && grokApiKey.startsWith("gsk_") && ("grok-3-mini".equalsIgnoreCase(model) || "grok-beta".equalsIgnoreCase(model))) {
+            return "qwen/qwen3.8-27b";
+        }
+        return model;
+    }
+
     private String callGrok(String userPrompt) {
         record GrokMsg(String role, String content) {}
         record GrokReq(String model, List<GrokMsg> messages, boolean stream) {}
@@ -121,14 +135,17 @@ public class AgentExplanationService {
         @JsonIgnoreProperties(ignoreUnknown = true)
         record GrokResp(List<Choice> choices) {}
 
-        var request = new GrokReq(model, List.of(
+        String effectiveBaseUrl = resolveBaseUrl();
+        String effectiveModel = resolveModel();
+
+        var request = new GrokReq(effectiveModel, List.of(
             new GrokMsg("system", AGENT_SYSTEM_PROMPT),
             new GrokMsg("user",   userPrompt)
         ), false);
 
         GrokResp response = RestClient.create()
             .post()
-            .uri(grokBaseUrl + "/chat/completions")
+            .uri(effectiveBaseUrl + "/chat/completions")
             .header("Authorization", "Bearer " + grokApiKey)
             .contentType(MediaType.APPLICATION_JSON)
             .body(request)

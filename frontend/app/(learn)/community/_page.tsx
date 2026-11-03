@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Sidebar } from "@/components/layout/Sidebar";
+import { AlertCircle, RefreshCw } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import CommunityHeader from "@/components/community/CommunityHeader";
 import CommunitySearch from "@/components/community/CommunitySearch";
 import CommunityCategoryTabs from "@/components/community/CommunityCategoryTabs";
@@ -28,6 +29,7 @@ export default function CommunityPage() {
   const [hasNextPage, setHasNextPage] = useState(false);
   const [page, setPage] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const category = searchParams.get("category") ?? "all";
   const search   = searchParams.get("search")   ?? "";
@@ -35,13 +37,18 @@ export default function CommunityPage() {
 
   // Load categories + stats once
   useEffect(() => {
-    getCommunityCategories().then(setCategories).catch(console.error);
-    getCommunityStats().then(setStats).catch(console.error);
+    getCommunityCategories().then(setCategories).catch((err) => {
+      console.error("Failed to load community categories:", err);
+    });
+    getCommunityStats().then(setStats).catch((err) => {
+      console.error("Failed to load community stats:", err);
+    });
   }, []);
 
   // Load feed when params change
   const loadFeed = useCallback(async (pageNum: number, append = false) => {
     setIsLoading(true);
+    setError(null);
     try {
       const data = await getCommunityFeed({
         category: category === "all" ? undefined : category,
@@ -54,8 +61,10 @@ export default function CommunityPage() {
       setTotalElements(data.totalElements);
       setHasNextPage(!data.last);
       setPage(pageNum);
-    } catch (err) {
+    } catch (err: unknown) {
       console.error("Failed to load community feed", err);
+      const msg = err instanceof Error ? err.message : "Unable to load discussions at this time.";
+      setError(msg);
     } finally {
       setIsLoading(false);
     }
@@ -102,14 +111,37 @@ export default function CommunityPage() {
                 <CommunityFilters activeSort={sort} onSortChange={handleSortChange} />
               </div>
 
-              {/* Feed */}
-              <CommunityFeed
-                posts={posts}
-                isLoading={isLoading}
-                hasNextPage={hasNextPage}
-                onLoadMore={() => loadFeed(page + 1, true)}
-                totalElements={totalElements}
-              />
+              {/* Feed or Error State */}
+              {error ? (
+                <div className="rounded-2xl border border-border bg-card p-8 sm:p-10 text-center space-y-4 shadow-sm">
+                  <div className="h-12 w-12 rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center mx-auto">
+                    <AlertCircle size={24} />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-foreground">Discussions Unavailable</h3>
+                    <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto leading-relaxed">
+                      {error}
+                    </p>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => loadFeed(0)}
+                    leftIcon={<RefreshCw size={14} />}
+                    className="mt-2"
+                  >
+                    Try Again
+                  </Button>
+                </div>
+              ) : (
+                <CommunityFeed
+                  posts={posts}
+                  isLoading={isLoading}
+                  hasNextPage={hasNextPage}
+                  onLoadMore={() => loadFeed(page + 1, true)}
+                  totalElements={totalElements}
+                />
+              )}
             </div>
 
             {/* Sidebar */}

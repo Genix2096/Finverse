@@ -60,8 +60,8 @@ finverse:
   # ── AI Tutor ─────────────────────────────────────────────────────
   ai:
     grok-api-key: ${GROK_API_KEY:}
-    grok-base-url: https://api.x.ai/v1
-    model: grok-3-mini
+    grok-base-url: ${GROK_BASE_URL:https://api.x.ai/v1}
+    model: ${GROK_MODEL:grok-3-mini}
 
   # ── News Sync ─────────────────────────────────────────────────────
   news:

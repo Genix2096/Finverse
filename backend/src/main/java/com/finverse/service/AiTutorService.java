@@ -70,12 +70,14 @@ public class AiTutorService {
 
         List<GrokMessage> messages = buildMessages(request);
 
-        GrokRequest grokRequest = new GrokRequest(model, messages, false);
+        String effectiveBaseUrl = resolveBaseUrl();
+        String effectiveModel = resolveModel();
+        GrokRequest grokRequest = new GrokRequest(effectiveModel, messages, false);
 
         try {
             RestClient client = RestClient.create();
             GrokResponse response = client.post()
-                    .uri(grokBaseUrl + "/chat/completions")
+                    .uri(effectiveBaseUrl + "/chat/completions")
                     .header("Authorization", "Bearer " + grokApiKey)
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(grokRequest)
@@ -120,6 +122,20 @@ public class AiTutorService {
         messages.add(new GrokMessage("user", request.getMessage()));
 
         return messages;
+    }
+
+    private String resolveBaseUrl() {
+        if (grokApiKey != null && grokApiKey.startsWith("gsk_") && grokBaseUrl.contains("api.x.ai")) {
+            return "https://api.groq.com/openai/v1";
+        }
+        return grokBaseUrl;
+    }
+
+    private String resolveModel() {
+        if (grokApiKey != null && grokApiKey.startsWith("gsk_") && ("grok-3-mini".equalsIgnoreCase(model) || "grok-beta".equalsIgnoreCase(model))) {
+            return "qwen/qwen3.8-27b";
+        }
+        return model;
     }
 
     // ─── Grok API Request / Response Records ─────────────────────

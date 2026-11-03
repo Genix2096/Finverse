@@ -43,7 +43,7 @@ const variantMap: Record<
 
 export function FeaturesSection() {
   return (
-    <SectionWrapper id="features" className="bg-[#050505]">
+    <SectionWrapper id="features" className="bg-secondary/40 border-y border-border/60">
       <SectionHeader
         badge="Platform Features"
         title="Everything you need to"
@@ -92,10 +92,10 @@ export function FeaturesSection() {
                 )}
 
                 {/* Content */}
-                <h3 className="mb-2 text-base font-semibold text-white">
+                <h3 className="mb-2 text-base font-semibold text-foreground">
                   {feature.title}
                 </h3>
-                <p className="flex-1 text-sm leading-relaxed text-[#71717A]">
+                <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
                   {feature.description}
                 </p>
 
