@@ -1,0 +1,44 @@
+# ── Environment / Secrets ────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Maven ────────────────────────────────────────────────────────
+backend/target/
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# ── Node / Next.js ───────────────────────────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# ── IDE ──────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.DS_Store
+Thumbs.db
+
+# ── OS ───────────────────────────────────────────────────────────
+.DS_Store
+Desktop.ini
+
+# Local credentials
+creds.json
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Development screenshots and verification artifacts
+shots/

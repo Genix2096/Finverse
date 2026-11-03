@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-02T12:32:20.000Z",
+  "title": "Design System: FinVerse",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Radiant Ember",
+        "canonical": "#FF6B35",
+        "tonalRamp": ["#FF8C5A", "#FF6B35", "#E55A24"]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Obsidian Pitch",
+        "canonical": "#0A0A0A",
+        "tonalRamp": ["#222222", "#1A1A1A", "#111111", "#0A0A0A"]
+      },
+      "card-glass": {
+        "role": "neutral",
+        "displayName": "Smoked Glass",
+        "canonical": "rgba(255, 255, 255, 0.03)",
+        "tonalRamp": [
+          "rgba(255, 255, 255, 0.06)",
+          "rgba(255, 255, 255, 0.03)",
+          "rgba(255, 255, 255, 0.01)"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Lunar Bone",
+        "canonical": "#FAFAFA",
+        "tonalRamp": ["#FFFFFF", "#FAFAFA", "#A1A1AA"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero assertions and milestone banners"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major section headers and module titles"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, tool section labels, and milestone nodes"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Financial lessons, curriculum copy, and tool instructions"
+      },
+      "label": {
+        "displayName": "Mono Label",
+        "purpose": "Currencies, calculations, interest rates, and metrics"
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-ambient",
+        "value": "0 0 0 1px rgba(255,255,255,0.06), 0 4px 24px rgba(0,0,0,0.4)",
+        "purpose": "Rest elevation for default glass cards"
+      },
+      {
+        "name": "ember-glow",
+        "value": "0 0 20px rgba(255,107,53,0.3)",
+        "purpose": "Focus and active CTA glowing states"
+      },
+      {
+        "name": "card-elevated",
+        "value": "0 0 0 1px rgba(255,255,255,0.08), 0 8px 40px rgba(0,0,0,0.6)",
+        "purpose": "Elevated modal panels, flyouts, and dropdowns"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-standard",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Micro-interactions and modal entrances"
+      },
+      {
+        "name": "transition-quick",
+        "value": "200ms ease",
+        "purpose": "Button hover and border color transitions"
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-impact CTA for module progression and financial actions.",
+      "html": "<button class=\"ds-btn-primary\">START LEARNING</button>",
+      "css": ".ds-btn-primary { background: #FF6B35; color: #ffffff; padding: 10px 20px; border-radius: 12px; font-weight: 600; font-size: 14px; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, background 0.2s; box-shadow: 0 4px 16px rgba(255,107,53,0.3); } .ds-btn-primary:hover { background: #E55A24; transform: scale(1.02); box-shadow: 0 6px 20px rgba(255,107,53,0.5); }"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "card-glass",
+      "description": "Standard container for calculators, lessons, and metrics.",
+      "html": "<div class=\"ds-card-glass\"><h3>Compound Interest</h3><p>Calculate your long-term wealth growth.</p></div>",
+      "css": ".ds-card-glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 24px; box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 4px 24px rgba(0,0,0,0.4); color: #FAFAFA; transition: transform 0.3s, border-color 0.3s; } .ds-card-glass:hover { transform: translateY(-4px); border-color: rgba(255, 107, 53, 0.2); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Obsidian Wealth Observatory",
+    "overview": "FinVerse is an institutional, analytical, and data-dense financial cockpit where complex monetary mechanics glow with luminous amber clarity against a disciplined pitch canvas. Rather than relying on cold corporate banking conventions or chaotic toy-like gamification, the interface conveys quiet authority, precision, and empowerment.",
+    "keyCharacteristics": [
+      "Disciplined Dark Cockpit: Deep #0A0A0A obsidian ground with tonal #111111 surfaces and smoked glass panels.",
+      "Radiant Ember Energy: Purposeful #FF6B35 accent used deliberately to highlight key actions without saturation.",
+      "Precision Data Typography: High-contrast Inter headlines paired with monospaced JetBrains Mono for financial figures.",
+      "Tactile Feedback: Responsive micro-scaling, gentle border glows, and distinct focus ring outlines."
+    ],
+    "rules": [
+      {
+        "name": "The Rarity of Fire Rule",
+        "body": "The Radiant Ember accent (#FF6B35) must occupy less than 10% of any given viewport. Its power comes from contrast against the obsidian ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-for-Money Rule",
+        "body": "Every numeric financial metric, interest rate, percentage yield, and currency value must be rendered with tabular figures or JetBrains Mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal Layering Rule",
+        "body": "Depth is communicated through brightness and border luminosity rather than blur spread. Deeper layers are darker; interactive foreground surfaces are brighter with 1px border definition.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do format all financial figures, calculations, and rates with monospaced tabular numerals.",
+      "Do maintain high visual contrast (WCAG AA minimum) for all text on dark surfaces.",
+      "Do frame cards and modular widgets with 1px translucent borders to preserve clean separation.",
+      "Do apply micro-interactions (scale-[1.02] on hover) to give interactive elements tactile feedback."
+    ],
+    "donts": [
+      "Don't introduce chaotic neon rainbows, animated gradient borders, or excessive pulsing effects.",
+      "Don't use generic corporate banking blues or flat enterprise data-grid spreadsheets.",
+      "Don't use low-contrast grey-on-dark-grey text that creates readability fatigue in dark mode.",
+      "Don't use juvenile cartoon avatars, comic-style badges, or noisy gamification graphics."
+    ]
+  }
+}

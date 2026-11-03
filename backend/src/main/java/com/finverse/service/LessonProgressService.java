@@ -1,0 +1,84 @@
+package com.finverse.service;
+
+import com.finverse.dto.LessonProgressDto;
+import com.finverse.dto.ProgressRequest;
+import com.finverse.entity.Lesson;
+import com.finverse.entity.LessonProgress;
+import com.finverse.entity.User;
+import com.finverse.exception.FinVerseException;
+import com.finverse.repository.LessonProgressRepository;
+import com.finverse.repository.LessonRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
+public class LessonProgressService {
+
+    private final LessonProgressRepository progressRepository;
+    private final LessonRepository         lessonRepository;
+    private final LessonService            lessonService;
+
+    // ─── Queries ──────────────────────────────────────────────────
+
+    public List<LessonProgressDto> getProgressForUser(UUID userId) {
+        return progressRepository.findByUserIdWithLesson(userId).stream()
+                .map(this::toDto)
+                .toList();
+    }
+
+    public List<LessonProgressDto> getInProgressForUser(UUID userId) {
+        return progressRepository.findInProgressByUserId(userId).stream()
+                .map(this::toDto)
+                .toList();
+    }
+
+    public Optional<LessonProgressDto> getProgressForLesson(UUID userId, UUID lessonId) {
+        return progressRepository.findByUserIdAndLessonId(userId, lessonId)
+                .map(this::toDto);
+    }
+
+    // ─── Upsert ───────────────────────────────────────────────────
+
+    @Transactional
+    public LessonProgressDto upsertProgress(User user, ProgressRequest request) {
+        Lesson lesson = lessonRepository.findById(request.getLessonId())
+                .filter(Lesson::isPublished)
+                .orElseThrow(() -> FinVerseException.notFound("Lesson"));
+
+        LessonProgress progress = progressRepository
+                .findByUserIdAndLessonId(user.getId(), lesson.getId())
+                .orElseGet(() -> LessonProgress.builder()
+                        .user(user)
+                        .lesson(lesson)
+                        .build());
+
+        progress.setProgressPercentage(request.getProgressPercentage());
+        progress.setCompleted(request.isCompleted() || request.getProgressPercentage() >= 95);
+        progress.setLastReadPosition(request.getLastReadPosition());
+        progress.setLastOpened(LocalDateTime.now());
+
+        LessonProgress saved = progressRepository.save(progress);
+        return toDto(saved);
+    }
+
+    // ─── Mapping ──────────────────────────────────────────────────
+
+    private LessonProgressDto toDto(LessonProgress lp) {
+        return LessonProgressDto.builder()
+                .lessonId(lp.getLesson().getId())
+                .lesson(lessonService.toSummaryDto(lp.getLesson()))
+                .progressPercentage(lp.getProgressPercentage())
+                .completed(lp.isCompleted())
+                .lastReadPosition(lp.getLastReadPosition())
+                .lastOpened(lp.getLastOpened())
+                .build();
+    }
+}

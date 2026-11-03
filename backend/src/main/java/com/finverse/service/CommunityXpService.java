@@ -1,0 +1,74 @@
+package com.finverse.service;
+
+import com.finverse.entity.User;
+import com.finverse.repository.CommunityPostRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.finverse.entity.CommunityPost;
+
+/**
+ * Community-specific XP rules.
+ *
+ * Wraps the existing {@link XpService} — does NOT create a second XP system.
+ *
+ * XP rules:
+ *  +10  Create discussion
+ *  +25  First discussion bonus (one-time)
+ *  +5   Reply to discussion
+ *  +2   Receive a like
+ *  +20  Reply accepted as answer
+ *  +5   Mark own discussion solved
+ */
+@Service
+@RequiredArgsConstructor
+@Slf4j
+@Transactional
+public class CommunityXpService {
+
+    private static final int XP_POST_CREATE       = 10;
+    private static final int XP_FIRST_POST_BONUS  = 25;
+    private static final int XP_REPLY_CREATE      = 5;
+    private static final int XP_LIKE_RECEIVED     = 2;
+    private static final int XP_REPLY_ACCEPTED    = 20;
+    private static final int XP_POST_SOLVED       = 5;
+
+    private final XpService              xpService;
+    private final CommunityPostRepository postRepository;
+
+    public void awardPostCreated(User user, CommunityPost post) {
+        xpService.awardXp(user.getId(), XP_POST_CREATE);
+        long userPostCount = postRepository.countByUserIdAndDeletedFalse(user.getId());
+        if (userPostCount == 1) {
+            // This was their first post (already saved)
+            xpService.awardXp(user.getId(), XP_FIRST_POST_BONUS);
+            log.debug("First post bonus +{} XP for user {}", XP_FIRST_POST_BONUS, user.getId());
+        }
+        log.debug("Post created +{} XP for user {}", XP_POST_CREATE, user.getId());
+    }
+
+    public void awardReplyCreated(User user) {
+        xpService.awardXp(user.getId(), XP_REPLY_CREATE);
+        log.debug("Reply created +{} XP for user {}", XP_REPLY_CREATE, user.getId());
+    }
+
+    /**
+     * Awards XP to the content owner when someone likes their content.
+     * Does not award XP for toggling likes off.
+     */
+    public void awardLikeReceived(User contentOwner) {
+        xpService.awardXp(contentOwner.getId(), XP_LIKE_RECEIVED);
+    }
+
+    public void awardReplyAccepted(User replyAuthor) {
+        xpService.awardXp(replyAuthor.getId(), XP_REPLY_ACCEPTED);
+        log.debug("Reply accepted +{} XP for user {}", XP_REPLY_ACCEPTED, replyAuthor.getId());
+    }
+
+    public void awardPostSolved(User postOwner) {
+        xpService.awardXp(postOwner.getId(), XP_POST_SOLVED);
+        log.debug("Post solved +{} XP for user {}", XP_POST_SOLVED, postOwner.getId());
+    }
+}
