@@ -53,21 +53,29 @@ public class User extends BaseEntity implements UserDetails {
     @Builder.Default
     private boolean active = true;
 
-    // ─── Legal Consent (Transient until database migration V26 applied) ───
-    @Transient
+    // ─── Legal Consent (V27 Persistent Columns) ───────────────────
+    @Column(name = "terms_accepted", nullable = false)
     @Builder.Default
-    private Boolean termsAccepted = true;
+    private Boolean termsAccepted = false;
 
-    @Transient
+    @Column(name = "privacy_accepted", nullable = false)
     @Builder.Default
-    private Boolean privacyAccepted = true;
+    private Boolean privacyAccepted = false;
 
-    @Transient
+    @Column(name = "consent_timestamp")
     private java.time.Instant consentTimestamp;
 
-    @Transient
+    @Column(name = "policy_version", length = 20)
     @Builder.Default
     private String policyVersion = "1.0";
+
+    public boolean isTermsAccepted() {
+        return Boolean.TRUE.equals(termsAccepted);
+    }
+
+    public boolean isPrivacyAccepted() {
+        return Boolean.TRUE.equals(privacyAccepted);
+    }
 
     // ─── Convenience ─────────────────────────────────────────────
 

@@ -26,34 +26,27 @@ public class AuthService {
     private final JwtService      jwtService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
-    private final org.springframework.jdbc.core.JdbcTemplate jdbcTemplate;
-
-    private boolean consentColumnsExist;
-
-    @jakarta.annotation.PostConstruct
-    public void init() {
-        if (jdbcTemplate != null && jdbcTemplate.getDataSource() != null) {
-            try (var conn = jdbcTemplate.getDataSource().getConnection()) {
-                var rs = conn.getMetaData().getColumns(null, "public", "users", "terms_accepted");
-                consentColumnsExist = rs.next();
-                log.info("Users table legal consent columns present in database: {}", consentColumnsExist);
-            } catch (Exception ex) {
-                log.warn("Could not inspect database metadata for legal consent columns: {}", ex.getMessage());
-                consentColumnsExist = false;
-            }
-        }
-    }
 
     // ─── Register ────────────────────────────────────────────────
 
     /**
      * Register a new user account.
      *
-     * @param request Registration details (firstName, lastName, email, password, termsAccepted, privacyAccepted)
+     * <p>Consent Guarantee: The application registration flow prevents account creation
+     * unless both legal consent requirements are satisfied and successfully persisted.
+     *
+     * @param request Registration details (firstName, lastName, email, password, termsAccepted, privacyAccepted, policyVersion)
      * @return AuthResponse containing a JWT token and the new user's public profile
      */
     public AuthResponse register(AuthRequest.Register request) {
         log.debug("Attempting registration for email: {}", request.getEmail());
+
+        if (!request.isTermsAccepted() || !request.isPrivacyAccepted()) {
+            throw new FinVerseException(
+                "Registration requires explicit acceptance of Terms and Conditions and Privacy Policy.",
+                HttpStatus.BAD_REQUEST
+            );
+        }
 
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new FinVerseException("Email already exists.", HttpStatus.CONFLICT);
@@ -61,42 +54,42 @@ public class AuthService {
 
         java.time.Instant consentTime = java.time.Instant.now();
         String policyVer = request.getPolicyVersion() != null && !request.getPolicyVersion().isBlank()
-                ? request.getPolicyVersion()
+                ? request.getPolicyVersion().trim()
                 : "1.0";
 
         User user = User.builder()
-            .firstName(request.getFirstName())
-            .lastName(request.getLastName())
+            .firstName(request.getFirstName().trim())
+            .lastName(request.getLastName().trim())
             .email(request.getEmail().toLowerCase().trim())
             .password(passwordEncoder.encode(request.getPassword()))
             .role(User.Role.USER)
-            .termsAccepted(request.isTermsAccepted())
-            .privacyAccepted(request.isPrivacyAccepted())
+            .termsAccepted(true)
+            .privacyAccepted(true)
             .consentTimestamp(consentTime)
             .policyVersion(policyVer)
             .build();
 
-        User savedUser = userService.save(user);
-        String token   = jwtService.generateAccessToken(savedUser);
-
-        log.info("User registered successfully: {} [Legal Consent: Terms={}, Privacy={}, Version={}, Timestamp={}]",
-                savedUser.getEmail(), request.isTermsAccepted(), request.isPrivacyAccepted(), policyVer, consentTime);
-
-        // Persist to database columns if migration V27 has been executed
-        if (consentColumnsExist && jdbcTemplate != null) {
-            try {
-                jdbcTemplate.update(
-                    "UPDATE users SET terms_accepted = ?, privacy_accepted = ?, consent_timestamp = ?, policy_version = ? WHERE id = ?",
-                    request.isTermsAccepted(),
-                    request.isPrivacyAccepted(),
-                    java.sql.Timestamp.from(consentTime),
-                    policyVer,
-                    savedUser.getId()
-                );
-            } catch (Exception ex) {
-                log.warn("Database consent columns update failed: {}", ex.getMessage());
-            }
+        User savedUser;
+        try {
+            savedUser = userService.save(user);
+        } catch (org.springframework.dao.DataAccessException ex) {
+            log.error("Database persistence failure during user registration: {}", ex.getMessage(), ex);
+            throw new FinVerseException(
+                "Registration failed due to a database error while storing legal consent records. Please ensure schema migration V27 is applied.",
+                HttpStatus.INTERNAL_SERVER_ERROR
+            );
+        } catch (Exception ex) {
+            log.error("Unexpected error saving user with legal consent: {}", ex.getMessage(), ex);
+            throw new FinVerseException(
+                "Registration could not be completed. Please try again later.",
+                HttpStatus.INTERNAL_SERVER_ERROR
+            );
         }
+
+        String token = jwtService.generateAccessToken(savedUser);
+
+        log.info("User registered successfully with durable legal consent: {} [Terms={}, Privacy={}, Version={}, Timestamp={}]",
+                savedUser.getEmail(), savedUser.getTermsAccepted(), savedUser.getPrivacyAccepted(), policyVer, consentTime);
 
         return AuthResponse.builder()
             .token(token)
