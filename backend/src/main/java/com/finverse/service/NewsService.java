@@ -5,6 +5,7 @@ import com.finverse.entity.*;
 import com.finverse.exception.FinVerseException;
 import com.finverse.repository.NewsArticleRepository;
 import com.finverse.repository.NewsBookmarkRepository;
+import com.finverse.service.news.NewsCategoryClassifier;
 import com.finverse.service.news.NewsProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -37,6 +38,7 @@ public class NewsService {
     private final List<NewsProvider>      newsProviders;
     private final NewsArticleRepository   articleRepo;
     private final NewsBookmarkRepository  bookmarkRepo;
+    private final NewsCategoryClassifier  classifier;
 
     // Grok settings (reusing existing pattern from AiTutorService)
     @Value("${finverse.ai.grok-api-key:}")
@@ -48,27 +50,69 @@ public class NewsService {
     @Value("${finverse.ai.model:grok-3-mini}")
     private String model;
 
-    // ── Sync ──────────────────────────────────────────────────────────────────
+    // ── Sync & Classification ────────────────────────────────────────────────
+
+    /**
+     * Reclassifies existing articles in the database based on intelligent rules.
+     * Helps migrate any previously misclassified articles into appropriate categories.
+     */
+    @Transactional
+    public int reclassifyArticles() {
+        List<NewsArticle> articles = articleRepo.findAll();
+        int updated = 0;
+        for (NewsArticle article : articles) {
+            NewsCategory newCat = classifier.classify(
+                article.getTitle(),
+                article.getDescription(),
+                article.getSourceUrl(),
+                article.getCategory()
+            );
+            if (newCat != article.getCategory()) {
+                article.setCategory(newCat);
+                articleRepo.save(article);
+                updated++;
+            }
+        }
+        log.info("NewsService: reclassified {} articles into specific categories", updated);
+        return updated;
+    }
 
     /**
      * Fetches news from all registered providers and persists new articles.
-     * Idempotent — skips articles with an existing {@code externalId}.
+     * Idempotent — skips or updates categories for articles with an existing {@code externalId}.
      */
     @Transactional
     public int syncNews() {
         int saved = 0;
+        int updated = 0;
         for (NewsProvider provider : newsProviders) {
             try {
                 List<NewsArticle> articles = provider.fetchLatest();
                 for (NewsArticle article : articles) {
-                    if (article.getExternalId() != null
-                            && articleRepo.existsByExternalId(article.getExternalId())) {
-                        continue; // already stored
+                    if (article.getExternalId() != null) {
+                        Optional<NewsArticle> existingOpt = articleRepo.findByExternalId(article.getExternalId());
+                        if (existingOpt.isPresent()) {
+                            NewsArticle existing = existingOpt.get();
+                            // Re-evaluate category if existing had a generic category
+                            NewsCategory betterCat = classifier.classify(
+                                existing.getTitle(),
+                                existing.getDescription(),
+                                existing.getSourceUrl(),
+                                article.getCategory()
+                            );
+                            if (betterCat != existing.getCategory()) {
+                                existing.setCategory(betterCat);
+                                articleRepo.save(existing);
+                                updated++;
+                            }
+                            continue;
+                        }
                     }
                     articleRepo.save(article);
                     saved++;
                 }
-                log.info("NewsSync [{}]: saved {} new articles", provider.getName(), saved);
+                log.info("NewsSync [{}]: saved {} new articles, updated {} categories",
+                        provider.getName(), saved, updated);
             } catch (Exception ex) {
                 log.error("NewsSync failed for provider {}: {}", provider.getName(), ex.getMessage());
             }
@@ -92,6 +136,15 @@ public class NewsService {
         Pageable pageable = PageRequest.of(page, Math.min(size, 50));
         Page<NewsArticle> result = articleRepo
             .findByCategoryAndPublishedTrueOrderByPublishedAtDesc(category, pageable);
+
+        // Fallback: if category has 0 articles (e.g. before full sync), query matching keywords
+        if (result.isEmpty() && page == 0) {
+            String fallbackKeyword = getFallbackKeywordForCategory(category);
+            if (fallbackKeyword != null) {
+                result = articleRepo.searchPublished(fallbackKeyword, pageable);
+            }
+        }
+
         Set<UUID> bookmarkedIds = bookmarkedIds(currentUser, result.getContent());
         return toPage(result, bookmarkedIds);
     }
@@ -290,12 +343,32 @@ public class NewsService {
     }
 
     private NewsCategory parseCategory(String categoryStr) {
+        if (categoryStr == null || categoryStr.isBlank()) {
+            throw new FinVerseException("Category parameter cannot be empty", HttpStatus.BAD_REQUEST);
+        }
+        String normalized = categoryStr.trim().replace("-", "_").toUpperCase(Locale.ENGLISH);
         try {
-            return NewsCategory.valueOf(categoryStr.toUpperCase());
+            return NewsCategory.valueOf(normalized);
         } catch (IllegalArgumentException ex) {
             throw new FinVerseException(
                 "Invalid category: " + categoryStr, HttpStatus.BAD_REQUEST);
         }
+    }
+
+    private String getFallbackKeywordForCategory(NewsCategory category) {
+        return switch (category) {
+            case IPO -> "IPO";
+            case TAX -> "tax";
+            case MUTUAL_FUNDS -> "mutual fund";
+            case BANKING -> "bank";
+            case COMMODITIES -> "gold";
+            case GLOBAL_MARKETS -> "global";
+            case FINTECH -> "UPI";
+            case PERSONAL_FINANCE -> "salary";
+            case STOCKS -> "shares";
+            case INDIA_MARKETS -> "nifty";
+            case ECONOMY -> "GDP";
+        };
     }
 
     private String buildAnalysisPrompt(NewsArticle article) {

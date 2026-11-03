@@ -38,45 +38,98 @@ import java.util.regex.Pattern;
 public class RssNewsProvider implements NewsProvider {
 
     private static final int CONNECT_TIMEOUT_SECONDS = 10;
-    private static final int MAX_ARTICLES_PER_FEED   = 20;
+    private static final int MAX_ARTICLES_PER_FEED   = 25;
     private static final Pattern SLUG_NON_ALNUM = Pattern.compile("[^a-z0-9]+");
     private static final Pattern SLUG_TRIM      = Pattern.compile("^-+|-+$");
     private static final Pattern HTML_TAG       = Pattern.compile("<[^>]+>");
     private static final Pattern WHITESPACE     = Pattern.compile("\\s+");
+
+    private final NewsCategoryClassifier classifier;
+
+    public RssNewsProvider(NewsCategoryClassifier classifier) {
+        this.classifier = classifier;
+    }
 
     // ── RSS Feed Definitions ─────────────────────────────────────────────────
 
     private record FeedConfig(String url, String sourceName, NewsCategory category) {}
 
     private static final List<FeedConfig> FEEDS = List.of(
-        // Economic Times — Markets
+        // Indian Markets
         new FeedConfig(
             "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
             "Economic Times", NewsCategory.INDIA_MARKETS),
-        // Economic Times — Stocks
+
+        // Global Markets (CNBC + ET International)
+        new FeedConfig(
+            "https://www.cnbc.com/id/10000664/device/rss/rss.html",
+            "CNBC", NewsCategory.GLOBAL_MARKETS),
+        new FeedConfig(
+            "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+            "CNBC", NewsCategory.GLOBAL_MARKETS),
+        new FeedConfig(
+            "https://economictimes.indiatimes.com/markets/us-stocks/rssfeeds/125741244.cms",
+            "Economic Times", NewsCategory.GLOBAL_MARKETS),
+        new FeedConfig(
+            "https://economictimes.indiatimes.com/world/business/rssfeeds/134496792.cms",
+            "Economic Times", NewsCategory.GLOBAL_MARKETS),
+
+        // Stocks
         new FeedConfig(
             "https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms",
             "Economic Times", NewsCategory.STOCKS),
-        // Economic Times — Mutual Funds
+
+        // Mutual Funds
         new FeedConfig(
-            "https://economictimes.indiatimes.com/mf/rssfeeds/38687227.cms",
+            "https://economictimes.indiatimes.com/mf/mf-news/rssfeeds/1107225967.cms",
             "Economic Times", NewsCategory.MUTUAL_FUNDS),
-        // Economic Times — Personal Finance
         new FeedConfig(
-            "https://economictimes.indiatimes.com/wealth/personal-finance-news/rssfeeds/49342009.cms",
+            "https://economictimes.indiatimes.com/wealth/mutual-funds/rssfeeds/49995327.cms",
+            "Economic Times", NewsCategory.MUTUAL_FUNDS),
+
+        // Banking & Financial Sector
+        new FeedConfig(
+            "https://economictimes.indiatimes.com/industry/banking/finance/rssfeeds/13358259.cms",
+            "Economic Times", NewsCategory.BANKING),
+
+        // Personal Finance & Wealth
+        new FeedConfig(
+            "https://economictimes.indiatimes.com/wealth/personal-finance-news/rssfeeds/49674901.cms",
             "Economic Times", NewsCategory.PERSONAL_FINANCE),
-        // Economic Times — Economy
-        new FeedConfig(
-            "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms",
-            "Economic Times", NewsCategory.ECONOMY),
-        // Mint — Money
         new FeedConfig(
             "https://www.livemint.com/rss/money",
             "Mint", NewsCategory.PERSONAL_FINANCE),
-        // Reuters — Business
+
+        // Tax
         new FeedConfig(
-            "https://feeds.reuters.com/reuters/businessNews",
-            "Reuters", NewsCategory.GLOBAL_MARKETS)
+            "https://economictimes.indiatimes.com/wealth/tax/rssfeeds/47119912.cms",
+            "Economic Times", NewsCategory.TAX),
+
+        // Macro Economy & Policy
+        new FeedConfig(
+            "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms",
+            "Economic Times", NewsCategory.ECONOMY),
+
+        // IPO & FPO
+        new FeedConfig(
+            "https://economictimes.indiatimes.com/markets/ipos/fpos/rssfeeds/14655708.cms",
+            "Economic Times", NewsCategory.IPO),
+
+        // FinTech & Digital Payments
+        new FeedConfig(
+            "https://economictimes.indiatimes.com/tech/technology/rssfeeds/78570561.cms",
+            "Economic Times", NewsCategory.FINTECH),
+        new FeedConfig(
+            "https://economictimes.indiatimes.com/tech/startups/rssfeeds/78570540.cms",
+            "Economic Times", NewsCategory.FINTECH),
+        new FeedConfig(
+            "https://www.livemint.com/rss/technology",
+            "Mint", NewsCategory.FINTECH),
+
+        // Commodities (Gold, Silver, Crude Oil, Agri)
+        new FeedConfig(
+            "https://economictimes.indiatimes.com/markets/commodities/rssfeeds/1808152121.cms",
+            "Economic Times", NewsCategory.COMMODITIES)
     );
 
     // ── HTTP Client ──────────────────────────────────────────────────────────
@@ -204,6 +257,7 @@ public class RssNewsProvider implements NewsProvider {
         }
 
         String slug = generateSlug(title, externalId);
+        NewsCategory category = classifier.classify(title, cleanDescription, link, feed.category());
 
         return NewsArticle.builder()
             .title(truncate(title, 500))
@@ -213,7 +267,7 @@ public class RssNewsProvider implements NewsProvider {
             .sourceUrl(link)
             .imageUrl(imageUrl)
             .author(truncate(author, 300))
-            .category(feed.category())
+            .category(category)
             .impact(NewsImpact.UNKNOWN)
             .externalId(externalId)
             .publishedAt(parseDate(pubDate))
