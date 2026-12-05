@@ -3,65 +3,111 @@ name: Frontend
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'frontend/**'
-      - '.github/workflows/frontend.yml'
   push:
     branches: [main]
-    paths:
-      - 'frontend/**'
-      - '.github/workflows/frontend.yml'
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   lint:
+    name: lint
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Detect frontend changes
+        id: changes
+        uses: dorny/paths-filter@v4
+        with:
+          # Push-to-main compares the preceding commit; pull requests use the PR base.
+          base: ${{ github.ref }}
+          filters: |
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/frontend.yml'
+      - name: Skip frontend lint when unchanged
+        if: steps.changes.outputs.frontend != 'true'
+        run: echo "Frontend source and its workflow are unchanged; lint is not needed for this pull request."
+      - if: steps.changes.outputs.frontend == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
+      - if: steps.changes.outputs.frontend == 'true'
+        run: npm ci
       - name: Lint
+        if: steps.changes.outputs.frontend == 'true'
         run: npm run lint
 
   typecheck:
+    name: typecheck
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Detect frontend changes
+        id: changes
+        uses: dorny/paths-filter@v4
+        with:
+          # Push-to-main compares the preceding commit; pull requests use the PR base.
+          base: ${{ github.ref }}
+          filters: |
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/frontend.yml'
+      - name: Skip TypeScript validation when unchanged
+        if: steps.changes.outputs.frontend != 'true'
+        run: echo "Frontend source and its workflow are unchanged; TypeScript validation is not needed for this pull request."
+      - if: steps.changes.outputs.frontend == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
+      - if: steps.changes.outputs.frontend == 'true'
+        run: npm ci
       - name: TypeScript validation
+        if: steps.changes.outputs.frontend == 'true'
         run: npx tsc --noEmit
 
   build:
+    name: build
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Detect frontend changes
+        id: changes
+        uses: dorny/paths-filter@v4
+        with:
+          # Push-to-main compares the preceding commit; pull requests use the PR base.
+          base: ${{ github.ref }}
+          filters: |
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/frontend.yml'
+      - name: Skip production build when unchanged
+        if: steps.changes.outputs.frontend != 'true'
+        run: echo "Frontend source and its workflow are unchanged; production build is not needed for this pull request."
+      - if: steps.changes.outputs.frontend == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
+      - if: steps.changes.outputs.frontend == 'true'
+        run: npm ci
       - name: Production build
+        if: steps.changes.outputs.frontend == 'true'
         # Webpack is the stable production path for this repository. The
         # default Turbopack build currently panics on the Windows dev machine.
         run: npm run build -- --webpack
