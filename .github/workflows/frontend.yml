@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  lint:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -31,5 +31,37 @@ jobs:
       - run: npm ci
       - name: Lint
         run: npm run lint
-      - name: Production build and TypeScript validation
-        run: npm run build
+
+  typecheck:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: TypeScript validation
+        run: npx tsc --noEmit
+
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Production build
+        # Webpack is the stable production path for this repository. The
+        # default Turbopack build currently panics on the Windows dev machine.
+        run: npm run build -- --webpack
