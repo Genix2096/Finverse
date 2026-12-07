@@ -3,30 +3,42 @@ name: Backend
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'backend/**'
-      - '.github/workflows/backend.yml'
   push:
     branches: [main]
-    paths:
-      - 'backend/**'
-      - '.github/workflows/backend.yml'
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   test:
+    name: test
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: backend
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Detect backend changes
+        id: changes
+        uses: dorny/paths-filter@v4
+        with:
+          # For push-to-main runs, comparing the branch to itself uses the
+          # immediately preceding commit. Pull request events use the PR base.
+          base: ${{ github.ref }}
+          filters: |
+            backend:
+              - 'backend/**'
+              - '.github/workflows/backend.yml'
+      - name: Skip backend tests when unchanged
+        if: steps.changes.outputs.backend != 'true'
+        run: echo "Backend source and its workflow are unchanged; Maven tests are not needed for this pull request."
+      - if: steps.changes.outputs.backend == 'true'
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
       - name: Run backend tests
+        if: steps.changes.outputs.backend == 'true'
         run: mvn -B test
