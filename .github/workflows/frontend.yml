@@ -18,7 +18,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Detect frontend changes
         id: changes
         uses: dorny/paths-filter@v4
@@ -33,7 +33,7 @@ jobs:
         if: steps.changes.outputs.frontend != 'true'
         run: echo "Frontend source and its workflow are unchanged; lint is not needed for this pull request."
       - if: steps.changes.outputs.frontend == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -51,7 +51,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Detect frontend changes
         id: changes
         uses: dorny/paths-filter@v4
@@ -66,7 +66,7 @@ jobs:
         if: steps.changes.outputs.frontend != 'true'
         run: echo "Frontend source and its workflow are unchanged; TypeScript validation is not needed for this pull request."
       - if: steps.changes.outputs.frontend == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -84,7 +84,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Detect frontend changes
         id: changes
         uses: dorny/paths-filter@v4
@@ -99,7 +99,7 @@ jobs:
         if: steps.changes.outputs.frontend != 'true'
         run: echo "Frontend source and its workflow are unchanged; production build is not needed for this pull request."
       - if: steps.changes.outputs.frontend == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
