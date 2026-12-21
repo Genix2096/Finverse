@@ -22,11 +22,9 @@ public class QuizService {
     private final QuizResultRepository     resultRepository;
     private final LessonRepository         lessonRepository;
     private final UserRepository           userRepository;
-    private final LessonProgressRepository lessonProgressRepository;
     private final XpService                xpService;
     private final StreakService            streakService;
-    private final BadgeService             badgeService;
-    private final AchievementService       achievementService;
+    private final MilestoneService         milestoneService;
 
     // ─── Fetch quiz questions for a lesson ──────────────────────
 
@@ -144,9 +142,13 @@ public class QuizService {
         // Save draft — we'll update scores after eval
         attempt = attemptRepository.save(attempt);
 
+        Set<UUID> answeredQuestionIds = new HashSet<>();
+
         for (QuizAnswerDto answer : request.getAnswers()) {
             QuizQuestion question = questionMap.get(answer.getQuestionId());
             if (question == null) continue;
+            // Only the first answer to each question counts
+            if (!answeredQuestionIds.add(question.getId())) continue;
 
             List<QuizOption> opts = optsByQ.getOrDefault(question.getId(), List.of());
             QuizOption correct   = opts.stream().filter(QuizOption::isCorrect).findFirst().orElse(null);
@@ -184,10 +186,12 @@ public class QuizService {
         boolean passed      = maxScore > 0 && (double) totalScore / maxScore >= 0.6;
         boolean perfectScore = totalScore == maxScore;
 
-        // Calculate XP
-        int xpAwarded = 0;
-        if (passed)       xpAwarded += XpService.XP_QUIZ_PASS;
-        if (perfectScore) xpAwarded += XpService.XP_QUIZ_PERFECT - XpService.XP_QUIZ_PASS; // incremental
+        // Calculate XP. A retake only tops up what earlier attempts at this quiz already gave.
+        int xpEarned = 0;
+        if (passed)       xpEarned = XpService.XP_QUIZ_PASS;
+        if (perfectScore) xpEarned = XpService.XP_QUIZ_PERFECT;
+        int xpAwarded = Math.max(0,
+            xpEarned - attemptRepository.sumXpAwarded(userId, lesson.getId()));
 
         // Update attempt
         attempt.setScore(totalScore);
@@ -197,48 +201,18 @@ public class QuizService {
         attempt.setPerfectScore(perfectScore);
         attemptRepository.save(attempt);
 
+        int xpBefore = currentXp(userId);
+
         // Award XP
-        int newXp = 0;
         if (xpAwarded > 0) {
-            newXp = xpService.awardXp(userId, xpAwarded);
+            xpService.awardXp(userId, xpAwarded);
         }
 
         // Record streak activity
         streakService.recordActivity(userId);
 
-        // Reload user for current stats
-        User freshUser = userRepository.findById(userId).orElseThrow();
-
-        // Evaluate badges and achievements
-        long lessonsCompleted = lessonProgressRepository.findByUserIdAndCompletedTrue(userId).size();
-        long quizzesCompleted = attemptRepository.countByUserId(userId);
-        long quizzesPassed    = attemptRepository.countByUserIdAndPassedTrue(userId);
-        long perfects         = attemptRepository.countByUserIdAndPerfectScoreTrue(userId);
-        StreakDto streakInfo  = streakService.getStreak(userId);
-
-        BadgeService.BadgeEvaluationContext bCtx = BadgeService.BadgeEvaluationContext.builder()
-            .lessonsCompleted(lessonsCompleted)
-            .allLessonsCompleted(false) // simplified — can be enhanced
-            .quizzesCompleted(quizzesCompleted)
-            .perfectScores(perfects)
-            .currentStreak(streakInfo.getCurrentStreak())
-            .totalXp(freshUser.getXpPoints())
-            .currentLevel(freshUser.getLevel())
-            .build();
-
-        AchievementService.AchievementEvaluationContext aCtx = AchievementService.AchievementEvaluationContext.builder()
-            .lessonsCompleted(lessonsCompleted)
-            .allLessonsCompleted(false)
-            .quizzesCompleted(quizzesCompleted)
-            .quizzesPassed(quizzesPassed)
-            .perfectScores(perfects)
-            .currentStreak(streakInfo.getCurrentStreak())
-            .totalXp(freshUser.getXpPoints())
-            .currentLevel(freshUser.getLevel())
-            .build();
-
-        List<BadgeDto>       newBadges       = badgeService.evaluateBadges(userId, bCtx);
-        List<AchievementDto> newAchievements = achievementService.evaluateAchievements(userId, aCtx);
+        // Unlock badges and achievements
+        MilestoneService.Unlocked unlocked = milestoneService.unlockEarned(userId);
 
         double percentage = maxScore > 0 ? (double) totalScore / maxScore * 100 : 0;
 
@@ -251,14 +225,19 @@ public class QuizService {
             .correctCount(correctCount)
             .totalQuestions(questions.size())
             .xpAwarded(xpAwarded)
+            .totalXpGained(currentXp(userId) - xpBefore)
             .passed(passed)
             .perfectScore(perfectScore)
             .percentage(Math.round(percentage * 10.0) / 10.0)
             .completedAt(attempt.getCompletedAt())
             .results(resultItems)
-            .newBadgesUnlocked(newBadges)
-            .newAchievementsUnlocked(newAchievements)
+            .newBadgesUnlocked(unlocked.badges())
+            .newAchievementsUnlocked(unlocked.achievements())
             .build();
+    }
+
+    private int currentXp(UUID userId) {
+        return userRepository.findById(userId).orElseThrow().getXpPoints();
     }
 
     // ─── Quiz history for user ────────────────────────────────────

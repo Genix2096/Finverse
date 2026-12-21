@@ -22,9 +22,14 @@ import java.util.UUID;
 @Transactional(readOnly = true)
 public class LessonProgressService {
 
+    private static final int COMPLETION_THRESHOLD = 95;
+
     private final LessonProgressRepository progressRepository;
     private final LessonRepository         lessonRepository;
     private final LessonService            lessonService;
+    private final XpService                xpService;
+    private final StreakService            streakService;
+    private final MilestoneService         milestoneService;
 
     // ─── Queries ──────────────────────────────────────────────────
 
@@ -60,12 +65,25 @@ public class LessonProgressService {
                         .lesson(lesson)
                         .build());
 
-        progress.setProgressPercentage(request.getProgressPercentage());
-        progress.setCompleted(request.isCompleted() || request.getProgressPercentage() >= 95);
+        boolean wasCompleted = progress.isCompleted();
+
+        // Re-reading a lesson must never lower saved progress or undo completion
+        progress.setProgressPercentage(
+                Math.max(progress.getProgressPercentage(), request.getProgressPercentage()));
+        progress.setCompleted(progress.isCompleted()
+                || request.isCompleted()
+                || request.getProgressPercentage() >= COMPLETION_THRESHOLD);
         progress.setLastReadPosition(request.getLastReadPosition());
         progress.setLastOpened(LocalDateTime.now());
 
         LessonProgress saved = progressRepository.save(progress);
+
+        // Completion is never undone, so this runs once per user and lesson
+        if (saved.isCompleted() && !wasCompleted) {
+            xpService.awardXp(user.getId(), XpService.XP_LESSON_READ);
+            streakService.recordActivity(user.getId());
+            milestoneService.unlockEarned(user.getId());
+        }
         return toDto(saved);
     }
 

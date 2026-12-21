@@ -23,7 +23,7 @@ import java.util.UUID;
  *  Level  8:  2,700 XP
  *  Level  9:  3,500 XP
  *  Level 10:  4,400 XP
- *  Level N:   Level (N-1) threshold + 500*(N-1)  (for N > 10)
+ *  Level N:   4,400 + 500*(N-10) XP  (for N > 10)
  */
 @Service
 @RequiredArgsConstructor
@@ -41,6 +41,7 @@ public class XpService {
     private static final int[] LEVEL_THRESHOLDS = {
         0, 100, 250, 500, 900, 1400, 2000, 2700, 3500, 4400
     };
+    private static final int XP_PER_LEVEL_AFTER_10 = 500;
 
     private final UserRepository userRepository;
 
@@ -65,17 +66,19 @@ public class XpService {
     public int computeLevel(int xp) {
         if (xp < 0) return 1;
 
+        // Levels beyond 10: the inverse of xpForLevel
+        int lastFixedThreshold = LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1];
+        if (xp >= lastFixedThreshold) {
+            return LEVEL_THRESHOLDS.length + (xp - lastFixedThreshold) / XP_PER_LEVEL_AFTER_10;
+        }
+
         // Check fixed thresholds (levels 1–10)
         for (int i = LEVEL_THRESHOLDS.length - 1; i >= 0; i--) {
             if (xp >= LEVEL_THRESHOLDS[i]) {
                 return i + 1;
             }
         }
-
-        // Levels beyond 10: threshold = 4400 + 500*(level-10)
-        // => level = 10 + (xp - 4400) / 500 (integer div) + 1
-        int level = 10 + (xp - 4400) / 500 + 1;
-        return level;
+        return 1;
     }
 
     /** Compute the XP threshold to reach a given level. */
@@ -85,7 +88,8 @@ public class XpService {
             return LEVEL_THRESHOLDS[level - 1];
         }
         // levels beyond 10
-        return 4400 + 500 * (level - 10);
+        return LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1]
+            + XP_PER_LEVEL_AFTER_10 * (level - LEVEL_THRESHOLDS.length);
     }
 
     /** Human-readable level title. */
