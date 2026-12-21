@@ -73,6 +73,10 @@ finverse:
     grok-api-key: ${GROK_API_KEY:}
     grok-base-url: ${GROK_BASE_URL:https://api.x.ai/v1}
     model: ${GROK_MODEL:grok-3-mini}
+    # AI Tutor messages per user. Set a limit to 0 to turn it off.
+    chat-rate-limit:
+      max-per-minute: ${AI_CHAT_MAX_PER_MINUTE:10}
+      max-per-day: ${AI_CHAT_MAX_PER_DAY:100}
 
   # ── News Sync ─────────────────────────────────────────────────────
   news:
