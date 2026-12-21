@@ -199,14 +199,14 @@ export function HeroSection() {
         >
           <div className="flex items-center gap-2 mb-2">
             <div className="h-7 w-7 rounded-lg bg-[rgba(16,185,129,0.15)] flex items-center justify-center">
-              <Calculator size={14} className="text-emerald-500 dark:text-emerald-400" />
+              <Calculator size={14} className="text-emerald-800 dark:text-emerald-400" />
             </div>
             <div>
               <p className="text-[11px] font-medium text-foreground dark:text-white">SIP Calculator</p>
               <p className="text-[10px] text-muted-foreground">Smart tool</p>
             </div>
           </div>
-          <p className="text-sm font-bold text-emerald-500 dark:text-emerald-400 font-mono">Compound Growth</p>
+          <p className="text-sm font-bold text-emerald-800 dark:text-emerald-400 font-mono">Compound Growth</p>
           <p className="text-[10px] text-muted-foreground mt-1">Interactive projections</p>
         </motion.div>
 
@@ -244,7 +244,7 @@ export function HeroSection() {
         >
           <div className="flex items-center gap-2 mb-2">
             <div className="h-7 w-7 rounded-lg bg-[rgba(139,92,246,0.15)] flex items-center justify-center">
-              <Bot size={14} className="text-purple-500 dark:text-purple-400" />
+              <Bot size={14} className="text-purple-700 dark:text-purple-400" />
             </div>
             <div>
               <p className="text-[11px] font-medium text-foreground dark:text-white">AI Tutor</p>

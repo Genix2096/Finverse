@@ -7,7 +7,7 @@ import {
   Lock, BookOpen, Clock, Bookmark
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { cn } from "@/lib/utils";
+import { cn, readableColor } from "@/lib/utils";
 import type { CommunityPostSummary } from "@/types/community";
 import SolvedBadge from "./SolvedBadge";
 import LikeButton from "./LikeButton";
@@ -36,7 +36,7 @@ export default function CommunityPostCard({
       {/* Pinned / Solved badges */}
       <div className="flex items-center gap-2 mb-3 flex-wrap">
         {post.pinned && (
-          <span className="flex items-center gap-1 rounded-md bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wide">
+          <span className="flex items-center gap-1 rounded-md bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-400 uppercase tracking-wide">
             <Pin size={10} />
             Pinned
           </span>
@@ -54,7 +54,7 @@ export default function CommunityPostCard({
           className="rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
           style={{
             backgroundColor: post.category.color + "18",
-            color: post.category.color,
+            color: readableColor(post.category.color),
             border: `1px solid ${post.category.color}30`,
           }}
         >

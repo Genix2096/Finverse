@@ -2,6 +2,7 @@
 
 import { getCategoryMeta } from "@/types/news";
 import type { NewsCategory } from "@/types/news";
+import { readableColor } from "@/lib/utils";
 
 interface NewsSourceBadgeProps {
   source: string;
@@ -32,7 +33,7 @@ export function NewsCategoryBadge({ category, className = "" }: NewsCategoryBadg
       style={{
         background: `${meta.color}18`,
         borderColor: `${meta.color}40`,
-        color: meta.color,
+        color: readableColor(meta.color),
       }}
     >
       <span>{meta.emoji}</span>

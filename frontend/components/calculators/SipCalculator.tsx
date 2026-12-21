@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { TrendingUp } from "lucide-react";
 import { DonutChart, GrowthChart } from "./CalculatorChart";
+import { readableColor } from "@/lib/utils";
 
 // ─── Helpers ─────────────────────────────────────────────────────
 
@@ -112,7 +113,7 @@ export function SipCalculator() {
           ].map((s) => (
             <div key={s.label} className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{s.label}</span>
-              <span className={`font-bold tabular-nums ${s.large ? "text-xl" : "text-base"}`} style={{ color: s.color }}>
+              <span className={`font-bold tabular-nums ${s.large ? "text-xl" : "text-base"}`} style={{ color: readableColor(s.color) }}>
                 {s.value}
               </span>
             </div>

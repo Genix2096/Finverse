@@ -19,8 +19,8 @@ interface Props {
 
 const DIFFICULTY_STYLES: Record<string, string> = {
   BEGINNER:     "text-positive bg-positive/10 border-positive/20",
-  INTERMEDIATE: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
-  ADVANCED:     "text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/20",
+  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+  ADVANCED:     "text-red-700 dark:text-red-400 bg-red-500/10 border-red-500/20",
 };
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -170,7 +170,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
               transition={{ delay: 0.15 }}
               className="p-5 sm:p-6 rounded-2xl border border-border bg-card shadow-sm"
             >
-              <h3 className="flex items-center gap-2 text-amber-500 font-bold text-sm mb-2">
+              <h3 className="flex items-center gap-2 text-amber-800 dark:text-amber-400 font-bold text-sm mb-2">
                 <Lightbulb className="w-4 h-4" />
                 <span>Example</span>
               </h3>

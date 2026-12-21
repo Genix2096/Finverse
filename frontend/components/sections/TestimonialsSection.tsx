@@ -145,7 +145,7 @@ export function TestimonialsSection() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/register"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#FF6B35] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[rgba(255,107,53,0.3)] hover:bg-[#E55A24] hover:shadow-[rgba(255,107,53,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-[rgba(255,107,53,0.3)] hover:bg-[#E55A24] hover:shadow-[rgba(255,107,53,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             Create Free Account
             <ChevronRight size={16} />

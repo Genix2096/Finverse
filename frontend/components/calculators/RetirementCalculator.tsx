@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { Sunset } from "lucide-react";
 import { DonutChart, GrowthChart } from "./CalculatorChart";
+import { readableColor } from "@/lib/utils";
 
 function fmt(v: number) {
   if (v >= 10_000_000) return `₹${(v / 10_000_000).toFixed(2)} Cr`;
@@ -102,7 +103,7 @@ export function RetirementCalculator() {
 
         {/* Years summary */}
         <div className="p-3 rounded-xl bg-[#F59E0B]/10 border border-[#F59E0B]/20">
-          <p className="text-sm text-amber-600 dark:text-[#F59E0B] font-medium">
+          <p className="text-sm text-amber-800 dark:text-[#F59E0B] font-medium">
             {yearsToRetire > 0
               ? `${yearsToRetire} years left to build your retirement corpus`
               : "Please increase your retirement age."}
@@ -125,7 +126,7 @@ export function RetirementCalculator() {
           ].map((s) => (
             <div key={s.label} className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{s.label}</span>
-              <span className="font-bold tabular-nums text-base" style={{ color: s.color }}>{s.value}</span>
+              <span className="font-bold tabular-nums text-base" style={{ color: readableColor(s.color) }}>{s.value}</span>
             </div>
           ))}
         </div>

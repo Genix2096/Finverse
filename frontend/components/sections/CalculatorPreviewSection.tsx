@@ -61,14 +61,14 @@ export function CalculatorPreviewSection() {
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/15 border border-blue-500/25">
-                  <TrendingUp size={16} className="text-blue-600 dark:text-blue-400" />
+                  <TrendingUp size={16} className="text-blue-700 dark:text-blue-400" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-foreground">SIP Calculator</p>
                   <p className="text-xs text-muted-foreground">Systematic Investment Plan</p>
                 </div>
               </div>
-              <span className="rounded-full bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+              <span className="rounded-full bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 text-[10px] font-semibold text-blue-700 dark:text-blue-400">
                 INTERACTIVE
               </span>
             </div>
@@ -78,9 +78,9 @@ export function CalculatorPreviewSection() {
               <div className="mb-5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4">
                 <p className="text-xs text-muted-foreground mb-1">Estimated Corpus at 60 months</p>
                 <div className="flex items-baseline gap-2">
-                  <IndianRupee size={20} className="text-emerald-600 dark:text-emerald-400 mb-0.5" />
-                  <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">2,14,500</p>
-                  <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
+                  <IndianRupee size={20} className="text-emerald-800 dark:text-emerald-400 mb-0.5" />
+                  <p className="text-3xl font-extrabold text-emerald-800 dark:text-emerald-400">2,14,500</p>
+                  <div className="flex items-center gap-1 text-emerald-800 dark:text-emerald-400 text-xs font-medium">
                     <ArrowUpRight size={14} />
                     +43%
                   </div>

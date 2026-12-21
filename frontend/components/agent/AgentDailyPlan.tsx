@@ -15,12 +15,12 @@ interface Props {
 const ITEM_TYPE_COLORS: Record<string, string> = {
   REVIEW: "text-primary",
   LEARN:  "text-positive",
-  QUIZ:   "text-sky-400",
-  READ:   "text-amber-400",
+  QUIZ:   "text-sky-800 dark:text-sky-400",
+  READ:   "text-amber-800 dark:text-amber-400",
 };
 
 const PRIORITY_BADGE_COLORS: Record<string, string> = {
-  CRITICAL: "bg-red-500/10 text-red-500 dark:text-red-400 border-red-500/20",
+  CRITICAL: "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20",
   HIGH:     "bg-primary/10 text-primary border-primary/20",
   MEDIUM:   "bg-positive/10 text-positive border-positive/20",
   LOW:      "bg-secondary text-muted-foreground border-border",
@@ -130,7 +130,6 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
               onClick={() => isClickable && handleItemClick(item)}
               className={`flex items-start gap-3 p-3.5 rounded-xl border border-border bg-secondary/50
                 ${isClickable ? "cursor-pointer hover:border-border-strong hover:bg-secondary" : ""}
-                ${item.completed ? "opacity-60" : ""}
                 transition-all duration-150`}
             >
               <button
@@ -163,7 +162,7 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
 
                 <p
                   className={`text-xs sm:text-sm font-semibold leading-snug ${
-                    item.completed ? "line-through text-text-muted" : "text-foreground"
+                    item.completed ? "line-through text-muted-foreground" : "text-foreground"
                   }`}
                 >
                   {item.title}

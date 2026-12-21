@@ -15,7 +15,7 @@ interface DictionarySearchBarProps {
 
 const DIFFICULTY_COLORS: Record<string, string> = {
   BEGINNER:     "text-positive bg-positive/10 border-positive/20",
-  INTERMEDIATE: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
   ADVANCED:     "text-destructive bg-destructive/10 border-destructive/20",
 };
 

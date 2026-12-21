@@ -205,7 +205,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
                 <span>{exp.emoji}</span>
                 <span>{exp.topic}</span>
               </h3>
-              <p className="text-xs text-amber-500/90 dark:text-amber-400/80 mb-3 font-medium">
+              <p className="text-xs text-amber-800 dark:text-amber-400/80 mb-3 font-medium">
                 ⚠️ POSSIBLE REASONS — not guaranteed direct causes
               </p>
               <ul className="space-y-2.5">

@@ -45,11 +45,11 @@ export default function XPAnimation({ xp }: XPAnimationProps) {
           <motion.p
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 0.6, repeat: 2 }}
-            className="text-4xl font-black text-white text-center"
+            className="text-4xl font-black text-primary-foreground text-center"
           >
             +{xp} XP
           </motion.p>
-          <p className="text-orange-100 text-center text-sm font-semibold mt-1">
+          <p className="text-primary-foreground text-center text-sm font-semibold mt-1">
             ⚡ Experience Earned!
           </p>
         </div>

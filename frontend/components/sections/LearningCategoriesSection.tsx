@@ -15,6 +15,7 @@ import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { learningCategories } from "@/lib/constants";
+import { readableColor } from "@/lib/utils";
 
 const iconMap: Record<string, React.ElementType> = {
   Wallet,
@@ -102,7 +103,7 @@ export function LearningCategoriesSection() {
                     </span>
                     <div
                       className="flex items-center gap-1 text-xs font-medium opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 -translate-x-2"
-                      style={{ color: category.color }}
+                      style={{ color: readableColor(category.color) }}
                     >
                       Start learning
                       <ChevronRight size={14} />

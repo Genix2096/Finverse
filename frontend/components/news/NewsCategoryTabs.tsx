@@ -3,6 +3,7 @@
 import type { NewsCategory } from "@/types/news";
 import { NEWS_CATEGORIES } from "@/types/news";
 import { motion } from "framer-motion";
+import { readableColor } from "@/lib/utils";
 
 interface NewsCategoryTabsProps {
   active: NewsCategory | null;
@@ -57,7 +58,7 @@ export function NewsCategoryTabs({
               ? {
                   background: `${cat.color}15`,
                   borderColor: `${cat.color}40`,
-                  color: cat.color,
+                  color: readableColor(cat.color),
                 }
               : undefined
           }

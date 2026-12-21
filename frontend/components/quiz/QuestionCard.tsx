@@ -16,8 +16,8 @@ interface QuestionCardProps {
 
 const DIFFICULTY_STYLES: Record<string, string> = {
   BEGINNER:     "bg-positive/10 text-positive border-positive/20",
-  INTERMEDIATE: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
-  ADVANCED:     "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
+  INTERMEDIATE: "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20",
+  ADVANCED:     "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20",
 };
 
 export default function QuestionCard({

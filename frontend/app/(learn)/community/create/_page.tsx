@@ -46,7 +46,7 @@ export default function CreatePostPage() {
         transition={{ delay: 0.1 }}
         className="mb-6 rounded-xl border border-indigo-500/20 bg-indigo-500/5 p-4"
       >
-        <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-2 uppercase tracking-wide">Tips for a great question</p>
+        <p className="text-xs font-semibold text-indigo-700 dark:text-indigo-400 mb-2 uppercase tracking-wide">Tips for a great question</p>
         <ul className="text-xs text-muted-foreground space-y-1">
           <li>• Be specific — explain your situation clearly</li>
           <li>• Link a related lesson if your question came from learning</li>

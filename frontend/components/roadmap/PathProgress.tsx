@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { readableColor } from "@/lib/utils";
 
 interface PathProgressProps {
   progressPercentage: number;
@@ -26,7 +27,7 @@ export function PathProgress({
       {/* Label row */}
       <div className="flex items-center justify-between text-xs">
         <span className="text-muted-foreground truncate max-w-[60%]">{pathTitle}</span>
-        <span className="font-bold" style={{ color: pathColor }}>
+        <span className="font-bold" style={{ color: readableColor(pathColor) }}>
           {progressPercentage}%
         </span>
       </div>

@@ -41,8 +41,8 @@ export function AiTutorPreviewSection() {
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5">
-            <Sparkles size={14} className="text-violet-600 dark:text-violet-400" />
-            <span className="text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+            <Sparkles size={14} className="text-violet-700 dark:text-violet-400" />
+            <span className="text-xs font-semibold uppercase tracking-widest text-violet-700 dark:text-violet-400">
               AI Powered
             </span>
           </div>
@@ -65,7 +65,7 @@ export function AiTutorPreviewSection() {
               "Cites sources and calculations transparently",
             ].map((point) => (
               <li key={point} className="flex items-center gap-3 text-sm text-muted-foreground">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-400">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-400">
                   <Sparkles size={10} />
                 </span>
                 {point}
@@ -79,7 +79,7 @@ export function AiTutorPreviewSection() {
                 variant="outline"
                 size="lg"
                 rightIcon={<ChevronRight size={16} />}
-                className="border-violet-500/40 text-violet-600 dark:text-violet-400 hover:bg-violet-500/10"
+                className="border-violet-500/40 text-violet-700 dark:text-violet-400 hover:bg-violet-500/10"
               >
                 Try AI Tutor Free
               </Button>
@@ -102,7 +102,7 @@ export function AiTutorPreviewSection() {
             {/* Chat Header */}
             <div className="flex items-center gap-3 border-b border-border bg-violet-500/5 px-5 py-4">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/15 border border-violet-500/30">
-                <Bot size={18} className="text-violet-600 dark:text-violet-400" />
+                <Bot size={18} className="text-violet-700 dark:text-violet-400" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-foreground">FinVerseAI</p>
@@ -133,7 +133,7 @@ export function AiTutorPreviewSection() {
                     }`}
                   >
                     {msg.role === "assistant" ? (
-                      <Bot size={13} className="text-violet-600 dark:text-violet-400" />
+                      <Bot size={13} className="text-violet-700 dark:text-violet-400" />
                     ) : (
                       <User size={13} className="text-primary" />
                     )}
@@ -166,7 +166,7 @@ export function AiTutorPreviewSection() {
               {/* Typing Indicator */}
               <div className="flex gap-3">
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-violet-500/15 border border-violet-500/30">
-                  <Bot size={13} className="text-violet-600 dark:text-violet-400" />
+                  <Bot size={13} className="text-violet-700 dark:text-violet-400" />
                 </div>
                 <div className="flex items-center gap-1.5 rounded-2xl bg-secondary border border-border px-4 py-3 dark:bg-white/[0.04] dark:border-white/[0.06]">
                   {[0, 0.2, 0.4].map((delay, i) => (
@@ -205,7 +205,7 @@ export function AiTutorPreviewSection() {
                   placeholder="Ask anything about finance..."
                   readOnly
                 />
-                <button className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FF6B35] text-white hover:bg-[#E55A24] transition-colors shrink-0">
+                <button className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FF6B35] text-primary-foreground hover:bg-[#E55A24] transition-colors shrink-0">
                   <Send size={13} />
                 </button>
               </div>

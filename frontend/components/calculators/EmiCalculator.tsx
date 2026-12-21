@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { CreditCard } from "lucide-react";
 import { DonutChart } from "./CalculatorChart";
+import { readableColor } from "@/lib/utils";
 
 function fmt(v: number) {
   if (v >= 10_000_000) return `₹${(v / 10_000_000).toFixed(2)} Cr`;
@@ -96,7 +97,7 @@ export function EmiCalculator() {
           ].map((s) => (
             <div key={s.label} className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{s.label}</span>
-              <span className={`font-bold tabular-nums ${s.large ? "text-xl" : "text-base"}`} style={{ color: s.color }}>
+              <span className={`font-bold tabular-nums ${s.large ? "text-xl" : "text-base"}`} style={{ color: readableColor(s.color) }}>
                 {s.value}
               </span>
             </div>

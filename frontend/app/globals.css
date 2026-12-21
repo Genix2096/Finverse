@@ -39,6 +39,12 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
+  /* Text only (text-primary, ...): the fills above are too light to read as text */
+  --text-color-primary: var(--primary-text);
+  --text-color-positive: var(--positive-text);
+  --text-color-warning: var(--warning-text);
+  --text-color-destructive: var(--destructive-text);
+
   --color-border: var(--border);
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
@@ -75,20 +81,20 @@
   --sidebar-border: rgba(24, 24, 27, 0.08);
   --sidebar-accent: #F0F0F3;
   --sidebar-accent-foreground: #18181B;
-  --sidebar-muted: #8E8E9A;
+  --sidebar-muted: #666673;
 
   --popover: #FFFFFF;
   --popover-foreground: #18181B;
 
   --primary: #FF6B35;
-  --primary-foreground: #FFFFFF;
+  --primary-foreground: #18181B;
 
   --secondary: #F0F0F3;
   --secondary-foreground: #18181B;
 
   --muted: #F0F0F3;
   --muted-foreground: #626270;
-  --text-muted: #8E8E9A;
+  --text-muted: #666673;
 
   --accent: #F0F0F3;
   --accent-foreground: #18181B;
@@ -97,9 +103,15 @@
   --positive: #16834B;
   --positive-foreground: #FFFFFF;
   --warning: #D97706;
-  --warning-foreground: #FFFFFF;
+  --warning-foreground: #18181B;
   --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
+
+  /* At least 4.5:1 on the page, on cards and on their own 10% tints */
+  --primary-text: #B23A0A;
+  --positive-text: #116B3E;
+  --warning-text: #92400E;
+  --destructive-text: #B91C1C;
 
   --border: rgba(24, 24, 27, 0.09);
   --border-subtle: rgba(24, 24, 27, 0.05);
@@ -128,20 +140,20 @@
   --sidebar-border: rgba(255, 255, 255, 0.08);
   --sidebar-accent: #1A1A1A;
   --sidebar-accent-foreground: #FAFAFA;
-  --sidebar-muted: #71717A;
+  --sidebar-muted: #8A8A94;
 
   --popover: #161616;
   --popover-foreground: #FAFAFA;
 
   --primary: #FF6B35;
-  --primary-foreground: #FFFFFF;
+  --primary-foreground: #18181B;
 
   --secondary: #1A1A1A;
   --secondary-foreground: #FAFAFA;
 
   --muted: #1A1A1A;
   --muted-foreground: #A1A1AA;
-  --text-muted: #71717A;
+  --text-muted: #8A8A94;
 
   --accent: #1A1A1A;
   --accent-foreground: #FAFAFA;
@@ -152,7 +164,12 @@
   --warning: #F59E0B;
   --warning-foreground: #0A0A0A;
   --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
+  --destructive-foreground: #0A0A0A;
+
+  --primary-text: #FF6B35;
+  --positive-text: #55D98A;
+  --warning-text: #F59E0B;
+  --destructive-text: #F87171;
 
   --border: rgba(255, 255, 255, 0.08);
   --border-subtle: rgba(255, 255, 255, 0.05);
@@ -214,9 +231,12 @@ body {
 }
 
 /* ─── Transitions ───────────────────────────────────────────────── */
-a {
-  color: inherit;
-  text-decoration: none;
+/* In a layer, so text colour and underline classes on links still apply */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 /* ─── Custom Utility Classes ─────────────────────────────────────── */

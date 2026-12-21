@@ -59,7 +59,7 @@ export function EstimatedCompletionCard({
       <div className="grid grid-cols-3 gap-2 pt-1 border-t border-border">
         {[
           { label: "Done", value: stats.completedNodes, color: "text-positive" },
-          { label: "Left", value: stats.remainingNodes, color: "text-amber-500 dark:text-amber-400" },
+          { label: "Left", value: stats.remainingNodes, color: "text-amber-800 dark:text-amber-400" },
           { label: "Total", value: stats.totalNodes, color: "text-foreground" },
         ].map((s) => (
           <div key={s.label} className="text-center">

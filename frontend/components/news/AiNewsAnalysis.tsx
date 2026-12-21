@@ -80,7 +80,7 @@ export function AiNewsAnalysis({ slug }: AiNewsAnalysisProps) {
             />
           )}
           {!analysis && !loading && (
-            <span className="text-xs font-semibold text-violet-500 dark:text-violet-400 bg-violet-500/10
+            <span className="text-xs font-semibold text-violet-700 dark:text-violet-400 bg-violet-500/10
                              px-2 py-1 rounded-lg border border-violet-500/20">
               {isAuthenticated ? "Analyze →" : "Sign in"}
             </span>
@@ -94,7 +94,7 @@ export function AiNewsAnalysis({ slug }: AiNewsAnalysisProps) {
           <div className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10
                           border border-red-500/20">
             <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
-            <p className="text-sm text-red-500 dark:text-red-300">{error}</p>
+            <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
           </div>
         </div>
       )}
@@ -115,7 +115,7 @@ export function AiNewsAnalysis({ slug }: AiNewsAnalysisProps) {
               <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-500/10
                               border border-amber-500/20 mt-4 mb-4">
                 <span className="text-amber-500 text-sm shrink-0">⚠️</span>
-                <p className="text-xs text-amber-700 dark:text-amber-300/80">
+                <p className="text-xs text-amber-800 dark:text-amber-300/80">
                   This is an educational analysis only — NOT financial advice.
                   Do not make investment decisions based on this content.
                   Always consult a qualified financial advisor.

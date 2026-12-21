@@ -14,12 +14,12 @@ const DIFFICULTY_BADGE: Record<string, { bg: string; text: string; border: strin
   },
   INTERMEDIATE: {
     bg: "bg-amber-500/10",
-    text: "text-amber-600 dark:text-amber-400",
+    text: "text-amber-800 dark:text-amber-400",
     border: "border-amber-500/20",
   },
   ADVANCED: {
     bg: "bg-red-500/10",
-    text: "text-red-600 dark:text-red-400",
+    text: "text-red-700 dark:text-red-400",
     border: "border-red-500/20",
   },
 };

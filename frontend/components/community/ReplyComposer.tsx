@@ -99,7 +99,7 @@ export default function ReplyComposer({
           )}
           aria-label="Write your reply"
         />
-        <div className="absolute bottom-2.5 right-3 text-[11px] text-muted-foreground/60">
+        <div className="absolute bottom-2.5 right-3 text-[11px] text-muted-foreground">
           {content.length}/{MAX_REPLY_LENGTH}
         </div>
       </div>

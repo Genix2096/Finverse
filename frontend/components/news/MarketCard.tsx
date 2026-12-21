@@ -13,9 +13,9 @@ const REGION_STYLE: Record<string, string> = {
 };
 
 const REGION_TEXT: Record<string, string> = {
-  india:  "text-orange-400",
-  global: "text-blue-400",
-  other:  "text-yellow-400",
+  india:  "text-orange-800 dark:text-orange-400",
+  global: "text-blue-700 dark:text-blue-400",
+  other:  "text-yellow-800 dark:text-yellow-400",
 };
 
 export function MarketCard({ index }: MarketCardProps) {
