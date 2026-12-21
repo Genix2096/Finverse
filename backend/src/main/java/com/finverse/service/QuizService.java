@@ -144,9 +144,13 @@ public class QuizService {
         // Save draft — we'll update scores after eval
         attempt = attemptRepository.save(attempt);
 
+        Set<UUID> answeredQuestionIds = new HashSet<>();
+
         for (QuizAnswerDto answer : request.getAnswers()) {
             QuizQuestion question = questionMap.get(answer.getQuestionId());
             if (question == null) continue;
+            // Only the first answer to each question counts
+            if (!answeredQuestionIds.add(question.getId())) continue;
 
             List<QuizOption> opts = optsByQ.getOrDefault(question.getId(), List.of());
             QuizOption correct   = opts.stream().filter(QuizOption::isCorrect).findFirst().orElse(null);
