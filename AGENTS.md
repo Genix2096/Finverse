@@ -17,7 +17,7 @@
 
 ## Architecture
 
-FinVerse is a decoupled Next.js App Router frontend in `frontend/` and Spring Boot 3 / Java 21 REST backend in `backend/`. The backend uses Spring Security JWT, Spring Data JPA, PostgreSQL/Supabase, and Flyway. Frontend API clients live in `frontend/lib/`, shared types in `frontend/types/`, and routes under `frontend/app/`.
+FinVerse is a decoupled Next.js App Router frontend in `frontend/` and Spring Boot 4 / Java 21 REST backend in `backend/`. The backend uses Spring Security JWT, Spring Data JPA, PostgreSQL/Supabase, and Flyway. Frontend API clients live in `frontend/lib/`, shared types in `frontend/types/`, and routes under `frontend/app/`.
 
 ## Frontend rules
 

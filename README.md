@@ -10,8 +10,8 @@ FinVerse is a modern finance education platform that helps users understand pers
 
 ```
 finverse/
-├── frontend/          # Next.js 15 — App Router, TypeScript, Tailwind CSS
-├── backend/           # Spring Boot 3 — Java 21, Maven
+├── frontend/          # Next.js 16 — App Router, TypeScript, Tailwind CSS
+├── backend/           # Spring Boot 4 — Java 21, Maven
 ├── docs/              # Architecture docs, API contracts, ADRs
 └── README.md
 ```
@@ -22,9 +22,9 @@ finverse/
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 15, React, TypeScript, Tailwind CSS, Framer Motion |
+| Frontend | Next.js 16, React, TypeScript, Tailwind CSS, Framer Motion |
 | UI Components | shadcn/ui, Lucide React, Recharts |
-| Backend | Java 21, Spring Boot 3, Maven |
+| Backend | Java 21, Spring Boot 4, Maven |
 | Database | PostgreSQL (Supabase) |
 | Auth | JWT (Spring Security) |
 | AI | Grok API |
@@ -47,7 +47,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ```bash
 cd backend
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
 
 `JWT_SECRET` must be set to a random value of at least 32 characters, or the API will not start. `backend/.env.example` lists the main variables.

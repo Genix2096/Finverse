@@ -24,7 +24,7 @@ Examples: `feat(quiz): add attempt history`, `ci: validate frontend and backend`
 
 ## Local checks
 
-Backend changes: `cd backend; ./mvnw test` (or `mvn test` when the wrapper is unavailable).
+Backend changes: `cd backend; mvn test`.
 
 Frontend changes: `cd frontend; npm ci; npm run lint; npm test; npm run build`.
 
