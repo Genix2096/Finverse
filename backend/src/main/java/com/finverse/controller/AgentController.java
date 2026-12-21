@@ -2,6 +2,7 @@ package com.finverse.controller;
 
 import com.finverse.dto.*;
 import com.finverse.entity.User;
+import com.finverse.security.AiRateLimiter;
 import com.finverse.service.PersonalFinanceAgent;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -28,17 +29,20 @@ import java.util.UUID;
 public class AgentController {
 
     private final PersonalFinanceAgent agent;
+    private final AiRateLimiter aiRateLimiter;
 
     // ── Run ───────────────────────────────────────────────────────────────────
 
     @PostMapping("/run")
     @Operation(
         summary     = "Run the agent pipeline for the authenticated user",
-        description = "Observe → Collect → Analyze → Score → Plan → Execute → Store. Returns new recommendations."
+        description = "Observe → Collect → Analyze → Score → Plan → Execute → Store. Returns new recommendations. "
+                    + "Returns 429 with a Retry-After header at the AI usage limit."
     )
     public ResponseEntity<ApiResponse<AgentRunResultDto>> run(
             @AuthenticationPrincipal User user) {
 
+        aiRateLimiter.acquire(user.getId());
         return ResponseEntity.ok(ApiResponse.success(agent.run(user)));
     }
 

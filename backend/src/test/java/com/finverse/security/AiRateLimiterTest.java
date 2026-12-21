@@ -1,6 +1,6 @@
 package com.finverse.security;
 
-import com.finverse.config.AiChatRateLimitProperties;
+import com.finverse.config.AiRateLimitProperties;
 import com.finverse.exception.RateLimitExceededException;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -11,22 +11,22 @@ import java.util.concurrent.atomic.AtomicLong;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class AiChatRateLimiterTest {
+class AiRateLimiterTest {
 
     private static final UUID USER = UUID.randomUUID();
 
     private final AtomicLong now = new AtomicLong();
 
-    private AiChatRateLimiter limiter(int perMinute, int perDay) {
-        AiChatRateLimitProperties props = new AiChatRateLimitProperties();
+    private AiRateLimiter limiter(int perMinute, int perDay) {
+        AiRateLimitProperties props = new AiRateLimitProperties();
         props.setMaxPerMinute(perMinute);
         props.setMaxPerDay(perDay);
-        return new AiChatRateLimiter(props, now::get);
+        return new AiRateLimiter(props, now::get);
     }
 
     @Test
     void limitsEachUserPerMinute() {
-        AiChatRateLimiter limiter = limiter(2, 100);
+        AiRateLimiter limiter = limiter(2, 100);
         limiter.acquire(USER);
         limiter.acquire(USER);
 
@@ -42,8 +42,8 @@ class AiChatRateLimiterTest {
     }
 
     @Test
-    void limitsEachUserPerDay_withoutCountingMessagesRefusedByTheMinuteLimit() {
-        AiChatRateLimiter limiter = limiter(1, 2);
+    void limitsEachUserPerDay_withoutCountingRequestsRefusedByTheMinuteLimit() {
+        AiRateLimiter limiter = limiter(1, 2);
         limiter.acquire(USER);
         for (int i = 0; i < 5; i++) {
             assertThatThrownBy(() -> limiter.acquire(USER)).hasMessageContaining("too quickly");
@@ -53,7 +53,7 @@ class AiChatRateLimiterTest {
         limiter.acquire(USER);
 
         now.addAndGet(60_000);
-        assertThatThrownBy(() -> limiter.acquire(USER)).hasMessageContaining("today's AI Tutor limit");
+        assertThatThrownBy(() -> limiter.acquire(USER)).hasMessageContaining("today's limit for AI features");
 
         now.addAndGet(24 * 3_600_000L);
         assertThatCode(() -> limiter.acquire(USER)).doesNotThrowAnyException();

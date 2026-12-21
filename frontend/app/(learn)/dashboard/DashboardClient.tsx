@@ -27,6 +27,7 @@ export default function DashboardClient() {
   const [agentOverview, setAgentOverview] = useState<AgentRunResult | null>(null);
   const [dailyPlan, setDailyPlan] = useState<AgentDailyPlan | null>(null);
   const [runningAgent, setRunningAgent] = useState(false);
+  const [agentError, setAgentError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -55,11 +56,14 @@ export default function DashboardClient() {
 
   async function handleQuickRunAgent() {
     setRunningAgent(true);
+    setAgentError(null);
     try {
       const res = await runAgent();
       setAgentOverview(res);
       const plan = await getDailyPlan().catch(() => null);
       if (plan) setDailyPlan(plan);
+    } catch (err) {
+      setAgentError(err instanceof Error ? err.message : "Agent run failed");
     } finally {
       setRunningAgent(false);
     }
@@ -192,6 +196,14 @@ export default function DashboardClient() {
 
       {/* ── C. Finance Intelligence Agent Spotlight ─────────────────── */}
       <section aria-label="Finance Intelligence Agent">
+        {agentError && (
+          <p
+            role="alert"
+            className="mb-4 p-4 rounded-xl border border-destructive/30 bg-destructive/10 text-sm text-destructive"
+          >
+            {agentError}
+          </p>
+        )}
         <AgentSpotlightConsole
           agentOverview={agentOverview}
           recommendation={stats.recommendation}
