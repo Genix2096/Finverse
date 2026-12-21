@@ -269,10 +269,11 @@ public class CommunityPostService {
     }
 
     public static CommunityUserDto toUserDto(User u) {
+        boolean deleted = User.DELETED_USER_ID.equals(u.getId());
         return CommunityUserDto.builder()
                 .id(u.getId())
                 .firstName(u.getFirstName())
-                .displayName(u.getFirstName() + " " + u.getLastName().charAt(0) + ".")
+                .displayName(deleted ? u.getFullName() : u.getFirstName() + " " + u.getLastName().charAt(0) + ".")
                 .level(u.getLevel())
                 .xp(u.getXpPoints())
                 .build();

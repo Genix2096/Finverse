@@ -2,18 +2,30 @@ package com.finverse.controller;
 
 import com.finverse.dto.ApiResponse;
 import com.finverse.dto.DashboardStatsDto;
+import com.finverse.dto.DeleteAccountRequest;
 import com.finverse.dto.UserDto;
 import com.finverse.entity.User;
+import com.finverse.exception.FinVerseException;
+import com.finverse.security.ClientIpResolver;
+import com.finverse.security.LoginRateLimiter;
+import com.finverse.security.SessionCookie;
+import com.finverse.service.AccountDeletionService;
 import com.finverse.service.DashboardService;
 import com.finverse.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -26,6 +38,10 @@ public class UserController {
 
     private final UserService       userService;
     private final DashboardService  dashboardService;
+    private final AccountDeletionService accountDeletionService;
+    private final LoginRateLimiter  loginRateLimiter;
+    private final ClientIpResolver  clientIpResolver;
+    private final SessionCookie     sessionCookie;
 
     // ─── Current User ─────────────────────────────────────────────
 
@@ -55,5 +71,35 @@ public class UserController {
     ) {
         DashboardStatsDto stats = dashboardService.buildDashboard(currentUser);
         return ResponseEntity.ok(ApiResponse.success(stats));
+    }
+
+    // ─── Delete Account ───────────────────────────────────────────
+
+    @PostMapping("/me/delete")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(
+        summary = "Delete my account",
+        description = "Permanently deletes the account and its personal data after checking the password. "
+            + "Community posts and replies stay, shown as written by \"Deleted user\". "
+            + "Wrong passwords count towards the login attempt limit."
+    )
+    public ResponseEntity<ApiResponse<Void>> deleteAccount(
+        @AuthenticationPrincipal User currentUser,
+        @Valid @RequestBody DeleteAccountRequest request,
+        HttpServletRequest httpRequest,
+        HttpServletResponse httpResponse
+    ) {
+        try {
+            loginRateLimiter.attempt(currentUser.getEmail(), clientIpResolver.resolve(httpRequest), () -> {
+                accountDeletionService.delete(currentUser, request.getPassword());
+                return null;
+            });
+        } catch (FinVerseException ex) {
+            // 401 means "your login has ended", which is not the case here
+            if (ex.getStatus() == HttpStatus.UNAUTHORIZED) throw new FinVerseException(ex.getMessage());
+            throw ex;
+        }
+        sessionCookie.clear(httpResponse);
+        return ResponseEntity.ok(ApiResponse.success("Your account has been deleted.", null));
     }
 }

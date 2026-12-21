@@ -66,4 +66,14 @@ class CommunityPostServiceTest {
             .title("A question").slug("a-question").content("Some content")
             .build();
     }
+
+    @Test
+    void authorNames_areShortened_exceptForDeletedUsers() {
+        User author = User.builder().firstName("Priya").lastName("Test").build();
+        User deleted = User.builder().firstName("Deleted").lastName("user").build();
+        deleted.setId(User.DELETED_USER_ID);
+
+        assertThat(CommunityPostService.toUserDto(author).getDisplayName()).isEqualTo("Priya T.");
+        assertThat(CommunityPostService.toUserDto(deleted).getDisplayName()).isEqualTo("Deleted user");
+    }
 }
