@@ -42,6 +42,24 @@ export function removeStoredUser(): void {
   localStorage.removeItem(USER_KEY);
 }
 
+// ─── Session Expiry ──────────────────────────────────────────────
+
+export const SESSION_EXPIRED_EVENT = "finverse:session-expired";
+
+/** Routes that need a login. Shared with middleware.ts. */
+export const PROTECTED_ROUTES = ["/dashboard", "/agent", "/profile", "/settings"];
+
+/**
+ * Call when the API answers 401. Signs the user out if the rejected token is
+ * still the current one, so a late reply can't end a newer session.
+ */
+export function handleUnauthorized(sentToken: string | null): void {
+  if (!sentToken || sentToken !== getToken()) return;
+  clearAuth();
+  document.cookie = `${TOKEN_KEY}=; path=/; max-age=0`;
+  window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+}
+
 // ─── Clear All Auth Data ─────────────────────────────────────────
 
 export function clearAuth(): void {

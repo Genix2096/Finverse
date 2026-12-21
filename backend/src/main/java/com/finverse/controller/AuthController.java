@@ -3,9 +3,11 @@ package com.finverse.controller;
 import com.finverse.dto.ApiResponse;
 import com.finverse.dto.AuthRequest;
 import com.finverse.dto.AuthResponse;
+import com.finverse.security.LoginRateLimiter;
 import com.finverse.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService authService;
+    private final LoginRateLimiter loginRateLimiter;
 
     // ─── Register ────────────────────────────────────────────────
 
@@ -44,12 +47,15 @@ public class AuthController {
     @PostMapping("/login")
     @Operation(
         summary = "Login",
-        description = "Authenticates the user and returns a JWT token along with the user profile."
+        description = "Authenticates the user and returns a JWT token along with the user profile. "
+            + "Returns 429 with a Retry-After header after too many failed attempts."
     )
     public ResponseEntity<ApiResponse<AuthResponse>> login(
-        @Valid @RequestBody AuthRequest.Login request
+        @Valid @RequestBody AuthRequest.Login request,
+        HttpServletRequest httpRequest
     ) {
-        AuthResponse response = authService.login(request);
+        AuthResponse response = loginRateLimiter.attempt(
+            request.getEmail(), httpRequest.getRemoteAddr(), () -> authService.login(request));
         return ResponseEntity.ok(ApiResponse.success("Login successful.", response));
     }
 }

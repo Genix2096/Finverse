@@ -4,6 +4,7 @@ import {
   AgentDailyPlan,
   AgentHistory,
 } from "@/types/agent";
+import { getToken, handleUnauthorized } from "@/lib/auth";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
 
@@ -13,10 +14,7 @@ async function apiFetch<T>(
   path: string,
   init?: RequestInit
 ): Promise<T> {
-  const token =
-    typeof window !== "undefined"
-      ? localStorage.getItem("finverse_token")
-      : null;
+  const token = getToken();
 
   const res = await fetch(`${BASE_URL}${path}`, {
     ...init,
@@ -26,6 +24,8 @@ async function apiFetch<T>(
       ...(init?.headers ?? {}),
     },
   });
+
+  if (res.status === 401) handleUnauthorized(token);
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));

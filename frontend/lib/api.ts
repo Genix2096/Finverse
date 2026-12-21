@@ -1,4 +1,4 @@
-import { getToken } from "@/lib/auth";
+import { getToken, handleUnauthorized } from "@/lib/auth";
 import type { ApiResponse } from "@/types/auth";
 
 // ─── Base Configuration ──────────────────────────────────────────
@@ -36,6 +36,8 @@ async function request<T>(
     ...options,
     headers,
   });
+
+  if (res.status === 401) handleUnauthorized(token);
 
   // Parse body (even on errors — the API wraps everything)
   let body: ApiResponse<T>;

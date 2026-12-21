@@ -1,7 +1,10 @@
 package com.finverse.config;
 
 import com.finverse.security.JwtAuthFilter;
+import com.finverse.security.SecurityErrorHandler;
+import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -28,6 +31,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 public class SecurityConfig {
 
     private final JwtAuthFilter             jwtAuthFilter;
+    private final SecurityErrorHandler      securityErrorHandler;
     private final UserDetailsService         userDetailsService;
     private final CorsConfigurationSource    corsConfigurationSource;
 
@@ -42,9 +46,6 @@ public class SecurityConfig {
     private static final String[] PUBLIC_GET = {
         "/actuator/health",
         "/actuator/info",
-        "/v3/api-docs/**",
-        "/swagger-ui/**",
-        "/swagger-ui.html",
         "/categories/**",
         "/lessons/**",
         "/learning-paths",
@@ -70,15 +71,33 @@ public class SecurityConfig {
         "/news/*",
     };
 
+    /** Public only while the API documentation is turned on. */
+    private static final String[] API_DOCS = {
+        "/v3/api-docs/**",
+        "/swagger-ui/**",
+        "/swagger-ui.html",
+    };
+
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(
+        HttpSecurity http,
+        @Value("${springdoc.api-docs.enabled:false}") boolean apiDocsEnabled
+    ) throws Exception {
         return http
+            // Off on purpose: see ADR 006 in docs/ARCHITECTURE.md. Turn it on if logins move to cookies.
             .csrf(AbstractHttpConfigurer::disable)
             .cors(cors -> cors.configurationSource(corsConfigurationSource))
             .authorizeHttpRequests(auth -> auth
+                // Let the container's error page through, so a server error is not reported as 401
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.POST, PUBLIC_POST).permitAll()
                 .requestMatchers(HttpMethod.GET,  PUBLIC_GET).permitAll()
+                .requestMatchers(HttpMethod.GET,  apiDocsEnabled ? API_DOCS : new String[0]).permitAll()
                 .anyRequest().authenticated()
+            )
+            .exceptionHandling(errors -> errors
+                .authenticationEntryPoint(securityErrorHandler)
+                .accessDeniedHandler(securityErrorHandler)
             )
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
