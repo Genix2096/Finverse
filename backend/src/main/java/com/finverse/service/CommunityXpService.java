@@ -23,7 +23,7 @@ import java.util.UUID;
  *  +10  Create discussion
  *  +25  First discussion bonus (one-time)
  *  +5   Reply to discussion
- *  +2   Receive a like
+ *  +2   Receive a like (once per person and post or reply)
  *  +20  Reply accepted as answer (once per reply, never for your own)
  *  +5   Mark own discussion solved
  */
@@ -60,12 +60,14 @@ public class CommunityXpService {
         log.debug("Reply created +{} XP for user {}", XP_REPLY_CREATE, user.getId());
     }
 
-    /**
-     * Awards XP to the content owner when someone likes their content.
-     * Does not award XP for toggling likes off.
-     */
-    public void awardLikeReceived(User contentOwner) {
-        xpService.awardXp(contentOwner.getId(), XP_LIKE_RECEIVED);
+    /** Awards XP to the post's author. Liking it again after unliking awards nothing. */
+    public void awardPostLiked(CommunityPost post, User likedBy) {
+        awardOnce(XpAward.Type.POST_LIKED, post.getId(), likedBy, post.getUser(), XP_LIKE_RECEIVED);
+    }
+
+    /** Awards XP to the reply's author. Liking it again after unliking awards nothing. */
+    public void awardReplyLiked(CommunityReply reply, User likedBy) {
+        awardOnce(XpAward.Type.REPLY_LIKED, reply.getId(), likedBy, reply.getUser(), XP_LIKE_RECEIVED);
     }
 
     public void awardReplyAccepted(CommunityReply reply, User acceptedBy) {

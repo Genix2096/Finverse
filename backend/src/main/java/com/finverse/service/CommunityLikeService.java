@@ -44,7 +44,7 @@ public class CommunityLikeService {
                     CommunityPostLike.builder().user(currentUser).post(post).build()
             );
             postRepository.incrementLikeCount(postId, 1);
-            xpService.awardLikeReceived(post.getUser());
+            xpService.awardPostLiked(post, currentUser);
             return true;
         }
     }
@@ -62,7 +62,7 @@ public class CommunityLikeService {
         }
         postLikeRepository.save(CommunityPostLike.builder().user(currentUser).post(post).build());
         postRepository.incrementLikeCount(postId, 1);
-        xpService.awardLikeReceived(post.getUser());
+        xpService.awardPostLiked(post, currentUser);
     }
 
     public void unlikePost(UUID postId, User currentUser) {
@@ -94,7 +94,7 @@ public class CommunityLikeService {
                     CommunityReplyLike.builder().user(currentUser).reply(reply).build()
             );
             replyRepository.incrementLikeCount(replyId, 1);
-            xpService.awardLikeReceived(reply.getUser());
+            xpService.awardReplyLiked(reply, currentUser);
             return true;
         }
     }
@@ -112,7 +112,7 @@ public class CommunityLikeService {
         }
         replyLikeRepository.save(CommunityReplyLike.builder().user(currentUser).reply(reply).build());
         replyRepository.incrementLikeCount(replyId, 1);
-        xpService.awardLikeReceived(reply.getUser());
+        xpService.awardReplyLiked(reply, currentUser);
     }
 
     public void unlikeReply(UUID replyId, User currentUser) {

@@ -1,5 +1,6 @@
 package com.finverse.service;
 
+import com.finverse.entity.CommunityPost;
 import com.finverse.entity.CommunityReply;
 import com.finverse.entity.User;
 import com.finverse.repository.CommunityPostRepository;
@@ -49,6 +50,30 @@ class CommunityXpServiceTest {
         service.awardReplyAccepted(reply, author);
 
         verifyNoInteractions(xpService, awardRepository);
+    }
+
+    @Test
+    void likingAPostAgainAfterUnliking_awardsXpOnce() {
+        CommunityPost post = withId(CommunityPost.builder().user(author).build());
+        when(awardRepository.recordIfAbsent("POST_LIKED", post.getId(), other.getId(), author.getId(), 2))
+            .thenReturn(1, 0);
+
+        service.awardPostLiked(post, other);
+        service.awardPostLiked(post, other);
+
+        verify(xpService, times(1)).awardXp(author.getId(), 2);
+    }
+
+    @Test
+    void likingAReplyAgainAfterUnliking_awardsXpOnce() {
+        CommunityReply reply = withId(CommunityReply.builder().user(author).build());
+        when(awardRepository.recordIfAbsent("REPLY_LIKED", reply.getId(), other.getId(), author.getId(), 2))
+            .thenReturn(1, 0);
+
+        service.awardReplyLiked(reply, other);
+        service.awardReplyLiked(reply, other);
+
+        verify(xpService, times(1)).awardXp(author.getId(), 2);
     }
 
     private static User user() {
