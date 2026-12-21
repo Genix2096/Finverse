@@ -42,6 +42,8 @@ public class SecurityConfig {
         "/auth/register",
         "/auth/login",
         "/auth/logout",
+        "/auth/forgot-password",
+        "/auth/reset-password",
     };
 
     private static final String[] PUBLIC_GET = {

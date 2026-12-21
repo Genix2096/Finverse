@@ -118,6 +118,7 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>Database hosting and managed PostgreSQL services for data storage.</li>
+                <li>An email provider, for sending password reset links.</li>
                 <li>AI inference APIs for real-time educational responses.</li>
               </ul>
             </section>

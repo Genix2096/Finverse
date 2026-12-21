@@ -5,8 +5,10 @@ import com.finverse.dto.AuthRequest;
 import com.finverse.dto.AuthResponse;
 import com.finverse.security.ClientIpResolver;
 import com.finverse.security.LoginRateLimiter;
+import com.finverse.security.PasswordResetRateLimiter;
 import com.finverse.security.SessionCookie;
 import com.finverse.service.AuthService;
+import com.finverse.service.PasswordResetService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -33,6 +35,8 @@ public class AuthController {
     private final LoginRateLimiter loginRateLimiter;
     private final ClientIpResolver clientIpResolver;
     private final SessionCookie sessionCookie;
+    private final PasswordResetService passwordResetService;
+    private final PasswordResetRateLimiter passwordResetRateLimiter;
 
     // ─── CSRF ────────────────────────────────────────────────────
 
@@ -95,5 +99,38 @@ public class AuthController {
         authService.logout(sessionCookie.read(httpRequest));
         sessionCookie.clear(httpResponse);
         return ResponseEntity.ok(ApiResponse.success("Logged out.", null));
+    }
+
+    // ─── Password Reset ──────────────────────────────────────────
+
+    @PostMapping("/forgot-password")
+    @Operation(
+        summary = "Request a password reset link",
+        description = "Emails a link that works once, for 1 hour. The answer is the same whether or not the "
+            + "address has an account. Returns 429 with a Retry-After header after too many requests."
+    )
+    public ResponseEntity<ApiResponse<Void>> forgotPassword(
+        @Valid @RequestBody AuthRequest.ForgotPassword request,
+        HttpServletRequest httpRequest
+    ) {
+        passwordResetRateLimiter.check(request.getEmail(), clientIpResolver.resolve(httpRequest));
+        passwordResetService.requestLink(request.getEmail());
+        return ResponseEntity.ok(ApiResponse.success(
+            "If an account uses that email address, we have sent it a reset link.", null));
+    }
+
+    @PostMapping("/reset-password")
+    @Operation(
+        summary = "Choose a new password",
+        description = "Uses the token from the emailed link and signs the user out on every device."
+    )
+    public ResponseEntity<ApiResponse<Void>> resetPassword(
+        @Valid @RequestBody AuthRequest.ResetPassword request,
+        HttpServletResponse httpResponse
+    ) {
+        String email = passwordResetService.reset(request.getToken(), request.getPassword());
+        loginRateLimiter.clearAccount(email);
+        sessionCookie.clear(httpResponse);
+        return ResponseEntity.ok(ApiResponse.success("Password changed. Please sign in.", null));
     }
 }
