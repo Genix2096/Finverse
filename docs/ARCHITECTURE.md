@@ -97,3 +97,4 @@ util/                  → Shared utility classes
 | 003 | Spring Boot 3 | Production-grade, Java 21 virtual threads ready |
 | 004 | Supabase PostgreSQL | Managed infra, real-time capabilities |
 | 005 | JWT Stateless Auth | Scales horizontally without session state |
+| 006 | Spring CSRF protection off | The API accepts a login only from the `Authorization` header, which browsers never add to a request by themselves, so another site cannot act as a signed-in user. This must be revisited if the API ever accepts logins from cookies. |

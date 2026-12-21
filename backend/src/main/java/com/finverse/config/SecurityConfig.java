@@ -84,6 +84,7 @@ public class SecurityConfig {
         @Value("${springdoc.api-docs.enabled:false}") boolean apiDocsEnabled
     ) throws Exception {
         return http
+            // Off on purpose: see ADR 006 in docs/ARCHITECTURE.md. Turn it on if logins move to cookies.
             .csrf(AbstractHttpConfigurer::disable)
             .cors(cors -> cors.configurationSource(corsConfigurationSource))
             .authorizeHttpRequests(auth -> auth
