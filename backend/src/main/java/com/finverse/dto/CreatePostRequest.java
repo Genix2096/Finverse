@@ -18,7 +18,7 @@ public class CreatePostRequest {
     private UUID categoryId;
 
     @NotBlank(message = "Content is required")
-    @Size(min = 10, message = "Content must be at least 10 characters")
+    @Size(min = 10, max = 10_000, message = "Content must be between {min} and {max} characters")
     private String content;
 
     /** Optional — link to an existing lesson. */

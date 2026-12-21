@@ -3,6 +3,7 @@
 import { useRef, useEffect, KeyboardEvent } from "react";
 import { motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { MAX_MESSAGE_LENGTH } from "@/lib/ai-tutor-api";
 
 interface ChatInputProps {
   value: string;
@@ -49,6 +50,7 @@ export function ChatInput({
         onKeyDown={handleKeyDown}
         disabled={disabled}
         placeholder={placeholder}
+        maxLength={MAX_MESSAGE_LENGTH}
         className="flex-1 resize-none bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none leading-relaxed min-h-[22px] max-h-[160px] py-0.5 scrollbar-none"
       />
       <motion.button

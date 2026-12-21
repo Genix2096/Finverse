@@ -4,6 +4,7 @@ import com.finverse.dto.AiChatRequest;
 import com.finverse.dto.AiChatResponse;
 import com.finverse.dto.ApiResponse;
 import com.finverse.entity.User;
+import com.finverse.security.AiRateLimiter;
 import com.finverse.service.AiTutorService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -23,17 +24,20 @@ import org.springframework.web.bind.annotation.RestController;
 public class AiTutorController {
 
     private final AiTutorService aiTutorService;
+    private final AiRateLimiter rateLimiter;
 
     @PostMapping("/chat")
     @Operation(
         summary = "Send a message to the AI Finance Tutor",
         description = "Authenticated endpoint. Accepts a user message and optional conversation history. "
-                    + "Returns the AI-generated reply."
+                    + "Returns the AI-generated reply, or 429 with a Retry-After header "
+                    + "when the user has reached an AI usage limit."
     )
     public ResponseEntity<ApiResponse<AiChatResponse>> chat(
             @AuthenticationPrincipal User user,
             @Valid @RequestBody AiChatRequest request) {
 
+        rateLimiter.acquire(user.getId());
         AiChatResponse response = aiTutorService.chat(request);
         return ResponseEntity.ok(ApiResponse.success(response));
     }

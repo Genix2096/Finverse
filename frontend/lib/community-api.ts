@@ -17,6 +17,10 @@ const BASE = "/community";
 
 // ─── Categories ───────────────────────────────────────────────────
 
+// Match the limits in the backend's request DTOs
+export const MAX_POST_LENGTH = 10_000;
+export const MAX_REPLY_LENGTH = 5_000;
+
 export async function getCommunityCategories(): Promise<CommunityCategory[]> {
   const res = await api.get<CommunityCategory[]>(`${BASE}/categories`);
   return res.data;

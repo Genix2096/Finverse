@@ -2,6 +2,7 @@ package com.finverse.controller;
 
 import com.finverse.dto.*;
 import com.finverse.entity.User;
+import com.finverse.security.AiRateLimiter;
 import com.finverse.service.NewsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -27,6 +28,7 @@ import java.util.UUID;
 public class NewsController {
 
     private final NewsService newsService;
+    private final AiRateLimiter aiRateLimiter;
 
     // ── Public: article listing ───────────────────────────────────────────────
 
@@ -128,12 +130,14 @@ public class NewsController {
     @PreAuthorize("isAuthenticated()")
     @Operation(
         summary = "AI-powered educational analysis of a news article (auth required)",
-        description = "Uses existing Grok AI integration. Returns educational context — NOT financial advice."
+        description = "Uses existing Grok AI integration. Returns educational context — NOT financial advice. "
+                    + "Returns 429 with a Retry-After header at the AI usage limit."
     )
     public ResponseEntity<ApiResponse<NewsAnalysisDto>> analyze(
             @AuthenticationPrincipal User user,
             @PathVariable String slug) {
 
+        aiRateLimiter.acquire(user.getId());
         return ResponseEntity.ok(ApiResponse.success(newsService.analyzeWithAi(slug)));
     }
 }
