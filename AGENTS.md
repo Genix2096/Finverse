@@ -51,7 +51,7 @@ FinVerse is a decoupled Next.js App Router frontend in `frontend/` and Spring Bo
 ## Testing and documentation
 
 - Backend: run `mvn test` from `backend/` for relevant changes.
-- Frontend: run `npm ci`, `npm run lint`, TypeScript validation through the production build, and `npm run build` as applicable.
+- Frontend: run `npm ci`, `npm run lint`, `npm test`, TypeScript validation through the production build, and `npm run build` as applicable.
 - Migration changes must be syntax-checked and reviewed against the entity/repository model.
 - Update documentation, API contracts, and screenshots when behavior changes. Never claim a check passed unless it ran successfully.
 

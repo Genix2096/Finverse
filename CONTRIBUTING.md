@@ -26,7 +26,7 @@ Examples: `feat(quiz): add attempt history`, `ci: validate frontend and backend`
 
 Backend changes: `cd backend; ./mvnw test` (or `mvn test` when the wrapper is unavailable).
 
-Frontend changes: `cd frontend; npm ci; npm run lint; npm run build`.
+Frontend changes: `cd frontend; npm ci; npm run lint; npm test; npm run build`.
 
 Do not commit `.env*`, credentials, API keys, database passwords, build output, or generated dependencies. Use local environment variables and CI secrets.
 
