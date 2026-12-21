@@ -50,6 +50,8 @@ cd backend
 ./mvnw spring-boot:run
 ```
 
+`JWT_SECRET` must be set to a random value of at least 32 characters, or the API will not start. `backend/.env.example` lists all the variables.
+
 The API will start on [http://localhost:8080](http://localhost:8080).
 
 ---

@@ -53,7 +53,8 @@ spring:
 # ── JWT Configuration ────────────────────────────────────────────
 finverse:
   jwt:
-    secret: ${JWT_SECRET:finverse-super-secret-jwt-key-must-be-at-least-256-bits-long-change-in-production}
+    # Required: at least 32 characters. The app will not start without it.
+    secret: ${JWT_SECRET:}
     expiration-ms: ${JWT_EXPIRATION:86400000}          # 24 hours default
     refresh-expiration-ms: 604800000                   # 7 days
 
