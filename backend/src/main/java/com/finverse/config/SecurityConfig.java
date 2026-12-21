@@ -1,6 +1,8 @@
 package com.finverse.config;
 
 import com.finverse.security.JwtAuthFilter;
+import com.finverse.security.SecurityErrorHandler;
+import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -28,6 +30,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 public class SecurityConfig {
 
     private final JwtAuthFilter             jwtAuthFilter;
+    private final SecurityErrorHandler      securityErrorHandler;
     private final UserDetailsService         userDetailsService;
     private final CorsConfigurationSource    corsConfigurationSource;
 
@@ -76,9 +79,15 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .cors(cors -> cors.configurationSource(corsConfigurationSource))
             .authorizeHttpRequests(auth -> auth
+                // Let the container's error page through, so a server error is not reported as 401
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.POST, PUBLIC_POST).permitAll()
                 .requestMatchers(HttpMethod.GET,  PUBLIC_GET).permitAll()
                 .anyRequest().authenticated()
+            )
+            .exceptionHandling(errors -> errors
+                .authenticationEntryPoint(securityErrorHandler)
+                .accessDeniedHandler(securityErrorHandler)
             )
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)

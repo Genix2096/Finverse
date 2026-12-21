@@ -82,9 +82,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
 
       setPhase("result");
     } catch (err) {
-      // The API answers 403 (not 401) when the token is missing or expired
-      const sessionExpired =
-        err instanceof ApiError && (err.status === 401 || err.status === 403);
+      const sessionExpired = err instanceof ApiError && err.status === 401;
       setSubmitError(
         sessionExpired
           ? "Your session has expired. Please log in again to submit this quiz."

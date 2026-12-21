@@ -9,11 +9,13 @@ import React, {
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
-import { api, ApiError } from "@/lib/api";
+import { api } from "@/lib/api";
 import {
   clearAuth,
   getStoredUser,
   getToken,
+  PROTECTED_ROUTES,
+  SESSION_EXPIRED_EVENT,
   setStoredUser,
   setToken,
 } from "@/lib/auth";
@@ -55,6 +57,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setState(s => ({ ...s, isLoading: false }));
     }
   }, []);
+
+  // The API rejected the token: sign out here, and leave pages that need a login
+  useEffect(() => {
+    const onExpired = () => {
+      setState({ user: null, token: null, isAuthenticated: false, isLoading: false });
+      if (PROTECTED_ROUTES.some(route => window.location.pathname.startsWith(route))) {
+        router.replace("/login");
+      }
+    };
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired);
+  }, [router]);
 
   // ─── Register ────────────────────────────────────────────────
 
@@ -102,15 +116,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const user = res.data;
       setStoredUser(user);
       setState(s => ({ ...s, user, isAuthenticated: true }));
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 401) {
-        clearAuth();
-        document.cookie = "finverse_token=; path=/; max-age=0";
-        setState({ user: null, token: null, isAuthenticated: false, isLoading: false });
-        router.push("/login");
-      }
+    } catch {
+      // A 401 is handled by the session-expired listener; keep the cached user otherwise
     }
-  }, [router]);
+  }, []);
 
   // ─── Context Value ───────────────────────────────────────────
 

@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-
-// Routes that require authentication
-const PROTECTED_ROUTES = ["/dashboard", "/agent", "/profile", "/settings"];
+import { PROTECTED_ROUTES } from "@/lib/auth";
 
 // Routes only for unauthenticated users
 const AUTH_ROUTES = ["/login", "/register"];
