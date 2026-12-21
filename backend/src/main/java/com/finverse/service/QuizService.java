@@ -22,11 +22,9 @@ public class QuizService {
     private final QuizResultRepository     resultRepository;
     private final LessonRepository         lessonRepository;
     private final UserRepository           userRepository;
-    private final LessonProgressRepository lessonProgressRepository;
     private final XpService                xpService;
     private final StreakService            streakService;
-    private final BadgeService             badgeService;
-    private final AchievementService       achievementService;
+    private final MilestoneService         milestoneService;
 
     // ─── Fetch quiz questions for a lesson ──────────────────────
 
@@ -211,39 +209,8 @@ public class QuizService {
         // Record streak activity
         streakService.recordActivity(userId);
 
-        // Reload user for current stats
-        User freshUser = userRepository.findById(userId).orElseThrow();
-
-        // Evaluate badges and achievements
-        long lessonsCompleted = lessonProgressRepository.findByUserIdAndCompletedTrue(userId).size();
-        long quizzesCompleted = attemptRepository.countByUserId(userId);
-        long quizzesPassed    = attemptRepository.countByUserIdAndPassedTrue(userId);
-        long perfects         = attemptRepository.countByUserIdAndPerfectScoreTrue(userId);
-        StreakDto streakInfo  = streakService.getStreak(userId);
-
-        BadgeService.BadgeEvaluationContext bCtx = BadgeService.BadgeEvaluationContext.builder()
-            .lessonsCompleted(lessonsCompleted)
-            .allLessonsCompleted(false) // simplified — can be enhanced
-            .quizzesCompleted(quizzesCompleted)
-            .perfectScores(perfects)
-            .currentStreak(streakInfo.getCurrentStreak())
-            .totalXp(freshUser.getXpPoints())
-            .currentLevel(freshUser.getLevel())
-            .build();
-
-        AchievementService.AchievementEvaluationContext aCtx = AchievementService.AchievementEvaluationContext.builder()
-            .lessonsCompleted(lessonsCompleted)
-            .allLessonsCompleted(false)
-            .quizzesCompleted(quizzesCompleted)
-            .quizzesPassed(quizzesPassed)
-            .perfectScores(perfects)
-            .currentStreak(streakInfo.getCurrentStreak())
-            .totalXp(freshUser.getXpPoints())
-            .currentLevel(freshUser.getLevel())
-            .build();
-
-        List<BadgeDto>       newBadges       = badgeService.evaluateBadges(userId, bCtx);
-        List<AchievementDto> newAchievements = achievementService.evaluateAchievements(userId, aCtx);
+        // Unlock badges and achievements
+        MilestoneService.Unlocked unlocked = milestoneService.unlockEarned(userId);
 
         double percentage = maxScore > 0 ? (double) totalScore / maxScore * 100 : 0;
 
@@ -261,8 +228,8 @@ public class QuizService {
             .percentage(Math.round(percentage * 10.0) / 10.0)
             .completedAt(attempt.getCompletedAt())
             .results(resultItems)
-            .newBadgesUnlocked(newBadges)
-            .newAchievementsUnlocked(newAchievements)
+            .newBadgesUnlocked(unlocked.badges())
+            .newAchievementsUnlocked(unlocked.achievements())
             .build();
     }
 

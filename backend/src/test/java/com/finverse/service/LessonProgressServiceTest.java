@@ -10,6 +10,7 @@ import com.finverse.repository.LessonRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -20,6 +21,8 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -28,6 +31,9 @@ class LessonProgressServiceTest {
     @Mock LessonProgressRepository progressRepository;
     @Mock LessonRepository         lessonRepository;
     @Mock LessonService            lessonService;
+    @Mock XpService                xpService;
+    @Mock StreakService            streakService;
+    @Mock MilestoneService         milestoneService;
 
     @InjectMocks LessonProgressService service;
 
@@ -74,6 +80,36 @@ class LessonProgressServiceTest {
         LessonProgressDto dto = service.upsertProgress(user, request(95, false));
         assertThat(dto.isCompleted()).isTrue();
         assertThat(dto.getProgressPercentage()).isEqualTo(95);
+    }
+
+    @Test
+    void finishingALessonForTheFirstTime_awardsXpThenStreakThenMilestones() {
+        when(progressRepository.findByUserIdAndLessonId(userId, lessonId)).thenReturn(Optional.empty());
+
+        service.upsertProgress(user, request(100, true));
+
+        InOrder order = inOrder(xpService, streakService, milestoneService);
+        order.verify(xpService).awardXp(userId, 10);
+        order.verify(streakService).recordActivity(userId);
+        order.verify(milestoneService).unlockEarned(userId);
+    }
+
+    @Test
+    void finishingALessonAgain_awardsNothing() {
+        savedProgress(100, true);
+
+        service.upsertProgress(user, request(100, true));
+
+        verifyNoInteractions(xpService, streakService, milestoneService);
+    }
+
+    @Test
+    void partProgress_awardsNothing() {
+        savedProgress(20, false);
+
+        service.upsertProgress(user, request(50, false));
+
+        verifyNoInteractions(xpService, streakService, milestoneService);
     }
 
     private void savedProgress(int percentage, boolean completed) {

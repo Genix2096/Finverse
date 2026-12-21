@@ -3,12 +3,10 @@ package com.finverse.service;
 import com.finverse.dto.QuizAnswerDto;
 import com.finverse.dto.QuizAttemptResultDto;
 import com.finverse.dto.QuizSubmitRequest;
-import com.finverse.dto.StreakDto;
 import com.finverse.entity.Lesson;
 import com.finverse.entity.QuizOption;
 import com.finverse.entity.QuizQuestion;
 import com.finverse.entity.User;
-import com.finverse.repository.LessonProgressRepository;
 import com.finverse.repository.LessonRepository;
 import com.finverse.repository.QuizAttemptRepository;
 import com.finverse.repository.QuizOptionRepository;
@@ -49,11 +47,9 @@ class QuizServiceTest {
     @Mock QuizResultRepository     resultRepository;
     @Mock LessonRepository         lessonRepository;
     @Mock UserRepository           userRepository;
-    @Mock LessonProgressRepository lessonProgressRepository;
     @Mock XpService                xpService;
     @Mock StreakService            streakService;
-    @Mock BadgeService             badgeService;
-    @Mock AchievementService       achievementService;
+    @Mock MilestoneService         milestoneService;
 
     @InjectMocks QuizService service;
 
@@ -82,7 +78,8 @@ class QuizServiceTest {
         when(attemptRepository.save(any())).thenAnswer(i -> i.getArgument(0));
         when(userRepository.getReferenceById(user.getId())).thenReturn(user);
         when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
-        when(streakService.getStreak(user.getId())).thenReturn(StreakDto.builder().build());
+        when(milestoneService.unlockEarned(user.getId()))
+            .thenReturn(new MilestoneService.Unlocked(List.of(), List.of()));
     }
 
     @Test
