@@ -7,7 +7,6 @@ import type { DictionaryTermSummary } from "@/types/dictionary";
 interface DictionaryTermCardProps {
   term: DictionaryTermSummary;
   index?: number;
-  onBookmarkToggle?: (id: string, isBookmarked: boolean) => void;
 }
 
 const DIFFICULTY_STYLES: Record<string, string> = {
@@ -33,7 +32,7 @@ const CATEGORY_ICONS: Record<string, string> = {
   "Economics":        "🌐",
 };
 
-export function DictionaryTermCard({ term, index = 0, onBookmarkToggle }: DictionaryTermCardProps) {
+export function DictionaryTermCard({ term, index = 0 }: DictionaryTermCardProps) {
   const icon = CATEGORY_ICONS[term.category] ?? "📚";
 
   return (

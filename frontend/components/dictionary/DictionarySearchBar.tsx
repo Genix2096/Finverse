@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, Loader2 } from "lucide-react";
 import Link from "next/link";
@@ -130,7 +130,7 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
             transition={{ duration: 0.15 }}
             className="absolute top-full mt-2 left-0 right-0 z-50 bg-popover border border-border rounded-2xl shadow-2xl overflow-hidden"
           >
-            {results.map((term, i) => (
+            {results.map((term) => (
               <Link
                 key={term.id}
                 href={`/dictionary/${term.slug}`}

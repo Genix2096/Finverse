@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import type { DictionaryCategoryDto } from "@/types/dictionary";
 
 interface DictionaryCategoryCardProps {

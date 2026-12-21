@@ -25,6 +25,8 @@ const eslintConfig = defineConfig([
       // Existing UI copy and a few legacy structural types are reported as
       // warnings until their focused cleanup can be made without UI churn.
       "react/no-unescaped-entities": "warn",
+      // Leaving a field out with `const { field: _, ...rest }` is intentional.
+      "@typescript-eslint/no-unused-vars": ["warn", { ignoreRestSiblings: true }],
       "@typescript-eslint/no-empty-object-type": "warn",
       "@typescript-eslint/no-explicit-any": "warn",
     },

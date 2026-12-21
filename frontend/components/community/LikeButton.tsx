@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { Heart } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { togglePostLike, toggleReplyLike } from "@/lib/community-api";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
-import { ApiError } from "@/lib/api";
 
 interface LikeButtonProps {
   postId?: string;
@@ -55,7 +54,7 @@ export default function LikeButton({
         const res = await toggleReplyLike(replyId);
         onToggle?.(replyId, res.liked);
       }
-    } catch (err) {
+    } catch {
       // Revert on error
       setLiked(!newLiked);
       setCount((c) => c + (newLiked ? -1 : 1));

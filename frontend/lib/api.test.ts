@@ -3,8 +3,8 @@ import { api, ApiError } from "@/lib/api";
 import { getToken, SESSION_EXPIRED_EVENT, setToken } from "@/lib/auth";
 
 function stubFetch(status: number, body: unknown) {
-  const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) =>
-    new Response(typeof body === "string" ? body : JSON.stringify(body), { status })
+  const fetchMock = vi.fn<typeof fetch>(
+    async () => new Response(typeof body === "string" ? body : JSON.stringify(body), { status })
   );
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;

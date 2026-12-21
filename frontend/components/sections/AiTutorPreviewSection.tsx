@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Bot, Send, Sparkles, ChevronRight, User } from "lucide-react";
-import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
+import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Button } from "@/components/ui/Button";
 
 const demoMessages = [

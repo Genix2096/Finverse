@@ -2,16 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Laptop } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ThemeToggleProps {
   className?: string;
-  variant?: "icon" | "dropdown";
 }
 
-export function ThemeToggle({ className, variant = "icon" }: ThemeToggleProps) {
-  const { theme, setTheme, resolvedTheme } = useTheme();
+export function ThemeToggle({ className }: ThemeToggleProps) {
+  const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
-import { ShieldCheck, Lock, Database, EyeOff, UserCheck } from "lucide-react";
+import { ShieldCheck, Lock, Database, EyeOff } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | FinVerse",

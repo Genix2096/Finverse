@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import type { NewsArticleSummary } from "@/types/news";
-import { NewsCard } from "./NewsCard";
 
 interface RelatedNewsProps {
   articles: NewsArticleSummary[];
@@ -18,7 +17,7 @@ export function RelatedNews({ articles }: RelatedNewsProps) {
         Related Articles
       </h2>
       <div className="space-y-3">
-        {articles.map((article, i) => (
+        {articles.map((article) => (
           <Link
             key={article.id}
             href={`/news/${article.slug}`}

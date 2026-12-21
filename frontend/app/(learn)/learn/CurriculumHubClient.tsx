@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
-import Link from "next/link";
 import {
   Layers,
   GraduationCap,
@@ -11,7 +10,6 @@ import {
   Search,
   X,
   Sparkles,
-  ArrowRight,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { getProgress } from "@/lib/learn-api";

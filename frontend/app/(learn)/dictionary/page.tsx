@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, ChevronLeft, ChevronRight, Filter, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { BookOpen, ChevronLeft, ChevronRight, X } from "lucide-react";
 import {
   browseDictionary,
   getFeaturedTerms,
@@ -50,7 +50,6 @@ export default function DictionaryPage() {
   const [currentPage, setCurrentPage] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<DictionaryTermSummary[] | null>(null);
-  const [searchLoading, setSearchLoading] = useState(false);
 
   // ── Load static data once ─────────────────────────────────────
   useEffect(() => {
@@ -112,14 +111,11 @@ export default function DictionaryPage() {
       setSearchResults(null);
       return;
     }
-    setSearchLoading(true);
     try {
       const res = await searchDictionary(q);
       setSearchResults(res.results);
     } catch {
       setSearchResults([]);
-    } finally {
-      setSearchLoading(false);
     }
   }, []);
 

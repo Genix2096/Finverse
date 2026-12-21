@@ -10,8 +10,6 @@ import {
   BookMarked,
   ArrowRight,
   ChevronRight,
-  ShieldCheck,
-  CheckCircle2,
 } from "lucide-react";
 import Link from "next/link";
 import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
