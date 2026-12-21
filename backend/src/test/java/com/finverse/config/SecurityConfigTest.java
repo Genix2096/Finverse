@@ -1,5 +1,6 @@
 package com.finverse.config;
 
+import com.finverse.controller.HealthController;
 import com.finverse.controller.QuizController;
 import com.finverse.entity.User;
 import com.finverse.exception.GlobalExceptionHandler;
@@ -97,6 +98,11 @@ class SecurityConfigTest {
     }
 
     @Test
+    void healthCheck_isPublic() throws Exception {
+        mvc.perform(get("/health")).andExpect(status().isOk()).andExpect(jsonPath("$.data.status").value("UP"));
+    }
+
+    @Test
     void quizHistory_needsALogin() throws Exception {
         mvc.perform(get("/quizzes/results")).andExpect(status().isUnauthorized());
         mvc.perform(get("/quizzes/results").header("Authorization", bearer())).andExpect(status().isOk());
@@ -113,7 +119,7 @@ class SecurityConfigTest {
     @Import({
         SecurityConfig.class, CorsConfig.class, JwtService.class, JwtAuthFilter.class,
         SecurityErrorHandler.class, GlobalExceptionHandler.class, TestController.class,
-        QuizController.class
+        HealthController.class, QuizController.class
     })
     static class TestApp {
         @Bean
