@@ -94,12 +94,14 @@ finverse:
     allow-credentials: true
 
 # ── API Documentation ─────────────────────────────────────────────
+# Off unless API_DOCS_ENABLED=true, for example in local development
 springdoc:
   api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
     path: /v3/api-docs
   swagger-ui:
     path: /swagger-ui.html
-    enabled: true
+    enabled: ${API_DOCS_ENABLED:false}
   packages-to-scan: com.finverse.controller
 
 # ── Actuator ─────────────────────────────────────────────────────

@@ -93,6 +93,12 @@ class SecurityConfigTest {
         mvc.perform(get("/quizzes").header("Authorization", bearer())).andExpect(status().isOk());
     }
 
+    @Test
+    void apiDocs_areNotPublicByDefault() throws Exception {
+        mvc.perform(get("/v3/api-docs")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isUnauthorized());
+    }
+
     @Configuration
     @EnableWebMvc
     @Import({
