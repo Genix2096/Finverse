@@ -1,6 +1,6 @@
 package com.finverse.service.agent;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.finverse.dto.AgentDailyPlanItemDto;
 import com.finverse.entity.AgentRecommendationType;
 import com.finverse.entity.UserOnboarding;

@@ -9,7 +9,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.3.0</version>
+    <version>4.2.0</version>
     <relativePath/>
   </parent>
 
@@ -23,7 +23,7 @@
   <properties>
     <java.version>21</java.version>
     <jjwt.version>0.13.0</jjwt.version>
-    <springdoc.version>2.6.0</springdoc.version>
+    <springdoc.version>3.2.1</springdoc.version>
     <mapstruct.version>1.6.3</mapstruct.version>
     <lombok.version>1.18.48</lombok.version>
   </properties>
@@ -33,7 +33,7 @@
     <!-- ── Spring Boot Core ──────────────────────────────── -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-web</artifactId>
+      <artifactId>spring-boot-starter-webmvc</artifactId>
     </dependency>
 
     <dependency>
@@ -61,9 +61,10 @@
     </dependency>
 
     <!-- ── Flyway Database Migration ────────────────────── -->
+    <!-- Spring Boot 4 only auto-runs Flyway when this starter is present -->
     <dependency>
-      <groupId>org.flywaydb</groupId>
-      <artifactId>flyway-core</artifactId>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-flyway</artifactId>
     </dependency>
     <dependency>
       <groupId>org.flywaydb</groupId>
@@ -124,7 +125,7 @@
     <!-- Zero code needed; ignored when env vars are already set   -->
     <dependency>
       <groupId>me.paulschwarz</groupId>
-      <artifactId>springboot3-dotenv</artifactId>
+      <artifactId>springboot4-dotenv</artifactId>
       <version>5.1.0</version>
     </dependency>
 

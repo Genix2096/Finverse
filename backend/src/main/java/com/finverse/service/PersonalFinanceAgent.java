@@ -1,7 +1,7 @@
 package com.finverse.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.finverse.dto.*;
 import com.finverse.entity.*;
 import com.finverse.exception.FinVerseException;
@@ -250,7 +250,7 @@ public class PersonalFinanceAgent {
         String metadata = null;
         try {
             metadata = objectMapper.writeValueAsString(action.getScoreBreakdown());
-        } catch (JsonProcessingException ex) {
+        } catch (JacksonException ex) {
             log.debug("Could not serialise score breakdown: {}", ex.getMessage());
         }
 
