@@ -39,8 +39,6 @@ public class AuthService {
      * @return AuthResponse containing a JWT token and the new user's public profile
      */
     public AuthResponse register(AuthRequest.Register request) {
-        log.debug("Attempting registration for email: {}", request.getEmail());
-
         if (!request.isTermsAccepted() || !request.isPrivacyAccepted()) {
             throw new FinVerseException(
                 "Registration requires explicit acceptance of Terms and Conditions and Privacy Policy.",
@@ -89,7 +87,7 @@ public class AuthService {
         String token = sessionService.start(savedUser);
 
         log.info("User registered successfully with durable legal consent: {} [Terms={}, Privacy={}, Version={}, Timestamp={}]",
-                savedUser.getEmail(), savedUser.getTermsAccepted(), savedUser.getPrivacyAccepted(), policyVer, consentTime);
+                savedUser.getId(), savedUser.getTermsAccepted(), savedUser.getPrivacyAccepted(), policyVer, consentTime);
 
         return AuthResponse.builder()
             .token(token)
@@ -113,8 +111,6 @@ public class AuthService {
      * @return AuthResponse containing a JWT token and the user's public profile
      */
     public AuthResponse login(AuthRequest.Login request) {
-        log.debug("Attempting login for email: {}", request.getEmail());
-
         try {
             authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -129,7 +125,7 @@ public class AuthService {
         User user  = userService.findByEmail(request.getEmail().toLowerCase().trim());
         String token = sessionService.start(user);
 
-        log.info("User logged in successfully: {}", user.getEmail());
+        log.info("User logged in: {}", user.getId());
 
         return AuthResponse.builder()
             .token(token)

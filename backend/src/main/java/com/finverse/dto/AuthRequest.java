@@ -42,6 +42,31 @@ public class AuthRequest {
     }
 
     /**
+     * POST /auth/forgot-password
+     */
+    @Data
+    public static class ForgotPassword {
+
+        @NotBlank(message = "Email is required")
+        @Email(message = "Email must be a valid address")
+        private String email;
+    }
+
+    /**
+     * POST /auth/reset-password
+     */
+    @Data
+    public static class ResetPassword {
+
+        @NotBlank(message = "This link is incomplete. Please request a new one.")
+        private String token;
+
+        @NotBlank(message = "Password is required")
+        @Size(min = 8, message = "Password must be at least 8 characters")
+        private String password;
+    }
+
+    /**
      * POST /auth/login
      */
     @Data

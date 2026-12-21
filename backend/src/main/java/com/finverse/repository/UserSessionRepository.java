@@ -20,6 +20,10 @@ public interface UserSessionRepository extends JpaRepository<UserSession, UUID> 
     void end(@Param("id") UUID id);
 
     @Modifying
+    @Query("DELETE FROM UserSession s WHERE s.userId = :userId")
+    void endAll(@Param("userId") UUID userId);
+
+    @Modifying
     @Query("DELETE FROM UserSession s WHERE s.userId = :userId AND s.expiresAt <= :now")
     void deleteExpired(@Param("userId") UUID userId, @Param("now") Instant now);
 }

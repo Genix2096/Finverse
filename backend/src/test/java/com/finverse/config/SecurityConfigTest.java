@@ -10,10 +10,12 @@ import com.finverse.repository.UserSessionRepository;
 import com.finverse.security.ClientIpResolver;
 import com.finverse.security.JwtAuthFilter;
 import com.finverse.security.LoginRateLimiter;
+import com.finverse.security.PasswordResetRateLimiter;
 import com.finverse.security.SecurityErrorHandler;
 import com.finverse.security.SessionCookie;
 import com.finverse.service.AuthService;
 import com.finverse.service.JwtService;
+import com.finverse.service.PasswordResetService;
 import com.finverse.service.QuizService;
 import com.finverse.service.SessionService;
 import jakarta.servlet.http.Cookie;
@@ -73,6 +75,7 @@ class SecurityConfigTest {
     @Autowired JwtConfig jwtConfig;
     @Autowired UserSessionRepository sessions;
     @Autowired AuthService authService;
+    @Autowired PasswordResetService passwordResets;
 
     private MockMvc mvc;
 
@@ -221,6 +224,27 @@ class SecurityConfigTest {
     }
 
     @Test
+    void passwordReset_worksSignedOut_andSignsThisBrowserOut() throws Exception {
+        when(passwordResets.reset("t", "new-password")).thenReturn("user@example.com");
+        Cookie csrf = csrfCookie();
+
+        mvc.perform(post("/auth/reset-password").cookie(csrf).header("X-XSRF-TOKEN", csrf.getValue())
+                .contentType(MediaType.APPLICATION_JSON).content("{\"token\":\"t\",\"password\":\"new-password\"}"))
+            .andExpect(status().isOk())
+            .andExpect(cookie().maxAge(SessionCookie.NAME, 0));
+    }
+
+    @Test
+    void passwordResetRequests_areLimitedPerAddress() throws Exception {
+        Cookie csrf = csrfCookie();
+        for (int i = 1; i <= 4; i++) {
+            mvc.perform(post("/auth/forgot-password").cookie(csrf).header("X-XSRF-TOKEN", csrf.getValue())
+                    .contentType(MediaType.APPLICATION_JSON).content("{\"email\":\"flood@example.com\"}"))
+                .andExpect(status().is(i <= 3 ? 200 : 429));
+        }
+    }
+
+    @Test
     void apiDocs_areNotPublicByDefault() throws Exception {
         mvc.perform(get("/v3/api-docs")).andExpect(status().isUnauthorized());
         mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isUnauthorized());
@@ -233,6 +257,7 @@ class SecurityConfigTest {
         SecurityErrorHandler.class, GlobalExceptionHandler.class, TestController.class,
         SessionService.class, SessionCookie.class, AuthCookieProperties.class, AuthController.class,
         ClientIpResolver.class, LoginRateLimiter.class, LoginRateLimitProperties.class,
+        PasswordResetRateLimiter.class,
         HealthController.class, QuizController.class
     })
     static class TestApp {
@@ -251,6 +276,11 @@ class SecurityConfigTest {
         @Bean
         AuthService authService() {
             return mock(AuthService.class);
+        }
+
+        @Bean
+        PasswordResetService passwordResetService() {
+            return mock(PasswordResetService.class);
         }
 
         @Bean

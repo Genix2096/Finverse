@@ -61,6 +61,16 @@ The website passes browser calls to `/api` on to the backend. Settings for deplo
 | `CLIENT_IP_HEADER` | Website (optional) | Header in which your host puts the visitor's IP address, if not `X-Forwarded-For`. The host must overwrite or append to it. |
 | `COOKIE_SECURE` | Backend (optional) | Set to `false` only to test over plain HTTP in Safari or on an address other than `localhost`. |
 
+Password reset emails work with any provider that offers SMTP. Until `MAIL_HOST` and `MAIL_FROM` are set, asking for a reset shows a "not available" message. Set these on the backend:
+
+| Variable | Purpose |
+|---|---|
+| `MAIL_HOST`, `MAIL_PORT` | The provider's SMTP server. The port defaults to `587`. |
+| `MAIL_USERNAME`, `MAIL_PASSWORD` | SMTP login from the provider |
+| `MAIL_FROM` | Sender address, for example `FinVerse <no-reply@your-domain>` |
+| `FRONTEND_URL` | Address of the website, used in the emailed link. Default: `http://localhost:3000` |
+| `MAIL_SMTP_AUTH`, `MAIL_STARTTLS` | Set both to `false` only for a local test mail server |
+
 Logging is quiet by default. Set `LOG_LEVEL=DEBUG` for detailed app logs, or `SQL_LOG_LEVEL=DEBUG` to print every database query.
 
 The API documentation is off by default. Set `API_DOCS_ENABLED=true` to open it at [http://localhost:8080/api/swagger-ui.html](http://localhost:8080/api/swagger-ui.html).

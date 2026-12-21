@@ -50,6 +50,11 @@ public class LoginRateLimiter {
         }
     }
 
+    /** Lets the account log in again at once, after its owner chose a new password. */
+    public void clearAccount(String email) {
+        perAccount.reset(email.trim().toLowerCase(Locale.ROOT));
+    }
+
     private static void check(long retryAfterSeconds) {
         if (retryAfterSeconds > 0) {
             long minutes = (retryAfterSeconds + 59) / 60;

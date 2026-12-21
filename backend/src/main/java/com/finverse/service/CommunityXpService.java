@@ -82,7 +82,7 @@ public class CommunityXpService {
 
     /** Awards XP the first time only, and never for a user's action on their own content. */
     private void awardOnce(XpAward.Type type, UUID sourceId, User actor, User recipient, int xp) {
-        if (actor.getId().equals(recipient.getId())) return;
+        if (actor.getId().equals(recipient.getId()) || recipient.getId().equals(User.DELETED_USER_ID)) return;
 
         if (awardRepository.recordIfAbsent(type.name(), sourceId, actor.getId(), recipient.getId(), xp) == 1) {
             xpService.awardXp(recipient.getId(), xp);

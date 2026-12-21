@@ -78,6 +78,16 @@ class CommunityXpServiceTest {
     }
 
     @Test
+    void likingContentOfADeletedUser_awardsNothing() {
+        User deleted = User.builder().build();
+        deleted.setId(User.DELETED_USER_ID);
+
+        service.awardPostLiked(withId(CommunityPost.builder().user(deleted).build()), other);
+
+        verifyNoInteractions(xpService, awardRepository);
+    }
+
+    @Test
     void firstPost_awardsTheBonus() {
         when(postRepository.countByUserId(author.getId())).thenReturn(1L);
 

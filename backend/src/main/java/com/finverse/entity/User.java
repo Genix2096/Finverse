@@ -24,6 +24,10 @@ import java.util.List;
 @AllArgsConstructor
 public class User extends BaseEntity implements UserDetails {
 
+    /** Owns the posts and replies of deleted accounts. Created by V32; nobody can log in to it. */
+    public static final java.util.UUID DELETED_USER_ID =
+        java.util.UUID.fromString("00000000-0000-0000-0000-000000000001");
+
     @Column(name = "first_name", nullable = false, length = 100)
     private String firstName;
 

@@ -11,6 +11,7 @@ import {
   Sparkles,
   Zap,
   Map,
+  Settings,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -151,6 +152,15 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
                 >
                   <Zap size={14} className="text-warning" />
                   <span>Achievements</span>
+                </Link>
+
+                <Link
+                  href="/settings"
+                  onClick={() => setProfileOpen(false)}
+                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-secondary transition-colors"
+                >
+                  <Settings size={14} className="text-muted-foreground" />
+                  <span>Settings</span>
                 </Link>
 
                 <div className="my-1 h-px bg-border" role="separator" />

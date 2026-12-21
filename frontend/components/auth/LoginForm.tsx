@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Mail, ArrowRight } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { PasswordInput } from "./PasswordInput";
@@ -74,6 +75,11 @@ export function LoginForm() {
         label="Password"
         error={error ?? undefined}
       />
+      <p className="text-right text-xs">
+        <Link href="/forgot-password" className="text-primary font-medium hover:underline">
+          Forgot your password?
+        </Link>
+      </p>
 
       {/* Global error */}
       {error && !form.password && (

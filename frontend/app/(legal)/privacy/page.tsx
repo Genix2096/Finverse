@@ -118,6 +118,7 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>Database hosting and managed PostgreSQL services for data storage.</li>
+                <li>An email provider, for sending password reset links.</li>
                 <li>AI inference APIs for real-time educational responses.</li>
               </ul>
             </section>
@@ -134,7 +135,10 @@ export default function PrivacyPage() {
             <section className="space-y-3">
               <h2 className="text-lg font-bold text-foreground">7. Your Data Rights</h2>
               <p>
-                You have the right to access your account profile, correct outdated personal information, or request the deletion of your account and associated learning progress. To exercise your rights, contact us through our official project repository.
+                You have the right to access your account profile, correct outdated personal information, or delete your account. To correct information, contact us through our official project repository.
+              </p>
+              <p>
+                You can delete your account yourself on the Settings page. This permanently erases your name, email address, password, learning progress, achievements, and bookmarks. Your community posts and replies stay visible, without your name, as written by &quot;Deleted user&quot;. If you want them removed, delete them before you delete your account.
               </p>
             </section>
           </div>

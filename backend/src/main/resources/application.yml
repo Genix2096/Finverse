@@ -50,8 +50,29 @@ spring:
     # Flyway uses the Spring DataSource (Hikari+SSL) automatically — no
     # separate url/user/password overrides needed (they would bypass SSL)
 
+  # ── Email (password reset links) ────────────────────────────────
+  # Any provider that offers SMTP. Password reset is off until MAIL_HOST and MAIL_FROM are set.
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:true}
+      # Never send the password or a reset link unencrypted
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:true}
+      mail.smtp.starttls.required: ${MAIL_STARTTLS:true}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+
 # ── JWT Configuration ────────────────────────────────────────────
 finverse:
+  # Address of the website, used in emailed links
+  site-url: ${FRONTEND_URL:http://localhost:3000}
+  mail:
+    from: ${MAIL_FROM:}
+
   jwt:
     # Required: at least 32 characters. The app will not start without it.
     secret: ${JWT_SECRET:}
@@ -117,6 +138,10 @@ springdoc:
 
 # ── Actuator ─────────────────────────────────────────────────────
 management:
+  health:
+    mail:
+      # A mail outage must not make the whole API look down
+      enabled: false
   endpoints:
     web:
       exposure:
