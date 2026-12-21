@@ -38,4 +38,9 @@ public class SecurityErrorHandler implements AuthenticationEntryPoint, AccessDen
     ) {
         resolver.resolveException(request, response, null, ex);
     }
+
+    /** Reports a failure that says nothing about the login, such as the database being down. */
+    public void handleUnexpected(HttpServletRequest request, HttpServletResponse response, Exception ex) {
+        resolver.resolveException(request, response, null, ex);
+    }
 }

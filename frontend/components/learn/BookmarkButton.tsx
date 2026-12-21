@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Bookmark } from "lucide-react";
 import { addBookmark, removeBookmark } from "@/lib/learn-api";
-import { getToken } from "@/lib/auth";
+import { getStoredUser } from "@/lib/auth";
 import { ApiError } from "@/lib/api";
 
 interface BookmarkButtonProps {
@@ -17,7 +17,7 @@ export function BookmarkButton({ lessonId, initialBookmarked = false }: Bookmark
   const [showPrompt, setShowPrompt] = useState(false);
 
   const handleClick = async () => {
-    if (!getToken()) {
+    if (!getStoredUser()) {
       setShowPrompt(true);
       setTimeout(() => setShowPrompt(false), 3000);
       return;

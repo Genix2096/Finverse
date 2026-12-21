@@ -1,16 +1,17 @@
 package com.finverse.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 /**
  * Response DTO returned by POST /auth/register and POST /auth/login.
  *
  * <pre>
  * {
- *   "token": "eyJ...",
  *   "user": { ... }
  * }
  * </pre>
@@ -21,7 +22,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class AuthResponse {
 
-    /** JWT access token to be included as Bearer in subsequent requests. */
+    /** Login token. Sent only as an HttpOnly cookie, never in the response body. */
+    @JsonIgnore
+    @ToString.Exclude
     private String token;
 
     /** Authenticated user's public profile. */

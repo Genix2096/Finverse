@@ -11,13 +11,14 @@ import React, {
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import {
-  clearAuth,
+  currentLogin,
+  endLogin,
   getStoredUser,
-  getToken,
   PROTECTED_ROUTES,
+  removeLegacyToken,
   SESSION_EXPIRED_EVENT,
   setStoredUser,
-  setToken,
+  startLogin,
 } from "@/lib/auth";
 import type {
   AuthContextType,
@@ -32,6 +33,10 @@ import type {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+function onProtectedRoute(): boolean {
+  return PROTECTED_ROUTES.some(route => window.location.pathname.startsWith(route));
+}
+
 // ─── Provider ────────────────────────────────────────────────────
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -39,80 +44,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const [state, setState] = useState<AuthState>({
     user: null,
-    token: null,
     isAuthenticated: false,
     isLoading: true,
   });
 
-  // Rehydrate from localStorage on mount
-  useEffect(() => {
-    const token = getToken();
-    const user  = getStoredUser();
-
-    if (token && user) {
-      document.cookie = `finverse_token=${token}; path=/; max-age=${60 * 60 * 24}; SameSite=Lax`;
-      setState({ user, token, isAuthenticated: true, isLoading: false });
-    } else {
-      document.cookie = "finverse_token=; path=/; max-age=0";
-      setState(s => ({ ...s, isLoading: false }));
-    }
-  }, []);
-
-  // The API rejected the token: sign out here, and leave pages that need a login
-  useEffect(() => {
-    const onExpired = () => {
-      setState({ user: null, token: null, isAuthenticated: false, isLoading: false });
-      if (PROTECTED_ROUTES.some(route => window.location.pathname.startsWith(route))) {
-        router.replace("/login");
-      }
-    };
-    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired);
-    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired);
-  }, [router]);
-
-  // ─── Register ────────────────────────────────────────────────
-
-  const register = useCallback(async (request: RegisterRequest) => {
-    const res = await api.post<AuthResponse>("/auth/register", request);
-    const { token, user } = res.data;
-
-    setToken(token);
-    setStoredUser(user);
-    // Sync to cookie for edge middleware
-    document.cookie = `finverse_token=${token}; path=/; max-age=${60 * 60 * 24}; SameSite=Lax`;
-    setState({ user, token, isAuthenticated: true, isLoading: false });
-    router.push("/dashboard");
-  }, [router]);
-
-  // ─── Login ───────────────────────────────────────────────────
-
-  const login = useCallback(async (request: LoginRequest) => {
-    const res = await api.post<AuthResponse>("/auth/login", request);
-    const { token, user } = res.data;
-
-    setToken(token);
-    setStoredUser(user);
-    // Sync to cookie for edge middleware
-    document.cookie = `finverse_token=${token}; path=/; max-age=${60 * 60 * 24}; SameSite=Lax`;
-    setState({ user, token, isAuthenticated: true, isLoading: false });
-    router.push("/dashboard");
-  }, [router]);
-
-  // ─── Logout ──────────────────────────────────────────────────
-
-  const logout = useCallback(() => {
-    clearAuth();
-    // Clear cookie for middleware
-    document.cookie = "finverse_token=; path=/; max-age=0";
-    setState({ user: null, token: null, isAuthenticated: false, isLoading: false });
-    router.push("/");
-  }, [router]);
-
   // ─── Refresh (/me) ───────────────────────────────────────────
 
   const refresh = useCallback(async () => {
+    const login = currentLogin();
     try {
       const res = await api.get<UserProfile>("/users/me");
+      if (login !== currentLogin()) return; // logged in or out while waiting
       const user = res.data;
       setStoredUser(user);
       setState(s => ({ ...s, user, isAuthenticated: true }));
@@ -120,6 +62,64 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // A 401 is handled by the session-expired listener; keep the cached user otherwise
     }
   }, []);
+
+  // The API rejected the login: sign out here, and leave pages that need one.
+  // Must come before the effect below, which can trigger it.
+  useEffect(() => {
+    const onExpired = () => {
+      setState({ user: null, isAuthenticated: false, isLoading: false });
+      if (onProtectedRoute()) {
+        router.replace("/login");
+      }
+    };
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired);
+  }, [router]);
+
+  // Show the remembered user at once, then ask the API whether the login still works
+  useEffect(() => {
+    removeLegacyToken();
+    const user = getStoredUser();
+    setState({ user, isAuthenticated: user !== null, isLoading: false });
+    if (user || onProtectedRoute()) void refresh();
+  }, [refresh]);
+
+  // ─── Register ────────────────────────────────────────────────
+
+  const register = useCallback(async (request: RegisterRequest) => {
+    const res = await api.post<AuthResponse>("/auth/register", request);
+    const { user } = res.data;
+
+    startLogin(user);
+    setState({ user, isAuthenticated: true, isLoading: false });
+    router.push("/dashboard");
+  }, [router]);
+
+  // ─── Login ───────────────────────────────────────────────────
+
+  const login = useCallback(async (request: LoginRequest) => {
+    const res = await api.post<AuthResponse>("/auth/login", request);
+    const { user } = res.data;
+
+    startLogin(user);
+    setState({ user, isAuthenticated: true, isLoading: false });
+    router.push("/dashboard");
+  }, [router]);
+
+  // ─── Logout ──────────────────────────────────────────────────
+
+  const logout = useCallback(async () => {
+    try {
+      await api.post("/auth/logout");
+    } catch {
+      // Only the server can end the login, so don't pretend that it worked
+      window.alert("We couldn't log you out. Please check your connection and try again.");
+      return;
+    }
+    endLogin();
+    setState({ user: null, isAuthenticated: false, isLoading: false });
+    router.push("/");
+  }, [router]);
 
   // ─── Context Value ───────────────────────────────────────────
 

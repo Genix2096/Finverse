@@ -1,5 +1,6 @@
 package com.finverse.config;
 
+import com.finverse.security.SessionCookie;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeIn;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
@@ -35,10 +36,10 @@ import org.springframework.context.annotation.Configuration;
 )
 @SecurityScheme(
     name = "bearerAuth",
-    type = SecuritySchemeType.HTTP,
-    bearerFormat = "JWT",
-    scheme = "bearer",
-    in = SecuritySchemeIn.HEADER
+    type = SecuritySchemeType.APIKEY,
+    in = SecuritySchemeIn.COOKIE,
+    paramName = SessionCookie.NAME,
+    description = "Set by POST /auth/login"
 )
 public class SwaggerConfig {
 }

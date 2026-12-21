@@ -1,9 +1,6 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
-const apiOrigin = new URL(
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080/api"
-).origin;
 
 // 'unsafe-inline' is needed because Next.js adds inline scripts to static pages.
 // See node_modules/next/dist/docs/app/guides/content-security-policy.md
@@ -15,7 +12,7 @@ const contentSecurityPolicy = [
   "font-src 'self' https://fonts.gstatic.com",
   // News images come from many publishers
   "img-src 'self' data: blob: https:",
-  `connect-src 'self' ${apiOrigin}${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
   "frame-src https://*.tradingview.com https://*.tradingview-widget.com",
   "object-src 'none'",
   "base-uri 'self'",

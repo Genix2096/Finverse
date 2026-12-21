@@ -52,6 +52,15 @@ mvn spring-boot:run
 
 `JWT_SECRET` must be set to a random value of at least 32 characters, or the API will not start. `backend/.env.example` lists the main variables.
 
+The website passes browser calls to `/api` on to the backend. Settings for deployment:
+
+| Variable | Set on | Purpose |
+|---|---|---|
+| `API_URL` | Website | Address of the backend, ending in `/api`. Default: `http://localhost:8080/api`. `NEXT_PUBLIC_API_URL` still works if this is not set. |
+| `BACKEND_PROXY_SECRET` | Website and backend | The same long random value on both, so that the login attempt limit can tell visitors apart. Without it, all visitors share one limit. |
+| `CLIENT_IP_HEADER` | Website (optional) | Header in which your host puts the visitor's IP address, if not `X-Forwarded-For`. The host must overwrite or append to it. |
+| `COOKIE_SECURE` | Backend (optional) | Set to `false` only to test over plain HTTP in Safari or on an address other than `localhost`. |
+
 Logging is quiet by default. Set `LOG_LEVEL=DEBUG` for detailed app logs, or `SQL_LOG_LEVEL=DEBUG` to print every database query.
 
 The API documentation is off by default. Set `API_DOCS_ENABLED=true` to open it at [http://localhost:8080/api/swagger-ui.html](http://localhost:8080/api/swagger-ui.html).

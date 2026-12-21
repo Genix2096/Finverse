@@ -1,27 +1,16 @@
 import type { UserProfile } from "@/types/auth";
 
-const TOKEN_KEY = "finverse_token";
-const USER_KEY  = "finverse_user";
+// The login itself is an HttpOnly cookie that scripts cannot read. Only the
+// user's profile is kept here, to show who is signed in.
 
-// ─── Token Helpers ───────────────────────────────────────────────
+const USER_KEY = "finverse_user";
 
-export function getToken(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem(TOKEN_KEY);
-}
-
-export function setToken(token: string): void {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(TOKEN_KEY, token);
-}
-
-export function removeToken(): void {
-  if (typeof window === "undefined") return;
-  localStorage.removeItem(TOKEN_KEY);
-}
+/** Name of the login cookie, set by the backend (SessionCookie.java). Used by middleware.ts. */
+export const SESSION_COOKIE = "finverse_session";
 
 // ─── User Cache Helpers ──────────────────────────────────────────
 
+/** The signed-in user, or null for guests. */
 export function getStoredUser(): UserProfile | null {
   if (typeof window === "undefined") return null;
   try {
@@ -49,20 +38,37 @@ export const SESSION_EXPIRED_EVENT = "finverse:session-expired";
 /** Routes that need a login. Shared with middleware.ts. */
 export const PROTECTED_ROUTES = ["/dashboard", "/agent", "/profile", "/settings"];
 
+let loginCount = 0;
+
+/** Changes with every login and logout on this page. */
+export function currentLogin(): number {
+  return loginCount;
+}
+
+/** Remembers the user after a successful login. */
+export function startLogin(user: UserProfile): void {
+  loginCount++;
+  setStoredUser(user);
+}
+
+/** Forgets the user after a logout. */
+export function endLogin(): void {
+  loginCount++;
+  removeStoredUser();
+}
+
 /**
- * Call when the API answers 401. Signs the user out if the rejected token is
- * still the current one, so a late reply can't end a newer session.
+ * Call when the API answers 401. Signs the user out, unless they logged in
+ * after the request was sent, so a late reply can't end a newer session.
  */
-export function handleUnauthorized(sentToken: string | null): void {
-  if (!sentToken || sentToken !== getToken()) return;
-  clearAuth();
-  document.cookie = `${TOKEN_KEY}=; path=/; max-age=0`;
+export function handleUnauthorized(loginWhenSent: number): void {
+  if (typeof window === "undefined" || loginWhenSent !== loginCount) return;
+  removeStoredUser();
   window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
 }
 
-// ─── Clear All Auth Data ─────────────────────────────────────────
-
-export function clearAuth(): void {
-  removeToken();
-  removeStoredUser();
+/** Deletes the readable token that earlier versions stored in the browser. */
+export function removeLegacyToken(): void {
+  localStorage.removeItem("finverse_token");
+  document.cookie = "finverse_token=; path=/; max-age=0";
 }

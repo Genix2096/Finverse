@@ -15,13 +15,13 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.web.cors.CorsConfigurationSource;
 
 @Configuration
@@ -41,9 +41,11 @@ public class SecurityConfig {
     private static final String[] PUBLIC_POST = {
         "/auth/register",
         "/auth/login",
+        "/auth/logout",
     };
 
     private static final String[] PUBLIC_GET = {
+        "/auth/csrf",
         "/health",
         "/actuator/health",
         "/actuator/info",
@@ -82,11 +84,12 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(
         HttpSecurity http,
+        AuthCookieProperties cookieProps,
         @Value("${springdoc.api-docs.enabled:false}") boolean apiDocsEnabled
     ) throws Exception {
         return http
-            // Off on purpose: see ADR 006 in docs/ARCHITECTURE.md. Turn it on if logins move to cookies.
-            .csrf(AbstractHttpConfigurer::disable)
+            // Browsers send the login cookie by themselves, so changes also need a CSRF token (ADR 006)
+            .csrf(csrf -> csrf.spa().csrfTokenRepository(csrfTokenRepository(cookieProps)))
             .cors(cors -> cors.configurationSource(corsConfigurationSource))
             .authorizeHttpRequests(auth -> auth
                 // Let the container's error page through, so a server error is not reported as 401
@@ -106,6 +109,14 @@ public class SecurityConfig {
             .authenticationProvider(authenticationProvider())
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
             .build();
+    }
+
+    /** The website reads this cookie and sends its value back in the X-XSRF-TOKEN header. */
+    private static CookieCsrfTokenRepository csrfTokenRepository(AuthCookieProperties cookieProps) {
+        CookieCsrfTokenRepository repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        repository.setCookiePath("/");
+        repository.setCookieCustomizer(cookie -> cookie.secure(cookieProps.isSecure()).sameSite("Lax"));
+        return repository;
     }
 
     @Bean

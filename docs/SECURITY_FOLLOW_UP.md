@@ -6,7 +6,7 @@ Status reviewed 2026-12-05. This document tracks security work that remains open
 
 Both Java and JavaScript/TypeScript CodeQL jobs succeeded, along with the npm audit job, in Security workflow run #19 on `main` commit `f416857`. The Security workflow has `security-events: write` permission and uploads code scanning results. Treat this as a successful analysis run, not evidence that there are no findings. CodeQL jobs are not currently among the five required checks in `main-protection`.
 
-A High severity finding was reported for disabled Spring CSRF protection in `SecurityConfig.java`. Keep this finding open for a separate investigation of the frontend's JWT storage and Authorization-header behavior. Do not disable, dismiss, or mark it resolved based only on the workflow succeeding. This documentation task does not change application code.
+A High severity finding was reported for disabled Spring CSRF protection in `SecurityConfig.java`. CSRF protection is now on and logins use an HttpOnly cookie (ADR 006 in `ARCHITECTURE.md`). Confirm that the alert closes after the next scan of `main`; do not dismiss it by hand.
 
 ## npm dependency audit
 

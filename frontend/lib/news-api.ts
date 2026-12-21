@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { BACKEND_URL } from "@/lib/backend-url";
 import type {
   NewsArticle,
   NewsArticleSummary,
@@ -48,11 +49,9 @@ export const newsApi = {
 
 // ─── Server-side helpers (for Next.js server components) ─────────────────────
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080/api";
-
 async function serverFetch<T>(path: string): Promise<T | null> {
   try {
-    const res = await fetch(`${API_BASE}${path}`, {
+    const res = await fetch(`${BACKEND_URL}${path}`, {
       next: { revalidate: 300 }, // 5 minute cache
       headers: { "Content-Type": "application/json" },
     });

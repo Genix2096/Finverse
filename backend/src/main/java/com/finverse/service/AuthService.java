@@ -23,7 +23,7 @@ public class AuthService {
 
     private final UserRepository  userRepository;
     private final UserService     userService;
-    private final JwtService      jwtService;
+    private final SessionService  sessionService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
 
@@ -86,7 +86,7 @@ public class AuthService {
             );
         }
 
-        String token = jwtService.generateAccessToken(savedUser);
+        String token = sessionService.start(savedUser);
 
         log.info("User registered successfully with durable legal consent: {} [Terms={}, Privacy={}, Version={}, Timestamp={}]",
                 savedUser.getEmail(), savedUser.getTermsAccepted(), savedUser.getPrivacyAccepted(), policyVer, consentTime);
@@ -95,6 +95,13 @@ public class AuthService {
             .token(token)
             .user(userService.toDto(savedUser))
             .build();
+    }
+
+    // ─── Logout ──────────────────────────────────────────────────
+
+    /** Ends the login the token belongs to. Other devices stay signed in. */
+    public void logout(String token) {
+        sessionService.end(token);
     }
 
     // ─── Login ───────────────────────────────────────────────────
@@ -120,7 +127,7 @@ public class AuthService {
         }
 
         User user  = userService.findByEmail(request.getEmail().toLowerCase().trim());
-        String token = jwtService.generateAccessToken(user);
+        String token = sessionService.start(user);
 
         log.info("User logged in successfully: {}", user.getEmail());
 

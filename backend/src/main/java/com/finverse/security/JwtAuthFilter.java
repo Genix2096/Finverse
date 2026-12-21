@@ -1,6 +1,9 @@
 package com.finverse.security;
 
+import com.finverse.entity.User;
 import com.finverse.service.JwtService;
+import com.finverse.service.SessionService;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -10,11 +13,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
@@ -24,11 +26,11 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
 
-    private static final String AUTHORIZATION_HEADER = "Authorization";
-    private static final String BEARER_PREFIX = "Bearer ";
-
-    private final JwtService jwtService;
-    private final UserDetailsService userDetailsService;
+    private final JwtService           jwtService;
+    private final SessionService       sessionService;
+    private final SessionCookie        sessionCookie;
+    private final UserDetailsService   userDetailsService;
+    private final SecurityErrorHandler securityErrorHandler;
 
     @Override
     protected void doFilterInternal(
@@ -37,46 +39,40 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
 
-        final String jwt = extractToken(request);
+        final String token = sessionCookie.read(request);
 
-        if (jwt == null) {
-            filterChain.doFilter(request, response);
-            return;
-        }
-
-        try {
-            final String username = jwtService.extractUsername(jwt);
-
-            if (username != null
-                && SecurityContextHolder.getContext().getAuthentication() == null) {
-
-                UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-
-                if (jwtService.isTokenValid(jwt, userDetails)) {
-                    UsernamePasswordAuthenticationToken authToken =
-                        new UsernamePasswordAuthenticationToken(
-                            userDetails,
-                            null,
-                            userDetails.getAuthorities()
-                        );
-                    authToken.setDetails(
-                        new WebAuthenticationDetailsSource().buildDetails(request)
-                    );
-                    SecurityContextHolder.getContext().setAuthentication(authToken);
-                }
+        if (token != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+            User user;
+            try {
+                user = findSignedInUser(token);
+            } catch (RuntimeException ex) {
+                // Not the login's fault, so keep the cookie and report a server error
+                securityErrorHandler.handleUnexpected(request, response, ex);
+                return;
             }
-        } catch (Exception ex) {
-            log.warn("JWT validation failed: {}", ex.getMessage());
+
+            if (user != null) {
+                UsernamePasswordAuthenticationToken authToken =
+                    new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                SecurityContextHolder.getContext().setAuthentication(authToken);
+            } else {
+                // Scripts cannot remove this cookie, so a login that ended must be cleared here
+                sessionCookie.clear(response);
+            }
         }
 
         filterChain.doFilter(request, response);
     }
 
-    private String extractToken(HttpServletRequest request) {
-        String bearerToken = request.getHeader(AUTHORIZATION_HEADER);
-        if (StringUtils.hasText(bearerToken) && bearerToken.startsWith(BEARER_PREFIX)) {
-            return bearerToken.substring(BEARER_PREFIX.length());
+    /** @return the user, or null if the token is invalid, expired or logged out */
+    private User findSignedInUser(String token) {
+        try {
+            User user = (User) userDetailsService.loadUserByUsername(jwtService.extractUsername(token));
+            return jwtService.isTokenValid(token, user) && sessionService.isActive(token, user) ? user : null;
+        } catch (JwtException | IllegalArgumentException | UsernameNotFoundException ex) {
+            log.debug("Login token rejected: {}", ex.getMessage());
+            return null;
         }
-        return null;
     }
 }

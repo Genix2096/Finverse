@@ -35,7 +35,6 @@ export interface LoginRequest {
 
 // ─── Auth Response ───────────────────────────────────────────────
 export interface AuthResponse {
-  token: string;
   user: UserProfile;
 }
 
@@ -50,7 +49,6 @@ export interface ApiResponse<T> {
 // ─── Auth Context State ──────────────────────────────────────────
 export interface AuthState {
   user: UserProfile | null;
-  token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
 }
@@ -59,6 +57,6 @@ export interface AuthState {
 export interface AuthContextType extends AuthState {
   login: (request: LoginRequest) => Promise<void>;
   register: (request: RegisterRequest) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
   refresh: () => Promise<void>;
 }

@@ -11,6 +11,7 @@ import org.springframework.security.authentication.AuthenticationTrustResolverIm
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -107,6 +108,14 @@ public class GlobalExceptionHandler {
     }
 
     /** 403: the user is signed in but not allowed to do this. */
+    @ExceptionHandler(CsrfException.class)
+    public ResponseEntity<ApiResponse<Void>> handleCsrf(CsrfException ex) {
+        // Not 401: the login itself may be fine, so the user must not be signed out
+        return ResponseEntity
+            .status(HttpStatus.FORBIDDEN)
+            .body(ApiResponse.error("This request could not be verified. Please refresh the page and try again."));
+    }
+
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ApiResponse<Void>> handleAccessDenied(AccessDeniedException ex) {
         // @PreAuthorize raises this for signed-out callers too
