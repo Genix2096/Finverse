@@ -22,6 +22,8 @@ import java.util.UUID;
 @Transactional(readOnly = true)
 public class LessonProgressService {
 
+    private static final int COMPLETION_THRESHOLD = 95;
+
     private final LessonProgressRepository progressRepository;
     private final LessonRepository         lessonRepository;
     private final LessonService            lessonService;
@@ -60,8 +62,12 @@ public class LessonProgressService {
                         .lesson(lesson)
                         .build());
 
-        progress.setProgressPercentage(request.getProgressPercentage());
-        progress.setCompleted(request.isCompleted() || request.getProgressPercentage() >= 95);
+        // Re-reading a lesson must never lower saved progress or undo completion
+        progress.setProgressPercentage(
+                Math.max(progress.getProgressPercentage(), request.getProgressPercentage()));
+        progress.setCompleted(progress.isCompleted()
+                || request.isCompleted()
+                || request.getProgressPercentage() >= COMPLETION_THRESHOLD);
         progress.setLastReadPosition(request.getLastReadPosition());
         progress.setLastOpened(LocalDateTime.now());
 
