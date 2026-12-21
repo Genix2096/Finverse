@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Award, Zap, Flame } from "lucide-react";
 import { gamificationApi } from "@/lib/quiz-api";
 import type { Badge, Achievement, StreakDto, XpSummary } from "@/types/quiz";
+import { formatNumber } from "@/lib/utils";
 
 export default function AchievementsPage() {
   const [badges, setBadges]             = useState<Badge[]>([]);
@@ -82,7 +83,7 @@ export default function AchievementsPage() {
             </div>
             <div className="space-y-2 pt-2 border-t border-border">
               <div className="flex justify-between text-xs font-mono">
-                <span className="text-muted-foreground">{xp.totalXp.toLocaleString()} XP total</span>
+                <span className="text-muted-foreground">{formatNumber(xp.totalXp)} XP total</span>
                 <span className="text-positive font-semibold">{xp.xpProgressInLevel} / {xp.xpNeededForNextLevel}</span>
               </div>
               <div className="h-1.5 bg-secondary rounded-full overflow-hidden">
@@ -103,13 +104,13 @@ export default function AchievementsPage() {
           <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-sm">
             <div className="flex items-center justify-between mb-3.5">
               <div>
-                <p className="text-amber-500 dark:text-amber-400 text-xs font-semibold uppercase tracking-wider font-mono">Daily Streak</p>
+                <p className="text-amber-800 dark:text-amber-400 text-xs font-semibold uppercase tracking-wider font-mono">Daily Streak</p>
                 <div className="flex items-end gap-1.5">
                   <span className="text-2xl sm:text-3xl font-extrabold text-foreground font-mono leading-none">{streak.currentStreak}</span>
                   <span className="text-xs text-muted-foreground mb-0.5">days</span>
                 </div>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary border border-border text-amber-500 dark:text-amber-400">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary border border-border text-amber-800 dark:text-amber-400">
                 <Flame size={18} />
               </div>
             </div>
@@ -117,7 +118,7 @@ export default function AchievementsPage() {
               <p className="text-xs text-muted-foreground">
                 Record: <span className="text-foreground font-semibold font-mono">{streak.longestStreak} days</span>
               </p>
-              <p className={`text-xs font-semibold ${streak.activeToday ? "text-positive" : "text-amber-500 dark:text-amber-400"}`}>
+              <p className={`text-xs font-semibold ${streak.activeToday ? "text-positive" : "text-amber-800 dark:text-amber-400"}`}>
                 {streak.activeToday ? "✓ Active today" : "Complete an assessment today to maintain streak"}
               </p>
             </div>
@@ -179,11 +180,11 @@ export default function AchievementsPage() {
                 {lockedBadges.map((badge) => (
                   <div
                     key={badge.id}
-                    className="p-4 rounded-2xl border border-border/60 bg-secondary/30 text-center space-y-2 opacity-50 grayscale"
+                    className="p-4 rounded-2xl border border-border/60 bg-secondary/30 text-center space-y-2"
                   >
-                    <span className="text-3xl block mb-1">{badge.icon}</span>
+                    <span className="text-3xl block mb-1 grayscale opacity-50">{badge.icon}</span>
                     <p className="text-sm font-bold text-muted-foreground">{badge.name}</p>
-                    <p className="text-xs text-text-muted leading-snug">{badge.description}</p>
+                    <p className="text-xs text-muted-foreground leading-snug">{badge.description}</p>
                   </div>
                 ))}
               </div>
@@ -241,12 +242,12 @@ export default function AchievementsPage() {
                 {lockedAch.map((ach) => (
                   <div
                     key={ach.id}
-                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-secondary/30 border border-border/60 opacity-50"
+                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-secondary/30 border border-border/60"
                   >
-                    <span className="text-2xl grayscale shrink-0">{ach.icon}</span>
+                    <span className="text-2xl grayscale opacity-50 shrink-0">{ach.icon}</span>
                     <div className="flex-1 min-w-0">
                       <p className="font-bold text-muted-foreground text-sm truncate">{ach.name}</p>
-                      <p className="text-xs text-text-muted truncate">{ach.description}</p>
+                      <p className="text-xs text-muted-foreground truncate">{ach.description}</p>
                     </div>
                     {ach.xpReward > 0 && (
                       <span className="font-mono text-xs text-text-muted px-2.5 py-1 rounded-lg bg-secondary/60 border border-border whitespace-nowrap">

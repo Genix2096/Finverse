@@ -30,8 +30,8 @@ const DIFFICULTIES: Difficulty[] = ["BEGINNER", "INTERMEDIATE", "ADVANCED"];
 
 const DIFFICULTY_STYLES: Record<Difficulty, string> = {
   BEGINNER:     "text-positive bg-positive/10 border-positive/25",
-  INTERMEDIATE: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/25",
-  ADVANCED:     "text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/25",
+  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/25",
+  ADVANCED:     "text-red-700 dark:text-red-400 bg-red-500/10 border-red-500/25",
 };
 
 export default function DictionaryPage() {

@@ -65,8 +65,8 @@ export default function CommunityBookmarkButton({
         "flex items-center justify-center rounded-lg transition-all duration-200",
         isSm ? "p-1" : "p-1.5",
         bookmarked
-          ? "text-[#FF6B35]"
-          : "text-[#52525B] hover:text-[#FF6B35]"
+          ? "text-primary"
+          : "text-muted-foreground hover:text-primary"
       )}
     >
       <Bookmark

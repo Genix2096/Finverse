@@ -15,6 +15,7 @@ import { TrendingUp, BookOpen, ArrowRight } from "lucide-react";
 import { useTheme } from "next-themes";
 import type { WeeklyActivity } from "@/types/dashboard";
 import { Button } from "@/components/ui/Button";
+import { formatNumber } from "@/lib/utils";
 
 interface WeeklyChartProps {
   data: WeeklyActivity[];
@@ -36,7 +37,7 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
         </p>
         <div className="flex items-center gap-1.5">
           <p className="font-mono text-sm font-bold text-foreground">
-            {d.xpEarned.toLocaleString()} <span className="text-xs font-normal text-muted-foreground">XP</span>
+            {formatNumber(d.xpEarned)} <span className="text-xs font-normal text-muted-foreground">XP</span>
           </p>
         </div>
         {d.quizzesCompleted > 0 && (
@@ -98,7 +99,7 @@ export default function WeeklyChart({ data }: WeeklyChartProps) {
         {totalWeeklyXp > 0 && (
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary border border-border/60 text-xs font-semibold self-start sm:self-auto font-mono text-foreground">
             <span className="text-muted-foreground font-sans text-[11px]">Week:</span>
-            <span>+{totalWeeklyXp.toLocaleString()} XP</span>
+            <span>+{formatNumber(totalWeeklyXp)} XP</span>
           </div>
         )}
       </div>

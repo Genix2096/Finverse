@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { QuizDto, QuizAttemptResult } from "@/types/quiz";
 import { useAuth } from "@/context/AuthContext";
@@ -112,6 +113,19 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
 
   return (
     <div className="space-y-6">
+      {!authLoading && !isAuthenticated && (
+        <p
+          role="status"
+          className="p-4 rounded-xl border border-border bg-secondary text-sm text-foreground"
+        >
+          You can try the questions, but you need to{" "}
+          <Link href="/login" className="font-semibold text-primary underline underline-offset-2">
+            log in
+          </Link>{" "}
+          to submit this quiz. Log in before you start, because your answers aren&apos;t kept.
+        </p>
+      )}
+
       {/* Progress */}
       <div className="p-5 rounded-2xl bg-card border border-border shadow-sm">
         <QuizProgress

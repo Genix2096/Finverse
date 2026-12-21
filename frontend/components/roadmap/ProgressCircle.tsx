@@ -94,7 +94,7 @@ export function ProgressCircle({ stats }: ProgressCircleProps) {
       <div className="grid grid-cols-3 gap-4 w-full">
         {[
           { label: "Completed", value: stats.completedNodes, color: "text-positive" },
-          { label: "Remaining", value: stats.remainingNodes, color: "text-amber-500 dark:text-amber-400" },
+          { label: "Remaining", value: stats.remainingNodes, color: "text-amber-800 dark:text-amber-400" },
           { label: "Total", value: stats.totalNodes, color: "text-foreground" },
         ].map((s) => (
           <div key={s.label} className="flex flex-col items-center gap-1">

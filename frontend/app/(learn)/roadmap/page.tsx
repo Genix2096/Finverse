@@ -179,11 +179,11 @@ export default function RoadmapPage() {
               className="mt-4 flex items-center gap-3 px-4 py-3 rounded-xl bg-violet-500/8 border border-violet-500/20 cursor-pointer hover:bg-violet-500/12 transition-colors"
               onClick={() => setShowOnboarding(true)}
             >
-              <Sparkles className="w-4 h-4 text-violet-500 dark:text-violet-400 flex-shrink-0" />
+              <Sparkles className="w-4 h-4 text-violet-700 dark:text-violet-400 flex-shrink-0" />
               <p className="text-sm text-muted-foreground flex-1">
-                <span className="text-violet-600 dark:text-violet-400 font-semibold">Personalise your roadmap</span> — tell us your goals and we'll recommend the perfect learning path.
+                <span className="text-violet-700 dark:text-violet-400 font-semibold">Personalise your roadmap</span> — tell us your goals and we'll recommend the perfect learning path.
               </p>
-              <button className="text-xs font-bold text-violet-600 dark:text-violet-400 px-3 py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/20 hover:bg-violet-500/20 transition-colors shrink-0">
+              <button className="text-xs font-bold text-violet-700 dark:text-violet-400 px-3 py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/20 hover:bg-violet-500/20 transition-colors shrink-0">
                 Start →
               </button>
             </motion.div>
@@ -304,9 +304,9 @@ export default function RoadmapPage() {
                   className="pt-4"
                 >
                   <div className="flex items-center gap-2 mb-4">
-                    <AlertTriangle className="w-4 h-4 text-amber-500 dark:text-amber-400" />
+                    <AlertTriangle className="w-4 h-4 text-amber-800 dark:text-amber-400" />
                     <h3 className="text-foreground font-bold">Weak Topics</h3>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-500/20">
                       {weakTopics.length}
                     </span>
                     <p className="text-xs text-muted-foreground ml-1">Topics where your quiz score is below 70%</p>

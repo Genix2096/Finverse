@@ -19,7 +19,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 
 const DIFFICULTY_COLORS: Record<string, string> = {
   BEGINNER:     "text-positive border-positive/25 bg-positive/10",
-  INTERMEDIATE: "text-amber-600 dark:text-amber-400 border-amber-500/25 bg-amber-500/10",
+  INTERMEDIATE: "text-amber-800 dark:text-amber-400 border-amber-500/25 bg-amber-500/10",
   ADVANCED:     "text-destructive border-destructive/25 bg-destructive/10",
 };
 

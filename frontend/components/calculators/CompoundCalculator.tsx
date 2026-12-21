@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { BarChart3 } from "lucide-react";
 import { DonutChart, GrowthChart } from "./CalculatorChart";
+import { formatNumber, readableColor } from "@/lib/utils";
 
 function fmt(v: number) {
   if (v >= 10_000_000) return `₹${(v / 10_000_000).toFixed(2)} Cr`;
@@ -33,13 +34,13 @@ function SliderField({ label, value, min, max, step, display, onChange, color = 
       <div className="relative h-2">
         <div className="absolute inset-y-0 left-0 right-0 rounded-full bg-secondary" />
         <div className="absolute inset-y-0 left-0 rounded-full transition-all duration-100" style={{ width: `${pct}%`, background: color }} />
-        <input type="range" min={min} max={max} step={step} value={value}
+        <input type="range" aria-label={label} aria-valuetext={display} min={min} max={max} step={step} value={value}
           onChange={(e) => onChange(Number(e.target.value))}
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
       </div>
       <div className="flex justify-between text-[10px] text-text-muted">
-        <span>{min.toLocaleString()}</span>
-        <span>{max.toLocaleString()}</span>
+        <span>{formatNumber(min)}</span>
+        <span>{formatNumber(max)}</span>
       </div>
     </div>
   );
@@ -96,7 +97,7 @@ export function CompoundCalculator() {
                 onClick={() => setFreqIdx(i)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                   freqIdx === i
-                    ? "bg-[#10B981]/20 border border-[#10B981]/50 text-[#10B981]"
+                    ? "bg-[#10B981]/20 border border-[#10B981]/50 text-emerald-800 dark:text-emerald-400"
                     : "bg-secondary border border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -116,7 +117,7 @@ export function CompoundCalculator() {
           ].map((s) => (
             <div key={s.label} className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{s.label}</span>
-              <span className={`font-bold tabular-nums ${s.large ? "text-xl" : "text-base"}`} style={{ color: s.color }}>
+              <span className={`font-bold tabular-nums ${s.large ? "text-xl" : "text-base"}`} style={{ color: readableColor(s.color) }}>
                 {s.value}
               </span>
             </div>

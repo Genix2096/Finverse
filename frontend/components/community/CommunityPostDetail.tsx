@@ -15,6 +15,7 @@ import CommunityBookmarkButton from "./CommunityBookmarkButton";
 import RelatedLessonCard from "./RelatedLessonCard";
 import ReplyList from "./ReplyList";
 import ReportDialog from "./ReportDialog";
+import { readableColor } from "@/lib/utils";
 
 interface CommunityPostDetailProps {
   post: CommunityPostDetail;
@@ -73,7 +74,7 @@ export default function CommunityPostDetail({
         {/* Status badges */}
         <div className="flex flex-wrap items-center gap-2 mb-4">
           {post.pinned && (
-            <span className="flex items-center gap-1 rounded-md bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wide">
+            <span className="flex items-center gap-1 rounded-md bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-400 uppercase tracking-wide">
               <Pin size={10} /> Pinned
             </span>
           )}
@@ -87,7 +88,7 @@ export default function CommunityPostDetail({
             className="rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
             style={{
               backgroundColor: post.category.color + "18",
-              color: post.category.color,
+              color: readableColor(post.category.color),
               border: `1px solid ${post.category.color}30`,
             }}
           >

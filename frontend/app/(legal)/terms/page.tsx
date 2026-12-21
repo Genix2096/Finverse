@@ -35,7 +35,7 @@ export default function TermsPage() {
           {/* Critical Disclaimer Banner */}
           <div className="mb-10 rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/30 dark:border-amber-500/30 p-5 sm:p-6 shadow-sm">
             <div className="flex items-start gap-3.5">
-              <ShieldAlert className="h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
+              <ShieldAlert className="h-6 w-6 shrink-0 text-amber-800 dark:text-amber-400 mt-0.5" />
               <div>
                 <h2 className="text-sm font-bold uppercase tracking-wide text-amber-950 dark:text-amber-200">
                   Important Financial Education Disclaimer

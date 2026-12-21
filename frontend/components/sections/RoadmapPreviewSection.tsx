@@ -62,10 +62,10 @@ export function RoadmapPreviewSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
-                className={`group relative flex gap-6 ${isLocked ? "opacity-50" : ""}`}
+                className="group relative flex gap-6"
               >
                 {/* Step Dot */}
-                <div className="relative flex shrink-0 flex-col items-center sm:block">
+                <div className={`relative flex shrink-0 flex-col items-center sm:block ${isLocked ? "opacity-50" : ""}`}>
                   <div
                     className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 transition-all duration-300 ${
                       isLocked

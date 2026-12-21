@@ -2,6 +2,7 @@
 
 import { Zap, BookOpen, Trophy, Flame } from "lucide-react";
 import type { XpSummary } from "@/types/quiz";
+import { formatNumber } from "@/lib/utils";
 
 interface ExecutiveKpiBarProps {
   xpSummary: XpSummary;
@@ -46,7 +47,7 @@ export default function ExecutiveKpiBar({
           <div className="space-y-1.5">
             <div className="flex items-baseline gap-1.5">
               <span className="font-mono text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
-                {xpSummary.totalXp.toLocaleString()}
+                {formatNumber(xpSummary.totalXp)}
               </span>
               <span className="text-xs font-semibold text-muted-foreground font-mono">XP</span>
             </div>

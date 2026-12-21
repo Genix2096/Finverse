@@ -38,8 +38,8 @@ const STATE_CONFIG = {
     bg: "bg-card",
     border: "border-purple-500/30",
     dot: "bg-purple-500 dark:bg-purple-400",
-    icon: <Star className="w-5 h-5 text-purple-500 dark:text-purple-400" />,
-    badge: "text-purple-600 dark:text-purple-400 bg-purple-500/10",
+    icon: <Star className="w-5 h-5 text-purple-700 dark:text-purple-400" />,
+    badge: "text-purple-700 dark:text-purple-400 bg-purple-500/10",
     badgeText: "Recommended",
     cursor: "cursor-pointer",
     glowClass: "",
@@ -49,8 +49,8 @@ const STATE_CONFIG = {
     bg: "bg-card",
     border: "border-border",
     dot: "bg-amber-500 dark:bg-amber-400",
-    icon: <BookOpen className="w-5 h-5 text-amber-500 dark:text-amber-400" />,
-    badge: "text-amber-600 dark:text-amber-400 bg-amber-500/10",
+    icon: <BookOpen className="w-5 h-5 text-amber-800 dark:text-amber-400" />,
+    badge: "text-amber-800 dark:text-amber-400 bg-amber-500/10",
     badgeText: "Unlocked",
     cursor: "cursor-pointer",
     glowClass: "",
@@ -69,9 +69,9 @@ const STATE_CONFIG = {
 } as const;
 
 const DIFFICULTY_COLORS = {
-  BEGINNER: "text-emerald-600 dark:text-emerald-400",
-  INTERMEDIATE: "text-amber-600 dark:text-amber-400",
-  ADVANCED: "text-rose-600 dark:text-rose-400",
+  BEGINNER: "text-emerald-800 dark:text-emerald-400",
+  INTERMEDIATE: "text-amber-800 dark:text-amber-400",
+  ADVANCED: "text-rose-700 dark:text-rose-400",
 } as const;
 
 export function RoadmapNodeCard({ node, index }: RoadmapNodeCardProps) {
@@ -135,7 +135,7 @@ export function RoadmapNodeCard({ node, index }: RoadmapNodeCardProps) {
 
         <h3
           className={`font-semibold text-sm leading-snug mb-1 transition-colors ${
-            node.state === "LOCKED" ? "text-muted-foreground/60" : "text-foreground"
+            node.state === "LOCKED" ? "text-muted-foreground" : "text-foreground"
           } ${isClickable ? "group-hover:text-primary" : ""}`}
         >
           {node.nodeTitle || node.lessonTitle}

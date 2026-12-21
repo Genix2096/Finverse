@@ -76,8 +76,8 @@ export default function LikeButton({
         "relative flex items-center gap-1 rounded-lg transition-all duration-200",
         isSm ? "text-xs px-1.5 py-0.5" : "text-sm px-2.5 py-1.5",
         liked
-          ? "text-[#FF6B35]"
-          : "text-[#52525B] hover:text-[#FF6B35]"
+          ? "text-primary"
+          : "text-muted-foreground hover:text-primary"
       )}
     >
       <motion.div

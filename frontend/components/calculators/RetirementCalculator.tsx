@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { Sunset } from "lucide-react";
 import { DonutChart, GrowthChart } from "./CalculatorChart";
+import { formatNumber, readableColor } from "@/lib/utils";
 
 function fmt(v: number) {
   if (v >= 10_000_000) return `₹${(v / 10_000_000).toFixed(2)} Cr`;
@@ -33,13 +34,13 @@ function SliderField({ label, value, min, max, step, display, onChange, color = 
       <div className="relative h-2">
         <div className="absolute inset-y-0 left-0 right-0 rounded-full bg-secondary" />
         <div className="absolute inset-y-0 left-0 rounded-full transition-all duration-100" style={{ width: `${pct}%`, background: color }} />
-        <input type="range" min={min} max={max} step={step} value={value}
+        <input type="range" aria-label={label} aria-valuetext={display} min={min} max={max} step={step} value={value}
           onChange={(e) => onChange(Number(e.target.value))}
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
       </div>
       <div className="flex justify-between text-[10px] text-text-muted">
-        <span>{min.toLocaleString()}</span>
-        <span>{max.toLocaleString()}</span>
+        <span>{formatNumber(min)}</span>
+        <span>{formatNumber(max)}</span>
       </div>
     </div>
   );
@@ -96,13 +97,13 @@ export function RetirementCalculator() {
         <SliderField label="Retirement Age" value={retirementAge} min={40} max={80} step={1}
           display={`${retirementAge} yrs`} onChange={(v) => setRetirementAge(Math.max(v, currentAge + 1))} color="#F87171" />
         <SliderField label="Monthly Savings" value={monthlySavings} min={1000} max={200000} step={1000}
-          display={`₹${monthlySavings.toLocaleString()}`} onChange={setMonthlySavings} color="#10B981" />
+          display={`₹${formatNumber(monthlySavings)}`} onChange={setMonthlySavings} color="#10B981" />
         <SliderField label="Expected Annual Return" value={expectedReturn} min={1} max={25} step={0.5}
           display={`${expectedReturn}%`} onChange={setExpectedReturn} color="#6366F1" />
 
         {/* Years summary */}
         <div className="p-3 rounded-xl bg-[#F59E0B]/10 border border-[#F59E0B]/20">
-          <p className="text-sm text-amber-600 dark:text-[#F59E0B] font-medium">
+          <p className="text-sm text-amber-800 dark:text-[#F59E0B] font-medium">
             {yearsToRetire > 0
               ? `${yearsToRetire} years left to build your retirement corpus`
               : "Please increase your retirement age."}
@@ -114,7 +115,7 @@ export function RetirementCalculator() {
         {/* Corpus highlight */}
         <div className="p-6 rounded-2xl bg-gradient-to-br from-[#F59E0B]/15 to-[#F59E0B]/5 border border-[#F59E0B]/25 text-center shadow-sm">
           <p className="text-xs text-text-muted uppercase tracking-wider mb-1 font-mono">Retirement Corpus</p>
-          <p className="text-4xl font-extrabold text-[#F59E0B] tabular-nums">{fmt(corpus)}</p>
+          <p className="text-4xl font-extrabold text-amber-800 dark:text-[#F59E0B] tabular-nums">{fmt(corpus)}</p>
           <p className="text-xs text-text-muted mt-1">at age {retirementAge}</p>
         </div>
 
@@ -125,7 +126,7 @@ export function RetirementCalculator() {
           ].map((s) => (
             <div key={s.label} className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{s.label}</span>
-              <span className="font-bold tabular-nums text-base" style={{ color: s.color }}>{s.value}</span>
+              <span className="font-bold tabular-nums text-base" style={{ color: readableColor(s.color) }}>{s.value}</span>
             </div>
           ))}
         </div>

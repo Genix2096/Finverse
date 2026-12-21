@@ -9,7 +9,7 @@ export function cn(...inputs: ClassValue[]): string {
 }
 
 /**
- * Formats a number with commas (e.g., 1000000 → "1,000,000")
+ * Formats a number with Indian grouping (e.g., 1000000 → "10,00,000"), the same on server and browser
  */
 export function formatNumber(value: number): string {
   return new Intl.NumberFormat("en-IN").format(value);
@@ -24,6 +24,14 @@ export function formatCurrency(value: number): string {
     currency: "INR",
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+/**
+ * Darkens a data-driven accent colour in the light theme and lightens it in the
+ * dark theme, so it stays readable as text. Use the plain colour for icons and fills.
+ */
+export function readableColor(color: string): string {
+  return `color-mix(in srgb, ${color} 50%, var(--foreground))`;
 }
 
 /**

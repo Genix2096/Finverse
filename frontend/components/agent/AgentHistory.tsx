@@ -15,7 +15,7 @@ const STATUS_CONFIG: Record<
   { icon: React.ReactNode; color: string; label: string }
 > = {
   COMPLETED:  { icon: <CheckCircle2 className="w-4 h-4" />, color: "text-positive",   label: "Completed" },
-  ACCEPTED:   { icon: <TrendingUp   className="w-4 h-4" />, color: "text-sky-400",   label: "In Progress" },
+  ACCEPTED:   { icon: <TrendingUp   className="w-4 h-4" />, color: "text-sky-800 dark:text-sky-400",   label: "In Progress" },
   DISMISSED:  { icon: <XCircle      className="w-4 h-4" />, color: "text-text-muted", label: "Dismissed" },
   EXPIRED:    { icon: <Clock        className="w-4 h-4" />, color: "text-text-muted", label: "Expired" },
 };

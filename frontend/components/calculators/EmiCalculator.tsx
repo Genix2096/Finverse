@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { CreditCard } from "lucide-react";
 import { DonutChart } from "./CalculatorChart";
+import { formatNumber, readableColor } from "@/lib/utils";
 
 function fmt(v: number) {
   if (v >= 10_000_000) return `₹${(v / 10_000_000).toFixed(2)} Cr`;
@@ -33,13 +34,13 @@ function SliderField({ label, value, min, max, step, display, onChange, color = 
       <div className="relative h-2">
         <div className="absolute inset-y-0 left-0 right-0 rounded-full bg-secondary" />
         <div className="absolute inset-y-0 left-0 rounded-full transition-all duration-100" style={{ width: `${pct}%`, background: color }} />
-        <input type="range" min={min} max={max} step={step} value={value}
+        <input type="range" aria-label={label} aria-valuetext={display} min={min} max={max} step={step} value={value}
           onChange={(e) => onChange(Number(e.target.value))}
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
       </div>
       <div className="flex justify-between text-[10px] text-text-muted">
-        <span>{min.toLocaleString()}</span>
-        <span>{max.toLocaleString()}</span>
+        <span>{formatNumber(min)}</span>
+        <span>{formatNumber(max)}</span>
       </div>
     </div>
   );
@@ -85,7 +86,7 @@ export function EmiCalculator() {
         {/* Monthly EMI highlight */}
         <div className="p-6 rounded-2xl bg-gradient-to-br from-[#8B5CF6]/15 to-[#6366F1]/5 border border-[#8B5CF6]/25 text-center shadow-sm">
           <p className="text-xs text-text-muted uppercase tracking-wider mb-1 font-mono">Monthly EMI</p>
-          <p className="text-4xl font-extrabold text-[#8B5CF6] tabular-nums">{fmt(emi)}</p>
+          <p className="text-4xl font-extrabold text-violet-700 dark:text-violet-400 tabular-nums">{fmt(emi)}</p>
         </div>
 
         <div className="p-6 rounded-2xl bg-card border border-border shadow-sm space-y-4">
@@ -96,7 +97,7 @@ export function EmiCalculator() {
           ].map((s) => (
             <div key={s.label} className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{s.label}</span>
-              <span className={`font-bold tabular-nums ${s.large ? "text-xl" : "text-base"}`} style={{ color: s.color }}>
+              <span className={`font-bold tabular-nums ${s.large ? "text-xl" : "text-base"}`} style={{ color: readableColor(s.color) }}>
                 {s.value}
               </span>
             </div>

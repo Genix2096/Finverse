@@ -36,7 +36,7 @@ export default function OptionButton({
       return "border-positive bg-positive/15 text-positive font-semibold";
     if (isSelectedWrong)
       return "border-destructive bg-destructive/15 text-destructive font-semibold";
-    return "border-border/40 bg-secondary/30 text-text-muted opacity-60";
+    return "border-border/40 bg-secondary/30 text-muted-foreground";
   };
 
   return (

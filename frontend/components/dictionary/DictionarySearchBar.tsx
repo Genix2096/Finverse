@@ -15,7 +15,7 @@ interface DictionarySearchBarProps {
 
 const DIFFICULTY_COLORS: Record<string, string> = {
   BEGINNER:     "text-positive bg-positive/10 border-positive/20",
-  INTERMEDIATE: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
   ADVANCED:     "text-destructive bg-destructive/10 border-destructive/20",
 };
 
@@ -106,9 +106,6 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
           placeholder="Search a financial term…"
           className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground outline-none text-sm"
           aria-label="Search financial terms"
-          aria-autocomplete="list"
-          aria-controls="dict-search-results"
-          aria-expanded={open}
         />
         {query && (
           <button
@@ -127,7 +124,6 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
           <motion.div
             ref={dropdownRef}
             id="dict-search-results"
-            role="listbox"
             initial={{ opacity: 0, y: -8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
@@ -138,7 +134,6 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
               <Link
                 key={term.id}
                 href={`/dictionary/${term.slug}`}
-                role="option"
                 onClick={() => setOpen(false)}
                 className="flex items-start gap-3 px-4 py-3 hover:bg-accent/50 transition-colors border-b border-border last:border-0"
               >

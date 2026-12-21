@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { TrendingUp } from "lucide-react";
 import { DonutChart, GrowthChart } from "./CalculatorChart";
+import { formatNumber, readableColor } from "@/lib/utils";
 
 // ─── Helpers ─────────────────────────────────────────────────────
 
@@ -41,6 +42,8 @@ function SliderField({ label, value, min, max, step, display, onChange, color = 
         />
         <input
           type="range"
+          aria-label={label}
+          aria-valuetext={display}
           min={min}
           max={max}
           step={step}
@@ -50,8 +53,8 @@ function SliderField({ label, value, min, max, step, display, onChange, color = 
         />
       </div>
       <div className="flex justify-between text-[10px] text-text-muted">
-        <span>{min.toLocaleString()}</span>
-        <span>{max.toLocaleString()}</span>
+        <span>{formatNumber(min)}</span>
+        <span>{formatNumber(max)}</span>
       </div>
     </div>
   );
@@ -94,7 +97,7 @@ export function SipCalculator() {
           SIP Parameters
         </h3>
         <SliderField label="Monthly Investment" value={monthly} min={500} max={100000} step={500}
-          display={`₹${monthly.toLocaleString()}`} onChange={setMonthly} />
+          display={`₹${formatNumber(monthly)}`} onChange={setMonthly} />
         <SliderField label="Expected Annual Return" value={rate} min={1} max={30} step={0.5}
           display={`${rate}%`} onChange={setRate} color="#6366F1" />
         <SliderField label="Time Period" value={years} min={1} max={40} step={1}
@@ -112,7 +115,7 @@ export function SipCalculator() {
           ].map((s) => (
             <div key={s.label} className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{s.label}</span>
-              <span className={`font-bold tabular-nums ${s.large ? "text-xl" : "text-base"}`} style={{ color: s.color }}>
+              <span className={`font-bold tabular-nums ${s.large ? "text-xl" : "text-base"}`} style={{ color: readableColor(s.color) }}>
                 {s.value}
               </span>
             </div>

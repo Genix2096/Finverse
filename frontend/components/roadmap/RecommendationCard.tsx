@@ -10,9 +10,9 @@ interface RecommendationCardProps {
 }
 
 const DIFFICULTY_LABELS = {
-  BEGINNER: { label: "Beginner", color: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10" },
-  INTERMEDIATE: { label: "Intermediate", color: "text-amber-600 dark:text-amber-400 bg-amber-500/10" },
-  ADVANCED: { label: "Advanced", color: "text-rose-600 dark:text-rose-400 bg-rose-500/10" },
+  BEGINNER: { label: "Beginner", color: "text-emerald-800 dark:text-emerald-400 bg-emerald-500/10" },
+  INTERMEDIATE: { label: "Intermediate", color: "text-amber-800 dark:text-amber-400 bg-amber-500/10" },
+  ADVANCED: { label: "Advanced", color: "text-rose-700 dark:text-rose-400 bg-rose-500/10" },
 } as const;
 
 export function RecommendationCard({ recommendation }: RecommendationCardProps) {

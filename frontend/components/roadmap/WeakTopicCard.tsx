@@ -19,7 +19,7 @@ export function WeakTopicCard({ topic, index = 0 }: WeakTopicCardProps) {
   const scoreColor = isVeryWeak
     ? "text-destructive"
     : isWeak
-    ? "text-amber-600 dark:text-amber-400"
+    ? "text-amber-800 dark:text-amber-400"
     : "text-primary";
 
   const barColor = isVeryWeak

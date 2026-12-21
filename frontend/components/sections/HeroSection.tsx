@@ -67,7 +67,7 @@ export function HeroSection() {
           >
             <a
               href="#features"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[rgba(255,107,53,0.25)] bg-[rgba(255,107,53,0.07)] px-4 py-2 text-sm font-medium text-[#FF8C5A] transition-all duration-200 hover:border-[rgba(255,107,53,0.4)] hover:bg-[rgba(255,107,53,0.12)]"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-[rgba(255,107,53,0.25)] bg-[rgba(255,107,53,0.07)] px-4 py-2 text-sm font-medium text-primary dark:text-[#FF8C5A] transition-all duration-200 hover:border-[rgba(255,107,53,0.4)] hover:bg-[rgba(255,107,53,0.12)]"
             >
               <span className="flex h-1.5 w-1.5 rounded-full bg-[#FF6B35] animate-pulse" />
               <span>Interactive Personal Finance Platform</span>
@@ -199,14 +199,14 @@ export function HeroSection() {
         >
           <div className="flex items-center gap-2 mb-2">
             <div className="h-7 w-7 rounded-lg bg-[rgba(16,185,129,0.15)] flex items-center justify-center">
-              <Calculator size={14} className="text-emerald-500 dark:text-emerald-400" />
+              <Calculator size={14} className="text-emerald-800 dark:text-emerald-400" />
             </div>
             <div>
               <p className="text-[11px] font-medium text-foreground dark:text-white">SIP Calculator</p>
               <p className="text-[10px] text-muted-foreground">Smart tool</p>
             </div>
           </div>
-          <p className="text-sm font-bold text-emerald-500 dark:text-emerald-400 font-mono">Compound Growth</p>
+          <p className="text-sm font-bold text-emerald-800 dark:text-emerald-400 font-mono">Compound Growth</p>
           <p className="text-[10px] text-muted-foreground mt-1">Interactive projections</p>
         </motion.div>
 
@@ -244,7 +244,7 @@ export function HeroSection() {
         >
           <div className="flex items-center gap-2 mb-2">
             <div className="h-7 w-7 rounded-lg bg-[rgba(139,92,246,0.15)] flex items-center justify-center">
-              <Bot size={14} className="text-purple-500 dark:text-purple-400" />
+              <Bot size={14} className="text-purple-700 dark:text-purple-400" />
             </div>
             <div>
               <p className="text-[11px] font-medium text-foreground dark:text-white">AI Tutor</p>

@@ -31,10 +31,10 @@ function ScoreCircle({ pct, passed }: { pct: number; passed: boolean }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className={`text-3xl font-black ${passed ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>
+        <span className={`text-3xl font-black ${passed ? "text-emerald-800 dark:text-emerald-400" : "text-amber-800 dark:text-amber-400"}`}>
           {Math.round(pct)}%
         </span>
-        <span className={`text-xs font-bold mt-0.5 ${passed ? "text-emerald-600 dark:text-emerald-500" : "text-amber-600 dark:text-amber-500"}`}>
+        <span className={`text-xs font-bold mt-0.5 ${passed ? "text-emerald-800 dark:text-emerald-500" : "text-amber-800 dark:text-amber-500"}`}>
           {passed ? "PASSED" : "TRY AGAIN"}
         </span>
       </div>
@@ -89,7 +89,7 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
           transition={{ delay: 0.5 }}
           className="p-5 rounded-2xl bg-card border border-amber-500/30 shadow-sm"
         >
-          <h3 className="text-amber-600 dark:text-amber-400 font-bold mb-3 flex items-center gap-2">
+          <h3 className="text-amber-800 dark:text-amber-400 font-bold mb-3 flex items-center gap-2">
             🏅 New Badges Unlocked!
           </h3>
           <div className="flex flex-wrap gap-3">
@@ -144,7 +144,7 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
                   {!r.correct && r.selectedOptionText && (
                     <p className="text-xs text-destructive">Your answer: {r.selectedOptionText}</p>
                   )}
-                  <p className={`text-xs font-semibold ${r.correct ? "text-emerald-600 dark:text-emerald-400" : "text-emerald-600 dark:text-emerald-300"}`}>
+                  <p className={`text-xs font-semibold ${r.correct ? "text-emerald-800 dark:text-emerald-400" : "text-emerald-800 dark:text-emerald-300"}`}>
                     ✓ {r.correctOptionText}
                   </p>
                   <p className="text-xs text-muted-foreground border-t border-border pt-2 mt-2">
