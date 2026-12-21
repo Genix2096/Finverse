@@ -52,6 +52,8 @@ mvn spring-boot:run
 
 `JWT_SECRET` must be set to a random value of at least 32 characters, or the API will not start. `backend/.env.example` lists the main variables.
 
+Logging is quiet by default. Set `LOG_LEVEL=DEBUG` for detailed app logs, or `SQL_LOG_LEVEL=DEBUG` to print every database query.
+
 The API documentation is off by default. Set `API_DOCS_ENABLED=true` to open it at [http://localhost:8080/api/swagger-ui.html](http://localhost:8080/api/swagger-ui.html).
 
 The API will start on [http://localhost:8080](http://localhost:8080).
