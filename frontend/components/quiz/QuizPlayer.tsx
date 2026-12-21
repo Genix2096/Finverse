@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
-import type { QuizDto, QuizAnswer, QuizAttemptResult } from "@/types/quiz";
+import type { QuizDto, QuizAttemptResult } from "@/types/quiz";
+import { useAuth } from "@/context/AuthContext";
+import { ApiError } from "@/lib/api";
 import { quizApi } from "@/lib/quiz-api";
 import QuestionCard from "./QuestionCard";
 import QuizProgress from "./QuizProgress";
@@ -12,44 +14,31 @@ import XPAnimation from "./XPAnimation";
 
 interface QuizPlayerProps {
   quiz: QuizDto;
-  isAuthenticated: boolean;
 }
 
 type Phase = "quiz" | "review" | "result";
 
-export default function QuizPlayer({ quiz, isAuthenticated }: QuizPlayerProps) {
+export default function QuizPlayer({ quiz }: QuizPlayerProps) {
   const router = useRouter();
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string | null>>({});
-  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
-  const [correctMap, setCorrectMap] = useState<Record<string, string>>({});
   const [phase, setPhase] = useState<Phase>("quiz");
   const [result, setResult] = useState<QuizAttemptResult | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [showXp, setShowXp] = useState(false);
   const [score, setScore] = useState(0);
 
   const currentQuestion = quiz.questions[currentIndex];
   const isLastQuestion   = currentIndex === quiz.questions.length - 1;
   const selectedOption   = answers[currentQuestion?.id] ?? null;
-  const isRevealed       = revealed[currentQuestion?.id] ?? false;
 
   const handleSelect = useCallback(
     (optionId: string) => {
-      if (isRevealed) return;
-      const qId = currentQuestion.id;
-      setAnswers((prev) => ({ ...prev, [qId]: optionId }));
-
-      // Find correct option and reveal
-      const correct = currentQuestion.options.find((o) => {
-        // We don't know correct server-side yet, so we reveal after selection
-        // and wait for submit to get truth. We mark as "selected".
-        return false;
-      });
-
-      setRevealed((prev) => ({ ...prev, [qId]: true }));
+      setAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionId }));
     },
-    [currentQuestion, isRevealed]
+    [currentQuestion]
   );
 
   const handleNext = () => {
@@ -71,6 +60,7 @@ export default function QuizPlayer({ quiz, isAuthenticated }: QuizPlayerProps) {
     }
 
     setSubmitting(true);
+    setSubmitError(null);
     try {
       const payload = quiz.questions.map((q) => ({
         questionId: q.id,
@@ -82,12 +72,6 @@ export default function QuizPlayer({ quiz, isAuthenticated }: QuizPlayerProps) {
         answers: payload,
       });
 
-      // Build correct map from result
-      const cm: Record<string, string> = {};
-      res.results.forEach((r) => {
-        cm[r.questionId] = r.correctOptionId;
-      });
-      setCorrectMap(cm);
       setResult(res);
       setScore(res.score);
 
@@ -98,7 +82,14 @@ export default function QuizPlayer({ quiz, isAuthenticated }: QuizPlayerProps) {
 
       setPhase("result");
     } catch (err) {
-      console.error(err);
+      // The API answers 403 (not 401) when the token is missing or expired
+      const sessionExpired =
+        err instanceof ApiError && (err.status === 401 || err.status === 403);
+      setSubmitError(
+        sessionExpired
+          ? "Your session has expired. Please log in again to submit this quiz."
+          : "We couldn't submit your quiz. Your answers are still here, so please try again."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -112,8 +103,6 @@ export default function QuizPlayer({ quiz, isAuthenticated }: QuizPlayerProps) {
           setPhase("quiz");
           setCurrentIndex(0);
           setAnswers({});
-          setRevealed({});
-          setCorrectMap({});
           setResult(null);
           setScore(0);
         }} />
@@ -144,28 +133,23 @@ export default function QuizPlayer({ quiz, isAuthenticated }: QuizPlayerProps) {
               question={currentQuestion}
               questionNumber={currentIndex + 1}
               selectedOption={selectedOption}
-              revealed={isRevealed}
-              correctOptionId={correctMap[currentQuestion.id] ?? null}
+              // Correct answers are only known after submitting; ScoreCard shows them
+              revealed={false}
+              correctOptionId={null}
               onSelect={handleSelect}
             />
           )}
         </AnimatePresence>
-
-        {/* Explanation placeholder — shown after submit reveals truth */}
-        {isRevealed && correctMap[currentQuestion?.id] && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-6 p-4 rounded-xl bg-primary/10 border border-primary/20"
-          >
-            <p className="text-xs text-primary font-semibold mb-1">💡 Explanation</p>
-            <p className="text-sm text-foreground">
-              {result?.results.find((r) => r.questionId === currentQuestion.id)?.explanation ??
-                "Submit the quiz to see explanations."}
-            </p>
-          </motion.div>
-        )}
       </div>
+
+      {submitError && (
+        <p
+          role="alert"
+          className="p-4 rounded-xl border border-destructive/30 bg-destructive/10 text-sm text-destructive"
+        >
+          {submitError}
+        </p>
+      )}
 
       {/* Navigation */}
       <div className="flex items-center justify-between gap-4">
@@ -184,7 +168,7 @@ export default function QuizPlayer({ quiz, isAuthenticated }: QuizPlayerProps) {
         {isLastQuestion ? (
           <button
             onClick={handleSubmit}
-            disabled={submitting || answeredCount === 0}
+            disabled={authLoading || submitting || answeredCount === 0}
             className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm cursor-pointer"
           >
             {submitting ? "Submitting…" : "Submit Quiz →"}
@@ -192,7 +176,7 @@ export default function QuizPlayer({ quiz, isAuthenticated }: QuizPlayerProps) {
         ) : (
           <button
             onClick={handleNext}
-            disabled={!selectedOption && !isRevealed}
+            disabled={!selectedOption}
             className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm cursor-pointer"
           >
             Next →

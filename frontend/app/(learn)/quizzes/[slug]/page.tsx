@@ -43,7 +43,7 @@ export default async function QuizPage({ params }: Params) {
       </div>
 
       {/* The interactive quiz player */}
-      <QuizPlayer quiz={quiz} isAuthenticated={false} />
+      <QuizPlayer quiz={quiz} />
     </div>
   );
 }
