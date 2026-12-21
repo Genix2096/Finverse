@@ -70,7 +70,7 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
           {[
             { label: "Correct", value: `${result.correctCount}/${result.totalQuestions}`, icon: "✓" },
             { label: "Score", value: `${result.score}/${result.maxScore}`, icon: "⭐" },
-            { label: "XP Earned", value: `+${result.xpAwarded}`, icon: "⚡" },
+            { label: "XP Earned", value: `+${result.totalXpGained}`, icon: "⚡" },
           ].map((stat) => (
             <div key={stat.label} className="p-3 rounded-xl bg-secondary border border-border">
               <p className="text-xl font-bold text-foreground">{stat.icon}</p>

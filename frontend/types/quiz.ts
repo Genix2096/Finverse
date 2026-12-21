@@ -65,7 +65,10 @@ export interface QuizAttemptResult {
   maxScore: number;
   correctCount: number;
   totalQuestions: number;
+  /** XP from the quiz itself. */
   xpAwarded: number;
+  /** All XP gained, including achievements and the daily streak. */
+  totalXpGained: number;
   passed: boolean;
   perfectScore: boolean;
   percentage: number;

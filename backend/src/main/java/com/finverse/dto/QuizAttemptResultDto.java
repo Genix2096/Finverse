@@ -21,7 +21,8 @@ public class QuizAttemptResultDto {
     private int maxScore;
     private int correctCount;
     private int totalQuestions;
-    private int xpAwarded;
+    private int xpAwarded;     // from the quiz itself
+    private int totalXpGained; // also includes achievements and the daily streak
     private boolean passed;
     private boolean perfectScore;
     private double percentage;

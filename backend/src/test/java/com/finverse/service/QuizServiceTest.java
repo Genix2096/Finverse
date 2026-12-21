@@ -138,6 +138,24 @@ class QuizServiceTest {
         assertThat(submit(answers(5)).getXpAwarded()).isZero();
     }
 
+    @Test
+    void totalXpGained_includesStreakAndAchievementXp() {
+        previousXp(100); // the quiz itself gives nothing this time
+        when(streakService.recordActivity(user.getId())).thenAnswer(i -> gainXp(25, true));
+        when(milestoneService.unlockEarned(user.getId())).thenAnswer(i ->
+            gainXp(150, new MilestoneService.Unlocked(List.of(), List.of())));
+
+        QuizAttemptResultDto result = submit(answers(5));
+
+        assertThat(result.getXpAwarded()).isZero();
+        assertThat(result.getTotalXpGained()).isEqualTo(175);
+    }
+
+    private <T> T gainXp(int xp, T returned) {
+        user.setXpPoints(user.getXpPoints() + xp);
+        return returned;
+    }
+
     private void previousXp(int xp) {
         when(attemptRepository.sumXpAwarded(user.getId(), lesson.getId())).thenReturn(xp);
     }

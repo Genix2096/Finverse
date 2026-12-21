@@ -201,6 +201,8 @@ public class QuizService {
         attempt.setPerfectScore(perfectScore);
         attemptRepository.save(attempt);
 
+        int xpBefore = currentXp(userId);
+
         // Award XP
         if (xpAwarded > 0) {
             xpService.awardXp(userId, xpAwarded);
@@ -223,6 +225,7 @@ public class QuizService {
             .correctCount(correctCount)
             .totalQuestions(questions.size())
             .xpAwarded(xpAwarded)
+            .totalXpGained(currentXp(userId) - xpBefore)
             .passed(passed)
             .perfectScore(perfectScore)
             .percentage(Math.round(percentage * 10.0) / 10.0)
@@ -231,6 +234,10 @@ public class QuizService {
             .newBadgesUnlocked(unlocked.badges())
             .newAchievementsUnlocked(unlocked.achievements())
             .build();
+    }
+
+    private int currentXp(UUID userId) {
+        return userRepository.findById(userId).orElseThrow().getXpPoints();
     }
 
     // ─── Quiz history for user ────────────────────────────────────

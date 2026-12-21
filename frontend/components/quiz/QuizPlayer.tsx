@@ -75,7 +75,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
       setResult(res);
       setScore(res.score);
 
-      if (res.xpAwarded > 0) {
+      if (res.totalXpGained > 0) {
         setShowXp(true);
         setTimeout(() => setShowXp(false), 3000);
       }
@@ -96,7 +96,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
   if (phase === "result" && result) {
     return (
       <>
-        {showXp && <XPAnimation xp={result.xpAwarded} />}
+        {showXp && <XPAnimation xp={result.totalXpGained} />}
         <ScoreCard result={result} onRetry={() => {
           setPhase("quiz");
           setCurrentIndex(0);
