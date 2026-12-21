@@ -1,10 +1,12 @@
 package com.finverse.config;
 
+import com.finverse.controller.QuizController;
 import com.finverse.entity.User;
 import com.finverse.exception.GlobalExceptionHandler;
 import com.finverse.security.JwtAuthFilter;
 import com.finverse.security.SecurityErrorHandler;
 import com.finverse.service.JwtService;
+import com.finverse.service.QuizService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.WebApplicationContext;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
+import static org.mockito.Mockito.mock;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -94,6 +97,12 @@ class SecurityConfigTest {
     }
 
     @Test
+    void quizHistory_needsALogin() throws Exception {
+        mvc.perform(get("/quizzes/results")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/quizzes/results").header("Authorization", bearer())).andExpect(status().isOk());
+    }
+
+    @Test
     void apiDocs_areNotPublicByDefault() throws Exception {
         mvc.perform(get("/v3/api-docs")).andExpect(status().isUnauthorized());
         mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isUnauthorized());
@@ -103,7 +112,8 @@ class SecurityConfigTest {
     @EnableWebMvc
     @Import({
         SecurityConfig.class, CorsConfig.class, JwtService.class, JwtAuthFilter.class,
-        SecurityErrorHandler.class, GlobalExceptionHandler.class, TestController.class
+        SecurityErrorHandler.class, GlobalExceptionHandler.class, TestController.class,
+        QuizController.class
     })
     static class TestApp {
         @Bean
@@ -111,6 +121,11 @@ class SecurityConfigTest {
             JwtConfig config = new JwtConfig();
             config.setSecret("unit-test-secret-key-must-be-at-least-256-bits-long");
             return config;
+        }
+
+        @Bean
+        QuizService quizService() {
+            return mock(QuizService.class);
         }
 
         @Bean
@@ -122,7 +137,6 @@ class SecurityConfigTest {
     @RestController
     static class TestController {
         @GetMapping("/private") String privatePage() { return "private"; }
-        @GetMapping("/quizzes") String publicPage() { return "public"; }
 
         @GetMapping("/admin")
         @PreAuthorize("hasRole('ADMIN')")
