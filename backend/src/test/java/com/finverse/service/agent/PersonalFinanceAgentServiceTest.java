@@ -1,6 +1,6 @@
 package com.finverse.service.agent;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.finverse.dto.AgentRecommendationDto;
 import com.finverse.dto.AgentRunResultDto;
 import com.finverse.entity.*;
