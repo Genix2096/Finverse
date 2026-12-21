@@ -68,7 +68,7 @@ export function CurrentLessonCard({ node, pathTitle }: CurrentLessonCardProps) {
 
       {/* CTA */}
       <Link
-        href={`/learn/${node.lessonSlug}`}
+        href={`/learn/${node.categorySlug}/${node.lessonSlug}`}
         id={`current-lesson-cta-${node.lessonSlug}`}
         className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-all shadow-sm group"
       >

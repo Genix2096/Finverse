@@ -7,7 +7,7 @@ import {
   TrendingUp,
   FileText,
   Shield,
-  Building2,
+  PiggyBank,
   Coins,
   ChevronRight,
 } from "lucide-react";
@@ -21,7 +21,7 @@ const iconMap: Record<string, React.ElementType> = {
   TrendingUp,
   FileText,
   Shield,
-  Building2,
+  PiggyBank,
   Coins,
 };
 

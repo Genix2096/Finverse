@@ -6,13 +6,14 @@ import { BookOpen, ChevronRight } from "lucide-react";
 interface RelatedLessonCardProps {
   title: string;
   slug: string;
+  categorySlug?: string | null;
   description?: string | null;
 }
 
-export default function RelatedLessonCard({ title, slug, description }: RelatedLessonCardProps) {
+export default function RelatedLessonCard({ title, slug, categorySlug, description }: RelatedLessonCardProps) {
   return (
     <Link
-      href={`/learn/${slug}`}
+      href={categorySlug ? `/learn/${categorySlug}/${slug}` : "/learn"}
       className="group flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 transition-all duration-200 hover:border-primary/40 hover:bg-primary/10"
       aria-label={`View lesson: ${title}`}
     >

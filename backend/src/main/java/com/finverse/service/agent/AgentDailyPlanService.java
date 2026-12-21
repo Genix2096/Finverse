@@ -217,7 +217,8 @@ public class AgentDailyPlanService {
         if (categorySlug != null && !categorySlug.isBlank()) {
             return "/learn/" + categorySlug + "/" + lessonSlug;
         }
-        return "/learn/" + lessonSlug;
+        // Lesson pages are nested under a category, so a bare slug would 404
+        return "/learn";
     }
 
     // ── Mapping ────────────────────────────────────────────────────────────────

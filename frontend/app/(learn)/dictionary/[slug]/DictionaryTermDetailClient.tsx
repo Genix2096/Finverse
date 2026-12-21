@@ -207,7 +207,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
                 <span>Learn More in FinVerse</span>
               </h3>
               <Link
-                href={`/learn/${term.relatedLesson.slug}`}
+                href={`/learn/${term.relatedLesson.categorySlug}/${term.relatedLesson.slug}`}
                 id={`related-lesson-${term.relatedLesson.slug}`}
                 className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-secondary border border-border hover:border-border-strong hover:bg-secondary/70 transition-all group"
               >

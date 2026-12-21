@@ -61,7 +61,7 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
   }
 
   function handleItemClick(item: AgentDailyPlanItem) {
-    const url = item.targetUrl || (item.targetSlug ? `/learn/${item.targetSlug}` : null);
+    const url = item.targetUrl || (item.targetSlug ? "/learn" : null);
     if (url) router.push(url);
   }
 

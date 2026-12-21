@@ -53,6 +53,7 @@ export interface CommunityPostDetail {
   relatedLessonId: string | null;
   relatedLessonTitle: string | null;
   relatedLessonSlug: string | null;
+  relatedLessonCategorySlug?: string | null;
   relatedLessonDescription: string | null;
   solved: boolean;
   pinned: boolean;

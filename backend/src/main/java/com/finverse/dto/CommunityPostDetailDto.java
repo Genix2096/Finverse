@@ -19,6 +19,7 @@ public class CommunityPostDetailDto {
     private String              relatedLessonId;
     private String              relatedLessonTitle;
     private String              relatedLessonSlug;
+    private String              relatedLessonCategorySlug;
     private String              relatedLessonDescription;
     private boolean             solved;
     private boolean             pinned;

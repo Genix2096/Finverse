@@ -252,6 +252,7 @@ public class CommunityPostService {
                 .relatedLessonId(p.getLesson() != null ? p.getLesson().getId().toString() : null)
                 .relatedLessonTitle(p.getLesson() != null ? p.getLesson().getTitle() : null)
                 .relatedLessonSlug(p.getLesson() != null ? p.getLesson().getSlug() : null)
+                .relatedLessonCategorySlug(p.getLesson() != null ? p.getLesson().getCategory().getSlug() : null)
                 .relatedLessonDescription(p.getLesson() != null ? p.getLesson().getDescription() : null)
                 .solved(p.isSolved())
                 .pinned(p.isPinned())
