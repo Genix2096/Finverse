@@ -34,7 +34,7 @@ function SliderField({ label, value, min, max, step, display, onChange, color = 
       <div className="relative h-2">
         <div className="absolute inset-y-0 left-0 right-0 rounded-full bg-secondary" />
         <div className="absolute inset-y-0 left-0 rounded-full transition-all duration-100" style={{ width: `${pct}%`, background: color }} />
-        <input type="range" min={min} max={max} step={step} value={value}
+        <input type="range" aria-label={label} aria-valuetext={display} min={min} max={max} step={step} value={value}
           onChange={(e) => onChange(Number(e.target.value))}
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
       </div>

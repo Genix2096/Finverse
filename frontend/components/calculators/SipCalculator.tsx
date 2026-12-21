@@ -42,6 +42,8 @@ function SliderField({ label, value, min, max, step, display, onChange, color = 
         />
         <input
           type="range"
+          aria-label={label}
+          aria-valuetext={display}
           min={min}
           max={max}
           step={step}
