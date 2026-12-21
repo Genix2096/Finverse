@@ -61,6 +61,8 @@ public interface LessonRepository extends JpaRepository<Lesson, UUID> {
             @Param("order") int displayOrder,
             Pageable pageable);
 
+    long countByPublishedTrue();
+
     @Query("SELECT COUNT(l) FROM Lesson l WHERE l.category.id = :catId AND l.published = true")
     long countPublishedByCategoryId(@Param("catId") UUID categoryId);
 

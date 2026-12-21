@@ -24,5 +24,8 @@ public interface LessonProgressRepository extends JpaRepository<LessonProgress, 
     @Query("SELECT lp FROM LessonProgress lp JOIN FETCH lp.lesson l JOIN FETCH l.category WHERE lp.user.id = :userId AND lp.completed = true ORDER BY lp.lastOpened DESC")
     List<LessonProgress> findByUserIdAndCompletedTrue(@Param("userId") UUID userId);
 
+    @Query("SELECT COUNT(lp) FROM LessonProgress lp WHERE lp.user.id = :userId AND lp.completed = true AND lp.lesson.published = true")
+    long countCompletedPublishedLessons(@Param("userId") UUID userId);
+
     boolean existsByUserIdAndLessonId(UUID userId, UUID lessonId);
 }

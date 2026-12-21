@@ -4,6 +4,7 @@ import com.finverse.dto.AchievementDto;
 import com.finverse.dto.BadgeDto;
 import com.finverse.entity.User;
 import com.finverse.repository.LessonProgressRepository;
+import com.finverse.repository.LessonRepository;
 import com.finverse.repository.QuizAttemptRepository;
 import com.finverse.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ import java.util.UUID;
 public class MilestoneService {
 
     private final UserRepository           userRepository;
+    private final LessonRepository         lessonRepository;
     private final LessonProgressRepository lessonProgressRepository;
     private final QuizAttemptRepository    attemptRepository;
     private final StreakService            streakService;
@@ -32,7 +34,7 @@ public class MilestoneService {
         User user = userRepository.findById(userId).orElseThrow();
 
         long    lessonsCompleted    = lessonProgressRepository.findByUserIdAndCompletedTrue(userId).size();
-        boolean allLessonsCompleted = false; // simplified — can be enhanced
+        boolean allLessonsCompleted = hasCompletedAllLessons(userId);
         long    quizzesCompleted    = attemptRepository.countByUserId(userId);
         long    quizzesPassed       = attemptRepository.countByUserIdAndPassedTrue(userId);
         long    perfectScores       = attemptRepository.countByUserIdAndPerfectScoreTrue(userId);
@@ -64,5 +66,10 @@ public class MilestoneService {
                 .build());
 
         return new Unlocked(badges, achievements);
+    }
+
+    private boolean hasCompletedAllLessons(UUID userId) {
+        long published = lessonRepository.countByPublishedTrue();
+        return published > 0 && lessonProgressRepository.countCompletedPublishedLessons(userId) >= published;
     }
 }
