@@ -9,7 +9,7 @@ export function cn(...inputs: ClassValue[]): string {
 }
 
 /**
- * Formats a number with commas (e.g., 1000000 → "1,000,000")
+ * Formats a number with Indian grouping (e.g., 1000000 → "10,00,000"), the same on server and browser
  */
 export function formatNumber(value: number): string {
   return new Intl.NumberFormat("en-IN").format(value);

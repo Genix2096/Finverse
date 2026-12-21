@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { Sunset } from "lucide-react";
 import { DonutChart, GrowthChart } from "./CalculatorChart";
-import { readableColor } from "@/lib/utils";
+import { formatNumber, readableColor } from "@/lib/utils";
 
 function fmt(v: number) {
   if (v >= 10_000_000) return `₹${(v / 10_000_000).toFixed(2)} Cr`;
@@ -39,8 +39,8 @@ function SliderField({ label, value, min, max, step, display, onChange, color = 
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
       </div>
       <div className="flex justify-between text-[10px] text-text-muted">
-        <span>{min.toLocaleString()}</span>
-        <span>{max.toLocaleString()}</span>
+        <span>{formatNumber(min)}</span>
+        <span>{formatNumber(max)}</span>
       </div>
     </div>
   );
@@ -97,7 +97,7 @@ export function RetirementCalculator() {
         <SliderField label="Retirement Age" value={retirementAge} min={40} max={80} step={1}
           display={`${retirementAge} yrs`} onChange={(v) => setRetirementAge(Math.max(v, currentAge + 1))} color="#F87171" />
         <SliderField label="Monthly Savings" value={monthlySavings} min={1000} max={200000} step={1000}
-          display={`₹${monthlySavings.toLocaleString()}`} onChange={setMonthlySavings} color="#10B981" />
+          display={`₹${formatNumber(monthlySavings)}`} onChange={setMonthlySavings} color="#10B981" />
         <SliderField label="Expected Annual Return" value={expectedReturn} min={1} max={25} step={0.5}
           display={`${expectedReturn}%`} onChange={setExpectedReturn} color="#6366F1" />
 

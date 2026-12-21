@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { BarChart3 } from "lucide-react";
 import { DonutChart, GrowthChart } from "./CalculatorChart";
-import { readableColor } from "@/lib/utils";
+import { formatNumber, readableColor } from "@/lib/utils";
 
 function fmt(v: number) {
   if (v >= 10_000_000) return `₹${(v / 10_000_000).toFixed(2)} Cr`;
@@ -39,8 +39,8 @@ function SliderField({ label, value, min, max, step, display, onChange, color = 
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
       </div>
       <div className="flex justify-between text-[10px] text-text-muted">
-        <span>{min.toLocaleString()}</span>
-        <span>{max.toLocaleString()}</span>
+        <span>{formatNumber(min)}</span>
+        <span>{formatNumber(max)}</span>
       </div>
     </div>
   );

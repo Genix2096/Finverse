@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { MessageSquare, Users, CheckCircle2, TrendingUp } from "lucide-react";
 import type { CommunityStats } from "@/types/community";
+import { formatNumber } from "@/lib/utils";
 
 interface CommunityStatsBarProps {
   stats: CommunityStats;
@@ -31,7 +32,7 @@ export default function CommunityStatsBar({ stats }: CommunityStatsBarProps) {
           >
             <Icon size={16} style={{ color }} />
           </div>
-          <p className="text-lg font-bold text-foreground">{stats[key].toLocaleString()}</p>
+          <p className="text-lg font-bold text-foreground">{formatNumber(stats[key])}</p>
           <p className="text-[11px] text-muted-foreground">{label}</p>
         </motion.div>
       ))}

@@ -6,6 +6,7 @@ import CommunityPostCard from "./CommunityPostCard";
 import CommunitySkeleton from "./CommunitySkeleton";
 import EmptyCommunityState from "./EmptyCommunityState";
 import type { CommunityPostSummary } from "@/types/community";
+import { formatNumber } from "@/lib/utils";
 
 interface CommunityFeedProps {
   posts: CommunityPostSummary[];
@@ -59,7 +60,7 @@ export default function CommunityFeed({
     <div>
       {totalElements != null && (
         <p className="text-xs text-muted-foreground mb-4">
-          {totalElements.toLocaleString()} discussion{totalElements !== 1 ? "s" : ""}
+          {formatNumber(totalElements)} discussion{totalElements !== 1 ? "s" : ""}
         </p>
       )}
 

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Award, Zap, Flame } from "lucide-react";
 import { gamificationApi } from "@/lib/quiz-api";
 import type { Badge, Achievement, StreakDto, XpSummary } from "@/types/quiz";
+import { formatNumber } from "@/lib/utils";
 
 export default function AchievementsPage() {
   const [badges, setBadges]             = useState<Badge[]>([]);
@@ -82,7 +83,7 @@ export default function AchievementsPage() {
             </div>
             <div className="space-y-2 pt-2 border-t border-border">
               <div className="flex justify-between text-xs font-mono">
-                <span className="text-muted-foreground">{xp.totalXp.toLocaleString()} XP total</span>
+                <span className="text-muted-foreground">{formatNumber(xp.totalXp)} XP total</span>
                 <span className="text-positive font-semibold">{xp.xpProgressInLevel} / {xp.xpNeededForNextLevel}</span>
               </div>
               <div className="h-1.5 bg-secondary rounded-full overflow-hidden">
