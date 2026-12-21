@@ -32,6 +32,9 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -107,6 +110,39 @@ class QuizServiceTest {
         assertThat(result.getScore()).isEqualTo(50);
         assertThat(result.isPassed()).isTrue();
         assertThat(result.isPerfectScore()).isTrue();
+    }
+
+    @Test
+    void firstPass_awards50Xp_andFirstPerfectScore100() {
+        assertThat(submit(answers(3)).getXpAwarded()).isEqualTo(50);
+        assertThat(submit(answers(5)).getXpAwarded()).isEqualTo(100);
+    }
+
+    @Test
+    void retakingAPassedQuiz_awardsNoMoreXp() {
+        previousXp(50);
+
+        assertThat(submit(answers(4)).getXpAwarded()).isZero();
+        verify(xpService, never()).awardXp(any(), anyInt());
+    }
+
+    @Test
+    void improvingAPassToAPerfectScore_awardsTheDifference() {
+        previousXp(50);
+
+        assertThat(submit(answers(5)).getXpAwarded()).isEqualTo(50);
+        verify(xpService).awardXp(user.getId(), 50);
+    }
+
+    @Test
+    void retakingAPerfectQuiz_awardsNoMoreXp() {
+        previousXp(300); // earned by retaking before this was limited
+
+        assertThat(submit(answers(5)).getXpAwarded()).isZero();
+    }
+
+    private void previousXp(int xp) {
+        when(attemptRepository.sumXpAwarded(user.getId(), lesson.getId())).thenReturn(xp);
     }
 
     private QuizAttemptResultDto submit(List<QuizAnswerDto> answers) {

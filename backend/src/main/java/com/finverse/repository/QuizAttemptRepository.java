@@ -30,6 +30,10 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, UUID> 
 
     boolean existsByUserIdAndLessonId(UUID userId, UUID lessonId);
 
+    /** Total quiz XP a user has already been given for one lesson's quiz. */
+    @Query("SELECT COALESCE(SUM(a.xpAwarded), 0) FROM QuizAttempt a WHERE a.user.id = :userId AND a.lesson.id = :lessonId")
+    int sumXpAwarded(@Param("userId") UUID userId, @Param("lessonId") UUID lessonId);
+
     /**
      * Aggregate average quiz score (as percentage 0–100) per category for a user.
      * Returns Object[] rows: [categoryId (UUID), categoryName (String), avgPct (Double), attemptCount (Long)]

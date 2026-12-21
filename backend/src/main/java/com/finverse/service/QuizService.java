@@ -188,10 +188,12 @@ public class QuizService {
         boolean passed      = maxScore > 0 && (double) totalScore / maxScore >= 0.6;
         boolean perfectScore = totalScore == maxScore;
 
-        // Calculate XP
-        int xpAwarded = 0;
-        if (passed)       xpAwarded += XpService.XP_QUIZ_PASS;
-        if (perfectScore) xpAwarded += XpService.XP_QUIZ_PERFECT - XpService.XP_QUIZ_PASS; // incremental
+        // Calculate XP. A retake only tops up what earlier attempts at this quiz already gave.
+        int xpEarned = 0;
+        if (passed)       xpEarned = XpService.XP_QUIZ_PASS;
+        if (perfectScore) xpEarned = XpService.XP_QUIZ_PERFECT;
+        int xpAwarded = Math.max(0,
+            xpEarned - attemptRepository.sumXpAwarded(userId, lesson.getId()));
 
         // Update attempt
         attempt.setScore(totalScore);
@@ -202,9 +204,8 @@ public class QuizService {
         attemptRepository.save(attempt);
 
         // Award XP
-        int newXp = 0;
         if (xpAwarded > 0) {
-            newXp = xpService.awardXp(userId, xpAwarded);
+            xpService.awardXp(userId, xpAwarded);
         }
 
         // Record streak activity
