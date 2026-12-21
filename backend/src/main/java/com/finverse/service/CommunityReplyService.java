@@ -123,13 +123,18 @@ public class CommunityReplyService {
             throw new FinVerseException("Reply does not belong to this post");
         }
 
+        // Already the accepted answer: nothing to change
+        if (reply.isAccepted()) {
+            return toDto(reply, currentUser, Set.of(), false);
+        }
+
         // Clear previous accepted answers
         replyRepository.clearAccepted(postId);
         reply.setAccepted(true);
         CommunityReply saved = replyRepository.save(reply);
 
         // Award XP to the reply author
-        xpService.awardReplyAccepted(reply.getUser());
+        xpService.awardReplyAccepted(saved, currentUser);
         return toDto(saved, currentUser, Set.of(), false);
     }
 

@@ -1,0 +1,62 @@
+package com.finverse.service;
+
+import com.finverse.entity.CommunityReply;
+import com.finverse.entity.User;
+import com.finverse.repository.CommunityPostRepository;
+import com.finverse.repository.XpAwardRepository;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import java.util.UUID;
+
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class CommunityXpServiceTest {
+
+    @Mock XpService               xpService;
+    @Mock CommunityPostRepository postRepository;
+    @Mock XpAwardRepository       awardRepository;
+
+    @InjectMocks CommunityXpService service;
+
+    private final User author = user();
+    private final User other  = user();
+
+    @Test
+    void acceptingTheSameReplyTwice_awardsXpOnce() {
+        CommunityReply reply = withId(CommunityReply.builder().user(author).build());
+        when(awardRepository.recordIfAbsent("REPLY_ACCEPTED", reply.getId(), other.getId(), author.getId(), 20))
+            .thenReturn(1, 0);
+
+        service.awardReplyAccepted(reply, other);
+        service.awardReplyAccepted(reply, other);
+
+        verify(xpService, times(1)).awardXp(author.getId(), 20);
+    }
+
+    @Test
+    void acceptingYourOwnReply_awardsNothing() {
+        CommunityReply reply = withId(CommunityReply.builder().user(author).build());
+
+        service.awardReplyAccepted(reply, author);
+
+        verifyNoInteractions(xpService, awardRepository);
+    }
+
+    private static User user() {
+        return withId(User.builder().firstName("Asha").lastName("Rao").build());
+    }
+
+    private static <T> T withId(T entity) {
+        ReflectionTestUtils.setField(entity, "id", UUID.randomUUID());
+        return entity;
+    }
+}
