@@ -2,6 +2,7 @@ package com.finverse.service;
 
 import com.finverse.dto.*;
 import com.finverse.entity.*;
+import com.finverse.exception.FinVerseException;
 import com.finverse.repository.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,11 +32,11 @@ public class QuizService {
     @Transactional(readOnly = true)
     public QuizDto getQuizForLesson(String lessonSlug) {
         Lesson lesson = lessonRepository.findBySlug(lessonSlug)
-            .orElseThrow(() -> new RuntimeException("Lesson not found: " + lessonSlug));
+            .orElseThrow(() -> FinVerseException.notFound("Quiz"));
 
         List<QuizQuestion> questions = questionRepository.findByLessonSlug(lessonSlug);
         if (questions.isEmpty()) {
-            throw new RuntimeException("No quiz questions found for lesson: " + lessonSlug);
+            throw FinVerseException.notFound("Quiz");
         }
 
         List<UUID> questionIds = questions.stream().map(BaseEntity::getId).collect(Collectors.toList());
@@ -107,11 +108,11 @@ public class QuizService {
         String slug = request.getLessonSlug();
 
         Lesson lesson = lessonRepository.findBySlug(slug)
-            .orElseThrow(() -> new RuntimeException("Lesson not found: " + slug));
+            .orElseThrow(() -> FinVerseException.notFound("Quiz"));
 
         List<QuizQuestion> questions = questionRepository.findByLessonSlug(slug);
         if (questions.isEmpty()) {
-            throw new RuntimeException("No quiz found for: " + slug);
+            throw FinVerseException.notFound("Quiz");
         }
 
         // Build question map

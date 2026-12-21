@@ -44,6 +44,7 @@ public class SecurityConfig {
     };
 
     private static final String[] PUBLIC_GET = {
+        "/health",
         "/actuator/health",
         "/actuator/info",
         "/categories/**",

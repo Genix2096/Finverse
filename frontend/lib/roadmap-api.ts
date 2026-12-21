@@ -47,8 +47,9 @@ export async function getCurrentLesson(
   return res.data;
 }
 
-export async function getRecommendation(): Promise<Recommendation> {
-  const res = await api.get<Recommendation>("/roadmap/recommended");
+/** Null when the user has no recommendation, e.g. before choosing a path. */
+export async function getRecommendation(): Promise<Recommendation | null> {
+  const res = await api.get<Recommendation | null>("/roadmap/recommended");
   return res.data;
 }
 

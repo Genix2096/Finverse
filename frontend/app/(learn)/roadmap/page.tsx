@@ -30,7 +30,6 @@ import type {
   OnboardingStatus,
   WeakTopicAnalysis,
 } from "@/types/roadmap";
-import { ApiError } from "@/lib/api";
 
 const DEFAULT_PATH = "personal-finance-fundamentals";
 
@@ -93,11 +92,7 @@ export default function RoadmapPage() {
 
     getRecommendation()
       .then(setRecommendation)
-      .catch((err) => {
-        if (err instanceof ApiError && err.status === 404) {
-          setRecommendation(null);
-        }
-      });
+      .catch(() => {});
 
     getOnboardingStatus()
       .then((status) => {

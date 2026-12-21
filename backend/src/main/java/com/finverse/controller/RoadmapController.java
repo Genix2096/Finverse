@@ -83,10 +83,12 @@ public class RoadmapController {
     @GetMapping("/roadmap/recommended")
     @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Get recommendation",
-               description = "Returns the next recommended lesson for the user's most recently active path.")
+               description = "Returns the next recommended lesson for the user's most recently active path. "
+                             + "The data is null when there is none, for example before a path is chosen.")
     public ResponseEntity<ApiResponse<RecommendationDto>> getRecommendation(
             @AuthenticationPrincipal User user) {
-        return ResponseEntity.ok(ApiResponse.success(recommendationService.getRecommendation(user)));
+        return ResponseEntity.ok(ApiResponse.success(
+                recommendationService.findRecommendation(user).orElse(null)));
     }
 
     // ─── Weak Topics ──────────────────────────────────────────────

@@ -6,7 +6,6 @@ import com.finverse.dto.RoadmapNodeDto;
 import com.finverse.dto.RoadmapNodeDto.NodeState;
 import com.finverse.entity.User;
 import com.finverse.entity.UserLearningPath;
-import com.finverse.exception.FinVerseException;
 import com.finverse.repository.UserLearningPathRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -25,16 +24,8 @@ public class RecommendationService {
     private final UserLearningPathRepository userLearningPathRepository;
 
     /**
-     * Return the next recommended lesson for a user's most recently started path.
-     */
-    public RecommendationDto getRecommendation(User user) {
-        return findRecommendation(user)
-                .orElseThrow(() -> FinVerseException.notFound("Active learning path"));
-    }
-
-    /**
-     * Safe lookup returning Optional.empty() when the user has no enrollments or available next lesson,
-     * avoiding throwing RuntimeExceptions that mark enclosing read-only transactions as rollback-only.
+     * Return the next recommended lesson for a user's most recently started path, or
+     * Optional.empty() when the user has no enrollments or available next lesson, avoiding throwing RuntimeExceptions that mark enclosing read-only transactions as rollback-only.
      */
     public Optional<RecommendationDto> findRecommendation(User user) {
         List<UserLearningPath> enrollments = userLearningPathRepository

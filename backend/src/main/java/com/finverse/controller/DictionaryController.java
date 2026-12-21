@@ -6,6 +6,8 @@ import com.finverse.service.DictionaryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -33,8 +35,8 @@ public class DictionaryController {
             @AuthenticationPrincipal User user,
             @RequestParam(required = false) String category,
             @RequestParam(required = false) String difficulty,
-            @RequestParam(defaultValue = "0")  int page,
-            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "0")  @Min(0) @Max(100_000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(1_000) int size,
             @RequestParam(defaultValue = "order") String sort) {
         return ResponseEntity.ok(ApiResponse.success(
                 dictionaryService.browse(category, difficulty, page, size, sort, user)));
@@ -80,7 +82,7 @@ public class DictionaryController {
     @Operation(summary = "Get recently added terms")
     public ResponseEntity<ApiResponse<List<DictionaryTermSummaryDto>>> getRecent(
             @AuthenticationPrincipal User user,
-            @RequestParam(defaultValue = "8") int limit) {
+            @RequestParam(defaultValue = "8") @Min(1) @Max(1_000) int limit) {
         return ResponseEntity.ok(ApiResponse.success(dictionaryService.getRecentlyAdded(limit, user)));
     }
 

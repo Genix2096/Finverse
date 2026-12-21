@@ -117,7 +117,8 @@ management:
         include: health,info
   endpoint:
     health:
-      show-details: when-authorized
+      # Status only: "authorized" would mean any signed-in user
+      show-details: never
 
 # ── Logging ──────────────────────────────────────────────────────
 logging:
