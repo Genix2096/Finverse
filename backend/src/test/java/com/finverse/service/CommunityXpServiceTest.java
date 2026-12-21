@@ -14,6 +14,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.UUID;
 
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -74,6 +75,26 @@ class CommunityXpServiceTest {
         service.awardReplyLiked(reply, other);
 
         verify(xpService, times(1)).awardXp(author.getId(), 2);
+    }
+
+    @Test
+    void firstPost_awardsTheBonus() {
+        when(postRepository.countByUserId(author.getId())).thenReturn(1L);
+
+        service.awardPostCreated(author, withId(CommunityPost.builder().user(author).build()));
+
+        verify(xpService).awardXp(author.getId(), 10);
+        verify(xpService).awardXp(author.getId(), 25);
+    }
+
+    @Test
+    void postingAgainAfterDeletingTheFirstPost_awardsNoBonus() {
+        when(postRepository.countByUserId(author.getId())).thenReturn(2L); // one of them deleted
+
+        service.awardPostCreated(author, withId(CommunityPost.builder().user(author).build()));
+
+        verify(xpService).awardXp(author.getId(), 10);
+        verify(xpService, never()).awardXp(author.getId(), 25);
     }
 
     private static User user() {

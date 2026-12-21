@@ -46,7 +46,8 @@ public class CommunityXpService {
 
     public void awardPostCreated(User user, CommunityPost post) {
         xpService.awardXp(user.getId(), XP_POST_CREATE);
-        long userPostCount = postRepository.countByUserIdAndDeletedFalse(user.getId());
+        // Deleted posts count too, so deleting a post can't earn the bonus again
+        long userPostCount = postRepository.countByUserId(user.getId());
         if (userPostCount == 1) {
             // This was their first post (already saved)
             xpService.awardXp(user.getId(), XP_FIRST_POST_BONUS);
