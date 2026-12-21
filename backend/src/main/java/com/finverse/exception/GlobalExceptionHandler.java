@@ -2,6 +2,7 @@ package com.finverse.exception;
 
 import com.finverse.dto.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -24,6 +25,14 @@ public class GlobalExceptionHandler {
         log.warn("Domain exception [{}]: {}", ex.getStatus(), ex.getMessage());
         return ResponseEntity
             .status(ex.getStatus())
+            .body(ApiResponse.error(ex.getMessage()));
+    }
+
+    @ExceptionHandler(RateLimitExceededException.class)
+    public ResponseEntity<ApiResponse<Void>> handleRateLimit(RateLimitExceededException ex) {
+        return ResponseEntity
+            .status(ex.getStatus())
+            .header(HttpHeaders.RETRY_AFTER, String.valueOf(ex.getRetryAfterSeconds()))
             .body(ApiResponse.error(ex.getMessage()));
     }
 

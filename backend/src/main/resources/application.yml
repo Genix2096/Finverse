@@ -57,6 +57,16 @@ finverse:
     expiration-ms: ${JWT_EXPIRATION:86400000}          # 24 hours default
     refresh-expiration-ms: 604800000                   # 7 days
 
+  # ── Login rate limit ─────────────────────────────────────────────
+  # Counts failed logins only. Set a limit to 0 to turn it off.
+  # Behind a reverse proxy, also set SERVER_FORWARD_HEADERS_STRATEGY=native;
+  # otherwise every visitor appears to share the proxy's IP address.
+  security:
+    login-rate-limit:
+      max-failures-per-account: ${LOGIN_MAX_FAILURES_PER_ACCOUNT:10}
+      max-failures-per-ip: ${LOGIN_MAX_FAILURES_PER_IP:30}
+      window: ${LOGIN_RATE_LIMIT_WINDOW:15m}
+
   # ── AI Tutor ─────────────────────────────────────────────────────
   ai:
     grok-api-key: ${GROK_API_KEY:}
