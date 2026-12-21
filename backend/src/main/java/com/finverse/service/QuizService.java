@@ -81,24 +81,7 @@ public class QuizService {
 
     @Transactional(readOnly = true)
     public List<LessonSummaryWithQuizDto> getAllQuizSummaries() {
-        // Get distinct lesson IDs that have questions
-        List<Lesson> allLessons = lessonRepository.findAll();
-        List<LessonSummaryWithQuizDto> result = new ArrayList<>();
-
-        for (Lesson lesson : allLessons) {
-            long count = questionRepository.countByLessonId(lesson.getId());
-            if (count > 0) {
-                result.add(LessonSummaryWithQuizDto.builder()
-                    .lessonSlug(lesson.getSlug())
-                    .lessonTitle(lesson.getTitle())
-                    .difficulty(lesson.getDifficulty().name())
-                    .questionCount((int) count)
-                    .categoryName(lesson.getCategory().getName())
-                    .build());
-            }
-        }
-
-        return result;
+        return questionRepository.findQuizSummaries();
     }
 
     // ─── Submit quiz ─────────────────────────────────────────────

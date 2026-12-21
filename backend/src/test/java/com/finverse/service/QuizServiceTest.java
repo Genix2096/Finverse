@@ -1,5 +1,6 @@
 package com.finverse.service;
 
+import com.finverse.dto.LessonSummaryWithQuizDto;
 import com.finverse.dto.QuizAnswerDto;
 import com.finverse.dto.QuizAttemptResultDto;
 import com.finverse.dto.QuizSubmitRequest;
@@ -33,6 +34,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -80,6 +82,17 @@ class QuizServiceTest {
         when(userRepository.findById(user.getId())).thenReturn(Optional.of(user));
         when(milestoneService.unlockEarned(user.getId()))
             .thenReturn(new MilestoneService.Unlocked(List.of(), List.of()));
+    }
+
+    @Test
+    void quizList_isLoadedWithoutAQueryPerLesson() {
+        var summary = new LessonSummaryWithQuizDto(SLUG, "Budgeting", Lesson.Difficulty.BEGINNER, "Saving", 5L);
+        when(questionRepository.findQuizSummaries()).thenReturn(List.of(summary));
+
+        assertThat(service.getAllQuizSummaries()).containsExactly(summary);
+        assertThat(summary.getDifficulty()).isEqualTo("BEGINNER");
+        verify(questionRepository).findQuizSummaries();
+        verifyNoMoreInteractions(questionRepository, lessonRepository);
     }
 
     @Test
