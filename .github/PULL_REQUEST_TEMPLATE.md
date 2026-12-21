@@ -18,6 +18,7 @@
 
 - [ ] Backend tests (`cd backend && mvn test`)
 - [ ] Frontend lint (`cd frontend && npm run lint`)
+- [ ] Frontend tests (`cd frontend && npm test`)
 - [ ] Frontend production build (`cd frontend && npm run build`)
 - [ ] Other checks (describe below)
 

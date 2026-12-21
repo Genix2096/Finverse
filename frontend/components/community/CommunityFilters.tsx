@@ -1,9 +1,8 @@
 "use client";
 
-import { TrendingUp, Clock, HelpCircle, MessageSquare, Bookmark, LayoutGrid } from "lucide-react";
+import { TrendingUp, Clock, HelpCircle, MessageSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CommunitySortOption } from "@/types/community";
-import { useAuth } from "@/context/AuthContext";
 
 interface CommunityFiltersProps {
   activeSort: CommunitySortOption;
@@ -18,8 +17,6 @@ const sortOptions: { label: string; value: CommunitySortOption; icon: React.Elem
 ];
 
 export default function CommunityFilters({ activeSort, onSortChange }: CommunityFiltersProps) {
-  const { isAuthenticated } = useAuth();
-
   return (
     <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
       {sortOptions.map(({ label, value, icon: Icon }) => (

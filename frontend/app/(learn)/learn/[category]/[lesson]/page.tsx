@@ -54,7 +54,7 @@ function LessonSkeleton() {
 
 export default function LessonPage() {
   const params = useParams<{ category: string; lesson: string }>();
-  const { category: categorySlug, lesson: lessonSlug } = params;
+  const { lesson: lessonSlug } = params;
 
   const [lesson, setLesson] = useState<LessonDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -100,7 +100,6 @@ export default function LessonPage() {
   }
 
   const diff = difficultyConfig[lesson.difficulty] || difficultyConfig.BEGINNER;
-  const color = lesson.categoryColor || "#55D98A";
 
   return (
     <>

@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  MessageSquare, Heart, Eye, CheckCircle2, Pin,
-  Lock, BookOpen, Clock, Bookmark
+  MessageSquare, Eye, Pin,
+  Lock, BookOpen, Clock
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { cn, readableColor } from "@/lib/utils";
+import { readableColor } from "@/lib/utils";
 import type { CommunityPostSummary } from "@/types/community";
 import SolvedBadge from "./SolvedBadge";
 import LikeButton from "./LikeButton";

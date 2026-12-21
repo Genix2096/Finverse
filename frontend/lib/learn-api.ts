@@ -7,7 +7,6 @@ import type {
   ProgressRequest,
   Bookmark,
 } from "@/types/learn";
-import type { ApiResponse } from "@/types/auth";
 
 // ─── Categories ───────────────────────────────────────────────────
 

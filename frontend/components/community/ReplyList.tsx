@@ -7,7 +7,6 @@ import type { CommunityReply } from "@/types/community";
 import { acceptReply } from "@/lib/community-api";
 import ReplyItem from "./ReplyItem";
 import ReplyComposer from "./ReplyComposer";
-import { CommunityPostDetailSkeleton } from "./CommunitySkeleton";
 
 interface ReplyListProps {
   postId: string;
@@ -37,7 +36,7 @@ export default function ReplyList({
 
   const handleAccept = useCallback(async (replyId: string) => {
     try {
-      const updated = await acceptReply(postId, replyId);
+      await acceptReply(postId, replyId);
       setReplies((prev) =>
         prev.map((r) => ({
           ...r,

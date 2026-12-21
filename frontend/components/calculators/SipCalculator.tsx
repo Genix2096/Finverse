@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { TrendingUp } from "lucide-react";
 import { DonutChart, GrowthChart } from "./CalculatorChart";
 import { formatNumber, readableColor } from "@/lib/utils";

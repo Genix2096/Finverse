@@ -131,8 +131,6 @@ export default function CategoryPage() {
     );
   }
 
-  const tint = category?.color || "#FF6B35";
-
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in-50 duration-300">
       {/* ── 1. Track Header Banner ─────────────────────────────────── */}

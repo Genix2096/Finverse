@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageSquare, Users, CheckCircle2, TrendingUp } from "lucide-react";
+import { MessageSquare, Users, CheckCircle2 } from "lucide-react";
 import type { CommunityStats } from "@/types/community";
 import { formatNumber } from "@/lib/utils";
 

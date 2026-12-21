@@ -21,7 +21,7 @@ An interactive, gamified learning hub integrating structured roadmaps, hands-on 
 - AI assistant integration (Grok API) for conversational breakdowns of complex finance concepts.
 
 ## Capabilities and Constraints
-- **Stack & Architecture**: Next.js 15 (App Router, React 19, TypeScript, Tailwind CSS v4, Framer Motion, shadcn/ui, Recharts) on the client; Spring Boot 3 (Java 21, Spring Security, JWT) on the backend; Supabase PostgreSQL for data persistence.
+- **Stack & Architecture**: Next.js 16 (App Router, React 19, TypeScript, Tailwind CSS v4, Framer Motion, shadcn/ui, Recharts) on the client; Spring Boot 4 (Java 21, Spring Security, JWT) on the backend; Supabase PostgreSQL for data persistence.
 - **Current Modules**: Landing page, Auth (JWT login/register), Dashboard, Learning roadmaps & modules, AI Tutor, Financial Calculators, Quizzes, Community Discussions, Financial Dictionary, and Financial News.
 - **Technical & Security Constraints**: Decoupled frontend/backend architecture; no client-side secret exposure; WCAG accessibility across themes.
 - **Application Code Guarantee**: Zero modification to existing FinVerse application code during design system setup.

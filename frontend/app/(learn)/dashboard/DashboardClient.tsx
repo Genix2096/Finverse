@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Flame, TrendingUp, Sparkles, RefreshCw } from "lucide-react";
+import { Flame, TrendingUp } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { getDashboardStats } from "@/lib/dashboard-api";
-import { getAgentOverview, getDailyPlan, runAgent } from "@/lib/agent-api";
+import { getAgentOverview, runAgent } from "@/lib/agent-api";
 import type { DashboardStats } from "@/types/dashboard";
-import type { AgentRunResult, AgentDailyPlan } from "@/types/agent";
+import type { AgentRunResult } from "@/types/agent";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 
@@ -25,7 +25,6 @@ export default function DashboardClient() {
 
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [agentOverview, setAgentOverview] = useState<AgentRunResult | null>(null);
-  const [dailyPlan, setDailyPlan] = useState<AgentDailyPlan | null>(null);
   const [runningAgent, setRunningAgent] = useState(false);
   const [agentError, setAgentError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -43,12 +42,10 @@ export default function DashboardClient() {
     Promise.all([
       getDashboardStats(),
       getAgentOverview().catch(() => null),
-      getDailyPlan().catch(() => null),
     ])
-      .then(([dashStats, ov, plan]) => {
+      .then(([dashStats, ov]) => {
         setStats(dashStats);
         setAgentOverview(ov);
-        setDailyPlan(plan);
       })
       .catch((e) => setError(e?.message ?? "Failed to load dashboard"))
       .finally(() => setLoading(false));
@@ -60,8 +57,6 @@ export default function DashboardClient() {
     try {
       const res = await runAgent();
       setAgentOverview(res);
-      const plan = await getDailyPlan().catch(() => null);
-      if (plan) setDailyPlan(plan);
     } catch (err) {
       setAgentError(err instanceof Error ? err.message : "Agent run failed");
     } finally {

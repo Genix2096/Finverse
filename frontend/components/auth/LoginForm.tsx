@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, ArrowRight, Loader2 } from "lucide-react";
+import { Mail, ArrowRight } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { PasswordInput } from "./PasswordInput";
 import { ApiError } from "@/lib/api";

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
-import { ShieldAlert, BookOpen, UserCheck, Scale, FileText } from "lucide-react";
+import { ShieldAlert, FileText } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions | FinVerse",

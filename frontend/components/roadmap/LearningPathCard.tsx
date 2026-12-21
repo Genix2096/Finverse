@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import type { LearningPath } from "@/types/roadmap";
 
 interface LearningPathCardProps {

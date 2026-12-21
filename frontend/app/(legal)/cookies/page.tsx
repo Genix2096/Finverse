@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
-import { Cookie, CheckCircle2, ShieldCheck, Info } from "lucide-react";
+import { Cookie, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Cookie Policy | FinVerse",

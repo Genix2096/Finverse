@@ -133,7 +133,7 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
       <div className="p-5 rounded-2xl bg-card border border-border shadow-sm space-y-4">
         <h3 className="font-bold text-foreground">Answer Review</h3>
         <div className="space-y-4">
-          {result.results.map((r, i) => (
+          {result.results.map((r) => (
             <div key={r.questionId} className={`p-4 rounded-xl border ${r.correct ? "border-emerald-500/30 bg-emerald-500/5" : "border-red-500/30 bg-red-500/5"}`}>
               <div className="flex items-start gap-3">
                 <span className={`mt-0.5 text-base ${r.correct ? "text-emerald-500" : "text-red-500"}`}>
