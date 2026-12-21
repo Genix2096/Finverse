@@ -198,6 +198,9 @@ export default function AiTutorPage() {
             {/* Messages */}
             <div
               ref={chatRef}
+              role="region"
+              aria-label="Chat messages"
+              tabIndex={0}
               className="flex-1 overflow-y-auto py-5 space-y-4 scrollbar-none"
             >
               <AnimatePresence initial={false}>

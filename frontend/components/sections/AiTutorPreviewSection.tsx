@@ -114,7 +114,12 @@ export function AiTutorPreviewSection() {
             </div>
 
             {/* Messages */}
-            <div className="flex flex-col gap-4 p-5 max-h-80 overflow-y-auto">
+            <div
+              role="region"
+              aria-label="Example conversation"
+              tabIndex={0}
+              className="flex flex-col gap-4 p-5 max-h-80 overflow-y-auto focus-visible:-outline-offset-2"
+            >
               {demoMessages.map((msg, idx) => (
                 <motion.div
                   key={idx}
