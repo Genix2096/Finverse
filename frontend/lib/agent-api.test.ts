@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getAgentOverview, runAgent } from "@/lib/agent-api";
-import { getToken, setToken } from "@/lib/auth";
+import { getStoredUser, setStoredUser } from "@/lib/auth";
+import type { UserProfile } from "@/types/auth";
 
 describe("agent-api", () => {
   beforeEach(() => {
     localStorage.clear();
-    setToken("abc");
+    setStoredUser({ id: "u1" } as UserProfile);
+    document.cookie = "XSRF-TOKEN=csrf";
   });
 
   it("returns the data and sends no body when running the agent", async () => {
@@ -29,6 +31,6 @@ describe("agent-api", () => {
     );
 
     await expect(getAgentOverview()).rejects.toMatchObject({ name: "ApiError", status: 401 });
-    expect(getToken()).toBeNull();
+    expect(getStoredUser()).toBeNull();
   });
 });

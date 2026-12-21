@@ -1,9 +1,11 @@
-import { getToken, handleUnauthorized } from "@/lib/auth";
+import { currentLogin, handleUnauthorized } from "@/lib/auth";
+import { BACKEND_URL } from "@/lib/backend-url";
 import type { ApiResponse } from "@/types/auth";
 
 // ─── Base Configuration ──────────────────────────────────────────
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080/api";
+// The browser goes through this website; server components call the backend directly
+const BASE_URL = typeof window === "undefined" ? BACKEND_URL : "/api";
 
 // ─── Error Class ─────────────────────────────────────────────────
 
@@ -18,17 +20,37 @@ export class ApiError extends Error {
   }
 }
 
+// ─── CSRF Protection ─────────────────────────────────────────────
+
+let pendingCsrfToken: Promise<void> | null = null;
+
+function readCsrfCookie(): string | undefined {
+  return document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/)?.[1];
+}
+
+/** The value the backend expects back with every change, fetched on first use. */
+async function csrfToken(): Promise<string | undefined> {
+  if (!readCsrfCookie()) {
+    pendingCsrfToken ??= fetch(`${BASE_URL}/auth/csrf`)
+      .then(() => undefined)
+      .finally(() => { pendingCsrfToken = null; });
+    await pendingCsrfToken;
+  }
+  return readCsrfCookie();
+}
+
 // ─── Core Fetch Wrapper ──────────────────────────────────────────
 
 async function request<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
-  const token = getToken();
+  const login = currentLogin();
+  const csrf = options.method === "GET" ? undefined : await csrfToken();
 
   const headers: HeadersInit = {
     "Content-Type": "application/json",
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(csrf ? { "X-XSRF-TOKEN": csrf } : {}),
     ...(options.headers as Record<string, string> | undefined),
   };
 
@@ -37,7 +59,7 @@ async function request<T>(
     headers,
   });
 
-  if (res.status === 401) handleUnauthorized(token);
+  if (res.status === 401) handleUnauthorized(login);
 
   // Parse body (even on errors — the API wraps everything)
   let body: ApiResponse<T>;

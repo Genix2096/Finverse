@@ -86,7 +86,7 @@ util/                  → Shared utility classes
 2. **Component-First** — Atomic, reusable UI components before full pages
 3. **Type Safety** — TypeScript on the frontend, strongly-typed DTOs on the backend
 4. **Security by Default** — Spring Security + JWT on every protected endpoint
-5. **Scalability** — Stateless API, ready for horizontal scaling
+5. **Scalability** — No state in API memory apart from rate limits, ready for horizontal scaling
 
 ## ADR Log
 
@@ -96,5 +96,6 @@ util/                  → Shared utility classes
 | 002 | Tailwind CSS | Rapid, consistent styling without runtime CSS |
 | 003 | Spring Boot 4 | Production-grade, Java 21 virtual threads ready |
 | 004 | Supabase PostgreSQL | Managed infra, real-time capabilities |
-| 005 | JWT Stateless Auth | Scales horizontally without session state |
-| 006 | Spring CSRF protection off | The API accepts a login only from the `Authorization` header, which browsers never add to a request by themselves, so another site cannot act as a signed-in user. This must be revisited if the API ever accepts logins from cookies. |
+| 005 | JWT logins backed by a `user_sessions` table | Each login is one row, so logging out cancels it at once on that device. The rows are in the shared database, so the API still scales horizontally |
+| 006 | Logins in an HttpOnly cookie, CSRF protection on | Scripts on the page cannot read the cookie, so they cannot steal a login. Browsers add cookies to requests by themselves, so every change must also send the `XSRF-TOKEN` cookie's value in the `X-XSRF-TOKEN` header, which other sites cannot read. Replaces the earlier `Authorization` header login, which had CSRF protection off. |
+| 007 | Browsers reach the API through the website's `/api` route | The login cookie belongs to the website wherever the API is hosted. The website adds the visitor's IP address, which the API trusts only with the shared `BACKEND_PROXY_SECRET`. |

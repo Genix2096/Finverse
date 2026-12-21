@@ -21,7 +21,6 @@ public class JwtConfig {
 
     private String secret;
     private long expirationMs;
-    private long refreshExpirationMs;
 
     /** Stops the application from starting without a usable signing secret. */
     @PostConstruct
@@ -52,13 +51,5 @@ public class JwtConfig {
 
     public void setExpirationMs(long expirationMs) {
         this.expirationMs = expirationMs;
-    }
-
-    public long getRefreshExpirationMs() {
-        return refreshExpirationMs;
-    }
-
-    public void setRefreshExpirationMs(long refreshExpirationMs) {
-        this.refreshExpirationMs = refreshExpirationMs;
     }
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import { upsertProgress } from "@/lib/learn-api";
-import { getToken } from "@/lib/auth";
+import { getStoredUser } from "@/lib/auth";
 import { ApiError } from "@/lib/api";
 
 interface ReadingProgressProps {
@@ -18,7 +18,7 @@ export function ReadingProgress({ lessonId, onComplete }: ReadingProgressProps) 
 
   const saveProgress = useCallback(
     async (pct: number) => {
-      if (!getToken()) return; // guests: no save
+      if (!getStoredUser()) return; // guests: no save
       const completed = pct >= 95;
       try {
         await upsertProgress({

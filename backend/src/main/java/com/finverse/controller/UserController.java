@@ -33,7 +33,7 @@ public class UserController {
     @PreAuthorize("isAuthenticated()")
     @Operation(
         summary = "Get current user",
-        description = "Returns the authenticated user's public profile. Requires Bearer token."
+        description = "Returns the authenticated user's public profile. Requires a login."
     )
     public ResponseEntity<ApiResponse<UserDto>> getCurrentUser(
         @AuthenticationPrincipal User currentUser

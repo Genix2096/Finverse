@@ -74,10 +74,16 @@ export default function CookiesPage() {
                   </thead>
                   <tbody className="divide-y divide-border">
                     <tr>
-                      <td className="p-3 font-mono font-medium text-foreground">finverse_auth_token</td>
-                      <td className="p-3">localStorage</td>
-                      <td className="p-3">Secure JSON Web Token (JWT) maintaining your authenticated session.</td>
+                      <td className="p-3 font-mono font-medium text-foreground">finverse_session</td>
+                      <td className="p-3">Cookie</td>
+                      <td className="p-3">Keeps you signed in. Scripts on the page cannot read it.</td>
                       <td className="p-3">Until sign out / 24 hours</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-mono font-medium text-foreground">XSRF-TOKEN</td>
+                      <td className="p-3">Cookie</td>
+                      <td className="p-3">Security code that stops other websites from acting on your behalf.</td>
+                      <td className="p-3">Until you close the browser</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-mono font-medium text-foreground">finverse_user</td>

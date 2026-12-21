@@ -1,6 +1,5 @@
 package com.finverse.service;
 
-import com.finverse.config.JwtConfig;
 import com.finverse.dto.AuthRequest;
 import com.finverse.dto.AuthResponse;
 import com.finverse.entity.User;
@@ -37,7 +36,7 @@ class AuthServiceTest {
 
     private UserRepository userRepository;
     private UserService userService;
-    private JwtService jwtService;
+    private SessionService sessionService;
     private PasswordEncoder passwordEncoder;
     private AuthenticationManager authenticationManager;
 
@@ -48,11 +47,8 @@ class AuthServiceTest {
         userRepository = mock(UserRepository.class);
         userService = new UserService(userRepository);
 
-        JwtConfig jwtConfig = new JwtConfig();
-        jwtConfig.setSecret("unit-test-secret-key-must-be-at-least-256-bits-long-for-hmac-sha256");
-        jwtConfig.setExpirationMs(86400000L);
-        jwtConfig.setRefreshExpirationMs(604800000L);
-        jwtService = new JwtService(jwtConfig);
+        sessionService = mock(SessionService.class);
+        when(sessionService.start(any(User.class))).thenReturn("login-token");
 
         passwordEncoder = mock(PasswordEncoder.class);
         authenticationManager = mock(AuthenticationManager.class);
@@ -60,7 +56,7 @@ class AuthServiceTest {
         authService = new AuthService(
             userRepository,
             userService,
-            jwtService,
+            sessionService,
             passwordEncoder,
             authenticationManager
         );

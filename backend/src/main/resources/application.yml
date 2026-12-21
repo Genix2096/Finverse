@@ -56,13 +56,17 @@ finverse:
     # Required: at least 32 characters. The app will not start without it.
     secret: ${JWT_SECRET:}
     expiration-ms: ${JWT_EXPIRATION:86400000}          # 24 hours default
-    refresh-expiration-ms: 604800000                   # 7 days
 
   # ── Login rate limit ─────────────────────────────────────────────
   # Counts failed logins only. Set a limit to 0 to turn it off.
-  # Behind a reverse proxy, also set SERVER_FORWARD_HEADERS_STRATEGY=native;
-  # otherwise every visitor appears to share the proxy's IP address.
+  # Visitors reach the API through the website. Set the same BACKEND_PROXY_SECRET
+  # here and on the website, so that it can pass on each visitor's IP address.
+  # Without it, every visitor appears to share the website's IP address.
   security:
+    proxy-secret: ${BACKEND_PROXY_SECRET:}
+    cookie:
+      # Only set to false to test over plain HTTP in Safari or on something other than localhost
+      secure: ${COOKIE_SECURE:true}
     login-rate-limit:
       max-failures-per-account: ${LOGIN_MAX_FAILURES_PER_ACCOUNT:10}
       max-failures-per-ip: ${LOGIN_MAX_FAILURES_PER_IP:30}
@@ -106,6 +110,8 @@ springdoc:
     path: /v3/api-docs
   swagger-ui:
     path: /swagger-ui.html
+    csrf:
+      enabled: true
     enabled: ${API_DOCS_ENABLED:false}
   packages-to-scan: com.finverse.controller
 

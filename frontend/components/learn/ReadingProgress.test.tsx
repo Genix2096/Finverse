@@ -1,7 +1,8 @@
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { setToken } from "@/lib/auth";
+import { setStoredUser } from "@/lib/auth";
 import * as learnApi from "@/lib/learn-api";
+import type { UserProfile } from "@/types/auth";
 import type { LessonProgress } from "@/types/learn";
 import { ReadingProgress } from "./ReadingProgress";
 
@@ -24,7 +25,7 @@ describe("ReadingProgress", () => {
   });
 
   it("saves how far the reader got, then marks the lesson complete", async () => {
-    setToken("abc");
+    setStoredUser({ id: "u1" } as UserProfile);
     const save = vi.spyOn(learnApi, "upsertProgress").mockResolvedValue({} as LessonProgress);
     const onComplete = vi.fn();
     render(<ReadingProgress lessonId="l1" onComplete={onComplete} />);
