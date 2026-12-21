@@ -69,13 +69,13 @@ export function WeakTopicCard({ topic, index = 0 }: WeakTopicCardProps) {
       {/* CTA buttons */}
       <div className="flex items-center gap-2">
         <Link
-          href={`/learn/${topic.reviewLessonSlug}`}
+          href={`/learn/${topic.categorySlug}/${topic.reviewLessonSlug}`}
           className="flex-1 text-center text-xs font-semibold py-1.5 px-3 rounded-lg bg-secondary border border-border text-foreground hover:bg-accent transition-colors"
         >
           📖 Review Lesson
         </Link>
         <Link
-          href={`/learn/${topic.reviewLessonSlug}/quiz`}
+          href={`/quizzes/${topic.reviewLessonSlug}`}
           className="flex-1 text-center text-xs font-semibold py-1.5 px-3 rounded-lg bg-primary/10 border border-primary/25 text-primary hover:bg-primary/20 transition-colors"
         >
           🎯 Retake Quiz

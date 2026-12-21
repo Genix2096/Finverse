@@ -367,7 +367,11 @@ export default function RoadmapPage() {
               {isAuthenticated && roadmap.enrollment && (
                 <ContinueLearningCard
                   enrollment={roadmap.enrollment}
-                  pathSlug={activePath}
+                  categorySlug={
+                    roadmap.nodes.find(
+                      (n) => n.lessonSlug === roadmap.enrollment?.currentLessonSlug
+                    )?.categorySlug
+                  }
                 />
               )}
 

@@ -128,6 +128,7 @@ export default function CommunityPostDetail({
             <RelatedLessonCard
               title={post.relatedLessonTitle}
               slug={post.relatedLessonSlug}
+              categorySlug={post.relatedLessonCategorySlug}
               description={post.relatedLessonDescription}
             />
           </div>

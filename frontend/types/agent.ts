@@ -118,7 +118,7 @@ export const RECOMMENDATION_TYPE_META: Record<
 
 export function getRecommendationUrl(rec: AgentRecommendation): string {
   if (rec.targetResourceUrl) return rec.targetResourceUrl;
-  if (rec.targetLessonSlug) return `/learn/${rec.targetLessonSlug}`;
+  if (rec.targetLessonSlug) return "/learn";
   return "/dashboard";
 }
 

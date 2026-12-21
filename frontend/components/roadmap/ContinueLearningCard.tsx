@@ -7,12 +7,13 @@ import type { UserLearningPath } from "@/types/roadmap";
 
 interface ContinueLearningCardProps {
   enrollment: UserLearningPath;
-  pathSlug: string;
+  /** Category of the current lesson, which lesson URLs are nested under. */
+  categorySlug?: string;
 }
 
 export function ContinueLearningCard({
   enrollment,
-  pathSlug,
+  categorySlug,
 }: ContinueLearningCardProps) {
   const hasCurrentLesson =
     enrollment.currentLessonSlug && enrollment.currentLessonTitle;
@@ -61,7 +62,7 @@ export function ContinueLearningCard({
         {/* Arrow button */}
         {hasCurrentLesson && (
           <Link
-            href={`/learn/${pathSlug}/${enrollment.currentLessonSlug}`}
+            href={categorySlug ? `/learn/${categorySlug}/${enrollment.currentLessonSlug}` : "/learn"}
             id="continue-learning-btn"
             className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-xl bg-secondary hover:bg-accent border border-border text-foreground transition-all group"
           >

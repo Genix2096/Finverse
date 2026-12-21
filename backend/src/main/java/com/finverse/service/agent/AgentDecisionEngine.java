@@ -476,7 +476,8 @@ public class AgentDecisionEngine {
         if (categorySlug != null && !categorySlug.isBlank()) {
             return "/learn/" + categorySlug + "/" + lessonSlug;
         }
-        return "/learn/" + lessonSlug;
+        // Lesson pages are nested under a category, so a bare slug would 404
+        return "/learn";
     }
 
     private boolean isPathJustCompleted(UserLearningContext ctx) {
