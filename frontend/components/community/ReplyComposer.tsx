@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { CommunityReply } from "@/types/community";
-import { createReply } from "@/lib/community-api";
+import { createReply, MAX_REPLY_LENGTH } from "@/lib/community-api";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { Send } from "lucide-react";
@@ -90,6 +90,7 @@ export default function ReplyComposer({
           onChange={(e) => setContent(e.target.value)}
           placeholder={parentReplyId ? "Write a reply…" : "Share your thoughts, insights, or ask a follow-up question…"}
           rows={compact ? 2 : 4}
+          maxLength={MAX_REPLY_LENGTH}
           disabled={isLoading}
           className={cn(
             "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none resize-none transition-all",
@@ -99,7 +100,7 @@ export default function ReplyComposer({
           aria-label="Write your reply"
         />
         <div className="absolute bottom-2.5 right-3 text-[11px] text-muted-foreground/60">
-          {content.length}
+          {content.length}/{MAX_REPLY_LENGTH}
         </div>
       </div>
 

@@ -4,8 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { BookOpen, ChevronDown, Info } from "lucide-react";
-import { createPost } from "@/lib/community-api";
-import { getCommunityCategories } from "@/lib/community-api";
+import { createPost, getCommunityCategories, MAX_POST_LENGTH } from "@/lib/community-api";
 import { api } from "@/lib/api";
 import type { CommunityCategory } from "@/types/community";
 import type { LessonSummary } from "@/types/learn";
@@ -139,6 +138,7 @@ export default function CreatePostForm() {
         </label>
         <textarea
           id="post-content"
+          maxLength={MAX_POST_LENGTH}
           value={form.content}
           onChange={(e) => setForm({ ...form, content: e.target.value })}
           placeholder="Describe your question or topic in detail. The more context you provide, the better answers you'll receive."

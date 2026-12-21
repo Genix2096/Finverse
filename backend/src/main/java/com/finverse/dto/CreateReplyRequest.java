@@ -10,7 +10,7 @@ import java.util.UUID;
 public class CreateReplyRequest {
 
     @NotBlank(message = "Content is required")
-    @Size(min = 2, message = "Reply must be at least 2 characters")
+    @Size(min = 2, max = 5_000, message = "Reply must be between {min} and {max} characters")
     private String content;
 
     /** Optional — null means top-level reply. */
