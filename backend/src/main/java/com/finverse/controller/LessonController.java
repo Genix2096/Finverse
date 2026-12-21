@@ -7,6 +7,8 @@ import com.finverse.entity.Lesson.Difficulty;
 import com.finverse.service.LessonService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -27,8 +29,8 @@ public class LessonController {
     @GetMapping
     @Operation(summary = "Get all published lessons", description = "Paginated list of published lessons with optional difficulty filter and sort.")
     public ResponseEntity<ApiResponse<Page<LessonSummaryDto>>> getAllLessons(
-            @RequestParam(defaultValue = "0")   int page,
-            @RequestParam(defaultValue = "20")  int size,
+            @RequestParam(defaultValue = "0")   @Min(0) @Max(100_000) int page,
+            @RequestParam(defaultValue = "20")  @Min(1) @Max(1_000) int size,
             @RequestParam(required = false)     String sort,
             @RequestParam(required = false)     Difficulty difficulty
     ) {

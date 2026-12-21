@@ -10,6 +10,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -32,8 +34,8 @@ public class CommunityReplyController {
     public ResponseEntity<ApiResponse<Page<CommunityReplyDto>>> getReplies(
             @AuthenticationPrincipal User user,
             @PathVariable UUID postId,
-            @RequestParam(defaultValue = "0")  int page,
-            @RequestParam(defaultValue = "20") int size) {
+            @RequestParam(defaultValue = "0")  @Min(0) @Max(100_000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(1_000) int size) {
         return ResponseEntity.ok(ApiResponse.success(replyService.getReplies(postId, page, size, user)));
     }
 

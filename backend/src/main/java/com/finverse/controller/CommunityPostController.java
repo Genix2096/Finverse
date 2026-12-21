@@ -8,6 +8,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -35,8 +37,8 @@ public class CommunityPostController {
             @RequestParam(required = false) String category,
             @RequestParam(required = false) String search,
             @RequestParam(defaultValue = "latest") String sort,
-            @RequestParam(defaultValue = "0")  int page,
-            @RequestParam(defaultValue = "20") int size) {
+            @RequestParam(defaultValue = "0")  @Min(0) @Max(100_000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(1_000) int size) {
         return ResponseEntity.ok(ApiResponse.success(
                 postService.getFeed(category, search, sort, page, size, user)));
     }
@@ -130,8 +132,8 @@ public class CommunityPostController {
     public ResponseEntity<ApiResponse<Page<CommunityPostSummaryDto>>> getUserPosts(
             @AuthenticationPrincipal User currentUser,
             @PathVariable UUID userId,
-            @RequestParam(defaultValue = "0")  int page,
-            @RequestParam(defaultValue = "20") int size) {
+            @RequestParam(defaultValue = "0")  @Min(0) @Max(100_000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(1_000) int size) {
         return ResponseEntity.ok(ApiResponse.success(
                 postService.getUserPosts(userId, page, size, currentUser)));
     }
@@ -141,8 +143,8 @@ public class CommunityPostController {
     public ResponseEntity<ApiResponse<Page<CommunityReplyDto>>> getUserReplies(
             @AuthenticationPrincipal User currentUser,
             @PathVariable UUID userId,
-            @RequestParam(defaultValue = "0")  int page,
-            @RequestParam(defaultValue = "20") int size) {
+            @RequestParam(defaultValue = "0")  @Min(0) @Max(100_000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(1_000) int size) {
         return ResponseEntity.ok(ApiResponse.success(
                 replyService.getUserReplies(userId, page, size, currentUser)));
     }

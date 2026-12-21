@@ -6,6 +6,8 @@ import com.finverse.security.AiRateLimiter;
 import com.finverse.service.NewsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -35,8 +37,8 @@ public class NewsController {
     @GetMapping
     @Operation(summary = "Get latest news (paginated)")
     public ResponseEntity<ApiResponse<NewsPageDto>> getLatest(
-            @RequestParam(defaultValue = "0")  int page,
-            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "0")  @Min(0) @Max(100_000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(1_000) int size,
             @AuthenticationPrincipal User user) {
 
         return ResponseEntity.ok(ApiResponse.success(newsService.getLatest(page, size, user)));
@@ -54,8 +56,8 @@ public class NewsController {
     @Operation(summary = "Get news by category")
     public ResponseEntity<ApiResponse<NewsPageDto>> getByCategory(
             @PathVariable String category,
-            @RequestParam(defaultValue = "0")  int page,
-            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "0")  @Min(0) @Max(100_000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(1_000) int size,
             @AuthenticationPrincipal User user) {
 
         return ResponseEntity.ok(ApiResponse.success(
@@ -66,8 +68,8 @@ public class NewsController {
     @Operation(summary = "Search news by keyword")
     public ResponseEntity<ApiResponse<NewsPageDto>> search(
             @RequestParam(required = false) String q,
-            @RequestParam(defaultValue = "0")  int page,
-            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "0")  @Min(0) @Max(100_000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(1_000) int size,
             @AuthenticationPrincipal User user) {
 
         return ResponseEntity.ok(ApiResponse.success(newsService.search(q, page, size, user)));
