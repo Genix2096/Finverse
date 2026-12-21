@@ -55,6 +55,7 @@ export function ChatInput({
       />
       <motion.button
         id="ai-tutor-send-btn"
+        aria-label="Send message"
         onClick={onSend}
         disabled={!canSend}
         whileHover={canSend ? { scale: 1.05 } : {}}

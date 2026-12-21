@@ -205,7 +205,7 @@ export function AiTutorPreviewSection() {
                   placeholder="Ask anything about finance..."
                   readOnly
                 />
-                <button className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FF6B35] text-primary-foreground hover:bg-[#E55A24] transition-colors shrink-0">
+                <button aria-label="Send message" className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FF6B35] text-primary-foreground hover:bg-[#E55A24] transition-colors shrink-0">
                   <Send size={13} />
                 </button>
               </div>

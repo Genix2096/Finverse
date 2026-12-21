@@ -103,6 +103,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
             </div>
             <button
               onClick={onDismiss}
+              aria-label="Close"
               className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
             >
               <X className="w-4 h-4" />
