@@ -97,7 +97,7 @@ export function CompoundCalculator() {
                 onClick={() => setFreqIdx(i)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                   freqIdx === i
-                    ? "bg-[#10B981]/20 border border-[#10B981]/50 text-[#10B981]"
+                    ? "bg-[#10B981]/20 border border-[#10B981]/50 text-emerald-800 dark:text-emerald-400"
                     : "bg-secondary border border-border text-muted-foreground hover:text-foreground"
                 }`}
               >

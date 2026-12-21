@@ -86,7 +86,7 @@ export function EmiCalculator() {
         {/* Monthly EMI highlight */}
         <div className="p-6 rounded-2xl bg-gradient-to-br from-[#8B5CF6]/15 to-[#6366F1]/5 border border-[#8B5CF6]/25 text-center shadow-sm">
           <p className="text-xs text-text-muted uppercase tracking-wider mb-1 font-mono">Monthly EMI</p>
-          <p className="text-4xl font-extrabold text-[#8B5CF6] tabular-nums">{fmt(emi)}</p>
+          <p className="text-4xl font-extrabold text-violet-700 dark:text-violet-400 tabular-nums">{fmt(emi)}</p>
         </div>
 
         <div className="p-6 rounded-2xl bg-card border border-border shadow-sm space-y-4">

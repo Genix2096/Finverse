@@ -67,7 +67,7 @@ export function HeroSection() {
           >
             <a
               href="#features"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[rgba(255,107,53,0.25)] bg-[rgba(255,107,53,0.07)] px-4 py-2 text-sm font-medium text-[#FF8C5A] transition-all duration-200 hover:border-[rgba(255,107,53,0.4)] hover:bg-[rgba(255,107,53,0.12)]"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-[rgba(255,107,53,0.25)] bg-[rgba(255,107,53,0.07)] px-4 py-2 text-sm font-medium text-primary dark:text-[#FF8C5A] transition-all duration-200 hover:border-[rgba(255,107,53,0.4)] hover:bg-[rgba(255,107,53,0.12)]"
             >
               <span className="flex h-1.5 w-1.5 rounded-full bg-[#FF6B35] animate-pulse" />
               <span>Interactive Personal Finance Platform</span>

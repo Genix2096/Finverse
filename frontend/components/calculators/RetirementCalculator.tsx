@@ -115,7 +115,7 @@ export function RetirementCalculator() {
         {/* Corpus highlight */}
         <div className="p-6 rounded-2xl bg-gradient-to-br from-[#F59E0B]/15 to-[#F59E0B]/5 border border-[#F59E0B]/25 text-center shadow-sm">
           <p className="text-xs text-text-muted uppercase tracking-wider mb-1 font-mono">Retirement Corpus</p>
-          <p className="text-4xl font-extrabold text-[#F59E0B] tabular-nums">{fmt(corpus)}</p>
+          <p className="text-4xl font-extrabold text-amber-800 dark:text-[#F59E0B] tabular-nums">{fmt(corpus)}</p>
           <p className="text-xs text-text-muted mt-1">at age {retirementAge}</p>
         </div>
 

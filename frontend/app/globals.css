@@ -241,10 +241,14 @@ body {
 
 /* ─── Custom Utility Classes ─────────────────────────────────────── */
 .gradient-text {
-  background: linear-gradient(135deg, #FF6B35 0%, #FFA07A 50%, #FF6B35 100%);
+  background-image: linear-gradient(135deg, #D9480F 0%, #E85D2A 50%, #D9480F 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+.dark .gradient-text {
+  background-image: linear-gradient(135deg, #FF6B35 0%, #FFA07A 50%, #FF6B35 100%);
 }
 
 .glass {
