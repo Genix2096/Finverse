@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Piggy bank -->
+  <defs>
+    <path id="pig" d="M20 20c8-2 15 0 19 4 6-1.500 12-1.500 18 0 4-4 11-6 19-4 1 8-1 14-5 18 4 5 6 11 6 17 0 17-12 28-29 28S19 72 19 55c0-6 2-12 6-17-4-4-6-10-5-18Z"/>
+  </defs>
+  <use href="#pig" fill="#F7FBFA" stroke="#F7FBFA" stroke-width="5" stroke-linejoin="round"/>
+  <use href="#pig" fill="#EFA79E"/>
+  <path d="M25 24c5 0 9 1 11 4-4 1-7 4-9 7-2-3-3-7-2-11ZM71 24c-5 0-9 1-11 4 4 1 7 4 9 7 2-3 3-7 2-11Z" fill="#D67F76"/>
+  <rect x="39" y="29" width="18" height="4.500" rx="2.250" fill="#9C4F48"/>
+  <g fill="#3B211E"><circle cx="35" cy="48" r="3.200"/><circle cx="61" cy="48" r="3.200"/></g>
+  <ellipse cx="48" cy="60" rx="13" ry="9.500" fill="#F8CFC9"/>
+  <g fill="#9C4F48"><ellipse cx="43.500" cy="60" rx="2.200" ry="3.200"/><ellipse cx="52.500" cy="60" rx="2.200" ry="3.200"/></g>
+  <path d="M41 74c4 3 10 3 14 0" fill="none" stroke="#3B211E" stroke-width="2.200" stroke-linecap="round"/>
+</svg>

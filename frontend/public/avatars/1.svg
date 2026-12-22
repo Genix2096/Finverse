@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Person with long wavy hair -->
+  <defs>
+    <path id="hair" d="M48 13c-15 0-23 10-23 24 0 9-5 12-5 21 0 8 5 11 5 17h46c0-6 5-9 5-17 0-9-5-12-5-21 0-14-8-24-23-24Z"/>
+    <path id="top" d="M14 100c0-17 12-26 34-26s34 9 34 26Z"/>
+  </defs>
+  <g fill="#F7FBFA" stroke="#F7FBFA" stroke-width="5" stroke-linejoin="round"><use href="#hair"/><use href="#top"/></g>
+  <use href="#hair" fill="#3A2620"/>
+  <use href="#top" fill="#168765"/>
+  <path d="M40 62h16v12c0 5-4 8-8 8s-8-3-8-8Z" fill="#B27850"/>
+  <path d="M33 40c0-10 6-16 15-16s15 6 15 16v6c0 11-7 19-15 19s-15-8-15-19Z" fill="#CB9166"/>
+  <path d="M32 42c1-12 9-13 15-17 5 6 11 7 17 17 1-14-5-22-16-22S31 28 32 42Z" fill="#3A2620"/>
+  <g fill="#2A1C18"><circle cx="41.5" cy="46" r="2.1"/><circle cx="54.5" cy="46" r="2.1"/></g>
+  <path d="M42 54c3.500 4 8.500 4 12 0" fill="none" stroke="#2A1C18" stroke-width="2.200" stroke-linecap="round"/>
+</svg>
