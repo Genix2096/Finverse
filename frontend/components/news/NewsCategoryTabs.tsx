@@ -3,6 +3,8 @@
 import type { NewsCategory } from "@/types/news";
 import { NEWS_CATEGORIES } from "@/types/news";
 import { motion } from "framer-motion";
+import { ScrollRow } from "@/components/ui/ScrollRow";
+import { cn } from "@/lib/utils";
 
 interface NewsCategoryTabsProps {
   active: NewsCategory | null;
@@ -16,8 +18,8 @@ export function NewsCategoryTabs({
   className = "",
 }: NewsCategoryTabsProps) {
   return (
-    <div
-      className={`flex items-center gap-2 overflow-x-auto scrollbar-none pb-1 ${className}`}
+    <ScrollRow
+      className={cn("items-center gap-2 pb-1", className)}
       role="tablist"
       aria-label="News categories"
     >
@@ -62,6 +64,6 @@ export function NewsCategoryTabs({
           {cat.label}
         </button>
       ))}
-    </div>
+    </ScrollRow>
   );
 }

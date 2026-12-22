@@ -145,6 +145,9 @@ or scrolling the whole page sideways.
   third and fourth columns at `xl`.
 - The landing page shows its full menu from `xl` up and the menu button below that.
 - Long filter lists scroll sideways below `lg` instead of pushing the content down.
+- Use `ScrollRow` (`components/ui/ScrollRow.tsx`) for any row that scrolls sideways.
+  A mouse can't swipe, so it adds arrows and click-and-drag. Don't write
+  `overflow-x-auto` rows by hand.
 - Dialogs scroll inside themselves on short screens.
 
 ## Motion

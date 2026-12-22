@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import { motion } from "framer-motion";
+import { ScrollRow } from "@/components/ui/ScrollRow";
 import { cn } from "@/lib/utils";
 import type { CommunityCategory } from "@/types/community";
 
@@ -16,17 +16,14 @@ export default function CommunityCategoryTabs({
   selected,
   onSelect,
 }: CommunityCategoryTabsProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
   const allCategories = [
     { id: "all", slug: "all", name: "All Topics", icon: "🌐" },
     ...categories,
   ];
 
   return (
-    <div
-      ref={scrollRef}
-      className="flex gap-2 overflow-x-auto pb-1 scrollbar-none"
+    <ScrollRow
+      className="gap-2 pb-1"
       role="tablist"
       aria-label="Community categories"
     >
@@ -50,6 +47,6 @@ export default function CommunityCategoryTabs({
           </motion.button>
         );
       })}
-    </div>
+    </ScrollRow>
   );
 }

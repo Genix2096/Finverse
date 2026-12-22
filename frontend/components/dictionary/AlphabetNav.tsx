@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ScrollRow } from "@/components/ui/ScrollRow";
 
 interface AlphabetNavProps {
   usedLetters: string[];
@@ -14,10 +15,10 @@ export function AlphabetNav({ usedLetters, activeLetter, onLetterClick }: Alphab
   const usedSet = new Set(usedLetters.map((l) => l.toUpperCase()));
 
   return (
-    <div
+    <ScrollRow
       role="navigation"
       aria-label="Browse dictionary alphabetically"
-      className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-hide"
+      className="items-center gap-1 pb-1"
     >
       {/* All button */}
       <motion.button
@@ -56,6 +57,6 @@ export function AlphabetNav({ usedLetters, activeLetter, onLetterClick }: Alphab
           </motion.button>
         );
       })}
-    </div>
+    </ScrollRow>
   );
 }

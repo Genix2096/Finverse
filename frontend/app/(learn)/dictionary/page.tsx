@@ -23,6 +23,7 @@ import { DictionaryCategoryCard } from "@/components/dictionary/DictionaryCatego
 import { FeaturedTermCard } from "@/components/dictionary/FeaturedTermCard";
 import { AlphabetNav } from "@/components/dictionary/AlphabetNav";
 import { sentenceCase } from "@/lib/utils";
+import { ScrollRow } from "@/components/ui/ScrollRow";
 import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
 import { DictionaryTermSkeleton, FeaturedTermsSkeleton, DictionaryCategorySkeleton } from "@/components/dictionary/DictionarySkeletons";
 
@@ -242,7 +243,7 @@ export default function DictionaryPage() {
                 </div>
               }>
                 {() => (
-                <div className="-m-1 flex gap-2 overflow-x-auto p-1 lg:flex-col lg:overflow-visible">
+                <ScrollRow className="gap-2 lg:w-full lg:flex-col">
                   {categories.map((cat, i) => (
                     <DictionaryCategoryCard
                       key={cat.name}
@@ -256,7 +257,7 @@ export default function DictionaryPage() {
                       }}
                     />
                   ))}
-                </div>
+                </ScrollRow>
                 )}
               </SkeletonSwap>
             </div>

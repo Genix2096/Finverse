@@ -1,6 +1,7 @@
 "use client";
 
 import { TrendingUp, Clock, HelpCircle, MessageSquare } from "lucide-react";
+import { ScrollRow } from "@/components/ui/ScrollRow";
 import { cn } from "@/lib/utils";
 import type { CommunitySortOption } from "@/types/community";
 
@@ -18,7 +19,7 @@ const sortOptions: { label: string; value: CommunitySortOption; icon: React.Elem
 
 export default function CommunityFilters({ activeSort, onSortChange }: CommunityFiltersProps) {
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+    <ScrollRow className="items-center gap-2 pb-1">
       {sortOptions.map(({ label, value, icon: Icon }) => (
         <button
           key={value}
@@ -35,6 +36,6 @@ export default function CommunityFilters({ activeSort, onSortChange }: Community
           {label}
         </button>
       ))}
-    </div>
+    </ScrollRow>
   );
 }

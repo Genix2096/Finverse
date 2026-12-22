@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { ScrollRow } from "@/components/ui/ScrollRow";
 import type { LearningPath } from "@/types/roadmap";
 
 interface LearningPathSelectorProps {
@@ -28,8 +29,7 @@ export function LearningPathSelector({
         )}
       </div>
 
-      {/* Horizontal scrollable track */}
-      <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory">
+      <ScrollRow className="gap-3 pb-2">
         {paths.map((path, i) => {
           const isActive = path.slug === activePath;
           return (
@@ -42,7 +42,7 @@ export function LearningPathSelector({
               aria-pressed={isActive}
               onClick={() => onSelect(path.slug)}
               className={`
-                snap-start flex-shrink-0 flex flex-col gap-2 p-4 rounded-xl border text-left
+                flex-shrink-0 flex flex-col gap-2 p-4 rounded-xl border text-left
                 transition-all duration-200 cursor-pointer min-w-[190px] max-w-[230px]
                 ${
                   isActive
@@ -83,7 +83,7 @@ export function LearningPathSelector({
             </motion.button>
           );
         })}
-      </div>
+      </ScrollRow>
     </div>
   );
 }
