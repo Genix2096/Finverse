@@ -44,8 +44,6 @@ export default function OptionButton({
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.08 }}
-      whileHover={!disabled ? { scale: 1.01 } : undefined}
-      whileTap={!disabled ? { scale: 0.99 } : undefined}
       onClick={() => !disabled && onClick(option.id)}
       disabled={disabled}
       className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 text-left cursor-pointer disabled:cursor-not-allowed ${getStyles()}`}

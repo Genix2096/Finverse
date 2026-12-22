@@ -64,7 +64,7 @@ export function ContinueLearningCard({
           <Link
             href={categorySlug ? `/learn/${categorySlug}/${enrollment.currentLessonSlug}` : "/learn"}
             id="continue-learning-btn"
-            className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-xl bg-secondary hover:bg-accent border border-border text-foreground transition-all group"
+            className="pressable flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-xl bg-secondary hover:bg-accent border border-border text-foreground transition-all group"
           >
             <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </Link>

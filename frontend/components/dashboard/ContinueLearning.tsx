@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { BookOpen, ChevronRight, CheckCircle2, Clock } from "lucide-react";
 import type { LessonProgress } from "@/types/learn";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 
 interface ContinueLearningProps {
   progress: LessonProgress[];
@@ -39,9 +39,7 @@ export default function ContinueLearning({ progress }: ContinueLearningProps) {
           <p className="text-xs text-muted-foreground mt-1 max-w-xs leading-relaxed">
             You have no lessons currently paused. Explore the curriculum catalog to launch your next module.
           </p>
-          <Link href="/learn" className="mt-4">
-            <Button size="sm">Explore Curriculum</Button>
-          </Link>
+          <ButtonLink href="/learn" className="mt-4" size="sm">Explore Curriculum</ButtonLink>
         </div>
       </div>
     );
@@ -82,7 +80,7 @@ export default function ContinueLearning({ progress }: ContinueLearningProps) {
                   ? `/learn/${lesson.categorySlug}/${lesson.slug}`
                   : `/learn`
               }
-              className="flex items-center justify-between p-3.5 rounded-xl border border-border/80 bg-secondary/35 hover:bg-secondary/60 hover:border-border-strong transition-all group"
+              className="pressable flex items-center justify-between p-3.5 rounded-xl border border-border/80 bg-secondary/35 hover:bg-secondary/60 hover:border-border-strong transition-all group"
             >
               <div className="min-w-0 flex-1 mr-3">
                 <div className="flex items-center justify-between gap-2 mb-1.5">

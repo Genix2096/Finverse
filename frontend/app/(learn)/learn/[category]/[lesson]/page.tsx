@@ -90,7 +90,7 @@ export default function LessonPage() {
         </p>
         <Link
           href="/learn"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+          className="pressable inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
         >
           <ArrowLeft size={14} />
           <span>Return to Curriculum</span>
@@ -186,7 +186,7 @@ export default function LessonPage() {
               </p>
               <Link
                 href={`/quizzes/${lesson.slug}`}
-                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 transition-all shadow-sm"
+                className="pressable flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 transition-all shadow-sm"
               >
                 <span>Take Comprehension Quiz</span>
                 <ArrowRight size={13} />
@@ -201,7 +201,7 @@ export default function LessonPage() {
             {lesson.previousLesson ? (
               <Link
                 href={`/learn/${lesson.categorySlug}/${lesson.previousLesson.slug}`}
-                className="group flex flex-col justify-between p-4 rounded-2xl border border-border bg-card hover:border-primary/30 hover:bg-secondary transition-all"
+                className="pressable group flex flex-col justify-between p-4 rounded-2xl border border-border bg-card hover:border-primary/30 hover:bg-secondary transition-all"
               >
                 <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">
                   <ArrowLeft size={13} className="group-hover:-translate-x-1 transition-transform" />
@@ -218,7 +218,7 @@ export default function LessonPage() {
             {lesson.nextLesson ? (
               <Link
                 href={`/learn/${lesson.categorySlug}/${lesson.nextLesson.slug}`}
-                className="group flex flex-col justify-between p-4 rounded-2xl border border-border bg-card hover:border-primary/30 hover:bg-secondary transition-all sm:text-right"
+                className="pressable group flex flex-col justify-between p-4 rounded-2xl border border-border bg-card hover:border-primary/30 hover:bg-secondary transition-all sm:text-right"
               >
                 <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1 sm:justify-end">
                   <span>Next Lesson</span>

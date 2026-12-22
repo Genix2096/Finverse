@@ -78,7 +78,6 @@ export function RoadmapNodeCard({ node, index }: RoadmapNodeCardProps) {
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.06, duration: 0.4 }}
-      whileHover={isClickable ? { scale: 1.01, x: 4 } : {}}
       className={`
         relative flex items-center gap-4 p-4 rounded-xl border ring-1
         transition-all duration-200 group

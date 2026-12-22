@@ -21,7 +21,7 @@ export function RelatedNews({ articles }: RelatedNewsProps) {
           <Link
             key={article.id}
             href={`/news/${article.slug}`}
-            className="group flex gap-3 p-3 rounded-xl bg-secondary/40 border border-border
+            className="pressable group flex gap-3 p-3 rounded-xl bg-secondary/40 border border-border
                        hover:border-primary/30 hover:bg-secondary transition-all duration-200"
           >
             {article.imageUrl && (

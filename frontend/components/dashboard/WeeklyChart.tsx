@@ -14,7 +14,7 @@ import Link from "next/link";
 import { TrendingUp, BookOpen, ArrowRight } from "lucide-react";
 import { useTheme } from "next-themes";
 import type { WeeklyActivity } from "@/types/dashboard";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { formatNumber } from "@/lib/utils";
 
 interface WeeklyChartProps {
@@ -151,11 +151,9 @@ export default function WeeklyChart({ data }: WeeklyChartProps) {
           <p className="text-xs text-muted-foreground mt-1 max-w-sm leading-relaxed">
             Complete a curriculum lesson or pass an assessment to start building your weekly learning momentum.
           </p>
-          <Link href="/learn" className="mt-4">
-            <Button size="sm" rightIcon={<ArrowRight size={13} />}>
+          <ButtonLink href="/learn" className="mt-4" size="sm" rightIcon={<ArrowRight size={13} />}>
               Start Lesson
-            </Button>
-          </Link>
+            </ButtonLink>
         </div>
       )}
     </div>

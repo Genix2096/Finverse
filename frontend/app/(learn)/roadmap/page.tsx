@@ -395,7 +395,7 @@ export default function RoadmapPage() {
                   <Link
                     href="/login"
                     id="roadmap-cta-signin"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-all shadow-sm"
+                    className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-all shadow-sm"
                   >
                     <LogIn className="w-4 h-4" />
                     Sign In Free

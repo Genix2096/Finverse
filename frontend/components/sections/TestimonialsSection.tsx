@@ -83,7 +83,7 @@ export function TestimonialsSection() {
             >
               <Link
                 href={pillar.href}
-                className="group relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors duration-200 hover:border-border-strong hover:bg-secondary/40"
+                className="pressable group relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors duration-200 hover:border-border-strong hover:bg-secondary/40"
               >
                 <div>
                   <div className="mb-4 flex items-center justify-between">
@@ -133,7 +133,7 @@ export function TestimonialsSection() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/register"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover transition-colors"
+            className="pressable inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover transition-colors"
           >
             Create Free Account
             <ChevronRight size={16} />

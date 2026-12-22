@@ -35,8 +35,6 @@ export default function CommunityCategoryTabs({
         return (
           <motion.button
             key={cat.slug}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
             onClick={() => onSelect(cat.slug)}
             role="tab"
             aria-selected={isActive}

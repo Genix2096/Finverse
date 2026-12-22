@@ -40,8 +40,6 @@ export function LearningPathSelector({
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
               onClick={() => onSelect(path.slug)}
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
               className={`
                 snap-start flex-shrink-0 flex flex-col gap-2 p-4 rounded-xl border text-left
                 transition-all duration-200 cursor-pointer min-w-[190px] max-w-[230px]

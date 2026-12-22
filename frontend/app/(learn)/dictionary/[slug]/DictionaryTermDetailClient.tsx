@@ -68,7 +68,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
           </p>
           <Link
             href="/dictionary"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary/90 transition-colors"
+            className="pressable inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary/90 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Dictionary</span>
@@ -209,7 +209,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
               <Link
                 href={`/learn/${term.relatedLesson.categorySlug}/${term.relatedLesson.slug}`}
                 id={`related-lesson-${term.relatedLesson.slug}`}
-                className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-secondary border border-border hover:border-border-strong hover:bg-secondary/70 transition-all group"
+                className="pressable flex items-center justify-between gap-3 p-3.5 rounded-xl bg-secondary border border-border hover:border-border-strong hover:bg-secondary/70 transition-all group"
               >
                 <div>
                   <p className="text-foreground font-semibold text-sm group-hover:text-primary transition-colors">
@@ -305,7 +305,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
             <Link
               href="/dictionary"
               id="dict-back-link"
-              className="block px-4 py-2 rounded-xl bg-secondary border border-border text-foreground text-xs font-semibold hover:bg-accent transition-colors"
+              className="pressable block px-4 py-2 rounded-xl bg-secondary border border-border text-foreground text-xs font-semibold hover:bg-accent transition-colors"
             >
               ← Browse All Terms
             </Link>

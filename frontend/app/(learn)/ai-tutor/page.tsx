@@ -160,14 +160,14 @@ export default function AiTutorPage() {
               <Link
                 href="/login"
                 id="ai-tutor-signin-btn"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:bg-primary/90 transition-all shadow-sm"
+                className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:bg-primary/90 transition-all shadow-sm"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Sign In Free</span>
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center px-5 py-2.5 rounded-xl bg-card hover:bg-secondary border border-border text-foreground font-semibold text-xs sm:text-sm transition-all"
+                className="pressable inline-flex items-center px-5 py-2.5 rounded-xl bg-card hover:bg-secondary border border-border text-foreground font-semibold text-xs sm:text-sm transition-all"
               >
                 <span>Create Account</span>
               </Link>

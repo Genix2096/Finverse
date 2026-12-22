@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Compass, ArrowRight, Sparkles } from "lucide-react";
 import type { Recommendation } from "@/types/dashboard";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 
 interface RecommendedLessonsProps {
   recommendation: Recommendation | null;
@@ -42,11 +42,9 @@ export default function RecommendedLessons({ recommendation }: RecommendedLesson
             <p className="text-xs text-muted-foreground mt-1 max-w-xs leading-relaxed">
               Select a specialized learning track to unlock personalized curriculum recommendations.
             </p>
-            <Link href="/roadmap" className="mt-4">
-              <Button size="sm" rightIcon={<ArrowRight size={13} />}>
+            <ButtonLink href="/roadmap" className="mt-4" size="sm" rightIcon={<ArrowRight size={13} />}>
                 Explore Roadmaps
-              </Button>
-            </Link>
+              </ButtonLink>
           </div>
         ) : (
           <div className="space-y-3.5">
@@ -95,13 +93,10 @@ export default function RecommendedLessons({ recommendation }: RecommendedLesson
 
       {recommendation && nextLesson && (
         <div className="pt-4 mt-auto">
-          <Link
-            href={`/learn/${nextLesson.categorySlug}/${nextLesson.slug}`}
-          >
-            <Button className="w-full" size="sm" rightIcon={<ArrowRight size={13} />}>
+          <ButtonLink
+            href={`/learn/${nextLesson.categorySlug}/${nextLesson.slug}`} className="w-full" size="sm" rightIcon={<ArrowRight size={13} />}>
               Start Lesson
-            </Button>
-          </Link>
+            </ButtonLink>
         </div>
       )}
     </div>

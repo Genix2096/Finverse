@@ -82,8 +82,6 @@ export default function CommunityFeed({
       {hasNextPage && (
         <div className="mt-6 flex justify-center">
           <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
             onClick={onLoadMore}
             disabled={isLoading}
             className="rounded-xl border border-border bg-card px-6 py-2.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground transition-all disabled:opacity-50"

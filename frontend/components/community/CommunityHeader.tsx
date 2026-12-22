@@ -50,7 +50,7 @@ export default function CommunityHeader() {
           {isAuthenticated ? (
             <Link
               href="/community/create"
-              className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition-all shadow-sm"
+              className="pressable flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition-all shadow-sm"
             >
               <Plus size={16} />
               <span>Ask a Question</span>
@@ -58,7 +58,7 @@ export default function CommunityHeader() {
           ) : (
             <Link
               href="/login"
-              className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition-all shadow-sm"
+              className="pressable flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition-all shadow-sm"
             >
               <span>Sign in to participate</span>
             </Link>

@@ -40,12 +40,11 @@ export function DictionaryTermCard({ term, index = 0 }: DictionaryTermCardProps)
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04, duration: 0.25 }}
-      whileHover={{ y: -2 }}
     >
       <Link
         href={`/dictionary/${term.slug}`}
         id={`dict-term-${term.slug}`}
-        className="group flex items-start gap-3.5 p-4 rounded-2xl border border-border bg-card hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 block shadow-sm"
+        className="pressable group flex items-start gap-3.5 p-4 rounded-2xl border border-border bg-card hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 block shadow-sm"
       >
         {/* Category icon */}
         <div className="w-10 h-10 rounded-xl bg-secondary border border-border flex items-center justify-center text-lg shrink-0">

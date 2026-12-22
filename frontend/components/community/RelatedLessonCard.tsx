@@ -14,7 +14,7 @@ export default function RelatedLessonCard({ title, slug, categorySlug, descripti
   return (
     <Link
       href={categorySlug ? `/learn/${categorySlug}/${slug}` : "/learn"}
-      className="group flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 transition-all duration-200 hover:border-primary/40 hover:bg-primary/10"
+      className="pressable group flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 transition-all duration-200 hover:border-primary/40 hover:bg-primary/10"
       aria-label={`View lesson: ${title}`}
     >
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">

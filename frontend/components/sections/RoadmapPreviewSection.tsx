@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CheckCircle2, Lock, Clock, ChevronRight, Zap } from "lucide-react";
 import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { roadmapSteps } from "@/lib/constants";
 
 const statusConfig = {
@@ -134,15 +134,12 @@ export function RoadmapPreviewSection() {
         transition={{ duration: 0.5 }}
         className="mt-14 text-center"
       >
-        <Link href="/roadmap">
-          <Button
+        <ButtonLink href="/roadmap"
             variant="primary"
             size="lg"
-            rightIcon={<ChevronRight size={16} />}
-          >
+            rightIcon={<ChevronRight size={16} />}>
             View Full Roadmap
-          </Button>
-        </Link>
+          </ButtonLink>
       </motion.div>
     </SectionWrapper>
   );

@@ -10,7 +10,7 @@ import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { LessonCard } from "@/components/learn/LessonCard";
 import { LessonFilters } from "@/components/learn/LessonFilters";
 import { LessonCardSkeleton } from "@/components/learn/SkeletonCard";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import type { Category, LessonSummary, LessonProgress } from "@/types/learn";
 
 export default function CategoryPage() {
@@ -122,11 +122,9 @@ export default function CategoryPage() {
         <p className="text-sm text-muted-foreground max-w-sm mb-6 leading-relaxed">
           The curriculum track you are looking for does not exist or has been relocated.
         </p>
-        <Link href="/learn">
-          <Button size="sm" leftIcon={<ArrowLeft size={14} />}>
+        <ButtonLink href="/learn" size="sm" leftIcon={<ArrowLeft size={14} />}>
             Return to Curriculum
-          </Button>
-        </Link>
+          </ButtonLink>
       </div>
     );
   }

@@ -13,7 +13,7 @@ export function RelatedLessonCard({ title, slug, categoryName }: RelatedLessonCa
   return (
     <Link
       href={`/learn/${slug}`}
-      className="group flex items-center gap-3 p-3 rounded-xl bg-primary/5 border
+      className="pressable group flex items-center gap-3 p-3 rounded-xl bg-primary/5 border
                  border-primary/15 hover:border-primary/30 hover:bg-primary/10
                  transition-all duration-200"
     >

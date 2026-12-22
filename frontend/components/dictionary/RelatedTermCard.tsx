@@ -12,7 +12,7 @@ export function RelatedTermCard({ term }: RelatedTermCardProps) {
     <Link
       href={`/dictionary/${term.slug}`}
       id={`related-term-${term.slug}`}
-      className="flex items-center gap-3 p-3 rounded-xl border border-border bg-card hover:border-primary/30 hover:bg-secondary/40 transition-all duration-200 group shadow-sm"
+      className="pressable flex items-center gap-3 p-3 rounded-xl border border-border bg-card hover:border-primary/30 hover:bg-secondary/40 transition-all duration-200 group shadow-sm"
     >
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">

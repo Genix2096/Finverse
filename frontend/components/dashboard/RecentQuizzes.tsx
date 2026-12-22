@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Trophy, ArrowUpRight } from "lucide-react";
 import type { QuizAttemptSummary } from "@/types/quiz";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 
 interface RecentQuizzesProps {
   quizzes: QuizAttemptSummary[];
@@ -37,11 +37,9 @@ export default function RecentQuizzes({ quizzes }: RecentQuizzesProps) {
           <p className="text-xs text-muted-foreground mt-1 max-w-xs leading-relaxed">
             Test your knowledge after completing lessons to earn XP bonuses and unlock mastery badges.
           </p>
-          <Link href="/quizzes" className="mt-4">
-            <Button size="sm" rightIcon={<ArrowUpRight size={13} />}>
+          <ButtonLink href="/quizzes" className="mt-4" size="sm" rightIcon={<ArrowUpRight size={13} />}>
               Enter Quiz Arena
-            </Button>
-          </Link>
+            </ButtonLink>
         </div>
       </div>
     );

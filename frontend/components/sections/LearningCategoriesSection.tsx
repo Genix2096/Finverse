@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { learningCategories } from "@/lib/constants";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -59,7 +59,7 @@ export function LearningCategoriesSection() {
             >
               <Link
                 href={`/learn/${category.id}`}
-                className="block group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors duration-200 hover:border-border-strong hover:bg-secondary/40"
+                className="pressable block group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors duration-200 hover:border-border-strong hover:bg-secondary/40"
                 style={{ textDecoration: "none", color: "inherit" }}
               >
                 <div className="relative">
@@ -110,15 +110,12 @@ export function LearningCategoriesSection() {
         transition={{ duration: 0.5, delay: 0.4 }}
         className="mt-12 text-center"
       >
-        <Link href="/learn">
-          <Button
+        <ButtonLink href="/learn"
             variant="secondary"
             size="lg"
-            rightIcon={<ChevronRight size={16} />}
-          >
+            rightIcon={<ChevronRight size={16} />}>
             View All Learning Tracks
-          </Button>
-        </Link>
+          </ButtonLink>
       </motion.div>
     </SectionWrapper>
   );

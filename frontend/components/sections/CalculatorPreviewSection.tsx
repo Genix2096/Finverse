@@ -12,7 +12,7 @@ import {
   IndianRupee,
 } from "lucide-react";
 import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { calculatorPreviews } from "@/lib/constants";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -214,16 +214,13 @@ export function CalculatorPreviewSection() {
             </ul>
           </motion.div>
 
-          <Link href="/calculators">
-            <Button
+          <ButtonLink href="/calculators"
               variant="primary"
               size="lg"
               rightIcon={<ChevronRight size={16} />}
-              className="w-full sm:w-auto"
-            >
+              className="w-full sm:w-auto">
               Explore All Calculators
-            </Button>
-          </Link>
+            </ButtonLink>
         </div>
       </div>
     </SectionWrapper>

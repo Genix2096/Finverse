@@ -25,8 +25,6 @@ export function LearningPathCard({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.3 }}
-      whileHover={{ scale: 1.02, y: -2 }}
-      whileTap={{ scale: 0.98 }}
       onClick={() => onSelect?.(path.slug)}
       className={`w-full text-left p-5 rounded-2xl border transition-all duration-200 ${
         isActive

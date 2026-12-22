@@ -56,7 +56,6 @@ export default function CommunityBookmarkButton({
 
   return (
     <motion.button
-      whileTap={{ scale: 0.9 }}
       onClick={handleClick}
       disabled={isLoading}
       aria-label={bookmarked ? "Remove bookmark" : "Bookmark this post"}

@@ -236,8 +236,6 @@ export default function CreatePostForm() {
           Cancel
         </button>
         <motion.button
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
           type="submit"
           disabled={isLoading}
           className="flex-2 rounded-xl bg-primary hover:bg-primary/90 px-8 py-3 text-sm font-semibold text-primary-foreground transition-all disabled:opacity-60 shadow-sm"

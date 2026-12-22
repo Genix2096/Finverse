@@ -24,7 +24,7 @@ export function CategoryCard({
       href={`/learn/${category.slug}`}
       id={`category-card-${category.slug}`}
       aria-label={`Browse ${category.name} curriculum track`}
-      className="group relative flex h-full min-w-0 flex-col justify-between rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xs hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="pressable group relative flex h-full min-w-0 flex-col justify-between rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xs hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <div>
         {/* Top Header: Icon & Link Affordance */}

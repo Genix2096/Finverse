@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Bot, Send, Sparkles, ChevronRight, User } from "lucide-react";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 
 const demoMessages = [
   {
@@ -74,16 +74,13 @@ export function AiTutorPreviewSection() {
           </ul>
 
           <div className="mt-10">
-            <Link href="/ai-tutor">
-              <Button
+            <ButtonLink href="/ai-tutor"
                 variant="outline"
                 size="lg"
                 rightIcon={<ChevronRight size={16} />}
-                className="border-primary/40 text-primary hover:bg-primary/10"
-              >
+                className="border-primary/40 text-primary hover:bg-primary/10">
                 Try AI Tutor Free
-              </Button>
-            </Link>
+              </ButtonLink>
           </div>
         </motion.div>
 

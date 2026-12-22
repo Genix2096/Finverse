@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { heroStats } from "@/lib/constants";
 
@@ -120,16 +120,13 @@ export function HeroSection() {
             transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" }}
             className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
           >
-            <Link href="/learn">
-              <Button
+            <ButtonLink href="/learn"
                 variant="primary"
                 size="xl"
                 rightIcon={<ArrowRight size={18} />}
-                className="min-w-[200px]"
-              >
+                className="min-w-[200px]">
                 Start Learning Free
-              </Button>
-            </Link>
+              </ButtonLink>
             <Button
               variant="secondary"
               size="xl"

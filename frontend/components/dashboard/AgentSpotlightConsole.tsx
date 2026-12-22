@@ -5,7 +5,7 @@ import { Bot, Sparkles, ArrowRight, Compass, RefreshCw, ChevronRight } from "luc
 import type { AgentRunResult } from "@/types/agent";
 import { getRecommendationUrl } from "@/types/agent";
 import type { Recommendation } from "@/types/dashboard";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 
 interface AgentSpotlightConsoleProps {
   agentOverview: AgentRunResult | null;
@@ -65,11 +65,9 @@ export default function AgentSpotlightConsole({
             </Button>
           )}
 
-          <Link href="/agent">
-            <Button variant="secondary" size="sm" rightIcon={<ArrowRight size={13} />}>
+          <ButtonLink href="/agent" variant="secondary" size="sm" rightIcon={<ArrowRight size={13} />}>
               Agent Hub
-            </Button>
-          </Link>
+            </ButtonLink>
         </div>
       </div>
 
@@ -133,25 +131,18 @@ export default function AgentSpotlightConsole({
 
           <div className="mt-5 pt-3.5 border-t border-border flex items-center justify-between gap-3">
             {topRec ? (
-              <Link href={getRecommendationUrl(topRec)}>
-                <Button size="sm" rightIcon={<ChevronRight size={14} />}>
+              <ButtonLink href={getRecommendationUrl(topRec)} size="sm" rightIcon={<ChevronRight size={14} />}>
                   Start Now
-                </Button>
-              </Link>
+                </ButtonLink>
             ) : recommendation?.nextLesson ? (
-              <Link
-                href={`/learn/${recommendation.nextLesson.categorySlug}/${recommendation.nextLesson.slug}`}
-              >
-                <Button size="sm" rightIcon={<ChevronRight size={14} />}>
+              <ButtonLink
+                href={`/learn/${recommendation.nextLesson.categorySlug}/${recommendation.nextLesson.slug}`} size="sm" rightIcon={<ChevronRight size={14} />}>
                   Start Lesson
-                </Button>
-              </Link>
+                </ButtonLink>
             ) : (
-              <Link href="/learn">
-                <Button variant="secondary" size="sm" rightIcon={<ChevronRight size={14} />}>
+              <ButtonLink href="/learn" variant="secondary" size="sm" rightIcon={<ChevronRight size={14} />}>
                   Browse Catalog
-                </Button>
-              </Link>
+                </ButtonLink>
             )}
 
             <span className="text-xs text-muted-foreground font-mono">

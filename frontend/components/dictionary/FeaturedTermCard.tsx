@@ -29,13 +29,12 @@ export function FeaturedTermCard({ term, index = 0 }: FeaturedTermCardProps) {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.07 }}
-      whileHover={{ scale: 1.02, y: -2 }}
       className="h-full"
     >
       <Link
         href={`/dictionary/${term.slug}`}
         id={`featured-term-${term.slug}`}
-        className="flex flex-col h-full p-5 rounded-2xl border border-border bg-card hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 shadow-sm"
+        className="pressable flex flex-col h-full p-5 rounded-2xl border border-border bg-card hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 shadow-sm"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-2 mb-3">

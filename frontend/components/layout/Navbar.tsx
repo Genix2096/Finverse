@@ -7,7 +7,7 @@ import { Menu, X, ChevronRight, LayoutDashboard, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navLinks, siteConfig } from "@/lib/constants";
 import { LogoMark } from "@/components/ui/Logo";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useAuth } from "@/context/AuthContext";
@@ -82,11 +82,9 @@ export function Navbar() {
               <ThemeToggle />
               {isAuthenticated ? (
                 <>
-                  <Link href="/dashboard">
-                    <Button variant="ghost" size="sm" leftIcon={<LayoutDashboard size={15} />}>
+                  <ButtonLink href="/dashboard" variant="ghost" size="sm" leftIcon={<LayoutDashboard size={15} />}>
                       Dashboard
-                    </Button>
-                  </Link>
+                    </ButtonLink>
                   <Button
                     variant="secondary"
                     size="sm"
@@ -98,20 +96,15 @@ export function Navbar() {
                 </>
               ) : (
                 <>
-                  <Link href="/login">
-                    <Button variant="ghost" size="sm">
+                  <ButtonLink href="/login" variant="ghost" size="sm">
                       Sign In
-                    </Button>
-                  </Link>
-                  <Link href="/register">
-                    <Button
+                    </ButtonLink>
+                  <ButtonLink href="/register"
                       variant="primary"
                       size="sm"
-                      rightIcon={<ChevronRight size={16} />}
-                    >
+                      rightIcon={<ChevronRight size={16} />}>
                       Get Started Free
-                    </Button>
-                  </Link>
+                    </ButtonLink>
                 </>
               )}
             </div>
@@ -168,11 +161,9 @@ export function Navbar() {
                 <div className="flex flex-col gap-3 pt-2">
                   {isAuthenticated ? (
                     <>
-                      <Link href="/dashboard" onClick={() => setIsMobileOpen(false)}>
-                        <Button variant="secondary" className="w-full" leftIcon={<LayoutDashboard size={16} />}>
+                      <ButtonLink href="/dashboard" onClick={() => setIsMobileOpen(false)} variant="secondary" className="w-full" leftIcon={<LayoutDashboard size={16} />}>
                           Dashboard
-                        </Button>
-                      </Link>
+                        </ButtonLink>
                       <Button
                         variant="secondary"
                         className="w-full"
@@ -184,16 +175,12 @@ export function Navbar() {
                     </>
                   ) : (
                     <>
-                      <Link href="/login" onClick={() => setIsMobileOpen(false)}>
-                        <Button variant="secondary" className="w-full">
+                      <ButtonLink href="/login" onClick={() => setIsMobileOpen(false)} variant="secondary" className="w-full">
                           Sign In
-                        </Button>
-                      </Link>
-                      <Link href="/register" onClick={() => setIsMobileOpen(false)}>
-                        <Button variant="primary" className="w-full" rightIcon={<ChevronRight size={16} />}>
+                        </ButtonLink>
+                      <ButtonLink href="/register" onClick={() => setIsMobileOpen(false)} variant="primary" className="w-full" rightIcon={<ChevronRight size={16} />}>
                           Get Started Free
-                        </Button>
-                      </Link>
+                        </ButtonLink>
                     </>
                   )}
                 </div>

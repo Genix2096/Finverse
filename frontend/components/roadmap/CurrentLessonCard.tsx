@@ -70,7 +70,7 @@ export function CurrentLessonCard({ node, pathTitle }: CurrentLessonCardProps) {
       <Link
         href={`/learn/${node.categorySlug}/${node.lessonSlug}`}
         id={`current-lesson-cta-${node.lessonSlug}`}
-        className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-all shadow-sm group"
+        className="pressable flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-all shadow-sm group"
       >
         <span>Continue Learning</span>
         <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

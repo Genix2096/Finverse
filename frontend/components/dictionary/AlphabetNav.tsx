@@ -21,7 +21,6 @@ export function AlphabetNav({ usedLetters, activeLetter, onLetterClick }: Alphab
     >
       {/* All button */}
       <motion.button
-        whileTap={{ scale: 0.9 }}
         onClick={() => onLetterClick(null)}
         id="dict-alpha-all"
         aria-pressed={activeLetter === null}
@@ -41,7 +40,6 @@ export function AlphabetNav({ usedLetters, activeLetter, onLetterClick }: Alphab
         return (
           <motion.button
             key={letter}
-            whileTap={enabled ? { scale: 0.9 } : undefined}
             onClick={enabled ? () => onLetterClick(letter) : undefined}
             id={`dict-alpha-${letter}`}
             aria-pressed={active}

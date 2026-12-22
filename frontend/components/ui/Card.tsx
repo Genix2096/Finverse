@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "react";
+import { pressable } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
@@ -15,26 +16,25 @@ export function Card({
   children,
   ...props
 }: CardProps) {
-  const base = "rounded-xl border transition-all duration-200";
+  const base = "rounded-2xl border";
 
   const variants = {
     default: "bg-card text-card-foreground border-border shadow-panel",
     elevated: "bg-surface-elevated text-surface-elevated-foreground border-border shadow-panel",
     subtle: "bg-secondary/35 text-foreground border-border/70",
-    interactive: "bg-card text-card-foreground border-border hover:border-border-strong hover:shadow-panel cursor-pointer",
+    interactive: "bg-card text-card-foreground border-border hover:border-border-strong hover:bg-secondary/40 cursor-pointer",
     secondary: "bg-secondary/50 text-secondary-foreground border-border",
   };
 
-  const hoverStyles = hoverable
-    ? "hover:-translate-y-0.5 hover:shadow-panel transition-transform duration-200 cursor-pointer"
-    : "";
+  const isPressable = hoverable || variant === "interactive";
 
   return (
     <div
       className={cn(
         base,
         variants[variant],
-        hoverStyles,
+        isPressable && pressable,
+        hoverable && "hover:border-border-strong",
         !noPadding && "p-5 sm:p-6",
         className
       )}
@@ -56,7 +56,7 @@ export function CardHeader({ className, children, ...props }: HTMLAttributes<HTM
 export function CardTitle({ className, children, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-base sm:text-lg font-semibold text-foreground tracking-tight leading-snug", className)}
+      className={cn("text-base sm:text-lg font-semibold text-foreground leading-snug", className)}
       {...props}
     >
       {children}

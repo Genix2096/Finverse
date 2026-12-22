@@ -58,8 +58,6 @@ export function ChatInput({
         aria-label="Send message"
         onClick={onSend}
         disabled={!canSend}
-        whileHover={canSend ? { scale: 1.05 } : {}}
-        whileTap={canSend ? { scale: 0.95 } : {}}
         className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-200 ${
           canSend
             ? "bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-sm"
