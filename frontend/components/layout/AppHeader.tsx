@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -13,6 +12,13 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { HeaderSearch } from "@/components/layout/HeaderSearch";
+import {
+  Dropdown,
+  DropdownItem,
+  DropdownMenu,
+  DropdownSeparator,
+  DropdownTrigger,
+} from "@/components/ui/Dropdown";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface AppHeaderProps {
@@ -37,7 +43,6 @@ const SECTION_LABELS: Record<string, string> = {
 export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
-  const [profileOpen, setProfileOpen] = useState(false);
 
   // Derive human-readable section name from pathname
   const sectionKey = pathname.split("/")[1] || "dashboard";
@@ -83,85 +88,40 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
         <ThemeToggle />
 
         {/* User Profile Menu */}
-        <div className="relative">
-          <button
-            onClick={() => setProfileOpen(!profileOpen)}
-            className="flex items-center gap-2 p-0.5 rounded-full hover:ring-2 hover:ring-ring transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="User account menu"
-            aria-expanded={profileOpen}
-          >
-            <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center text-xs font-semibold">
-              {user?.firstName?.[0]?.toUpperCase() || "U"}
-            </div>
-          </button>
-
-          {profileOpen && (
-            <>
-              <div
-                className="fixed inset-0 z-40"
-                onClick={() => setProfileOpen(false)}
-                aria-hidden="true"
-              />
-              <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-border bg-popover text-popover-foreground p-1.5 shadow-popover z-50 animate-in fade-in-0 zoom-in-95">
-                <div className="px-3 py-2 border-b border-border mb-1">
-                  <p className="text-xs font-semibold text-foreground truncate">
-                    {user?.firstName ? `${user.firstName} ${user.lastName || ""}` : "Learner"}
-                  </p>
-                  <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
-                </div>
-
-                <Link
-                  href="/agent"
-                  onClick={() => setProfileOpen(false)}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-secondary transition-colors"
-                >
-                  <Sparkles size={14} className="text-primary" />
-                  <span>Finance Agent</span>
-                </Link>
-
-                <Link
-                  href="/roadmap"
-                  onClick={() => setProfileOpen(false)}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-secondary transition-colors"
-                >
-                  <Map size={14} className="text-muted-foreground" />
-                  <span>Learning Roadmap</span>
-                </Link>
-
-                <Link
-                  href="/achievements"
-                  onClick={() => setProfileOpen(false)}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-secondary transition-colors"
-                >
-                  <Zap size={14} className="text-reward" />
-                  <span>Achievements</span>
-                </Link>
-
-                <Link
-                  href="/settings"
-                  onClick={() => setProfileOpen(false)}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-secondary transition-colors"
-                >
-                  <Settings size={14} className="text-muted-foreground" />
-                  <span>Settings</span>
-                </Link>
-
-                <div className="my-1 h-px bg-border" role="separator" />
-
-                <button
-                  onClick={() => {
-                    setProfileOpen(false);
-                    logout();
-                  }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors cursor-pointer text-left"
-                >
-                  <LogOut size={14} />
-                  <span>Sign out</span>
-                </button>
+        <Dropdown>
+          <DropdownTrigger>
+            <button
+              type="button"
+              className="flex items-center rounded-lg p-0.5 cursor-pointer"
+              aria-label="User account menu"
+            >
+              <span className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center text-xs font-semibold">
+                {user?.firstName?.[0]?.toUpperCase() || "U"}
+              </span>
+            </button>
+          </DropdownTrigger>
+          <DropdownMenu
+            aria-label="Account"
+            className="w-56"
+            header={
+              <div className="px-3 py-2 border-b border-border mb-1">
+                <p className="text-xs font-semibold text-foreground truncate">
+                  {user?.firstName ? `${user.firstName} ${user.lastName || ""}` : "Learner"}
+                </p>
+                <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
               </div>
-            </>
-          )}
-        </div>
+            }
+          >
+            <DropdownItem href="/agent" icon={<Sparkles size={14} />}>Finance Agent</DropdownItem>
+            <DropdownItem href="/roadmap" icon={<Map size={14} />}>Learning Roadmap</DropdownItem>
+            <DropdownItem href="/achievements" icon={<Zap size={14} />}>Achievements</DropdownItem>
+            <DropdownItem href="/settings" icon={<Settings size={14} />}>Settings</DropdownItem>
+            <DropdownSeparator />
+            <DropdownItem destructive onClick={() => logout()} icon={<LogOut size={14} className="text-destructive" />}>
+              Sign out
+            </DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
       </div>
     </header>
   );

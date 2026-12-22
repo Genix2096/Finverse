@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -22,6 +22,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 
@@ -84,6 +85,9 @@ export function Sidebar({
   const pathname = usePathname();
   const { user, logout } = useAuth();
 
+  const drawerRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(drawerRef, mobileOpen, () => onCloseMobile?.());
+
   const isExpanded = !collapsed || mobileOpen;
 
   const sidebarContent = (
@@ -130,6 +134,7 @@ export function Sidebar({
                     <Link
                       href={item.href}
                       onClick={onCloseMobile}
+                      aria-current={isActive ? "page" : undefined}
                       className={cn(
                         "group relative flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors duration-150",
                         isActive
@@ -248,6 +253,11 @@ export function Sidebar({
               className="fixed inset-0 z-50 bg-black/60 lg:hidden"
             />
             <motion.div
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
+              tabIndex={-1}
               initial={{ x: -280 }}
               animate={{ x: 0 }}
               exit={{ x: -280 }}

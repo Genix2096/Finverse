@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Flag, AlertTriangle } from "lucide-react";
 import { reportPost, reportReply } from "@/lib/community-api";
 import type { ReportReason } from "@/types/community";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 
@@ -32,6 +33,8 @@ export default function ReportDialog({ postId, replyId, onClose }: ReportDialogP
   const [isLoading, setIsLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, true, onClose);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,11 +59,13 @@ export default function ReportDialog({ postId, replyId, onClose }: ReportDialogP
       <div
         className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
         onClick={onClose}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Report content"
       >
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Report content"
+          tabIndex={-1}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
@@ -117,7 +122,7 @@ export default function ReportDialog({ postId, replyId, onClose }: ReportDialogP
                 placeholder="Additional details (optional)"
                 rows={3}
                 maxLength={1000}
-                className="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground outline-none resize-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 mb-4"
+                className="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground resize-none mb-4"
               />
 
               {error && <p className="text-destructive text-sm mb-3">{error}</p>}

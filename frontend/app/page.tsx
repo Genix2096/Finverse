@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <div className="relative flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="outline-none flex-1">
         <HeroSection />
         <FeaturesSection />
         <LearningCategoriesSection />

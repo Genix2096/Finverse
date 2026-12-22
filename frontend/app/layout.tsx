@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Figtree, Outfit } from "next/font/google";
 import "./globals.css";
+import { SkipLink } from "@/components/layout/SkipLink";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { siteConfig } from "@/lib/constants";
 import { AuthProvider } from "@/context/AuthContext";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background font-sans antialiased text-foreground">
+        <SkipLink />
         <ThemeProvider>
           <AuthProvider>
             {children}

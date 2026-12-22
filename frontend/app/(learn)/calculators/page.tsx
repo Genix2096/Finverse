@@ -78,6 +78,7 @@ export default function CalculatorsPage() {
             <button
               key={calc.id}
               id={`calc-tab-${calc.id}`}
+              aria-pressed={isActive}
               onClick={() => setActiveId(calc.id)}
               className={`flex flex-col items-start gap-2.5 p-4 sm:p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                 isActive

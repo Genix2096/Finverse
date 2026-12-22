@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { X } from "lucide-react";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import { cn } from "@/lib/utils";
 
 export interface DialogProps {
@@ -11,21 +12,16 @@ export interface DialogProps {
 }
 
 export function Dialog({ open, onOpenChange, children }: DialogProps) {
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  useFocusTrap(containerRef, open, () => onOpenChange(false));
+
   React.useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape" && open) {
-        onOpenChange(false);
-      }
-    }
-    if (open) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    }
+    if (!open) return;
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [open, onOpenChange]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -38,7 +34,7 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
         aria-hidden="true"
       />
       {/* Dialog container */}
-      <div className="relative z-50 w-full max-w-lg">{children}</div>
+      <div ref={containerRef} tabIndex={-1} className="relative z-50 w-full max-w-lg outline-none">{children}</div>
     </div>
   );
 }
@@ -63,6 +59,8 @@ export function DialogContent({
       )}
       {...props}
     >
+      {children}
+      {/* Last, so a dialog opens with the focus on its first field */}
       {onClose && (
         <button
           type="button"
@@ -73,7 +71,6 @@ export function DialogContent({
           <X size={16} />
         </button>
       )}
-      {children}
     </div>
   );
 }

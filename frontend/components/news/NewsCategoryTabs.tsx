@@ -27,8 +27,8 @@ export function NewsCategoryTabs({
         aria-selected={active === null}
         onClick={() => onChange(null)}
         className={`shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold
-                    border transition-all duration-200 focus:outline-none focus:ring-2
-                    focus:ring-primary/50 cursor-pointer
+                    border transition-all duration-200 
+                    cursor-pointer
                     ${
                       active === null
                         ? "bg-primary/15 border-primary/30 text-primary"
@@ -46,7 +46,7 @@ export function NewsCategoryTabs({
           onClick={() => onChange(active === cat.value ? null : cat.value)}
           className={`shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold
                       border transition-all duration-200 whitespace-nowrap cursor-pointer
-                      focus:outline-none focus:ring-2 focus:ring-primary/50
+                      
                       ${
                         active === cat.value
                           ? "bg-primary-tint text-primary-tint-foreground border-primary/40"

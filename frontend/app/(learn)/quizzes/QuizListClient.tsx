@@ -77,7 +77,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search quizzes by title or category…"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-card border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-card border border-border text-sm text-foreground placeholder:text-muted-foreground transition-colors"
           />
         </div>
 
@@ -85,6 +85,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
           {FILTERS.map((f) => (
             <button
               key={f}
+              aria-pressed={filter === f}
               onClick={() => setFilter(f)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                 filter === f

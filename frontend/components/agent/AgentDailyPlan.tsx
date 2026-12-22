@@ -128,15 +128,14 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: idx * 0.05 }}
-              onClick={() => isClickable && handleItemClick(item)}
-              className={`flex items-start gap-3 p-3.5 rounded-xl border border-border bg-secondary/50
-                ${isClickable ? "cursor-pointer hover:border-border-strong hover:bg-secondary" : ""}
+              className={`relative flex items-start gap-3 p-3.5 rounded-xl border border-border bg-secondary/50
+                ${isClickable ? "hover:border-border-strong hover:bg-secondary" : ""}
                 transition-all duration-150`}
             >
               <button
                 type="button"
                 onClick={(e) => toggleItemCompleted(idx, e)}
-                className="mt-0.5 text-muted-foreground hover:text-positive transition-colors shrink-0 cursor-pointer"
+                className="relative z-10 mt-0.5 text-muted-foreground hover:text-positive transition-colors shrink-0 cursor-pointer"
                 aria-label={item.completed ? "Mark incomplete" : "Mark completed"}
               >
                 {item.completed ? (
@@ -166,7 +165,19 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
                     item.completed ? "line-through text-muted-foreground" : "text-foreground"
                   }`}
                 >
-                  {item.title}
+                  {isClickable ? (
+                    // The ::after covers the card, so all of it stays clickable
+                    <button
+                      type="button"
+                      data-press="off"
+                      onClick={() => handleItemClick(item)}
+                      className="cursor-pointer text-left after:absolute after:inset-0 after:rounded-xl"
+                    >
+                      {item.title}
+                    </button>
+                  ) : (
+                    item.title
+                  )}
                 </p>
                 {item.description && (
                   <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1 leading-relaxed">

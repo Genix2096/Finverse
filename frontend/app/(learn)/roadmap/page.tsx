@@ -178,14 +178,17 @@ export default function RoadmapPage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="mt-4 flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/8 border border-primary/20 cursor-pointer hover:bg-primary/12 transition-colors"
-              onClick={() => setShowOnboarding(true)}
+              className="mt-4 flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/8 border border-primary/20"
             >
               <Sparkles className="w-4 h-4 text-primary flex-shrink-0" />
               <p className="text-sm text-muted-foreground flex-1">
                 <span className="text-primary font-semibold">Personalise your roadmap</span> — tell us your goals and we'll recommend the perfect learning path.
               </p>
-              <button className="text-xs font-semibold text-primary px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-colors shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowOnboarding(true)}
+                className="text-xs font-semibold text-primary px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-colors shrink-0 cursor-pointer"
+              >
                 Start →
               </button>
             </motion.div>

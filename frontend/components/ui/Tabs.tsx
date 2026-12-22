@@ -80,7 +80,7 @@ export function TabsTrigger({
       aria-selected={isSelected}
       onClick={() => ctx.onValueChange(value)}
       className={cn(
-        "inline-flex items-center justify-center font-medium transition-all text-xs sm:text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex items-center justify-center font-medium transition-all text-xs sm:text-sm cursor-pointer",
         isPill
           ? cn(
               "px-3 py-1.5 rounded-md",
@@ -121,7 +121,7 @@ export function TabsContent({
   return (
     <div
       role="tabpanel"
-      className={cn("mt-4 focus-visible:outline-none", className)}
+      className={cn("mt-4", className)}
       {...props}
     >
       {children}

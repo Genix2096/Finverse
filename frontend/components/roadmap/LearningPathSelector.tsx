@@ -39,6 +39,7 @@ export function LearningPathSelector({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
+              aria-pressed={isActive}
               onClick={() => onSelect(path.slug)}
               className={`
                 snap-start flex-shrink-0 flex flex-col gap-2 p-4 rounded-xl border text-left

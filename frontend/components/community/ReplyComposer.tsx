@@ -93,8 +93,8 @@ export default function ReplyComposer({
           maxLength={MAX_REPLY_LENGTH}
           disabled={isLoading}
           className={cn(
-            "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none resize-none transition-all",
-            "focus:border-primary/50 focus:ring-1 focus:ring-primary/20",
+            "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground resize-none transition-all",
+            "",
             "disabled:opacity-60"
           )}
           aria-label="Write your reply"

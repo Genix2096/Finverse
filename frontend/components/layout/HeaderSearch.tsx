@@ -218,7 +218,7 @@ export function HeaderSearch() {
           open ? "w-full px-4 opacity-100 sm:w-96 sm:px-0" : "pointer-events-none w-10 opacity-0 md:w-44"
         )}
       >
-        <div className="flex h-10 w-full items-center gap-2 overflow-hidden rounded-lg border border-border-strong bg-card pl-3 pr-1 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring">
+        <div className="focus-box flex h-10 w-full items-center gap-2 overflow-hidden rounded-lg border border-border-strong bg-card pl-3 pr-1">
           <Search size={16} aria-hidden="true" className="shrink-0 text-muted-foreground" />
           <input
             ref={input}

@@ -83,7 +83,7 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
     <div className={`relative w-full ${fullPage ? "max-w-2xl mx-auto" : "max-w-xl"}`}>
       {/* Input */}
       <div
-        className={`flex items-center gap-3 px-4 py-3 rounded-2xl border transition-all duration-200 ${
+        className={`focus-box flex items-center gap-3 px-4 py-3 rounded-2xl border transition-colors duration-200 ${
           focused
             ? "border-primary/50 bg-primary/5 "
             : "border-border bg-card hover:border-border-strong "

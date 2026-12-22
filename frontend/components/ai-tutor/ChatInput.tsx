@@ -40,7 +40,7 @@ export function ChatInput({
   const canSend = !disabled && value.trim().length > 0;
 
   return (
-    <div className="relative flex items-end gap-3 p-3 rounded-2xl bg-card border border-border focus-within:border-primary/50 focus-within:bg-card transition-all duration-200">
+    <div className="focus-box relative flex items-end gap-3 p-3 rounded-2xl bg-card border border-border transition-all duration-200">
       <textarea
         ref={textareaRef}
         id="ai-tutor-input"

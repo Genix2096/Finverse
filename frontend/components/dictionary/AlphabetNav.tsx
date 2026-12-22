@@ -43,7 +43,7 @@ export function AlphabetNav({ usedLetters, activeLetter, onLetterClick }: Alphab
             onClick={enabled ? () => onLetterClick(letter) : undefined}
             id={`dict-alpha-${letter}`}
             aria-pressed={active}
-            aria-disabled={!enabled}
+            disabled={!enabled}
             className={`flex-shrink-0 w-9 h-9 rounded-xl text-xs font-semibold transition-all duration-150 ${
               !enabled
                 ? "text-muted-foreground/30 cursor-not-allowed"

@@ -136,6 +136,7 @@ export default function AchievementsPage() {
               {(["badges", "achievements"] as const).map((t) => (
                 <button
                   key={t}
+                  aria-pressed={tab === t}
                   onClick={() => setTab(t)}
                   className={`px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm border transition-all cursor-pointer ${
                     tab === t

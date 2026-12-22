@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronRight, LayoutDashboard, LogOut } from "lucide-react";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import { cn } from "@/lib/utils";
 import { navLinks, siteConfig } from "@/lib/constants";
 import { LogoMark } from "@/components/ui/Logo";
@@ -25,6 +26,10 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Includes the button that opens the menu, so it stays reachable
+  const menuRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(menuRef, isMobileOpen, () => setIsMobileOpen(false));
+
   useEffect(() => {
     if (isMobileOpen) {
       document.body.style.overflow = "hidden";
@@ -42,7 +47,7 @@ export function Navbar() {
   }
 
   return (
-    <>
+    <div ref={menuRef}>
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-200 bg-background",
@@ -189,6 +194,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }

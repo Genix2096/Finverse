@@ -37,7 +37,7 @@ export default function CommunitySearch({ defaultValue = "", className }: Commun
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Search discussions, topics, or lessons..."
-          className="w-full rounded-xl border border-border bg-card py-3 pl-11 pr-10 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all duration-200 focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+          className="w-full rounded-xl border border-border bg-card py-3 pl-11 pr-10 text-sm text-foreground placeholder:text-muted-foreground transition-all duration-200"
           aria-label="Search community discussions"
         />
         {value && (

@@ -341,7 +341,7 @@ export default function CurriculumHubClient({
               placeholder="Search curriculum tracks by topic..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-10 pl-10 pr-9 rounded-xl border border-border bg-secondary/40 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-border-strong focus:ring-1 focus:ring-ring transition-all"
+              className="w-full h-10 pl-10 pr-9 rounded-xl border border-border bg-secondary/40 text-sm text-foreground placeholder:text-muted-foreground transition-all"
             />
             {search && (
               <button
@@ -357,6 +357,7 @@ export default function CurriculumHubClient({
           {/* Middle: Progress Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button
+              aria-pressed={progressFilter === "all"}
               onClick={() => setProgressFilter("all")}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                 progressFilter === "all"
@@ -368,6 +369,7 @@ export default function CurriculumHubClient({
             </button>
 
             <button
+              aria-pressed={progressFilter === "not_started"}
               onClick={() => setProgressFilter("not_started")}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                 progressFilter === "not_started"
@@ -379,6 +381,7 @@ export default function CurriculumHubClient({
             </button>
 
             <button
+              aria-pressed={progressFilter === "in_progress"}
               onClick={() => setProgressFilter("in_progress")}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                 progressFilter === "in_progress"
@@ -390,6 +393,7 @@ export default function CurriculumHubClient({
             </button>
 
             <button
+              aria-pressed={progressFilter === "completed"}
               onClick={() => setProgressFilter("completed")}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                 progressFilter === "completed"
@@ -408,7 +412,7 @@ export default function CurriculumHubClient({
               aria-label="Sort tracks"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="h-10 px-3.5 rounded-xl border border-border bg-secondary/40 text-xs sm:text-sm text-foreground focus:outline-none focus:border-border-strong focus:ring-1 focus:ring-ring transition-all cursor-pointer"
+              className="h-10 px-3.5 rounded-xl border border-border bg-secondary/40 text-xs sm:text-sm text-foreground transition-all cursor-pointer"
             >
               <option value="order" className="bg-popover text-popover-foreground">
                 Default Order

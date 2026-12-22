@@ -24,7 +24,7 @@ export function AppShell({ children }: AppShellProps) {
         <AppHeader
           onToggleMobileSidebar={() => setMobileSidebarOpen((prev) => !prev)}
         />
-        <main className="flex-1 w-full mx-auto px-4 py-5 sm:px-6 sm:py-7 md:px-8 max-w-[1536px] transition-all">
+        <main id="main" tabIndex={-1} className="outline-none flex-1 w-full mx-auto px-4 py-5 sm:px-6 sm:py-7 md:px-8 max-w-[1536px] transition-all">
           {children}
         </main>
       </div>

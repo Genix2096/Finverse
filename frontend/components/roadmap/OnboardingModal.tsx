@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronRight, Sparkles } from "lucide-react";
 import type {
@@ -9,6 +9,7 @@ import type {
   StudyTime,
   OnboardingStatus,
 } from "@/types/roadmap";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import { submitOnboarding } from "@/lib/roadmap-api";
 
 interface OnboardingModalProps {
@@ -46,6 +47,8 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
   const [time, setTime] = useState<StudyTime | null>(null);
   const [result, setResult] = useState<OnboardingStatus | null>(null);
   const [loading, setLoading] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, true, onDismiss);
 
   const handleNext = async () => {
     if (step === "knowledge" && knowledge) setStep("goal");
@@ -90,6 +93,11 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
         className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4"
       >
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="onboarding-title"
+          tabIndex={-1}
           initial={{ scale: 0.9, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.9, opacity: 0 }}
@@ -99,7 +107,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
           <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-border">
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-primary" />
-              <span className="font-semibold text-foreground">Personalise Your Roadmap</span>
+              <span id="onboarding-title" className="font-semibold text-foreground">Personalise Your Roadmap</span>
             </div>
             <button
               onClick={onDismiss}
@@ -137,6 +145,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
                     {KNOWLEDGE_OPTIONS.map((opt) => (
                       <button
                         key={opt.value}
+                        aria-pressed={knowledge === opt.value}
                         onClick={() => setKnowledge(opt.value)}
                         className={`w-full flex items-center gap-4 p-4 rounded-xl border text-left transition-all ${
                           knowledge === opt.value
@@ -169,6 +178,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
                     {GOAL_OPTIONS.map((opt) => (
                       <button
                         key={opt.value}
+                        aria-pressed={goal === opt.value}
                         onClick={() => setGoal(opt.value)}
                         className={`flex flex-col items-start gap-2 p-4 rounded-xl border text-left transition-all ${
                           goal === opt.value
@@ -196,6 +206,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
                     {TIME_OPTIONS.map((opt) => (
                       <button
                         key={opt.value}
+                        aria-pressed={time === opt.value}
                         onClick={() => setTime(opt.value)}
                         className={`w-full flex items-center gap-4 p-4 rounded-xl border text-left transition-all ${
                           time === opt.value

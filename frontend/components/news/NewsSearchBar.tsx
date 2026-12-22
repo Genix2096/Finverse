@@ -39,7 +39,6 @@ export function NewsSearchBar({ onSearch, className = "" }: NewsSearchBarProps) 
         aria-label="Search news"
         className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-card border border-border
                    text-foreground placeholder:text-muted-foreground text-sm 
-                   focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50
                    transition-all duration-200"
       />
       {value && (

@@ -56,7 +56,7 @@ export function LessonFilters({
           placeholder="Search lessons..."
           value={searchValue}
           onChange={(e) => setSearchValue(e.target.value)}
-          className="w-full h-10 pl-10 pr-9 rounded-xl border border-border bg-card text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-border-strong focus:ring-1 focus:ring-ring transition-all"
+          className="w-full h-10 pl-10 pr-9 rounded-xl border border-border bg-card text-sm text-foreground placeholder:text-muted-foreground transition-all"
         />
         {searchValue && (
           <button
@@ -74,7 +74,7 @@ export function LessonFilters({
         id="difficulty-filter"
         aria-label="Filter by difficulty"
         onChange={(e) => onDifficulty(e.target.value)}
-        className="h-10 px-3.5 rounded-xl border border-border bg-card text-xs sm:text-sm text-foreground focus:outline-none focus:border-border-strong focus:ring-1 focus:ring-ring transition-all cursor-pointer"
+        className="h-10 px-3.5 rounded-xl border border-border bg-card text-xs sm:text-sm text-foreground transition-all cursor-pointer"
       >
         {DIFFICULTIES.map((d) => (
           <option key={d.value} value={d.value} className="bg-popover text-popover-foreground">
@@ -88,7 +88,7 @@ export function LessonFilters({
         id="sort-filter"
         aria-label="Sort lessons"
         onChange={(e) => onSort(e.target.value)}
-        className="h-10 px-3.5 rounded-xl border border-border bg-card text-xs sm:text-sm text-foreground focus:outline-none focus:border-border-strong focus:ring-1 focus:ring-ring transition-all cursor-pointer"
+        className="h-10 px-3.5 rounded-xl border border-border bg-card text-xs sm:text-sm text-foreground transition-all cursor-pointer"
       >
         {SORTS.map((s) => (
           <option key={s.value} value={s.value} className="bg-popover text-popover-foreground">
