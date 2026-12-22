@@ -17,7 +17,7 @@ export interface AvatarLook {
 export interface FrameOption {
   key: AvatarFrame;
   name: string;
-  /** How to unlock it, e.g. "Reach a 7-day streak" */
+  /** How to unlock it, e.g. "Learn 7 days in a row" */
   requirement: string;
   unlocked: boolean;
 }

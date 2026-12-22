@@ -1,3 +1,5 @@
+import type { AvatarBackground, AvatarFrame } from "@/types/profile";
+
 // ─── User Role ───────────────────────────────────────────────────
 export type UserRole = "USER" | "PREMIUM" | "ADMIN";
 
@@ -7,6 +9,11 @@ export interface UserProfile {
   firstName: string;
   lastName: string;
   email: string;
+  /** Public name in the community. Missing, like the avatar, if this browser remembered the user before they existed */
+  username?: string;
+  avatarId?: number;
+  avatarBg?: AvatarBackground;
+  selectedFrame?: AvatarFrame | null;
   xp: number;
   level: number;
   role: UserRole;

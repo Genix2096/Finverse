@@ -9,12 +9,17 @@ import { cn } from "@/lib/utils";
 /** Movement in pixels before a press counts as a drag instead of a click */
 const DRAG_THRESHOLD = 5;
 
+interface ScrollRowProps extends HTMLAttributes<HTMLDivElement> {
+  /** Opens scrolled to the right, for rows where the newest item comes last */
+  startAtEnd?: boolean;
+}
+
 /**
  * A row that scrolls sideways when its items don't fit. Touch and trackpads
  * swipe it; a mouse can drag it or use the arrows, which show only when there
  * is more to see on that side.
  */
-export function ScrollRow({ className, children, ...props }: HTMLAttributes<HTMLDivElement>) {
+export function ScrollRow({ className, children, startAtEnd = false, ...props }: ScrollRowProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -36,6 +41,10 @@ export function ScrollRow({ className, children, ...props }: HTMLAttributes<HTML
     if (content.current) observer.observe(content.current);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (startAtEnd && viewport.current) viewport.current.scrollLeft = viewport.current.scrollWidth;
+  }, [startAtEnd]);
 
   const step = (direction: 1 | -1) => {
     const el = viewport.current;

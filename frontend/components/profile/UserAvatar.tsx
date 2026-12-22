@@ -31,8 +31,8 @@ export const AVATAR_NAMES = [
 ];
 
 interface UserAvatarProps {
-  /** Someone remembered by an older version of the site may have no avatar yet */
-  look: Partial<AvatarLook> | null | undefined;
+  /** Without an avatar id it shows a neutral icon: deleted accounts, or a user this browser remembered from before avatars */
+  look: Partial<Omit<AvatarLook, "avatarId">> & { avatarId?: number | null } | null | undefined;
   /** Width and height in pixels, including the frame */
   size: number;
   className?: string;

@@ -336,3 +336,63 @@ export function CommunityPageSkeleton() {
     </div>
   );
 }
+
+export function ProfileSkeleton() {
+  return (
+    <div className="space-y-6">
+      <SkeletonCard>
+        <div className="flex flex-col items-center gap-5 sm:flex-row">
+          <Skeleton className="h-[120px] w-[120px] shrink-0 rounded-full" />
+          <div className="flex w-full flex-col items-center sm:items-start">
+            <Skeleton className="h-9 w-56 max-w-full" />
+            <Skeleton className="mt-2 h-5 w-72 max-w-full" />
+            <Skeleton className="mt-4 h-8 w-60 max-w-full" />
+          </div>
+        </div>
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {times(3).map((i) => <Skeleton key={i} className="h-[102px] rounded-xl" />)}
+        </div>
+        <Skeleton className="mt-4 h-5 w-[34rem] max-w-full" />
+      </SkeletonCard>
+      <SkeletonCard>
+        <Skeleton className="h-7 w-40" />
+        <Skeleton className="mt-1 h-5 w-80 max-w-full" />
+        <Skeleton className="mt-4 h-28 rounded-xl sm:h-36" />
+        <Skeleton className="mt-4 h-4 w-52" />
+      </SkeletonCard>
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-6">
+          <SkeletonCard>
+            <Skeleton className="h-7 w-24" />
+            <Skeleton className="mt-1 h-5 w-72 max-w-full" />
+            <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 md:grid-cols-3 2xl:grid-cols-4">
+              {times(3).map((i) => <Skeleton key={i} className="h-[118px] rounded-xl" />)}
+            </div>
+          </SkeletonCard>
+          <SkeletonCard>
+            <Skeleton className="h-7 w-32" />
+            <Skeleton className="mt-4 h-[68px] rounded-xl" />
+          </SkeletonCard>
+          <SkeletonCard>
+            <Skeleton className="h-7 w-32" />
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {times(3).map((i) => <Skeleton key={i} className="h-[102px] rounded-xl" />)}
+            </div>
+          </SkeletonCard>
+        </div>
+        <div className="min-w-0 space-y-6">
+          <SkeletonCard className="h-[392px]">
+            <Skeleton className="h-7 w-40" />
+            <Skeleton className="mt-1 h-5 w-48" />
+            {times(3).map((i) => <Skeleton key={i} className="mt-5 h-[58px] rounded-lg" />)}
+          </SkeletonCard>
+          <SkeletonCard className="h-[300px]">
+            <Skeleton className="h-7 w-32" />
+            <Skeleton className="mt-1 h-10 w-full" />
+            <Skeleton className="mt-5 h-[58px] rounded-lg" />
+          </SkeletonCard>
+        </div>
+      </div>
+    </div>
+  );
+}
