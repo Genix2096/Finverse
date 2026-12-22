@@ -8,8 +8,8 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   // TradingView: the widgets on /news/markets
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://s3.tradingview.com`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   // News images come from many publishers
   "img-src 'self' data: blob: https:",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
