@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import type { QuizQuestion } from "@/types/quiz";
 import OptionButton from "./OptionButton";
@@ -12,6 +13,8 @@ interface QuestionCardProps {
   revealed: boolean;
   correctOptionId: string | null;
   onSelect: (optionId: string) => void;
+  /** Set when the learner came from another question, whose controls are gone */
+  takesFocus?: boolean;
 }
 
 const DIFFICULTY_STYLES: Record<string, string> = {
@@ -27,7 +30,31 @@ export default function QuestionCard({
   revealed,
   correctOptionId,
   onSelect,
+  takesFocus = false,
 }: QuestionCardProps) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const options = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (takesFocus) heading.current?.focus({ preventScroll: true });
+    // Only when this question appears
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /** Arrow keys move to and pick the next option, like a group of radio buttons */
+  function onArrowKey(event: React.KeyboardEvent) {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+    if (!step || revealed) return;
+    event.preventDefault();
+
+    const buttons = [...(options.current?.querySelectorAll<HTMLElement>("[data-option]") ?? [])];
+    const from = buttons.indexOf(document.activeElement as HTMLElement);
+    const start = from === -1 && step === -1 ? 0 : from;
+    const to = (start + step + buttons.length) % buttons.length;
+    buttons[to]?.focus();
+    onSelect(question.options[to].id);
+  }
+
   return (
     <motion.div
       key={question.id}
@@ -35,6 +62,7 @@ export default function QuestionCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -30 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
+      onKeyDown={onArrowKey}
       className="space-y-6"
     >
       {/* Question meta */}
@@ -55,12 +83,17 @@ export default function QuestionCard({
       </div>
 
       {/* Question text */}
-      <h2 className="text-lg sm:text-xl font-semibold text-foreground leading-relaxed">
+      <h2
+        ref={heading}
+        id={`question-${question.id}`}
+        tabIndex={-1}
+        className="outline-none text-lg sm:text-xl font-semibold text-foreground leading-relaxed"
+      >
         {question.questionText}
       </h2>
 
       {/* Options */}
-      <div className="grid gap-3">
+      <div ref={options} role="group" aria-labelledby={`question-${question.id}`} className="grid gap-3">
         {question.options.map((option, i) => (
           <OptionButton
             key={option.id}

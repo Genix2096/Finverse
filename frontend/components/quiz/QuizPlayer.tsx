@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useEffectEvent } from "react";
 import { AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -30,6 +30,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showXp, setShowXp] = useState(false);
   const [score, setScore] = useState(0);
+  const [hasMoved, setHasMoved] = useState(false);
 
   const currentQuestion = quiz.questions[currentIndex];
   const isLastQuestion   = currentIndex === quiz.questions.length - 1;
@@ -44,12 +45,14 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
 
   const handleNext = () => {
     if (currentIndex < quiz.questions.length - 1) {
+      setHasMoved(true);
       setCurrentIndex((i) => i + 1);
     }
   };
 
   const handlePrev = () => {
     if (currentIndex > 0) {
+      setHasMoved(true);
       setCurrentIndex((i) => i - 1);
     }
   };
@@ -93,6 +96,31 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
       setSubmitting(false);
     }
   };
+
+  // 1–4 pick an option; Enter continues, and submits on the last question
+  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    if (phase !== "quiz" || !currentQuestion || event.repeat) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target as HTMLElement;
+    if (target.closest("input, textarea, select, [role='menu'], [role='dialog']")) return;
+
+    if (/^[1-9]$/.test(event.key)) {
+      const option = currentQuestion.options[Number(event.key) - 1];
+      if (option) handleSelect(option.id);
+      return;
+    }
+    if (event.key !== "Enter" || !selectedOption) return;
+    // Enter on any other control, or on an option not picked yet, presses that control
+    if (target.closest("a, button") && !target.closest("[data-option][aria-pressed='true']")) return;
+    event.preventDefault();
+    if (!isLastQuestion) handleNext();
+    else if (!authLoading && !submitting) handleSubmit();
+  });
+
+  useEffect(() => {
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   if (phase === "result" && result) {
     return (
@@ -149,6 +177,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
               revealed={false}
               correctOptionId={null}
               onSelect={handleSelect}
+              takesFocus={hasMoved}
             />
           )}
         </AnimatePresence>
@@ -195,6 +224,10 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
           </button>
         )}
       </div>
+
+      <p className="hidden text-center text-xs text-muted-foreground sm:block">
+        Keyboard: arrow keys or 1–{currentQuestion?.options.length ?? 4} to pick, Enter to {isLastQuestion ? "submit" : "continue"}
+      </p>
     </div>
   );
 }

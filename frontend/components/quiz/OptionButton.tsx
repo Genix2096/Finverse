@@ -46,6 +46,8 @@ export default function OptionButton({
       transition={{ delay: index * 0.08 }}
       onClick={() => !disabled && onClick(option.id)}
       disabled={disabled}
+      aria-pressed={selected}
+      data-option
       className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 text-left cursor-pointer disabled:cursor-not-allowed ${getStyles()}`}
     >
       {/* Label badge */}

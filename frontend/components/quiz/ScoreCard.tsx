@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import type { QuizAttemptResult } from "@/types/quiz";
@@ -43,6 +44,10 @@ function ScoreCircle({ pct, passed }: { pct: number; passed: boolean }) {
 }
 
 export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
+  // The Submit button is gone, so carry on from the result
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus(), []);
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -53,7 +58,7 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
       {/* Hero result card */}
       <div className="p-8 rounded-2xl bg-card border border-border text-center space-y-6">
         <div>
-          <h2 className="text-2xl font-semibold text-foreground mb-1">
+          <h2 ref={heading} tabIndex={-1} className="outline-none text-2xl font-semibold text-foreground mb-1">
             {result.perfectScore
               ? "🏆 Perfect Score!"
               : result.passed
