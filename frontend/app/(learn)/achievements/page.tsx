@@ -73,7 +73,7 @@ export default function AchievementsPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.1 }}
-                className="grid sm:grid-cols-2 gap-4 sm:gap-5"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"
               >
                 {/* XP card */}
                 <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border">
@@ -138,7 +138,7 @@ export default function AchievementsPage() {
                   key={t}
                   aria-pressed={tab === t}
                   onClick={() => setTab(t)}
-                  className={`px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm border transition-all cursor-pointer ${
+                  className={`whitespace-nowrap px-3 py-2 sm:px-4 rounded-xl font-semibold text-xs sm:text-sm border transition-all cursor-pointer ${
                     tab === t
                       ? "border-primary bg-primary-tint text-primary-tint-foreground"
                       : "bg-card border-border text-muted-foreground hover:text-foreground hover:bg-secondary/60"

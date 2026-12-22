@@ -46,7 +46,7 @@ export function RetirementCalculator() {
   }, [currentAge, retirementAge, monthlySavings, expectedReturn]);
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-6 p-6 rounded-2xl bg-card border border-border shadow-panel">
         <h3 className="font-semibold text-foreground flex items-center gap-2">
           <Sunset className="w-4 h-4 text-primary" />

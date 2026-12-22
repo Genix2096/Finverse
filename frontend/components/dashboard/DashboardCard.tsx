@@ -15,7 +15,7 @@ export function DashboardCard({ title, aside, className, children }: DashboardCa
       aria-label={title}
       className={cn("flex h-full flex-col rounded-2xl border border-border bg-card p-5 sm:p-6", className)}
     >
-      <div className="mb-4 flex min-h-6 items-baseline justify-between gap-3">
+      <div className="mb-4 flex min-h-6 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 className="text-lg font-semibold text-foreground">{title}</h2>
         {aside}
       </div>

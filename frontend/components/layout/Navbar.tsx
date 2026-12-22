@@ -69,12 +69,12 @@ export function Navbar() {
             </Link>
 
             {/* Desktop Nav */}
-            <ul className="hidden md:flex items-center gap-1">
+            <ul className="hidden xl:flex items-center gap-1">
               {navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted"
+                    className="whitespace-nowrap px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted"
                   >
                     {item.label}
                   </Link>
@@ -83,7 +83,7 @@ export function Navbar() {
             </ul>
 
             {/* Desktop CTA */}
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden xl:flex items-center gap-3">
               <ThemeToggle />
               {isAuthenticated ? (
                 <>
@@ -117,7 +117,7 @@ export function Navbar() {
             {/* Mobile Menu Toggle */}
             <button
               id="navbar-mobile-toggle"
-              className="flex md:hidden items-center justify-center h-9 w-9 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="flex xl:hidden items-center justify-center h-9 w-9 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
               onClick={() => setIsMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation"
               aria-expanded={isMobileOpen}
@@ -136,7 +136,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="fixed inset-0 top-16 z-40 bg-background border-t border-border md:hidden"
+            className="fixed inset-0 top-16 z-40 bg-background border-t border-border overflow-y-auto xl:hidden"
           >
             <Container>
               <div className="py-6 flex flex-col gap-4">

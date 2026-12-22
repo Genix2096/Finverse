@@ -107,7 +107,7 @@ export default function AiTutorPage() {
   };
 
   return (
-    <div className="relative flex flex-col h-[calc(100vh-9.5rem)] max-w-4xl mx-auto w-full">
+    <div className="relative flex flex-col h-[calc(100dvh-9.5rem)] min-h-96 max-w-4xl mx-auto w-full">
       <div className="relative flex flex-col h-full w-full">
         {/* ── Header ──────────────────────────────────────────────── */}
         <motion.header

@@ -18,7 +18,7 @@ export function DictionaryCategoryCard({ category, isActive = false, onClick, in
       transition={{ delay: index * 0.04 }}
       onClick={onClick}
       id={`dict-category-${category.name.replace(/\s+/g, "-").toLowerCase()}`}
-      className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
+      className={`w-44 shrink-0 text-left p-4 lg:w-full rounded-2xl border transition-all duration-200 cursor-pointer ${
         isActive
           ? "border-primary/50 bg-primary/10 "
           : "border-border bg-card hover:border-border-strong hover:bg-secondary/40"

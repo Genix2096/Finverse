@@ -223,11 +223,11 @@ export default function AgentRecommendationCard({
         {/* Actions */}
         {(rec.status === "PENDING" || rec.status === "VIEWED") && (
           <div className="flex flex-wrap items-center justify-between gap-2 mt-4 sm:pl-13">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={handleAccept}
                 disabled={acting}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold
+                className="flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold
                   bg-primary hover:bg-primary/90 text-primary-foreground transition-all
                   disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >

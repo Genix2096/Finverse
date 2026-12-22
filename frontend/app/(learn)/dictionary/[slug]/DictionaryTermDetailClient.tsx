@@ -92,7 +92,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
           <span className="text-foreground font-medium">{term.term}</span>
         </nav>
 
-        <div className="grid lg:grid-cols-[1fr_280px] gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-8">
           {/* ── Main Content ──────────────────────────────────── */}
           <div className="space-y-6">
             {/* Term Header Card */}

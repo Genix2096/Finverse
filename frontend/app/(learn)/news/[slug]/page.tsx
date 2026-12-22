@@ -64,7 +64,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
         <span>Back to News</span>
       </Link>
 
-      <div className="grid lg:grid-cols-[1fr_320px] gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8">
         {/* ── Main Article ──────────────────────────────────────────────── */}
         <article className="space-y-6">
           {/* Header Card */}

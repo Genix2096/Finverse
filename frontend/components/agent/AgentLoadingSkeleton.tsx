@@ -4,7 +4,7 @@ import { Skeleton, SkeletonCard } from "@/components/ui/Skeleton";
 export function AgentMetricsSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-4 border-t border-border pt-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 border-t border-border pt-4 sm:grid-cols-2 xl:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
           <SkeletonCard key={i} className="rounded-xl p-4 sm:p-5">
             <Skeleton className="mb-2 h-4 w-24" />

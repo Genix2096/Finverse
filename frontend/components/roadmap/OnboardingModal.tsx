@@ -101,7 +101,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
           initial={{ scale: 0.9, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.9, opacity: 0 }}
-          className="relative w-full max-w-lg bg-popover border border-border text-foreground rounded-3xl shadow-popover overflow-hidden"
+          className="relative max-h-full w-full max-w-lg overflow-y-auto bg-popover border border-border text-foreground rounded-2xl shadow-popover"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-border">

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const times = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 const PAGE = "space-y-6 sm:space-y-8";
-const CARD_GRID = "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3";
+const CARD_GRID = "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3";
 
 /** The banner card at the top of most pages: chip, title, one line of text */
 function BannerSkeleton({ className, children }: { className?: string; children?: React.ReactNode }) {
@@ -44,7 +44,7 @@ export function LearnSkeleton() {
         <Skeleton className="mt-1 h-5 w-96 max-w-full" />
         <Skeleton className="mt-7 h-6 w-[30rem] max-w-full" />
       </BannerSkeleton>
-      <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-4">
         {times(4).map((i) => (
           <SkeletonCard key={i} className="h-[136px] p-5 sm:p-5">
             <Skeleton className="h-4 w-24" />
@@ -53,7 +53,7 @@ export function LearnSkeleton() {
         ))}
       </div>
       <Skeleton className="h-12 w-72 max-w-full" />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
         {times(8).map((i) => (
           <SkeletonCard key={i} className="h-60 sm:p-6">
             <Skeleton className="h-11 w-11 rounded-xl" />
@@ -124,7 +124,7 @@ export function QuizListSkeleton() {
         <Skeleton className="h-[42px] flex-1 rounded-xl" />
         <Skeleton className="h-[42px] w-full rounded-xl sm:w-96" />
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {times(6).map((i) => (
           <SkeletonCard key={i} className="p-5 sm:p-5">
             <div className="mb-2.5 flex justify-between">
@@ -173,7 +173,7 @@ export function NewsSkeleton() {
       <Skeleton className="mb-8 mt-4 h-12 w-[42rem] max-w-full" />
       <Skeleton className="h-11 max-w-xl rounded-xl" />
       <Skeleton className="mb-8 mt-4 h-10 rounded-xl" />
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         {times(6).map((i) => <NewsCardSkeleton key={i} />)}
       </div>
     </div>
@@ -184,7 +184,7 @@ export function ArticleSkeleton() {
   return (
     <div className={PAGE}>
       <Skeleton className="h-5 w-32" />
-      <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-6">
           <SkeletonCard className="p-6 sm:p-8">
             <Skeleton className="h-6 w-48" />
@@ -205,7 +205,7 @@ export function CalculatorsSkeleton() {
   return (
     <div className={PAGE}>
       <BannerSkeleton />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {times(4).map((i) => (
           <SkeletonCard key={i} className="p-4 sm:p-5">
             <Skeleton className="h-9 w-9 rounded-xl" />
@@ -216,7 +216,7 @@ export function CalculatorsSkeleton() {
       </div>
       <SkeletonCard className="p-6 sm:p-8">
         <Skeleton className="h-11 w-72 max-w-full" />
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_340px]">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-6">
             {times(3).map((i) => <Skeleton key={i} className="h-[70px]" />)}
           </div>
@@ -240,7 +240,7 @@ export function DictionarySkeleton() {
         <Skeleton className="mb-10 mt-6 h-12 w-[42rem] max-w-full rounded-xl" />
       </div>
       <FeaturedTermsSkeleton />
-      <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div className="hidden space-y-2 lg:block">
           {times(6).map((i) => <DictionaryCategorySkeleton key={i} />)}
         </div>
@@ -273,7 +273,7 @@ export function LearningPathsSkeleton() {
 /** The part of the roadmap page that waits for data */
 export function RoadmapSkeleton() {
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[1fr_340px]">
+    <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div>
         <Skeleton className="h-11 rounded-xl" />
         <Skeleton className="mt-6 h-12 w-72 max-w-full" />
@@ -293,7 +293,7 @@ export function RoadmapSkeleton() {
 export function AchievementsSkeleton() {
   return (
     <div className={PAGE}>
-      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
         {times(2).map((i) => (
           <SkeletonCard key={i} className="h-[175px]">
             <Skeleton className="h-12 w-36" />

@@ -238,7 +238,7 @@ export default function CreatePostForm() {
         <motion.button
           type="submit"
           disabled={isLoading}
-          className="flex-2 rounded-xl bg-primary hover:bg-primary/90 px-8 py-3 text-sm font-semibold text-primary-foreground transition-all disabled:opacity-60"
+          className="flex-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-3 text-sm font-semibold whitespace-nowrap text-primary-foreground sm:px-8 transition-all disabled:opacity-60"
         >
           {isLoading ? "Posting…" : "Post Question"}
         </motion.button>

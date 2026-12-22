@@ -245,7 +245,7 @@ export default function RoadmapPage() {
         {!error && (
           <SkeletonSwap loading={loading} skeleton={<RoadmapSkeleton />}>
             {() => roadmap && (
-              <div className="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8 items-start">
 
                 {/* ── Left: Roadmap Graph ─────────────────────────── */}
                 <div className="space-y-6">

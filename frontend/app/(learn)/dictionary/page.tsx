@@ -172,7 +172,7 @@ export default function DictionaryPage() {
                   <h2 className="text-foreground font-semibold text-lg">Featured Key Terms</h2>
                   <span className="text-xs text-muted-foreground ml-1">Essential concepts to know</span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                   {featured.slice(0, 8).map((term, i) => (
                     <FeaturedTermCard key={term.id} term={term} index={i} />
                   ))}
@@ -183,7 +183,7 @@ export default function DictionaryPage() {
         )}
 
         {/* ── Main Layout: Sidebar + Terms ──────────────────────── */}
-        <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-8">
 
           {/* ── Sidebar ─────────────────────────────────────────── */}
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
@@ -204,7 +204,7 @@ export default function DictionaryPage() {
             {/* Difficulty filter */}
             <div>
               <h3 className="text-xs font-semibold text-muted-foreground mb-3">Difficulty</h3>
-              <div className="space-y-2">
+              <div className="flex flex-wrap gap-2 lg:flex-col">
                 {DIFFICULTIES.map((d) => (
                   <button
                     key={d}
@@ -214,7 +214,7 @@ export default function DictionaryPage() {
                       setActiveDifficulty(prev => prev === d ? null : d);
                       setCurrentPage(0);
                     }}
-                    className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                    className={`flex items-center gap-2.5 px-3 lg:w-full py-2.5 rounded-xl border text-xs font-semibold transition-all duration-200 cursor-pointer ${
                       activeDifficulty === d
                         ? DIFFICULTY_STYLES[d]
                         : "border-border text-muted-foreground hover:text-foreground hover:border-border-strong bg-card"
@@ -235,14 +235,14 @@ export default function DictionaryPage() {
             <div>
               <h3 className="text-xs font-semibold text-muted-foreground mb-3">Category</h3>
               <SkeletonSwap loading={catLoading} skeleton={
-                <div className="space-y-2">
+                <div className="-m-1 flex gap-2 overflow-x-auto p-1 lg:flex-col lg:overflow-visible">
                   {Array.from({ length: 6 }).map((_, i) => (
                     <DictionaryCategorySkeleton key={i} />
                   ))}
                 </div>
               }>
                 {() => (
-                <div className="space-y-2">
+                <div className="-m-1 flex gap-2 overflow-x-auto p-1 lg:flex-col lg:overflow-visible">
                   {categories.map((cat, i) => (
                     <DictionaryCategoryCard
                       key={cat.name}
@@ -265,7 +265,7 @@ export default function DictionaryPage() {
             {recentTerms.length > 0 && (
               <div>
                 <h3 className="text-xs font-semibold text-muted-foreground mb-3">Recently Added</h3>
-                <div className="space-y-2">
+                <div className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-1">
                   {recentTerms.map((term) => (
                     <a
                       key={term.id}

@@ -169,7 +169,7 @@ export default function AgentDashboard() {
         {/* Context Overview Metrics Grid */}
         <SkeletonSwap loading={loading && !overview} skeleton={<AgentMetricsSkeleton />}>
           {() => overview && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-border">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 pt-4 border-t border-border">
               <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
                 <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
                   <span className="font-semibold text-xs">Current Focus</span>

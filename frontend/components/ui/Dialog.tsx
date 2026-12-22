@@ -34,7 +34,7 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
         aria-hidden="true"
       />
       {/* Dialog container */}
-      <div ref={containerRef} tabIndex={-1} className="relative z-50 w-full max-w-lg outline-none">{children}</div>
+      <div ref={containerRef} tabIndex={-1} className="relative z-50 max-h-full w-full max-w-lg overflow-y-auto rounded-2xl outline-none">{children}</div>
     </div>
   );
 }

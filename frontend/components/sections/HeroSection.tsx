@@ -77,13 +77,13 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-            className="max-w-5xl text-5xl font-semibold leading-[1.1] sm:text-6xl md:text-7xl lg:text-8xl"
+            className="max-w-5xl text-[clamp(2.25rem,6vw,5.5rem)] font-semibold leading-[1.1]"
           >
             <span className="text-foreground">Learn Finance.</span>{" "}
             <span className="relative inline-block">
               <span className="text-primary">Build Wealth.</span>
               <svg
-                className="absolute -bottom-1.5 left-0 sm:-bottom-4 w-full"
+                className="absolute -bottom-1.5 left-0 w-full lg:-bottom-3"
                 viewBox="0 0 500 16"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -174,12 +174,12 @@ export function HeroSection() {
       </Container>
 
       {/* Floating Feature Cards */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden hidden lg:block">
+      <div className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[1360px]:block">
         <motion.div
           variants={floatVariants}
           initial="initial"
           animate="animate"
-          className="absolute left-[4%] top-[32%] rounded-2xl border border-border bg-card p-4 shadow-panel"
+          className="absolute left-[2%] top-[32%] rounded-2xl border border-border bg-card p-4 shadow-panel"
           style={{ width: 190 }}
         >
           <div className="flex items-center gap-2 mb-2">
@@ -199,7 +199,7 @@ export function HeroSection() {
           variants={floatVariantsDelayed}
           initial="initial"
           animate="animate"
-          className="absolute right-[4%] top-[28%] rounded-2xl border border-border bg-card p-4 shadow-panel"
+          className="absolute right-[2%] top-[28%] rounded-2xl border border-border bg-card p-4 shadow-panel"
           style={{ width: 190 }}
         >
           <div className="flex items-center gap-2 mb-2">
@@ -224,7 +224,7 @@ export function HeroSection() {
           variants={floatVariants}
           initial="initial"
           animate="animate"
-          className="absolute left-[6%] bottom-[28%] rounded-2xl border border-border bg-card p-4 shadow-panel"
+          className="absolute left-[3%] bottom-[28%] hidden rounded-2xl border border-border bg-card p-4 shadow-panel 2xl:block"
           style={{ width: 190 }}
         >
           <div className="flex items-center gap-2 mb-2">

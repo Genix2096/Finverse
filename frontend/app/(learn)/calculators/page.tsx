@@ -70,7 +70,7 @@ export default function CalculatorsPage() {
       </div>
 
       {/* ── Calculator Selector Grid ───────────────────────────── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         {CALCULATORS.map((calc) => {
           const isActive = calc.id === activeId;
           const Icon = calc.icon;

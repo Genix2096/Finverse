@@ -14,7 +14,7 @@ export function AccountSettings() {
 
       <section aria-labelledby="account-heading" className="rounded-2xl border border-border bg-card p-5 space-y-4">
         <h2 id="account-heading" className="text-base font-semibold text-foreground">Account</h2>
-        <dl className="grid gap-3 text-sm sm:grid-cols-[8rem_1fr]">
+        <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-[8rem_1fr]">
           <dt className="text-muted-foreground">Name</dt>
           <dd className="text-foreground">{user ? `${user.firstName} ${user.lastName}` : "…"}</dd>
           <dt className="text-muted-foreground">Email</dt>

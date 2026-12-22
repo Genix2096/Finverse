@@ -70,7 +70,7 @@ export default function ReportDialog({ postId, replyId, onClose }: ReportDialogP
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           onClick={(e) => e.stopPropagation()}
-          className="w-full max-w-md rounded-2xl border border-border bg-popover p-6 shadow-popover text-foreground"
+          className="max-h-full w-full max-w-md overflow-y-auto rounded-2xl border border-border bg-popover p-6 shadow-popover text-foreground"
         >
           {submitted ? (
             <div className="text-center py-4">

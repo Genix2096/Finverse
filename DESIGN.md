@@ -131,6 +131,19 @@ as text. That is automatic.
 - Only things that float above the page (menus, dialogs, the mobile drawer) have
   a shadow: `shadow-popover`.
 
+## Screen sizes
+
+Every page must fit from 320px to 2560px wide with nothing cut off, overlapping
+or scrolling the whole page sideways.
+
+- Give every grid a base column: `grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px]`.
+  Without it, one long row stretches the page on phones.
+- The sidebar takes 240px from `lg` up, so card grids inside the app add their
+  third and fourth columns at `xl`.
+- The landing page shows its full menu from `xl` up and the menu button below that.
+- Long filter lists scroll sideways below `lg` instead of pushing the content down.
+- Dialogs scroll inside themselves on short screens.
+
 ## Motion
 
 Shared values are in `lib/motion.ts` and `globals.css`. Use them instead of new

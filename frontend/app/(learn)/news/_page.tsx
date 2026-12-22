@@ -128,7 +128,7 @@ export default function NewsPageClient({
             <span className="h-2 w-2 rounded-full bg-primary" />
             <span>Featured Market Intelligence</span>
           </h2>
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {featuredArticles.map((article, i) => (
               <NewsCard key={article.id} article={article} index={i} />
             ))}

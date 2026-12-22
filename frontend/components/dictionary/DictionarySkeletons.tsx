@@ -19,7 +19,7 @@ export function DictionaryTermSkeleton() {
 
 export function DictionaryCategorySkeleton() {
   return (
-    <div className="p-4 rounded-xl border border-border bg-card">
+    <div className="w-44 shrink-0 p-4 rounded-2xl border border-border bg-card lg:w-full">
       <div className="flex items-center gap-3">
         <Skeleton className="w-8 h-8 rounded-lg" />
         <div className="space-y-1.5 flex-1">
@@ -78,7 +78,7 @@ export function FeaturedTermsSkeleton() {
   return (
     <div className="mb-12">
       <Skeleton className="mb-5 h-7 w-56" />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 8 }, (_, i) => (
           <SkeletonCard key={i} className="p-5 sm:p-5">
             <Skeleton className="h-8 w-8" />

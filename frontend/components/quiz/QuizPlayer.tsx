@@ -193,11 +193,11 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
       )}
 
       {/* Navigation */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-2 sm:gap-4">
         <button
           onClick={handlePrev}
           disabled={currentIndex === 0}
-          className="px-5 py-2.5 rounded-xl border border-border text-muted-foreground hover:text-foreground hover:bg-secondary disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm font-medium cursor-pointer"
+          className="whitespace-nowrap px-4 py-2.5 sm:px-5 rounded-xl border border-border text-muted-foreground hover:text-foreground hover:bg-secondary disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm font-medium cursor-pointer"
         >
           ← Previous
         </button>
@@ -210,7 +210,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
           <button
             onClick={handleSubmit}
             disabled={authLoading || submitting || answeredCount === 0}
-            className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
+            className="whitespace-nowrap px-4 py-2.5 sm:px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
           >
             {submitting ? "Submitting…" : "Submit Quiz →"}
           </button>
@@ -218,7 +218,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
           <button
             onClick={handleNext}
             disabled={!selectedOption}
-            className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+            className="whitespace-nowrap px-4 py-2.5 sm:px-5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
           >
             Next →
           </button>

@@ -222,7 +222,7 @@ export default function CurriculumHubClient({
 
       {/* ── 2. Curriculum Overview (User Learning Progress) ────────── */}
       <section aria-label="Curriculum Overview">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
           {/* Total Tracks */}
           <div className="rounded-2xl border border-border bg-card p-5 hover:border-border-strong transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-3 mb-2">
@@ -466,7 +466,7 @@ export default function CurriculumHubClient({
             </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
             {filteredCategories.map((cat) => (
               <CategoryCard
                 key={cat.id}
@@ -494,7 +494,7 @@ export default function CurriculumHubClient({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
             {recentLessons.map((lesson) => (
               <LessonCard key={lesson.id} lesson={lesson} />
             ))}

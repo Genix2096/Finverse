@@ -98,7 +98,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Market Overview Tabs Widget */}
           <div className="lg:col-span-7 space-y-2.5">
             <div className="flex items-center justify-between px-1">
@@ -137,7 +137,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Stock Heatmap Widget */}
           <div className="lg:col-span-7">
             <TradingViewStockHeatmap height={560} />
@@ -195,7 +195,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {MARKET_EXPLANATIONS.map((exp) => (
             <div
               key={exp.topic}
@@ -234,7 +234,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
               </p>
             </div>
           </div>
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {marketNews.slice(0, 6).map((article, i) => (
               <NewsCard key={article.id} article={article} index={i} />
             ))}
