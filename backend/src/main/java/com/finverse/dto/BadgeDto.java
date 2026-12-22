@@ -21,4 +21,6 @@ public class BadgeDto {
     private String color;
     private LocalDateTime earnedAt; // null if not yet earned
     private boolean earned;
+    /** 1 to 3 if pinned to the top of the profile; only filled in on the profile page. */
+    private Integer pinnedPosition;
 }

@@ -36,7 +36,10 @@ class UserProfilesMigrationTest {
         db = new JdbcTemplate(database);
         TestDatabase.migrate(database, "32");
 
-        for (int i = 0; i < SAME_NAME_COUNT; i++) addUser("Arjun", "Rao");
+        db.update("""
+            INSERT INTO users (first_name, last_name, email, password)
+            SELECT 'Arjun', 'Rao', 'arjun' || n || '@example.com', 'x' FROM generate_series(1, ?) n
+            """, SAME_NAME_COUNT);
         addUser("José María", "O'Neil");
         addUser("అర్జున్", "Rao");
         addUser("Admin", "Person");

@@ -15,6 +15,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -23,6 +25,7 @@ public class AuthService {
 
     private final UserRepository  userRepository;
     private final UserService     userService;
+    private final UsernameService usernameService;
     private final SessionService  sessionService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
@@ -60,6 +63,8 @@ public class AuthService {
             .lastName(request.getLastName().trim())
             .email(request.getEmail().toLowerCase().trim())
             .password(passwordEncoder.encode(request.getPassword()))
+            .handle(usernameService.generate(request.getFirstName()))
+            .avatarId(ThreadLocalRandom.current().nextInt(1, 11))
             .role(User.Role.USER)
             .termsAccepted(true)
             .privacyAccepted(true)

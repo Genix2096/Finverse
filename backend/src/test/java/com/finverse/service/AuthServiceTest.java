@@ -56,6 +56,7 @@ class AuthServiceTest {
         authService = new AuthService(
             userRepository,
             userService,
+            new UsernameService(userRepository),
             sessionService,
             passwordEncoder,
             authenticationManager
@@ -111,6 +112,17 @@ class AuthServiceTest {
         assertThat(persistedUser.getPolicyVersion()).isEqualTo("1.0");
 
         verify(userRepository, times(1)).saveAndFlush(any(User.class));
+    }
+
+    @Test
+    @DisplayName("New users get a username made from their first name, and an avatar")
+    void register_generatesUsernameAndAvatar() {
+        when(userRepository.saveAndFlush(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        AuthResponse response = authService.register(createValidRegisterRequest());
+
+        assertThat(response.getUser().getUsername()).matches("rahul\\d{4}");
+        assertThat(response.getUser().getAvatarId()).isBetween(1, 10);
     }
 
     @Test

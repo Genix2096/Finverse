@@ -4,6 +4,7 @@ import com.finverse.dto.BadgeDto;
 import com.finverse.entity.Badge;
 import com.finverse.entity.User;
 import com.finverse.entity.UserBadge;
+import com.finverse.exception.FinVerseException;
 import com.finverse.repository.BadgeRepository;
 import com.finverse.repository.UserBadgeRepository;
 import com.finverse.repository.UserRepository;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -53,6 +55,42 @@ public class BadgeService {
                 .earnedAt(ub != null ? ub.getEarnedAt() : null)
                 .build();
         }).collect(Collectors.toList());
+    }
+
+    /** Earned badges only: pinned ones first, then the newest. */
+    @Transactional(readOnly = true)
+    public List<BadgeDto> getEarnedBadges(UUID userId) {
+        return userBadgeRepository.findByUserIdPinnedFirst(userId).stream()
+            .map(ub -> BadgeDto.builder()
+                .id(ub.getBadge().getId())
+                .code(ub.getBadge().getCode())
+                .name(ub.getBadge().getName())
+                .description(ub.getBadge().getDescription())
+                .icon(ub.getBadge().getIcon())
+                .color(ub.getBadge().getColor())
+                .earned(true)
+                .earnedAt(ub.getEarnedAt())
+                .pinnedPosition(ub.getPinnedPosition())
+                .build())
+            .toList();
+    }
+
+    /**
+     * Replaces the pinned badges, in the given order.
+     *
+     * @throws FinVerseException 400 if a badge is listed twice or has not been earned
+     */
+    @Transactional
+    public void pinBadges(UUID userId, List<UUID> badgeIds) {
+        if (new HashSet<>(badgeIds).size() < badgeIds.size()) {
+            throw new FinVerseException("Each badge can only be pinned once.");
+        }
+        userBadgeRepository.clearPins(userId);
+        for (int i = 0; i < badgeIds.size(); i++) {
+            if (userBadgeRepository.pin(userId, badgeIds.get(i), i + 1) == 0) {
+                throw new FinVerseException("You can only pin badges you have earned.");
+            }
+        }
     }
 
     /**

@@ -1,5 +1,7 @@
 package com.finverse.support;
 
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
 import org.flywaydb.core.Flyway;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -32,7 +34,11 @@ public final class TestDatabase {
         String name = "test_" + COUNT.incrementAndGet();
         new JdbcTemplate(server.getPostgresDatabase()).execute("CREATE DATABASE " + name);
 
-        DataSource database = server.getDatabase("postgres", name);
+        // Reuses connections: opening one per query makes the tests many times slower
+        HikariConfig pool = new HikariConfig();
+        pool.setDataSource(server.getDatabase("postgres", name));
+        pool.setMaximumPoolSize(4);
+        DataSource database = new HikariDataSource(pool);
         new JdbcTemplate(database).execute("""
             DO $$ BEGIN
                 IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
