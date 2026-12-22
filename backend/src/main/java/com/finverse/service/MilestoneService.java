@@ -6,13 +6,16 @@ import com.finverse.entity.User;
 import com.finverse.repository.LessonProgressRepository;
 import com.finverse.repository.LessonRepository;
 import com.finverse.repository.QuizAttemptRepository;
+import com.finverse.repository.UserLearningPathRepository;
 import com.finverse.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 /** Unlocks the badges and achievements a user has earned, based on their current stats. */
 @Service
@@ -23,6 +26,7 @@ public class MilestoneService {
     private final LessonRepository         lessonRepository;
     private final LessonProgressRepository lessonProgressRepository;
     private final QuizAttemptRepository    attemptRepository;
+    private final UserLearningPathRepository userLearningPathRepository;
     private final StreakService            streakService;
     private final BadgeService             badgeService;
     private final AchievementService       achievementService;
@@ -38,6 +42,9 @@ public class MilestoneService {
         long    quizzesCompleted    = attemptRepository.countByUserId(userId);
         long    quizzesPassed       = attemptRepository.countByUserIdAndPassedTrue(userId);
         long    perfectScores       = attemptRepository.countByUserIdAndPerfectScoreTrue(userId);
+        Set<String> completedPaths  = userLearningPathRepository.findCompletedByUserId(userId).stream()
+            .map(path -> path.getLearningPath().getSlug())
+            .collect(Collectors.toSet());
         int     currentStreak       = streakService.getStreak(userId).getCurrentStreak();
         int     totalXp             = user.getXpPoints();
         int     currentLevel        = user.getLevel();
@@ -60,6 +67,7 @@ public class MilestoneService {
                 .quizzesCompleted(quizzesCompleted)
                 .quizzesPassed(quizzesPassed)
                 .perfectScores(perfectScores)
+                .completedPaths(completedPaths)
                 .currentStreak(currentStreak)
                 .totalXp(totalXp)
                 .currentLevel(currentLevel)

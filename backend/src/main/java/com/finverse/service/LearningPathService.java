@@ -28,6 +28,7 @@ public class LearningPathService {
     private final LearningPathRepository    learningPathRepository;
     private final RoadmapNodeRepository     roadmapNodeRepository;
     private final UserLearningPathRepository userLearningPathRepository;
+    private final MilestoneService           milestoneService;
 
     // ─── Queries ──────────────────────────────────────────────────
 
@@ -70,7 +71,26 @@ public class LearningPathService {
         }
 
         UserLearningPath saved = userLearningPathRepository.save(enrollment);
+        // Its lessons may all have been read before the path was chosen
+        if (saved.getCompletedAt() == null && completeIfFinished(saved)) {
+            milestoneService.unlockEarned(user.getId());
+        }
         return toUserPathDto(saved);
+    }
+
+    /** Records the completion date of every chosen path whose lessons are now all completed. */
+    @Transactional
+    public void completeFinishedPaths(UUID userId) {
+        userLearningPathRepository.findByUserIdAndCompletedAtIsNull(userId).forEach(this::completeIfFinished);
+    }
+
+    private boolean completeIfFinished(UserLearningPath enrollment) {
+        LocalDateTime finishedAt = userLearningPathRepository.findFinishedAt(
+                enrollment.getUser().getId(), enrollment.getLearningPath().getId());
+        if (finishedAt == null) return false;
+        enrollment.setCompletedAt(finishedAt);
+        enrollment.setProgressPercentage(100);
+        return true;
     }
 
     // ─── Internal Helpers ─────────────────────────────────────────

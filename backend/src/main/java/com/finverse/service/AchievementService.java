@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -122,6 +123,11 @@ public class AchievementService {
         addIfNew(userId, "STREAK_14_DAYS",              ctx.getCurrentStreak() >= 14,     newlyUnlocked);
         addIfNew(userId, "STREAK_30_DAYS",              ctx.getCurrentStreak() >= 30,     newlyUnlocked);
 
+        // Learning path achievements
+        addIfNew(userId, "COMPLETE_ANY_PATH",              !ctx.getCompletedPaths().isEmpty(),                                   newlyUnlocked);
+        addIfNew(userId, "COMPLETE_PERSONAL_FINANCE_PATH", ctx.getCompletedPaths().contains("personal-finance-fundamentals"), newlyUnlocked);
+        addIfNew(userId, "COMPLETE_INVESTING_PATH",        ctx.getCompletedPaths().contains("investing-for-beginners"),       newlyUnlocked);
+
         // XP achievements
         addIfNew(userId, "EARN_1000_XP",                ctx.getTotalXp() >= 1000,         newlyUnlocked);
         addIfNew(userId, "EARN_5000_XP",                ctx.getTotalXp() >= 5000,         newlyUnlocked);
@@ -150,6 +156,9 @@ public class AchievementService {
         private long quizzesCompleted;
         private long quizzesPassed;
         private long perfectScores;
+        /** Slugs of the finished learning paths. */
+        @lombok.Builder.Default
+        private Set<String> completedPaths = Set.of();
         private int currentStreak;
         private int totalXp;
         private int currentLevel;

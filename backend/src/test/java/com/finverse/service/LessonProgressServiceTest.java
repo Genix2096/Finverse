@@ -33,6 +33,7 @@ class LessonProgressServiceTest {
     @Mock LessonService            lessonService;
     @Mock XpService                xpService;
     @Mock StreakService            streakService;
+    @Mock LearningPathService      learningPathService;
     @Mock MilestoneService         milestoneService;
 
     @InjectMocks LessonProgressService service;
@@ -83,14 +84,15 @@ class LessonProgressServiceTest {
     }
 
     @Test
-    void finishingALessonForTheFirstTime_awardsXpThenStreakThenMilestones() {
+    void finishingALessonForTheFirstTime_awardsXpThenStreakThenPathsThenMilestones() {
         when(progressRepository.findByUserIdAndLessonId(userId, lessonId)).thenReturn(Optional.empty());
 
         service.upsertProgress(user, request(100, true));
 
-        InOrder order = inOrder(xpService, streakService, milestoneService);
+        InOrder order = inOrder(xpService, streakService, learningPathService, milestoneService);
         order.verify(xpService).awardXp(userId, 10);
         order.verify(streakService).recordActivity(userId);
+        order.verify(learningPathService).completeFinishedPaths(userId);
         order.verify(milestoneService).unlockEarned(userId);
     }
 

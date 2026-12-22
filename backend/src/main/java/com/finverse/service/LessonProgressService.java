@@ -29,6 +29,7 @@ public class LessonProgressService {
     private final LessonService            lessonService;
     private final XpService                xpService;
     private final StreakService            streakService;
+    private final LearningPathService      learningPathService;
     private final MilestoneService         milestoneService;
 
     // ─── Queries ──────────────────────────────────────────────────
@@ -82,6 +83,7 @@ public class LessonProgressService {
         if (saved.isCompleted() && !wasCompleted) {
             xpService.awardXp(user.getId(), XpService.XP_LESSON_READ);
             streakService.recordActivity(user.getId());
+            learningPathService.completeFinishedPaths(user.getId());
             milestoneService.unlockEarned(user.getId());
         }
         return toDto(saved);

@@ -4,6 +4,7 @@ import com.finverse.dto.StreakDto;
 import com.finverse.entity.DailyStreak;
 import com.finverse.entity.User;
 import com.finverse.repository.DailyStreakRepository;
+import com.finverse.repository.UserActivityRepository;
 import com.finverse.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +23,7 @@ public class StreakService {
     private final DailyStreakRepository streakRepository;
     private final UserRepository        userRepository;
     private final XpService             xpService;
+    private final UserActivityRepository activityRepository;
 
     /**
      * Record activity for today.
@@ -64,6 +66,8 @@ public class StreakService {
         streak.setUpdatedAt(LocalDateTime.now());
         streakRepository.save(streak);
 
+        activityRepository.record(userId, today);
+
         // Award streak XP
         xpService.awardXp(userId, XpService.XP_DAILY_STREAK);
         log.debug("Streak updated for user {}. Current: {}", userId, streak.getCurrentStreak());
@@ -82,10 +86,14 @@ public class StreakService {
                 .build();
         }
 
-        boolean activeToday = LocalDate.now().equals(streak.getLastActivityDate());
+        LocalDate today = LocalDate.now();
+        LocalDate last  = streak.getLastActivityDate();
+        boolean activeToday = today.equals(last);
+        // The saved number only changes on the next activity, so a missed day has to be noticed here
+        boolean ongoing = last != null && !last.isBefore(today.minusDays(1));
 
         return StreakDto.builder()
-            .currentStreak(streak.getCurrentStreak())
+            .currentStreak(ongoing ? streak.getCurrentStreak() : 0)
             .longestStreak(streak.getLongestStreak())
             .lastActivityDate(streak.getLastActivityDate())
             .activeToday(activeToday)
