@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, TrendingUp, ChevronRight, LayoutDashboard, LogOut } from "lucide-react";
+import { Menu, X, ChevronRight, LayoutDashboard, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navLinks, siteConfig } from "@/lib/constants";
+import { LogoMark } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -44,7 +45,7 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-200 bg-background/95 backdrop-blur",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-200 bg-background",
           isScrolled ? "border-b border-border shadow-sm" : "border-b border-transparent"
         )}
       >
@@ -56,10 +57,8 @@ export function Navbar() {
               className="flex items-center gap-2.5"
               aria-label={siteConfig.name}
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <TrendingUp size={18} />
-              </div>
-              <span className="text-xl font-bold tracking-tight text-foreground">
+              <LogoMark />
+              <span className="font-heading text-xl font-semibold text-foreground">
                 FinVerse
               </span>
             </Link>
@@ -139,7 +138,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="fixed inset-0 top-16 z-40 bg-background/95 backdrop-blur border-t border-border md:hidden"
+            className="fixed inset-0 top-16 z-40 bg-background border-t border-border md:hidden"
           >
             <Container>
               <div className="py-6 flex flex-col gap-4">

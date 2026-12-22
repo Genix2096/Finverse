@@ -22,11 +22,11 @@ const badgeVariants = cva(
         outline:
           "border-border text-foreground bg-transparent",
         info:
-          "bg-sky-500/10 text-sky-800 dark:text-sky-400 border-sky-500/25",
+          "bg-info/10 text-info border-info/25",
         purple:
-          "bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25",
+          "bg-primary/10 text-primary border-primary/25",
         pink:
-          "bg-pink-500/10 text-pink-700 dark:text-pink-400 border-pink-500/25",
+          "bg-primary/10 text-primary border-primary/25",
       },
       size: {
         sm: "px-2 py-0.5 text-[10px]",

@@ -33,23 +33,16 @@ export default function XPAnimation({ xp }: XPAnimationProps) {
         transition={{ duration: 0.5, ease: "backOut" }}
         className="relative"
       >
-        {/* Glow ring */}
-        <motion.div
-          animate={{ scale: [1, 2], opacity: [0.6, 0] }}
-          transition={{ duration: 1, repeat: 2 }}
-          className="absolute inset-0 rounded-full bg-primary/40 blur-xl"
-        />
-
         {/* XP badge */}
-        <div className="relative z-10 px-8 py-6 rounded-2xl bg-gradient-to-br from-primary to-[#E85D2A] shadow-2xl shadow-primary/40 border border-primary/30">
+        <div className="relative z-10 px-8 py-6 rounded-2xl bg-reward-tint border border-reward shadow-popover">
           <motion.p
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 0.6, repeat: 2 }}
-            className="text-4xl font-black text-primary-foreground text-center"
+            className="text-4xl font-mono font-medium text-reward-tint-foreground text-center"
           >
             +{xp} XP
           </motion.p>
-          <p className="text-primary-foreground text-center text-sm font-semibold mt-1">
+          <p className="text-reward-tint-foreground text-center text-sm font-semibold mt-1">
             ⚡ Experience Earned!
           </p>
         </div>
@@ -62,7 +55,7 @@ export default function XPAnimation({ xp }: XPAnimationProps) {
           initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
           animate={{ x: p.x, y: p.y, opacity: 0, scale: 0, rotate: p.rotate }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="absolute w-3 h-3 rounded-full bg-violet-400"
+          className="absolute w-3 h-3 rounded-full bg-reward"
           style={{ top: "50%", left: "50%" }}
         />
       ))}

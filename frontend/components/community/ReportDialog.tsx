@@ -54,7 +54,7 @@ export default function ReportDialog({ postId, replyId, onClose }: ReportDialogP
   return (
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
         onClick={onClose}
         role="dialog"
         aria-modal="true"
@@ -65,7 +65,7 @@ export default function ReportDialog({ postId, replyId, onClose }: ReportDialogP
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           onClick={(e) => e.stopPropagation()}
-          className="w-full max-w-md rounded-2xl border border-border bg-popover p-6 shadow-2xl text-foreground"
+          className="w-full max-w-md rounded-2xl border border-border bg-popover p-6 shadow-popover text-foreground"
         >
           {submitted ? (
             <div className="text-center py-4">

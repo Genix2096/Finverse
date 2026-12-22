@@ -15,9 +15,9 @@ const STATUS_CONFIG: Record<
   { icon: React.ReactNode; color: string; label: string }
 > = {
   COMPLETED:  { icon: <CheckCircle2 className="w-4 h-4" />, color: "text-positive",   label: "Completed" },
-  ACCEPTED:   { icon: <TrendingUp   className="w-4 h-4" />, color: "text-sky-800 dark:text-sky-400",   label: "In Progress" },
-  DISMISSED:  { icon: <XCircle      className="w-4 h-4" />, color: "text-text-muted", label: "Dismissed" },
-  EXPIRED:    { icon: <Clock        className="w-4 h-4" />, color: "text-text-muted", label: "Expired" },
+  ACCEPTED:   { icon: <TrendingUp   className="w-4 h-4" />, color: "text-info",   label: "In Progress" },
+  DISMISSED:  { icon: <XCircle      className="w-4 h-4" />, color: "text-muted-foreground", label: "Dismissed" },
+  EXPIRED:    { icon: <Clock        className="w-4 h-4" />, color: "text-muted-foreground", label: "Expired" },
 };
 
 export default function AgentHistory({ history }: Props) {
@@ -45,7 +45,7 @@ export default function AgentHistory({ history }: Props) {
           };
           const statusCfg = STATUS_CONFIG[item.status] ?? {
             icon: <Clock className="w-4 h-4" />,
-            color: "text-text-muted",
+            color: "text-muted-foreground",
             label: item.status,
           };
 

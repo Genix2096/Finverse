@@ -77,7 +77,7 @@ export default function AchievementsPage() {
                 <p className="text-primary text-xs font-semibold uppercase tracking-wider font-mono">Level {xp.level}</p>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-foreground">{xp.levelTitle}</h2>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary border border-border text-primary">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary border border-border text-reward">
                 <Zap size={18} />
               </div>
             </div>
@@ -88,13 +88,13 @@ export default function AchievementsPage() {
               </div>
               <div className="h-1.5 bg-secondary rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-positive rounded-full"
+                  className="h-full bg-primary rounded-full"
                   initial={{ width: 0 }}
                   animate={{ width: `${xp.progressPercent}%` }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                 />
               </div>
-              <p className="text-[11px] text-text-muted">
+              <p className="text-[11px] text-muted-foreground">
                 {xp.xpNeededForNextLevel - xp.xpProgressInLevel} XP to Level {xp.level + 1}
               </p>
             </div>
@@ -104,13 +104,13 @@ export default function AchievementsPage() {
           <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-sm">
             <div className="flex items-center justify-between mb-3.5">
               <div>
-                <p className="text-amber-800 dark:text-amber-400 text-xs font-semibold uppercase tracking-wider font-mono">Daily Streak</p>
+                <p className="text-reward text-xs font-semibold uppercase tracking-wider font-mono">Daily Streak</p>
                 <div className="flex items-end gap-1.5">
                   <span className="text-2xl sm:text-3xl font-extrabold text-foreground font-mono leading-none">{streak.currentStreak}</span>
                   <span className="text-xs text-muted-foreground mb-0.5">days</span>
                 </div>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary border border-border text-amber-800 dark:text-amber-400">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary border border-border text-reward">
                 <Flame size={18} />
               </div>
             </div>
@@ -118,7 +118,7 @@ export default function AchievementsPage() {
               <p className="text-xs text-muted-foreground">
                 Record: <span className="text-foreground font-semibold font-mono">{streak.longestStreak} days</span>
               </p>
-              <p className={`text-xs font-semibold ${streak.activeToday ? "text-positive" : "text-amber-800 dark:text-amber-400"}`}>
+              <p className={`text-xs font-semibold ${streak.activeToday ? "text-positive" : "text-reward"}`}>
                 {streak.activeToday ? "✓ Active today" : "Complete an assessment today to maintain streak"}
               </p>
             </div>
@@ -173,7 +173,7 @@ export default function AchievementsPage() {
           {/* Locked */}
           {lockedBadges.length > 0 && (
             <div>
-              <h3 className="text-text-muted font-semibold text-xs uppercase tracking-wider mb-3.5">
+              <h3 className="text-muted-foreground font-semibold text-xs uppercase tracking-wider mb-3.5">
                 🔒 Locked ({lockedBadges.length})
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -192,7 +192,7 @@ export default function AchievementsPage() {
           )}
 
           {badges.length === 0 && !loading && (
-            <p className="text-center text-text-muted py-16 text-xs">No badges available yet.</p>
+            <p className="text-center text-muted-foreground py-16 text-xs">No badges available yet.</p>
           )}
         </motion.div>
       )}
@@ -221,7 +221,7 @@ export default function AchievementsPage() {
                       <p className="text-xs text-muted-foreground truncate">{ach.description}</p>
                     </div>
                     {ach.xpReward > 0 && (
-                      <span className="font-mono text-xs font-bold text-positive px-2.5 py-1 rounded-lg bg-positive/10 border border-positive/20 whitespace-nowrap">
+                      <span className="font-mono text-xs font-bold text-reward-tint-foreground px-2.5 py-1 rounded-lg bg-reward-tint whitespace-nowrap">
                         +{ach.xpReward} XP
                       </span>
                     )}
@@ -235,7 +235,7 @@ export default function AchievementsPage() {
           {/* Locked */}
           {lockedAch.length > 0 && (
             <div>
-              <h3 className="text-text-muted font-semibold text-xs uppercase tracking-wider mb-3.5">
+              <h3 className="text-muted-foreground font-semibold text-xs uppercase tracking-wider mb-3.5">
                 🔒 Locked ({lockedAch.length})
               </h3>
               <div className="space-y-2.5">
@@ -250,7 +250,7 @@ export default function AchievementsPage() {
                       <p className="text-xs text-muted-foreground truncate">{ach.description}</p>
                     </div>
                     {ach.xpReward > 0 && (
-                      <span className="font-mono text-xs text-text-muted px-2.5 py-1 rounded-lg bg-secondary/60 border border-border whitespace-nowrap">
+                      <span className="font-mono text-xs text-muted-foreground px-2.5 py-1 rounded-lg bg-secondary/60 border border-border whitespace-nowrap">
                         +{ach.xpReward} XP
                       </span>
                     )}
@@ -261,7 +261,7 @@ export default function AchievementsPage() {
           )}
 
           {achievements.length === 0 && !loading && (
-            <p className="text-center text-text-muted py-16 text-xs">No achievements available yet.</p>
+            <p className="text-center text-muted-foreground py-16 text-xs">No achievements available yet.</p>
           )}
         </motion.div>
       )}

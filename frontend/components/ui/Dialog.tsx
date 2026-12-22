@@ -33,7 +33,7 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-black/60 transition-opacity"
         onClick={() => onOpenChange(false)}
         aria-hidden="true"
       />
@@ -58,7 +58,7 @@ export function DialogContent({
       role="dialog"
       aria-modal="true"
       className={cn(
-        "relative w-full rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-panel animate-in fade-in-0 zoom-in-95",
+        "relative w-full rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-popover animate-in fade-in-0 zoom-in-95",
         className
       )}
       {...props}

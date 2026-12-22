@@ -10,9 +10,9 @@ interface RecommendationCardProps {
 }
 
 const DIFFICULTY_LABELS = {
-  BEGINNER: { label: "Beginner", color: "text-emerald-800 dark:text-emerald-400 bg-emerald-500/10" },
-  INTERMEDIATE: { label: "Intermediate", color: "text-amber-800 dark:text-amber-400 bg-amber-500/10" },
-  ADVANCED: { label: "Advanced", color: "text-rose-700 dark:text-rose-400 bg-rose-500/10" },
+  BEGINNER: { label: "Beginner", color: "text-positive bg-positive/10" },
+  INTERMEDIATE: { label: "Intermediate", color: "text-warning bg-warning/10" },
+  ADVANCED: { label: "Advanced", color: "text-destructive bg-destructive/10" },
 } as const;
 
 export function RecommendationCard({ recommendation }: RecommendationCardProps) {
@@ -42,7 +42,7 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
             <p className="text-xs text-muted-foreground">{pathTitle}</p>
           </div>
           <div className="ml-auto text-right">
-            <p className="text-xs text-text-muted">Progress</p>
+            <p className="text-xs text-muted-foreground">Progress</p>
             <p className="text-sm font-bold text-foreground font-mono">
               {completedNodes}/{totalNodes}
             </p>

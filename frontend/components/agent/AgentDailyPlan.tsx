@@ -15,12 +15,12 @@ interface Props {
 const ITEM_TYPE_COLORS: Record<string, string> = {
   REVIEW: "text-primary",
   LEARN:  "text-positive",
-  QUIZ:   "text-sky-800 dark:text-sky-400",
-  READ:   "text-amber-800 dark:text-amber-400",
+  QUIZ:   "text-info",
+  READ:   "text-warning",
 };
 
 const PRIORITY_BADGE_COLORS: Record<string, string> = {
-  CRITICAL: "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20",
+  CRITICAL: "bg-destructive/10 text-destructive border-destructive/20",
   HIGH:     "bg-primary/10 text-primary border-primary/20",
   MEDIUM:   "bg-positive/10 text-positive border-positive/20",
   LOW:      "bg-secondary text-muted-foreground border-border",
@@ -175,7 +175,7 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
               </div>
 
               {isClickable && (
-                <ArrowUpRight className="w-4 h-4 text-text-muted shrink-0 mt-0.5" />
+                <ArrowUpRight className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
               )}
             </motion.div>
           );

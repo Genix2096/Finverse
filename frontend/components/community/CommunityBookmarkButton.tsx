@@ -71,7 +71,7 @@ export default function CommunityBookmarkButton({
     >
       <Bookmark
         size={isSm ? 13 : 15}
-        className={bookmarked ? "fill-[#FF6B35]" : ""}
+        className={bookmarked ? "fill-primary" : ""}
       />
     </motion.button>
   );

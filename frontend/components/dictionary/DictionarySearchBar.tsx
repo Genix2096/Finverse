@@ -15,7 +15,7 @@ interface DictionarySearchBarProps {
 
 const DIFFICULTY_COLORS: Record<string, string> = {
   BEGINNER:     "text-positive bg-positive/10 border-positive/20",
-  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+  INTERMEDIATE: "text-warning bg-warning/10 border-warning/20",
   ADVANCED:     "text-destructive bg-destructive/10 border-destructive/20",
 };
 
@@ -128,7 +128,7 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.15 }}
-            className="absolute top-full mt-2 left-0 right-0 z-50 bg-popover border border-border rounded-2xl shadow-2xl overflow-hidden"
+            className="absolute top-full mt-2 left-0 right-0 z-50 bg-popover border border-border rounded-2xl shadow-popover overflow-hidden"
           >
             {results.map((term) => (
               <Link
@@ -172,12 +172,12 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute top-full mt-2 left-0 right-0 z-50 bg-popover border border-border rounded-2xl shadow-2xl px-4 py-6 text-center"
+            className="absolute top-full mt-2 left-0 right-0 z-50 bg-popover border border-border rounded-2xl shadow-popover px-4 py-6 text-center"
           >
             <p className="text-muted-foreground text-sm">
               No terms found for <span className="text-foreground font-semibold">"{query}"</span>
             </p>
-            <p className="text-text-muted text-xs mt-1">Try a different keyword or browse by category</p>
+            <p className="text-muted-foreground text-xs mt-1">Try a different keyword or browse by category</p>
           </motion.div>
         )}
       </AnimatePresence>

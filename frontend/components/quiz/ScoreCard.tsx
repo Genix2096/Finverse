@@ -21,7 +21,7 @@ function ScoreCircle({ pct, passed }: { pct: number; passed: boolean }) {
         <motion.circle
           cx="60" cy="60" r={r}
           fill="none"
-          stroke={passed ? "#10b981" : "#f59e0b"}
+          stroke={passed ? "var(--positive)" : "var(--warning)"}
           strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={c}
@@ -31,10 +31,10 @@ function ScoreCircle({ pct, passed }: { pct: number; passed: boolean }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className={`text-3xl font-black ${passed ? "text-emerald-800 dark:text-emerald-400" : "text-amber-800 dark:text-amber-400"}`}>
+        <span className={`text-3xl font-black ${passed ? "text-positive" : "text-warning"}`}>
           {Math.round(pct)}%
         </span>
-        <span className={`text-xs font-bold mt-0.5 ${passed ? "text-emerald-800 dark:text-emerald-500" : "text-amber-800 dark:text-amber-500"}`}>
+        <span className={`text-xs font-bold mt-0.5 ${passed ? "text-positive" : "text-warning"}`}>
           {passed ? "PASSED" : "TRY AGAIN"}
         </span>
       </div>
@@ -87,9 +87,9 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="p-5 rounded-2xl bg-card border border-amber-500/30 shadow-sm"
+          className="p-5 rounded-2xl bg-card border border-warning/30 shadow-sm"
         >
-          <h3 className="text-amber-800 dark:text-amber-400 font-bold mb-3 flex items-center gap-2">
+          <h3 className="text-warning font-bold mb-3 flex items-center gap-2">
             🏅 New Badges Unlocked!
           </h3>
           <div className="flex flex-wrap gap-3">
@@ -121,7 +121,7 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
                   <p className="text-xs text-muted-foreground">{a.description}</p>
                 </div>
                 {a.xpReward > 0 && (
-                  <span className="ml-auto text-xs font-bold text-primary">+{a.xpReward} XP</span>
+                  <span className="ml-auto text-xs font-mono font-medium text-reward">+{a.xpReward} XP</span>
                 )}
               </div>
             ))}
@@ -134,9 +134,9 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
         <h3 className="font-bold text-foreground">Answer Review</h3>
         <div className="space-y-4">
           {result.results.map((r) => (
-            <div key={r.questionId} className={`p-4 rounded-xl border ${r.correct ? "border-emerald-500/30 bg-emerald-500/5" : "border-red-500/30 bg-red-500/5"}`}>
+            <div key={r.questionId} className={`p-4 rounded-xl border ${r.correct ? "border-positive/30 bg-positive/5" : "border-destructive/30 bg-destructive/5"}`}>
               <div className="flex items-start gap-3">
-                <span className={`mt-0.5 text-base ${r.correct ? "text-emerald-500" : "text-red-500"}`}>
+                <span className={`mt-0.5 text-base ${r.correct ? "text-positive" : "text-destructive"}`}>
                   {r.correct ? "✓" : "✗"}
                 </span>
                 <div className="flex-1 space-y-2">
@@ -144,7 +144,7 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
                   {!r.correct && r.selectedOptionText && (
                     <p className="text-xs text-destructive">Your answer: {r.selectedOptionText}</p>
                   )}
-                  <p className={`text-xs font-semibold ${r.correct ? "text-emerald-800 dark:text-emerald-400" : "text-emerald-800 dark:text-emerald-300"}`}>
+                  <p className={`text-xs font-semibold ${r.correct ? "text-positive" : "text-positive"}`}>
                     ✓ {r.correctOptionText}
                   </p>
                   <p className="text-xs text-muted-foreground border-t border-border pt-2 mt-2">

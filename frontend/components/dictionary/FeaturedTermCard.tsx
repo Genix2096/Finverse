@@ -19,7 +19,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 
 const DIFFICULTY_COLORS: Record<string, string> = {
   BEGINNER:     "text-positive border-positive/25 bg-positive/10",
-  INTERMEDIATE: "text-amber-800 dark:text-amber-400 border-amber-500/25 bg-amber-500/10",
+  INTERMEDIATE: "text-warning border-warning/25 bg-warning/10",
   ADVANCED:     "text-destructive border-destructive/25 bg-destructive/10",
 };
 
@@ -49,7 +49,7 @@ export function FeaturedTermCard({ term, index = 0 }: FeaturedTermCardProps) {
         <h3 className="text-foreground font-bold text-sm mb-1 leading-snug group-hover:text-primary transition-colors">
           {term.term}
           {term.abbreviation && (
-            <span className="text-text-muted font-normal ml-1.5 text-xs font-mono">({term.abbreviation})</span>
+            <span className="text-muted-foreground font-normal ml-1.5 text-xs font-mono">({term.abbreviation})</span>
           )}
         </h3>
 

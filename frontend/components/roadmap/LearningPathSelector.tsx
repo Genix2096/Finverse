@@ -54,10 +54,7 @@ export function LearningPathSelector({
             >
               {/* Icon + active check */}
               <div className="flex items-center justify-between">
-                <span
-                  className="text-2xl"
-                  style={{ color: isActive ? path.color : undefined }}
-                >
+                <span className="text-2xl">
                   {iconToEmoji(path.icon)}
                 </span>
                 {isActive && (
@@ -77,7 +74,7 @@ export function LearningPathSelector({
               </p>
 
               {/* Meta */}
-              <div className="flex items-center gap-2 text-xs text-text-muted">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <span>{path.nodeCount} lessons</span>
                 <span>·</span>
                 <span>

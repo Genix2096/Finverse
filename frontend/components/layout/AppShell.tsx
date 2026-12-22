@@ -13,7 +13,7 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex antialiased">
-      {/* Floating Desktop Sidebar & Mobile Drawer */}
+      {/* Desktop Sidebar & Mobile Drawer */}
       <Sidebar
         mobileOpen={mobileSidebarOpen}
         onCloseMobile={() => setMobileSidebarOpen(false)}

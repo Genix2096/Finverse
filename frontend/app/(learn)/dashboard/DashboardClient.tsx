@@ -161,13 +161,13 @@ export default function DashboardClient() {
         {/* Streak Telemetry Badge */}
         <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
           <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-card border border-border text-foreground shadow-xs">
-            <Flame size={16} className="text-amber-500 shrink-0" />
+            <Flame size={16} className="text-warning shrink-0" />
             <span className="font-mono text-xs font-bold">
               {streak.currentStreak} Day Streak
             </span>
             <span
               className={`h-2 w-2 rounded-full ${
-                streak.activeToday ? "bg-positive animate-pulse" : "bg-amber-500"
+                streak.activeToday ? "bg-positive animate-pulse" : "bg-warning"
               }`}
             />
           </div>

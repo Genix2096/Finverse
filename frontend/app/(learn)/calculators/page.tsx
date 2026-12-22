@@ -17,7 +17,6 @@ const CALCULATORS = [
     fullLabel: "Systematic Investment Plan (SIP)",
     description: "Calculate compounded returns on monthly wealth investments",
     icon: TrendingUp,
-    color: "#55D98A",
     Component: SipCalculator,
   },
   {
@@ -26,7 +25,6 @@ const CALCULATORS = [
     fullLabel: "Compound Interest Growth",
     description: "Simulate exponential lump-sum asset trajectory over time",
     icon: BarChart3,
-    color: "#38BDF8",
     Component: CompoundCalculator,
   },
   {
@@ -35,7 +33,6 @@ const CALCULATORS = [
     fullLabel: "EMI & Debt Amortization",
     description: "Structure loan repayments and visualize interest principal splits",
     icon: CreditCard,
-    color: "#A78BFA",
     Component: EmiCalculator,
   },
   {
@@ -44,7 +41,6 @@ const CALCULATORS = [
     fullLabel: "Retirement Corpus Planner",
     description: "Forecast target nest-egg goals with inflation adjustment",
     icon: Sunset,
-    color: "#FBBF24",
     Component: RetirementCalculator,
   },
 ];
@@ -90,10 +86,7 @@ export default function CalculatorsPage() {
               }`}
             >
               <div
-                className="flex items-center justify-center w-9 h-9 rounded-xl border border-border bg-secondary transition-colors"
-                style={{
-                  color: calc.color,
-                }}
+                className="flex items-center justify-center w-9 h-9 rounded-xl border border-border bg-secondary text-primary transition-colors"
               >
                 <Icon size={17} />
               </div>
@@ -101,7 +94,7 @@ export default function CalculatorsPage() {
                 <p className={`text-sm font-bold ${isActive ? "text-foreground" : "text-muted-foreground"}`}>
                   {calc.label}
                 </p>
-                <p className="text-xs text-text-muted line-clamp-2 mt-1 leading-relaxed hidden sm:block">
+                <p className="text-xs text-muted-foreground line-clamp-2 mt-1 leading-relaxed hidden sm:block">
                   {calc.description}
                 </p>
               </div>
@@ -122,8 +115,7 @@ export default function CalculatorsPage() {
         >
           <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border">
             <div
-              className="flex items-center justify-center w-9 h-9 rounded-xl bg-secondary border border-border"
-              style={{ color: active.color }}
+              className="flex items-center justify-center w-9 h-9 rounded-xl bg-secondary border border-border text-primary"
             >
               <active.icon size={18} />
             </div>

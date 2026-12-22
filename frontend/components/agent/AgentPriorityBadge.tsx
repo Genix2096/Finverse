@@ -15,21 +15,21 @@ const PRIORITY_CONFIG: Record<
 > = {
   CRITICAL: {
     label: "Critical",
-    bg: "bg-red-500/10",
-    text: "text-red-700 dark:text-red-300",
-    ring: "ring-red-500/30",
+    bg: "bg-destructive/10",
+    text: "text-destructive",
+    ring: "ring-destructive/30",
   },
   HIGH: {
     label: "High",
-    bg: "bg-orange-500/10",
-    text: "text-orange-800 dark:text-orange-300",
-    ring: "ring-orange-500/30",
+    bg: "bg-primary/10",
+    text: "text-primary",
+    ring: "ring-primary/30",
   },
   MEDIUM: {
     label: "Medium",
-    bg: "bg-amber-500/10",
-    text: "text-amber-800 dark:text-yellow-300",
-    ring: "ring-amber-500/30",
+    bg: "bg-warning/10",
+    text: "text-warning",
+    ring: "ring-warning/30",
   },
   LOW: {
     label: "Low",

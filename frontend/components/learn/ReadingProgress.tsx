@@ -69,7 +69,7 @@ export function ReadingProgress({ lessonId, onComplete }: ReadingProgressProps) 
   return (
     <div className="fixed top-0 left-0 right-0 h-[3px] bg-border/30 z-50">
       <div
-        className="h-full bg-gradient-to-r from-primary to-[#FF8C5A] transition-[width] duration-150 shadow-[0_0_8px_rgba(255,107,53,0.6)]"
+        className="h-full bg-primary transition-[width] duration-150"
         style={{ width: `${progress}%` }}
       />
     </div>

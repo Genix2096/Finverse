@@ -13,14 +13,14 @@ const DIFFICULTY_BADGE: Record<string, { bg: string; text: string; border: strin
     border: "border-positive/20",
   },
   INTERMEDIATE: {
-    bg: "bg-amber-500/10",
-    text: "text-amber-800 dark:text-amber-400",
-    border: "border-amber-500/20",
+    bg: "bg-warning/10",
+    text: "text-warning",
+    border: "border-warning/20",
   },
   ADVANCED: {
-    bg: "bg-red-500/10",
-    text: "text-red-700 dark:text-red-400",
-    border: "border-red-500/20",
+    bg: "bg-destructive/10",
+    text: "text-destructive",
+    border: "border-destructive/20",
   },
 };
 
@@ -100,7 +100,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
       {/* ── Quiz Cards Grid ───────────────────────────────────── */}
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card p-12 text-center">
-          <HelpCircle size={24} className="mx-auto text-text-muted mb-2" />
+          <HelpCircle size={24} className="mx-auto text-muted-foreground mb-2" />
           <p className="text-sm font-semibold text-foreground">No quizzes found</p>
           <p className="text-xs text-muted-foreground mt-1">
             Try adjusting your search query or level filter.

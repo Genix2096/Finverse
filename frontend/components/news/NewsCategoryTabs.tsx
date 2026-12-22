@@ -3,7 +3,6 @@
 import type { NewsCategory } from "@/types/news";
 import { NEWS_CATEGORIES } from "@/types/news";
 import { motion } from "framer-motion";
-import { readableColor } from "@/lib/utils";
 
 interface NewsCategoryTabsProps {
   active: NewsCategory | null;
@@ -50,18 +49,9 @@ export function NewsCategoryTabs({
                       focus:outline-none focus:ring-2 focus:ring-primary/50
                       ${
                         active === cat.value
-                          ? "border-opacity-40"
+                          ? "bg-primary-tint text-primary-tint-foreground border-primary/40"
                           : "bg-secondary border-border text-muted-foreground hover:text-foreground hover:border-border-strong"
                       }`}
-          style={
-            active === cat.value
-              ? {
-                  background: `${cat.color}15`,
-                  borderColor: `${cat.color}40`,
-                  color: readableColor(cat.color),
-                }
-              : undefined
-          }
         >
           <motion.span
             animate={{ scale: active === cat.value ? 1.1 : 1 }}

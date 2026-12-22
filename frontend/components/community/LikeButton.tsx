@@ -85,7 +85,7 @@ export default function LikeButton({
       >
         <Heart
           size={isSm ? 13 : 15}
-          className={liked ? "fill-[#FF6B35]" : ""}
+          className={liked ? "fill-primary" : ""}
         />
       </motion.div>
       <span>{count}</span>

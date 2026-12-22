@@ -176,14 +176,14 @@ export default function RoadmapPage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="mt-4 flex items-center gap-3 px-4 py-3 rounded-xl bg-violet-500/8 border border-violet-500/20 cursor-pointer hover:bg-violet-500/12 transition-colors"
+              className="mt-4 flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/8 border border-primary/20 cursor-pointer hover:bg-primary/12 transition-colors"
               onClick={() => setShowOnboarding(true)}
             >
-              <Sparkles className="w-4 h-4 text-violet-700 dark:text-violet-400 flex-shrink-0" />
+              <Sparkles className="w-4 h-4 text-primary flex-shrink-0" />
               <p className="text-sm text-muted-foreground flex-1">
-                <span className="text-violet-700 dark:text-violet-400 font-semibold">Personalise your roadmap</span> — tell us your goals and we'll recommend the perfect learning path.
+                <span className="text-primary font-semibold">Personalise your roadmap</span> — tell us your goals and we'll recommend the perfect learning path.
               </p>
-              <button className="text-xs font-bold text-violet-700 dark:text-violet-400 px-3 py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/20 hover:bg-violet-500/20 transition-colors shrink-0">
+              <button className="text-xs font-bold text-primary px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-colors shrink-0">
                 Start →
               </button>
             </motion.div>
@@ -287,7 +287,6 @@ export default function RoadmapPage() {
                     completedNodes={roadmap.stats.completedNodes}
                     totalNodes={roadmap.stats.totalNodes}
                     pathTitle={roadmap.path.title}
-                    pathColor={roadmap.path.color || "#FF6B35"}
                   />
                 )}
               </div>
@@ -304,9 +303,9 @@ export default function RoadmapPage() {
                   className="pt-4"
                 >
                   <div className="flex items-center gap-2 mb-4">
-                    <AlertTriangle className="w-4 h-4 text-amber-800 dark:text-amber-400" />
+                    <AlertTriangle className="w-4 h-4 text-warning" />
                     <h3 className="text-foreground font-bold">Weak Topics</h3>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-500/20">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-warning/15 text-warning border border-warning/20">
                       {weakTopics.length}
                     </span>
                     <p className="text-xs text-muted-foreground ml-1">Topics where your quiz score is below 70%</p>

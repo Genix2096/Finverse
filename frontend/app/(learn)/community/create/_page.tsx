@@ -35,7 +35,7 @@ export default function CreatePostPage() {
         </div>
         <p className="text-sm text-muted-foreground ml-12">
           Share your finance question with the FinVerse community. Earn{" "}
-          <span className="text-primary font-medium">+10 XP</span> for every discussion you start.
+          <span className="text-reward font-medium">+10 XP</span> for every discussion you start.
         </p>
       </motion.div>
 
@@ -44,9 +44,9 @@ export default function CreatePostPage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="mb-6 rounded-xl border border-indigo-500/20 bg-indigo-500/5 p-4"
+        className="mb-6 rounded-xl border border-info/20 bg-info/5 p-4"
       >
-        <p className="text-xs font-semibold text-indigo-700 dark:text-indigo-400 mb-2 uppercase tracking-wide">Tips for a great question</p>
+        <p className="text-xs font-semibold text-info mb-2 uppercase tracking-wide">Tips for a great question</p>
         <ul className="text-xs text-muted-foreground space-y-1">
           <li>• Be specific — explain your situation clearly</li>
           <li>• Link a related lesson if your question came from learning</li>

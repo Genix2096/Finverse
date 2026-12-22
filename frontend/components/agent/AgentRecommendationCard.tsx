@@ -61,7 +61,6 @@ export default function AgentRecommendationCard({
     category: "Action",
     icon: "🤖",
     color: "text-muted-foreground",
-    bgBadge: "bg-secondary border-border text-foreground",
   };
 
   const targetUrl = getRecommendationUrl(rec);
@@ -117,17 +116,14 @@ export default function AgentRecommendationCard({
       <div
         className="absolute left-0 top-0 bottom-0 w-1"
         style={{
-          background: `linear-gradient(to bottom,
-            ${
-              rec.priority === "CRITICAL"
-                ? "#ef4444"
-                : rec.priority === "HIGH"
-                ? "#FF6B35"
-                : rec.priority === "MEDIUM"
-                ? "var(--positive)"
-                : "var(--text-muted)"
-            },
-            transparent)`,
+          background:
+          rec.priority === "CRITICAL"
+            ? "var(--destructive)"
+            : rec.priority === "HIGH"
+            ? "var(--primary)"
+            : rec.priority === "MEDIUM"
+            ? "var(--positive)"
+            : "var(--muted-foreground)",
         }}
       />
 
@@ -249,7 +245,7 @@ export default function AgentRecommendationCard({
                 <span>Dismiss</span>
               </button>
             </div>
-            <span className="text-[11px] text-text-muted font-mono">
+            <span className="text-[11px] text-muted-foreground font-mono">
               Target: {targetUrl}
             </span>
           </div>

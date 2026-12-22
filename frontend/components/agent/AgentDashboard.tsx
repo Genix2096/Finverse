@@ -200,7 +200,7 @@ export default function AgentDashboard() {
             <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
                 <span className="font-semibold uppercase tracking-wider text-[11px]">Assessment Mastery</span>
-                <Award className="w-4 h-4 text-sky-400" />
+                <Award className="w-4 h-4 text-info" />
               </div>
               <div>
                 <p className="font-mono text-base font-bold text-foreground leading-snug">
@@ -219,7 +219,7 @@ export default function AgentDashboard() {
             <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
                 <span className="font-semibold uppercase tracking-wider text-[11px]">Study Commitment</span>
-                <Clock className="w-4 h-4 text-amber-400" />
+                <Clock className="w-4 h-4 text-warning" />
               </div>
               <div>
                 <p className="font-mono text-base font-bold text-foreground leading-snug">
@@ -339,7 +339,7 @@ export default function AgentDashboard() {
 
       {/* ── Financial Education Disclaimer ──────────────────────────────── */}
       <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-card border border-border text-xs text-muted-foreground leading-relaxed">
-        <ShieldAlert className="w-4 h-4 text-text-muted shrink-0 mt-0.5" />
+        <ShieldAlert className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
         <p>
           <strong className="text-foreground font-semibold">Educational Guidance Only:</strong> The FinVerse Personal Finance Intelligence Agent analyses your learning progress and quiz scores to recommend educational lessons, quizzes, and articles. It does not provide personalised investment, tax, or brokerage advice.
         </p>

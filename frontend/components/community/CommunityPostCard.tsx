@@ -7,7 +7,6 @@ import {
   Lock, BookOpen, Clock
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { readableColor } from "@/lib/utils";
 import type { CommunityPostSummary } from "@/types/community";
 import SolvedBadge from "./SolvedBadge";
 import LikeButton from "./LikeButton";
@@ -31,12 +30,12 @@ export default function CommunityPostCard({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04 }}
-      className="group relative rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:border-primary/30 hover:shadow-[0_0_24px_rgba(255,107,53,0.06)]"
+      className="group relative rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:border-primary/30"
     >
       {/* Pinned / Solved badges */}
       <div className="flex items-center gap-2 mb-3 flex-wrap">
         {post.pinned && (
-          <span className="flex items-center gap-1 rounded-md bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-400 uppercase tracking-wide">
+          <span className="flex items-center gap-1 rounded-md bg-warning/10 border border-warning/20 px-2 py-0.5 text-[10px] font-semibold text-warning uppercase tracking-wide">
             <Pin size={10} />
             Pinned
           </span>
@@ -51,12 +50,7 @@ export default function CommunityPostCard({
 
         {/* Category */}
         <span
-          className="rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
-          style={{
-            backgroundColor: post.category.color + "18",
-            color: readableColor(post.category.color),
-            border: `1px solid ${post.category.color}30`,
-          }}
+          className="rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide bg-primary-tint text-primary-tint-foreground"
         >
           {post.category.icon} {post.category.name}
         </span>

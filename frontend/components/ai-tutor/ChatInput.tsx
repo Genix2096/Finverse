@@ -63,7 +63,7 @@ export function ChatInput({
         className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-200 ${
           canSend
             ? "bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-sm"
-            : "bg-secondary text-text-muted cursor-not-allowed border border-border"
+            : "bg-secondary text-muted-foreground cursor-not-allowed border border-border"
         }`}
       >
         <ArrowUp size={16} strokeWidth={2.5} />

@@ -63,7 +63,7 @@ export function BookmarkButton({ lessonId, initialBookmarked = false }: Bookmark
       </button>
 
       {showPrompt && (
-        <div className="absolute bottom-[115%] left-1/2 -translate-x-1/2 rounded-xl border border-border bg-popover text-popover-foreground px-3 py-2 text-xs font-medium shadow-panel whitespace-nowrap z-50 animate-in fade-in-0 zoom-in-95">
+        <div className="absolute bottom-[115%] left-1/2 -translate-x-1/2 rounded-xl border border-border bg-popover text-popover-foreground px-3 py-2 text-xs font-medium shadow-popover whitespace-nowrap z-50 animate-in fade-in-0 zoom-in-95">
           <a href="/login" className="text-primary font-bold hover:underline">
             Sign in
           </a>{" "}

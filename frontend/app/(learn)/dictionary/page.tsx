@@ -30,8 +30,8 @@ const DIFFICULTIES: Difficulty[] = ["BEGINNER", "INTERMEDIATE", "ADVANCED"];
 
 const DIFFICULTY_STYLES: Record<Difficulty, string> = {
   BEGINNER:     "text-positive bg-positive/10 border-positive/25",
-  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/25",
-  ADVANCED:     "text-red-700 dark:text-red-400 bg-red-500/10 border-red-500/25",
+  INTERMEDIATE: "text-warning bg-warning/10 border-warning/25",
+  ADVANCED:     "text-destructive bg-destructive/10 border-destructive/25",
 };
 
 export default function DictionaryPage() {
@@ -141,8 +141,8 @@ export default function DictionaryPage() {
           className="text-center mb-10"
         >
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF6B35]/15 border border-[#FF6B35]/20">
-              <BookOpen className="w-6 h-6 text-[#FF6B35]" />
+            <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/15 border border-primary/20">
+              <BookOpen className="w-6 h-6 text-primary" />
             </div>
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-foreground mb-3">
@@ -215,7 +215,7 @@ export default function DictionaryPage() {
                   >
                     <span className={`w-2 h-2 rounded-full ${
                       d === "BEGINNER" ? "bg-positive" :
-                      d === "INTERMEDIATE" ? "bg-amber-500" : "bg-destructive"
+                      d === "INTERMEDIATE" ? "bg-warning" : "bg-destructive"
                     }`} />
                     {d}
                     {activeDifficulty === d && <span className="ml-auto">✓</span>}

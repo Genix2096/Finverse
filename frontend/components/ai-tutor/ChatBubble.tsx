@@ -36,7 +36,7 @@ export function ChatBubble({ message, index }: ChatBubbleProps) {
 
       {/* Bubble */}
       <div className={`flex flex-col gap-1 max-w-[80%] min-w-0 ${isUser ? "items-end" : "items-start"}`}>
-        <span className="text-[10px] font-medium text-text-muted px-1">
+        <span className="text-[10px] font-medium text-muted-foreground px-1">
           {isUser ? "You" : "FinVerse AI"}
         </span>
         <div
@@ -65,7 +65,7 @@ export function ChatBubble({ message, index }: ChatBubbleProps) {
             </div>
           )}
         </div>
-        <span className="text-[10px] text-text-muted px-1 font-mono">
+        <span className="text-[10px] text-muted-foreground px-1 font-mono">
           {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
         </span>
       </div>
@@ -82,7 +82,7 @@ export function TypingIndicator() {
         <Bot size={16} />
       </div>
       <div className="flex flex-col gap-1 items-start">
-        <span className="text-[10px] font-medium text-text-muted px-1">FinVerse AI</span>
+        <span className="text-[10px] font-medium text-muted-foreground px-1">FinVerse AI</span>
         <div className="rounded-2xl rounded-tl-sm px-4 py-3 bg-card border border-border">
           <div className="flex items-center gap-1.5 h-4">
             {[0, 0.15, 0.3].map((delay) => (

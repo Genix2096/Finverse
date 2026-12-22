@@ -19,7 +19,7 @@ export default function CommunityCategoryTabs({
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const allCategories = [
-    { id: "all", slug: "all", name: "All Topics", icon: "🌐", color: "#FF6B35" },
+    { id: "all", slug: "all", name: "All Topics", icon: "🌐" },
     ...categories,
   ];
 
@@ -46,7 +46,6 @@ export default function CommunityCategoryTabs({
                 ? "text-primary font-semibold border-primary/40 bg-primary/10"
                 : "text-muted-foreground border-border bg-card hover:bg-secondary hover:text-foreground"
             )}
-            style={isActive ? { boxShadow: `0 0 12px ${cat.color}30` } : undefined}
           >
             <span>{cat.icon}</span>
             <span>{cat.name}</span>

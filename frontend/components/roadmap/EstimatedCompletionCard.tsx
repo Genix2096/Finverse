@@ -59,12 +59,12 @@ export function EstimatedCompletionCard({
       <div className="grid grid-cols-3 gap-2 pt-1 border-t border-border">
         {[
           { label: "Done", value: stats.completedNodes, color: "text-positive" },
-          { label: "Left", value: stats.remainingNodes, color: "text-amber-800 dark:text-amber-400" },
+          { label: "Left", value: stats.remainingNodes, color: "text-warning" },
           { label: "Total", value: stats.totalNodes, color: "text-foreground" },
         ].map((s) => (
           <div key={s.label} className="text-center">
             <p className={`text-lg font-bold font-mono ${s.color}`}>{s.value}</p>
-            <p className="text-[10px] text-text-muted uppercase tracking-wider">{s.label}</p>
+            <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{s.label}</p>
           </div>
         ))}
       </div>

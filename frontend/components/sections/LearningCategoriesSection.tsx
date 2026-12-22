@@ -15,7 +15,6 @@ import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { learningCategories } from "@/lib/constants";
-import { readableColor } from "@/lib/utils";
 
 const iconMap: Record<string, React.ElementType> = {
   Wallet,
@@ -28,11 +27,11 @@ const iconMap: Record<string, React.ElementType> = {
 
 const difficultyVariantMap: Record<
   string,
-  "success" | "warning" | "pink"
+  "success" | "warning" | "destructive"
 > = {
   Beginner: "success",
   Intermediate: "warning",
-  Advanced: "pink",
+  Advanced: "destructive",
 };
 
 export function LearningCategoriesSection() {
@@ -60,30 +59,18 @@ export function LearningCategoriesSection() {
             >
               <Link
                 href={`/learn/${category.id}`}
-                className="block group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-md dark:border-[rgba(255,255,255,0.06)] dark:bg-[rgba(255,255,255,0.02)] dark:hover:border-[rgba(255,255,255,0.12)] dark:hover:shadow-[0_8px_40px_rgba(0,0,0,0.4)] cursor-pointer"
+                className="block group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors duration-200 hover:border-border-strong hover:bg-secondary/40"
                 style={{ textDecoration: "none", color: "inherit" }}
               >
-                {/* Background Gradient */}
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                  style={{
-                    background: `radial-gradient(ellipse 60% 50% at 50% 0%, ${category.color}15 0%, transparent 70%)`,
-                  }}
-                />
-
                 <div className="relative">
                   {/* Icon + Module Count */}
                   <div className="mb-4 flex items-start justify-between">
                     <div
-                      className="flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
-                      style={{
-                        background: `${category.color}18`,
-                        border: `1px solid ${category.color}30`,
-                      }}
+                      className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-tint text-primary"
                     >
-                      <Icon size={22} style={{ color: category.color }} />
+                      <Icon size={22} />
                     </div>
-                    <Badge variant={difficultyVariant} size="sm" dot dotColor={category.color}>
+                    <Badge variant={difficultyVariant} size="sm">
                       {category.difficulty}
                     </Badge>
                   </div>
@@ -102,23 +89,11 @@ export function LearningCategoriesSection() {
                       {category.moduleCount} modules
                     </span>
                     <div
-                      className="flex items-center gap-1 text-xs font-medium opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 -translate-x-2"
-                      style={{ color: readableColor(category.color) }}
+                      className="flex items-center gap-1 text-xs font-medium opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 -translate-x-2 text-primary"
                     >
                       Start learning
                       <ChevronRight size={14} />
                     </div>
-                  </div>
-
-                  {/* Progress Bar Decoration */}
-                  <div className="mt-4 h-px w-full bg-border">
-                    <div
-                      className="h-px transition-all duration-700 group-hover:w-full"
-                      style={{
-                        width: "0%",
-                        background: `linear-gradient(90deg, ${category.color}, transparent)`,
-                      }}
-                    />
                   </div>
                 </div>
               </Link>

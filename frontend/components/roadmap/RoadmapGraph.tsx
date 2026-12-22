@@ -35,10 +35,10 @@ export function RoadmapGraph({ nodes }: RoadmapGraphProps) {
                   <div
                     className={`w-full h-full ${
                       node.state === "COMPLETED"
-                        ? "bg-gradient-to-b from-emerald-500/60 to-amber-400/40"
+                        ? "bg-positive/60"
                         : node.state === "CURRENT"
-                        ? "bg-gradient-to-b from-primary/60 to-amber-400/20"
-                        : "bg-gradient-to-b from-border to-border/40"
+                        ? "bg-primary/60"
+                        : "bg-border"
                     }`}
                   />
                 </motion.div>

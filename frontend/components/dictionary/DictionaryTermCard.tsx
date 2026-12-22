@@ -11,7 +11,7 @@ interface DictionaryTermCardProps {
 
 const DIFFICULTY_STYLES: Record<string, string> = {
   BEGINNER:     "text-positive bg-positive/10 border-positive/25",
-  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/25",
+  INTERMEDIATE: "text-warning bg-warning/10 border-warning/25",
   ADVANCED:     "text-destructive bg-destructive/10 border-destructive/25",
 };
 
@@ -60,7 +60,7 @@ export function DictionaryTermCard({ term, index = 0 }: DictionaryTermCardProps)
                 {term.term}
               </h3>
               {term.abbreviation && (
-                <span className="text-xs text-text-muted shrink-0 font-mono">({term.abbreviation})</span>
+                <span className="text-xs text-muted-foreground shrink-0 font-mono">({term.abbreviation})</span>
               )}
               {term.featured && (
                 <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-primary/10 text-primary border border-primary/20 shrink-0">
@@ -70,7 +70,7 @@ export function DictionaryTermCard({ term, index = 0 }: DictionaryTermCardProps)
             </div>
 
             {/* Arrow */}
-            <span className="text-text-muted group-hover:text-primary transition-colors shrink-0 text-xs mt-0.5">
+            <span className="text-muted-foreground group-hover:text-primary transition-colors shrink-0 text-xs mt-0.5">
               →
             </span>
           </div>
@@ -82,7 +82,7 @@ export function DictionaryTermCard({ term, index = 0 }: DictionaryTermCardProps)
           {/* Tags */}
           <div className="flex items-center gap-2">
             <span className="text-[10px] text-muted-foreground">{term.category}</span>
-            <span className="text-text-muted">·</span>
+            <span className="text-muted-foreground">·</span>
             <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${DIFFICULTY_STYLES[term.difficulty]}`}>
               {term.difficulty}
             </span>

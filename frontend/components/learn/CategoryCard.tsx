@@ -16,7 +16,6 @@ export function CategoryCard({
   progressPercent = 0,
   completedLessons = 0,
 }: CategoryCardProps) {
-  const tint = category.color || "#FF6B35";
   const count = category.lessonCount ?? 0;
   const isCompleted = count > 0 && completedLessons >= count;
 
@@ -71,8 +70,7 @@ export function CategoryCard({
             </span>
           ) : (
             <span
-              className="h-2 w-2 rounded-full"
-              style={{ backgroundColor: tint, opacity: 0.85 }}
+              className="h-2 w-2 rounded-full bg-border-strong"
               aria-hidden="true"
             />
           )}

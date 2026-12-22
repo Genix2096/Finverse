@@ -230,7 +230,7 @@ export function RegisterForm() {
               checked={form.termsAccepted}
               onChange={handleCheckboxChange}
               disabled={loading}
-              className="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-2 focus:ring-ring focus:ring-offset-background cursor-pointer accent-[#FF6B35]"
+              className="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-2 focus:ring-ring focus:ring-offset-background cursor-pointer accent-primary"
               required
             />
             <span className="leading-tight">
@@ -264,7 +264,7 @@ export function RegisterForm() {
               checked={form.privacyAccepted}
               onChange={handleCheckboxChange}
               disabled={loading}
-              className="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-2 focus:ring-ring focus:ring-offset-background cursor-pointer accent-[#FF6B35]"
+              className="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-2 focus:ring-ring focus:ring-offset-background cursor-pointer accent-primary"
               required
             />
             <span className="leading-tight">

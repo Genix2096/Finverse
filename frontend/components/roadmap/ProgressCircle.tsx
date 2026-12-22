@@ -61,7 +61,7 @@ export function ProgressCircle({ stats }: ProgressCircleProps) {
             cy="64"
             r={radius}
             fill="none"
-            stroke="url(#progressGrad)"
+            stroke="var(--primary)"
             strokeWidth="10"
             strokeLinecap="round"
             strokeDasharray={circumference}
@@ -73,12 +73,6 @@ export function ProgressCircle({ stats }: ProgressCircleProps) {
             }
             transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
           />
-          <defs>
-            <linearGradient id="progressGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#55D98A" />
-              <stop offset="100%" stopColor="#34D399" />
-            </linearGradient>
-          </defs>
         </svg>
         {/* Center text */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -94,7 +88,7 @@ export function ProgressCircle({ stats }: ProgressCircleProps) {
       <div className="grid grid-cols-3 gap-4 w-full">
         {[
           { label: "Completed", value: stats.completedNodes, color: "text-positive" },
-          { label: "Remaining", value: stats.remainingNodes, color: "text-amber-800 dark:text-amber-400" },
+          { label: "Remaining", value: stats.remainingNodes, color: "text-warning" },
           { label: "Total", value: stats.totalNodes, color: "text-foreground" },
         ].map((s) => (
           <div key={s.label} className="flex flex-col items-center gap-1">

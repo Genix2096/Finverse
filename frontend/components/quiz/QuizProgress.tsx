@@ -24,7 +24,7 @@ export default function QuizProgress({
         <span className="text-muted-foreground font-medium">
           Question{" "}
           <span className="text-foreground font-bold">{current}</span>
-          <span className="text-text-muted"> / {total}</span>
+          <span className="text-muted-foreground"> / {total}</span>
         </span>
         <span className="text-primary font-semibold font-mono">
           {score} / {maxScore} pts

@@ -43,7 +43,7 @@ export default function AgentEmptyState({ onRun, isRunning }: Props) {
         <span>{isRunning ? "Running Analysis Pipeline…" : "Run Agent Now"}</span>
       </button>
 
-      <p className="mt-4 text-xs font-mono text-text-muted">
+      <p className="mt-4 text-xs font-mono text-muted-foreground">
         Deterministic scoring pipeline · Curated curriculum targets
       </p>
     </motion.div>

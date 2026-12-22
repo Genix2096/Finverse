@@ -163,7 +163,7 @@ export default function ExecutiveKpiBar({
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Consistency Streak
             </span>
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/60 text-amber-500 transition-transform group-hover:scale-105">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/60 text-warning transition-transform group-hover:scale-105">
               <Flame size={16} />
             </div>
           </div>

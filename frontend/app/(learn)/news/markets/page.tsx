@@ -22,7 +22,7 @@ export default async function MarketsPage() {
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* ── Top Ticker Tape (TradingView) ─────────────────────────────────── */}
-      <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-2 mb-2 bg-card/60 border-y border-border backdrop-blur-xs">
+      <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-2 mb-2 bg-card/60 border-y border-border">
         <TradingViewTickerTape />
       </div>
 

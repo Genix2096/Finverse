@@ -25,15 +25,15 @@ const difficultyConfig: Record<
   },
   INTERMEDIATE: {
     label: "Intermediate",
-    colorClass: "text-amber-800 dark:text-amber-400",
-    bgClass: "bg-amber-500/10",
-    borderClass: "border-amber-500/25",
+    colorClass: "text-warning",
+    bgClass: "bg-warning/10",
+    borderClass: "border-warning/25",
   },
   ADVANCED: {
     label: "Advanced",
-    colorClass: "text-red-700 dark:text-red-400",
-    bgClass: "bg-red-500/10",
-    borderClass: "border-red-500/25",
+    colorClass: "text-destructive",
+    bgClass: "bg-destructive/10",
+    borderClass: "border-destructive/25",
   },
 };
 

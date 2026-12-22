@@ -48,7 +48,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
   return (
     <div className="space-y-10">
       {/* ── TradingView Data Transparency Notice ─────────────────────────── */}
-      <div className="flex items-start gap-3 p-4 rounded-2xl bg-primary/5 border border-primary/20 backdrop-blur-xs">
+      <div className="flex items-start gap-3 p-4 rounded-2xl bg-primary/5 border border-primary/20">
         <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
         <div className="text-xs sm:text-sm">
           <p className="font-semibold text-foreground">Market Data &amp; Transparency Disclosure</p>
@@ -62,7 +62,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-500">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <BarChart3 className="w-4 h-4" />
             </div>
             <div>
@@ -87,7 +87,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
       {/* ── Section 2: Market Overview & Forex Cross Rates ─────────────────── */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500">
+          <div className="w-8 h-8 rounded-lg bg-info/10 border border-info/20 flex items-center justify-center text-info">
             <Activity className="w-4 h-4" />
           </div>
           <div>
@@ -126,7 +126,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
       {/* ── Section 3: Stock Heatmap & Economic Calendar ──────────────────── */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+          <div className="w-8 h-8 rounded-lg bg-positive/10 border border-positive/20 flex items-center justify-center text-positive">
             <TrendingUp className="w-4 h-4" />
           </div>
           <div>
@@ -161,7 +161,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
       <section className="space-y-3 pt-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-500">
+            <div className="w-8 h-8 rounded-lg bg-warning/10 border border-warning/20 flex items-center justify-center text-warning">
               <Coins className="w-4 h-4" />
             </div>
             <div>
@@ -184,7 +184,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
       {/* ── Section 5: Educational Explanations ───────────────────────────── */}
       <section className="space-y-4 pt-4">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+          <div className="w-8 h-8 rounded-lg bg-warning/10 border border-warning/20 flex items-center justify-center text-warning">
             <ShieldAlert className="w-4 h-4" />
           </div>
           <div>
@@ -205,7 +205,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
                 <span>{exp.emoji}</span>
                 <span>{exp.topic}</span>
               </h3>
-              <p className="text-xs text-amber-800 dark:text-amber-400/80 mb-3 font-medium">
+              <p className="text-xs text-warning mb-3 font-medium">
                 ⚠️ POSSIBLE REASONS — not guaranteed direct causes
               </p>
               <ul className="space-y-2.5">

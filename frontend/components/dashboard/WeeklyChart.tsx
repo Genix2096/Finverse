@@ -31,7 +31,7 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
   if (active && payload && payload.length) {
     const d = payload[0].payload as WeeklyActivity;
     return (
-      <div className="rounded-xl border border-border bg-popover text-popover-foreground px-3.5 py-2.5 shadow-panel space-y-1">
+      <div className="rounded-xl border border-border bg-popover text-popover-foreground px-3.5 py-2.5 shadow-popover space-y-1">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
           {label}
         </p>

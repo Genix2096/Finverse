@@ -192,7 +192,7 @@ export default function CreatePostForm() {
               <motion.ul
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="absolute z-20 mt-1 w-full rounded-xl border border-border bg-popover shadow-xl overflow-hidden"
+                className="absolute z-20 mt-1 w-full rounded-xl border border-border bg-popover shadow-popover overflow-hidden"
               >
                 {lessonResults.map((lesson) => (
                   <li key={lesson.id}>

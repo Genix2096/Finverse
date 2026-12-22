@@ -61,7 +61,7 @@ export function TradingViewWidget({
       theme: effectiveTheme,
       ...(isForexCrossRates
         ? {
-            backgroundColor: effectiveTheme === "dark" ? "#111111" : "#ffffff",
+            backgroundColor: effectiveTheme === "dark" ? "#0F2638" : "#FFFFFF",
           }
         : {}),
     };
@@ -102,7 +102,7 @@ export function TradingViewWidget({
       {/* Loading Skeleton Placeholder */}
       {(!mounted || !resolvedTheme || !loaded) && (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center bg-card/90 backdrop-blur-xs z-10 p-6 text-center transition-opacity duration-300"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-card/90 z-10 p-6 text-center transition-opacity duration-300"
           style={{ height: heightStyle }}
           aria-hidden="true"
         >

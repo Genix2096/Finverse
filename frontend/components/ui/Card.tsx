@@ -2,16 +2,14 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  variant?: "default" | "elevated" | "subtle" | "interactive" | "glass" | "secondary";
+  variant?: "default" | "elevated" | "subtle" | "interactive" | "secondary";
   hoverable?: boolean;
-  glowOnHover?: boolean;
   noPadding?: boolean;
 }
 
 export function Card({
   variant = "default",
   hoverable = false,
-  glowOnHover = false,
   noPadding = false,
   className,
   children,
@@ -25,15 +23,10 @@ export function Card({
     subtle: "bg-secondary/35 text-foreground border-border/70",
     interactive: "bg-card text-card-foreground border-border hover:border-border-strong hover:shadow-panel cursor-pointer",
     secondary: "bg-secondary/50 text-secondary-foreground border-border",
-    glass: "bg-card/90 backdrop-blur-sm text-card-foreground border-border shadow-panel",
   };
 
   const hoverStyles = hoverable
     ? "hover:-translate-y-0.5 hover:shadow-panel transition-transform duration-200 cursor-pointer"
-    : "";
-
-  const glowStyles = glowOnHover
-    ? "hover:border-primary/40 transition-colors duration-200"
     : "";
 
   return (
@@ -42,7 +35,6 @@ export function Card({
         base,
         variants[variant],
         hoverStyles,
-        glowStyles,
         !noPadding && "p-5 sm:p-6",
         className
       )}

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Menu,
-  Flame,
   Search,
   LogOut,
   Sparkles,
@@ -26,12 +25,13 @@ const SECTION_LABELS: Record<string, string> = {
   roadmap: "Roadmap",
   agent: "Finance Agent",
   "ai-tutor": "AI Tutor",
-  news: "News & Intel",
+  news: "News and Intel",
   calculators: "Calculators",
   quizzes: "Quiz Arena",
   dictionary: "Dictionary",
   community: "Community",
   achievements: "Achievements",
+  settings: "Settings",
 };
 
 export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
@@ -47,7 +47,7 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
       sectionKey.slice(1).replace(/-/g, " "));
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-border bg-background/85 px-4 sm:px-6 md:px-8 backdrop-blur-md transition-colors">
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-border bg-background px-4 sm:px-6 md:px-8 transition-colors">
       {/* Left: Mobile Toggle & Breadcrumb */}
       <div className="flex items-center gap-3">
         <button
@@ -90,12 +90,6 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
           </kbd>
         </Link>
 
-        {/* Streak Active Status */}
-        <div className="hidden xs:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-card border border-border text-foreground text-xs font-medium shadow-xs">
-          <Flame size={14} className="text-primary" />
-          <span className="font-mono text-[11px]">Active</span>
-        </div>
-
         {/* Global Dark / Light Theme Toggle */}
         <ThemeToggle />
 
@@ -119,7 +113,7 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
                 onClick={() => setProfileOpen(false)}
                 aria-hidden="true"
               />
-              <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-border bg-popover text-popover-foreground p-1.5 shadow-panel z-50 animate-in fade-in-0 zoom-in-95">
+              <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-border bg-popover text-popover-foreground p-1.5 shadow-popover z-50 animate-in fade-in-0 zoom-in-95">
                 <div className="px-3 py-2 border-b border-border mb-1">
                   <p className="text-xs font-semibold text-foreground truncate">
                     {user?.firstName ? `${user.firstName} ${user.lastName || ""}` : "Learner"}
@@ -150,7 +144,7 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
                   onClick={() => setProfileOpen(false)}
                   className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-secondary transition-colors"
                 >
-                  <Zap size={14} className="text-warning" />
+                  <Zap size={14} className="text-reward" />
                   <span>Achievements</span>
                 </Link>
 

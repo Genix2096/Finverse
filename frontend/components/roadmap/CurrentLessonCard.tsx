@@ -11,8 +11,8 @@ interface CurrentLessonCardProps {
 }
 
 const DIFFICULTY_COLORS = {
-  BEGINNER: "text-emerald-800 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+  BEGINNER: "text-positive bg-positive/10 border-positive/20",
+  INTERMEDIATE: "text-warning bg-warning/10 border-warning/20",
   ADVANCED: "text-destructive bg-destructive/10 border-destructive/20",
 } as const;
 

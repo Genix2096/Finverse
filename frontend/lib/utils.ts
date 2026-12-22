@@ -27,14 +27,6 @@ export function formatCurrency(value: number): string {
 }
 
 /**
- * Darkens a data-driven accent colour in the light theme and lightens it in the
- * dark theme, so it stays readable as text. Use the plain colour for icons and fills.
- */
-export function readableColor(color: string): string {
-  return `color-mix(in srgb, ${color} 50%, var(--foreground))`;
-}
-
-/**
  * Truncates a string to a given length with ellipsis
  */
 export function truncate(str: string, length: number): string {

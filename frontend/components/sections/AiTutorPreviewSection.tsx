@@ -40,16 +40,16 @@ export function AiTutorPreviewSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5">
-            <Sparkles size={14} className="text-violet-700 dark:text-violet-400" />
-            <span className="text-xs font-semibold uppercase tracking-widest text-violet-700 dark:text-violet-400">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5">
+            <Sparkles size={14} className="text-primary" />
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
               AI Powered
             </span>
           </div>
 
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             Your personal{" "}
-            <span className="gradient-text">AI Finance Tutor</span>
+            <span className="text-primary">AI Finance Tutor</span>
           </h2>
 
           <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -65,7 +65,7 @@ export function AiTutorPreviewSection() {
               "Cites sources and calculations transparently",
             ].map((point) => (
               <li key={point} className="flex items-center gap-3 text-sm text-muted-foreground">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-400">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
                   <Sparkles size={10} />
                 </span>
                 {point}
@@ -79,7 +79,7 @@ export function AiTutorPreviewSection() {
                 variant="outline"
                 size="lg"
                 rightIcon={<ChevronRight size={16} />}
-                className="border-violet-500/40 text-violet-700 dark:text-violet-400 hover:bg-violet-500/10"
+                className="border-primary/40 text-primary hover:bg-primary/10"
               >
                 Try AI Tutor Free
               </Button>
@@ -95,19 +95,17 @@ export function AiTutorPreviewSection() {
           transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
           className="relative"
         >
-          {/* Glow */}
-          <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(139,92,246,0.12)_0%,transparent_70%)]" />
 
-          <div className="relative rounded-2xl border border-border bg-card shadow-lg dark:border-[rgba(139,92,246,0.2)] dark:bg-[#0D0D0D] dark:shadow-[0_8px_48px_rgba(0,0,0,0.6)] overflow-hidden">
+          <div className="relative rounded-2xl border border-border bg-card shadow-panel overflow-hidden">
             {/* Chat Header */}
-            <div className="flex items-center gap-3 border-b border-border bg-violet-500/5 px-5 py-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/15 border border-violet-500/30">
-                <Bot size={18} className="text-violet-700 dark:text-violet-400" />
+            <div className="flex items-center gap-3 border-b border-border bg-primary/5 px-5 py-4">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 border border-primary/30">
+                <Bot size={18} className="text-primary" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-foreground">FinVerseAI</p>
                 <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-positive" />
                   <span className="text-xs text-muted-foreground">Online · AI Assistant</span>
                 </div>
               </div>
@@ -133,12 +131,12 @@ export function AiTutorPreviewSection() {
                   <div
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
                       msg.role === "assistant"
-                        ? "bg-violet-500/15 border border-violet-500/30"
+                        ? "bg-primary/15 border border-primary/30"
                         : "bg-primary/15 border border-primary/30"
                     }`}
                   >
                     {msg.role === "assistant" ? (
-                      <Bot size={13} className="text-violet-700 dark:text-violet-400" />
+                      <Bot size={13} className="text-primary" />
                     ) : (
                       <User size={13} className="text-primary" />
                     )}
@@ -149,7 +147,7 @@ export function AiTutorPreviewSection() {
                     className={`max-w-[80%] rounded-2xl px-4 py-3 text-xs leading-relaxed ${
                       msg.role === "user"
                         ? "bg-primary/10 text-foreground border border-primary/20 rounded-tr-sm"
-                        : "bg-secondary text-foreground border border-border rounded-tl-sm dark:bg-white/[0.04] dark:border-white/[0.06]"
+                        : "bg-secondary text-foreground border border-border rounded-tl-sm"
                     }`}
                   >
                     {msg.content.split("\n").map((line, i) => (
@@ -170,15 +168,14 @@ export function AiTutorPreviewSection() {
 
               {/* Typing Indicator */}
               <div className="flex gap-3">
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-violet-500/15 border border-violet-500/30">
-                  <Bot size={13} className="text-violet-700 dark:text-violet-400" />
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/15 border border-primary/30">
+                  <Bot size={13} className="text-primary" />
                 </div>
-                <div className="flex items-center gap-1.5 rounded-2xl bg-secondary border border-border px-4 py-3 dark:bg-white/[0.04] dark:border-white/[0.06]">
-                  {[0, 0.2, 0.4].map((delay, i) => (
+                <div className="flex items-center gap-1.5 rounded-2xl bg-secondary border border-border px-4 py-3">
+                  {[0, 1, 2].map((i) => (
                     <span
                       key={i}
-                      className="h-1.5 w-1.5 rounded-full bg-muted-foreground animate-bounce"
-                      style={{ animationDelay: `${delay}s` }}
+                      className="h-1.5 w-1.5 rounded-full bg-muted-foreground"
                     />
                   ))}
                 </div>
@@ -192,12 +189,12 @@ export function AiTutorPreviewSection() {
               </p>
               <div className="flex flex-wrap gap-2">
                 {suggestedQuestions.slice(0, 2).map((q) => (
-                  <button
+                  <span
                     key={q}
-                    className="rounded-lg border border-violet-500/20 bg-violet-500/10 px-3 py-1.5 text-[11px] text-violet-700 dark:text-violet-300 hover:bg-violet-500/20 transition-colors"
+                    className="rounded-lg border border-primary/20 bg-primary/10 px-3 py-1.5 text-[11px] text-primary"
                   >
                     {q}
-                  </button>
+                  </span>
                 ))}
               </div>
             </div>
@@ -205,14 +202,10 @@ export function AiTutorPreviewSection() {
             {/* Input */}
             <div className="border-t border-border p-4">
               <div className="flex items-center gap-3 rounded-xl border border-border bg-secondary/50 px-4 py-3">
-                <input
-                  className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
-                  placeholder="Ask anything about finance..."
-                  readOnly
-                />
-                <button aria-label="Send message" className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FF6B35] text-primary-foreground hover:bg-[#E55A24] transition-colors shrink-0">
+                <span className="flex-1 text-sm text-muted-foreground">Ask anything about finance...</span>
+                <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground shrink-0">
                   <Send size={13} />
-                </button>
+                </span>
               </div>
             </div>
           </div>

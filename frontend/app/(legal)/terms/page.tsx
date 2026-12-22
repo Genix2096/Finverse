@@ -33,14 +33,14 @@ export default function TermsPage() {
           </div>
 
           {/* Critical Disclaimer Banner */}
-          <div className="mb-10 rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/30 dark:border-amber-500/30 p-5 sm:p-6 shadow-sm">
+          <div className="mb-10 rounded-2xl border border-warning/30 bg-warning/10 p-5 sm:p-6 shadow-sm">
             <div className="flex items-start gap-3.5">
-              <ShieldAlert className="h-6 w-6 shrink-0 text-amber-800 dark:text-amber-400 mt-0.5" />
+              <ShieldAlert className="h-6 w-6 shrink-0 text-warning mt-0.5" />
               <div>
-                <h2 className="text-sm font-bold uppercase tracking-wide text-amber-950 dark:text-amber-200">
+                <h2 className="text-sm font-bold uppercase tracking-wide text-warning">
                   Important Financial Education Disclaimer
                 </h2>
-                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-stone-800 dark:text-amber-100/90">
+                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-foreground">
                   FinVerse is strictly an educational and informational platform. FinVerse is not a registered investment advisor, broker, dealer, financial planner, or tax advisory service. None of the content, calculations, roadmap nodes, or AI Tutor replies constitute financial, legal, tax, or investment advice. Always consult a qualified, certified financial professional before making financial or investment decisions.
                 </p>
               </div>

@@ -9,23 +9,23 @@ const IMPACT_CONFIG: Record<
   POSITIVE: {
     label: "Positive",
     emoji: "↑",
-    bg: "bg-emerald-500/10",
-    text: "text-emerald-800 dark:text-emerald-400",
-    border: "border-emerald-500/25",
+    bg: "bg-positive/10",
+    text: "text-positive",
+    border: "border-positive/25",
   },
   NEGATIVE: {
     label: "Negative",
     emoji: "↓",
-    bg: "bg-red-500/10",
-    text: "text-red-700 dark:text-red-400",
-    border: "border-red-500/25",
+    bg: "bg-destructive/10",
+    text: "text-destructive",
+    border: "border-destructive/25",
   },
   MIXED: {
     label: "Mixed",
     emoji: "~",
-    bg: "bg-amber-500/10",
-    text: "text-amber-800 dark:text-amber-400",
-    border: "border-amber-500/25",
+    bg: "bg-warning/10",
+    text: "text-warning",
+    border: "border-warning/25",
   },
   NEUTRAL: {
     label: "Neutral",
@@ -37,9 +37,9 @@ const IMPACT_CONFIG: Record<
   UNKNOWN: {
     label: "Impact unclear",
     emoji: "?",
-    bg: "bg-gray-500/8",
-    text: "text-gray-500",
-    border: "border-gray-700",
+    bg: "bg-secondary",
+    text: "text-muted-foreground",
+    border: "border-border",
   },
 };
 

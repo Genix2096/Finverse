@@ -1,6 +1,5 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import {
   PieChart,
   Pie,
@@ -14,22 +13,25 @@ import {
   CartesianGrid,
 } from "recharts";
 
+// The theme variables switch with light and dark on their own
+const TOOLTIP_STYLE = {
+  background: "var(--popover)",
+  border: "1px solid var(--border)",
+  borderRadius: 12,
+  color: "var(--popover-foreground)",
+  fontSize: 12,
+};
+
+const DONUT_COLORS = ["var(--info)", "var(--primary)"];
+
 // ─── Donut Chart ─────────────────────────────────────────────────
 
 interface DonutChartProps {
   invested: number;
   returns: number;
-  colors?: [string, string];
 }
 
-export function DonutChart({
-  invested,
-  returns,
-  colors = ["#FF6B35", "#6366F1"],
-}: DonutChartProps) {
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme !== "light";
-
+export function DonutChart({ invested, returns }: DonutChartProps) {
   const data = [
     { name: "Invested", value: invested },
     { name: "Returns", value: returns },
@@ -56,19 +58,13 @@ export function DonutChart({
           stroke="none"
         >
           {data.map((_, index) => (
-            <Cell key={index} fill={colors[index]} opacity={0.9} />
+            <Cell key={index} fill={DONUT_COLORS[index]} />
           ))}
         </Pie>
         <Tooltip
           formatter={(v) => [typeof v === "number" ? fmt(v) : v]}
-          contentStyle={{
-            background: isDark ? "#161616" : "#FFFFFF",
-            border: isDark ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(24,24,27,0.12)",
-            borderRadius: 12,
-            color: isDark ? "#FAFAFA" : "#18181B",
-            fontSize: 12,
-            boxShadow: isDark ? "0 4px 12px rgba(0,0,0,0.5)" : "0 4px 12px rgba(0,0,0,0.08)",
-          }}
+          contentStyle={TOOLTIP_STYLE}
+          itemStyle={{ color: "var(--popover-foreground)" }}
         />
       </PieChart>
     </ResponsiveContainer>
@@ -84,16 +80,9 @@ interface GrowthPoint {
 
 interface GrowthChartProps {
   data: GrowthPoint[];
-  color?: string;
 }
 
-export function GrowthChart({ data, color = "#FF6B35" }: GrowthChartProps) {
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme !== "light";
-
-  const gridStroke = isDark ? "rgba(255,255,255,0.06)" : "rgba(24,24,27,0.08)";
-  const tickFill = isDark ? "rgba(255,255,255,0.4)" : "#626270";
-
+export function GrowthChart({ data }: GrowthChartProps) {
   const fmt = (v: number) =>
     v >= 100000
       ? `${(v / 100000).toFixed(1)}L`
@@ -104,34 +93,28 @@ export function GrowthChart({ data, color = "#FF6B35" }: GrowthChartProps) {
   return (
     <ResponsiveContainer width="100%" height={180}>
       <BarChart data={data} barSize={12} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
         <XAxis
           dataKey="year"
-          tick={{ fill: tickFill, fontSize: 10 }}
+          tick={{ fill: "var(--muted-foreground)", fontSize: 11, fontFamily: "var(--font-mono)" }}
           tickLine={false}
           axisLine={false}
           interval="preserveStartEnd"
           tickFormatter={(v) => `Yr ${v}`}
         />
         <YAxis
-          tick={{ fill: tickFill, fontSize: 10 }}
+          tick={{ fill: "var(--muted-foreground)", fontSize: 11, fontFamily: "var(--font-mono)" }}
           tickLine={false}
           axisLine={false}
           tickFormatter={fmt}
         />
         <Tooltip
-          cursor={{ fill: isDark ? "rgba(255,255,255,0.04)" : "rgba(24,24,27,0.04)" }}
+          cursor={{ fill: "var(--secondary)" }}
           formatter={(v) => [typeof v === "number" ? `₹${fmt(v)}` : String(v), "Value"]}
-          contentStyle={{
-            background: isDark ? "#161616" : "#FFFFFF",
-            border: isDark ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(24,24,27,0.12)",
-            borderRadius: 12,
-            color: isDark ? "#FAFAFA" : "#18181B",
-            fontSize: 12,
-            boxShadow: isDark ? "0 4px 12px rgba(0,0,0,0.5)" : "0 4px 12px rgba(0,0,0,0.08)",
-          }}
+          contentStyle={TOOLTIP_STYLE}
+          itemStyle={{ color: "var(--popover-foreground)" }}
         />
-        <Bar dataKey="value" fill={color} radius={[4, 4, 0, 0]} opacity={0.85} />
+        <Bar dataKey="value" fill="var(--primary)" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );

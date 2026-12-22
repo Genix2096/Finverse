@@ -19,8 +19,8 @@ interface Props {
 
 const DIFFICULTY_STYLES: Record<string, string> = {
   BEGINNER:     "text-positive bg-positive/10 border-positive/20",
-  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
-  ADVANCED:     "text-red-700 dark:text-red-400 bg-red-500/10 border-red-500/20",
+  INTERMEDIATE: "text-warning bg-warning/10 border-warning/20",
+  ADVANCED:     "text-destructive bg-destructive/10 border-destructive/20",
 };
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -85,9 +85,9 @@ export function DictionaryTermDetailClient({ slug }: Props) {
       {/* ── Breadcrumb ──────────────────────────────────────── */}
       <nav aria-label="breadcrumb" className="flex items-center gap-2 text-xs text-muted-foreground">
         <Link href="/dictionary" className="hover:text-foreground transition-colors">Dictionary</Link>
-        <ChevronRight className="w-3 h-3 text-text-muted" />
-        <span className="text-text-muted">{term.category}</span>
-        <ChevronRight className="w-3 h-3 text-text-muted" />
+        <ChevronRight className="w-3 h-3 text-muted-foreground" />
+        <span className="text-muted-foreground">{term.category}</span>
+        <ChevronRight className="w-3 h-3 text-muted-foreground" />
         <span className="text-foreground font-medium">{term.term}</span>
       </nav>
 
@@ -108,7 +108,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground leading-tight">
                   {term.term}
                   {term.abbreviation && (
-                    <span className="text-text-muted font-normal text-lg ml-2 font-mono">({term.abbreviation})</span>
+                    <span className="text-muted-foreground font-normal text-lg ml-2 font-mono">({term.abbreviation})</span>
                   )}
                 </h1>
                 {term.pronunciation && (
@@ -170,7 +170,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
               transition={{ delay: 0.15 }}
               className="p-5 sm:p-6 rounded-2xl border border-border bg-card shadow-sm"
             >
-              <h3 className="flex items-center gap-2 text-amber-800 dark:text-amber-400 font-bold text-sm mb-2">
+              <h3 className="flex items-center gap-2 text-warning font-bold text-sm mb-2">
                 <Lightbulb className="w-4 h-4" />
                 <span>Example</span>
               </h3>
@@ -217,7 +217,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
                   </p>
                   <p className="text-xs text-muted-foreground mt-0.5">{term.relatedLesson.categoryName}</p>
                 </div>
-                <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-positive transition-colors shrink-0" />
+                <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-positive transition-colors shrink-0" />
               </Link>
             </motion.div>
           )}
@@ -271,7 +271,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
               { label: "Pronunciation", value: term.pronunciation ? `/${term.pronunciation}/` : "—" },
             ].map((row) => (
               <div key={row.label} className="flex justify-between items-start gap-2 text-xs">
-                <span className="text-text-muted">{row.label}</span>
+                <span className="text-muted-foreground">{row.label}</span>
                 <span className="text-foreground text-right max-w-[150px] font-mono">{row.value}</span>
               </div>
             ))}

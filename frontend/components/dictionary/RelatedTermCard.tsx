@@ -23,7 +23,7 @@ export function RelatedTermCard({ term }: RelatedTermCardProps) {
         </p>
         <p className="text-xs text-muted-foreground truncate mt-0.5">{term.shortDefinition}</p>
       </div>
-      <span className="text-text-muted group-hover:text-primary transition-colors text-xs shrink-0">→</span>
+      <span className="text-muted-foreground group-hover:text-primary transition-colors text-xs shrink-0">→</span>
     </Link>
   );
 }

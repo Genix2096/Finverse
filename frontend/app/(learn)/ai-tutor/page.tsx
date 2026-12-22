@@ -175,7 +175,7 @@ export default function AiTutorPage() {
 
             {/* Sample prompts preview */}
             <div className="w-full max-w-lg mt-2">
-              <p className="text-center text-xs text-text-muted mb-3 uppercase tracking-wider font-mono">
+              <p className="text-center text-xs text-muted-foreground mb-3 uppercase tracking-wider font-mono">
                 Suggested Questions
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -228,7 +228,7 @@ export default function AiTutorPage() {
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="flex items-center gap-2 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400 text-xs"
+                    className="flex items-center gap-2 px-4 py-3 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-xs"
                   >
                     <Info className="w-4 h-4 flex-shrink-0" />
                     <span>{error}</span>
@@ -249,7 +249,7 @@ export default function AiTutorPage() {
                   exit={{ opacity: 0, y: 8 }}
                   className="py-2.5 flex-shrink-0"
                 >
-                  <p className="text-xs text-text-muted mb-2 uppercase tracking-wider font-mono">
+                  <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wider font-mono">
                     Suggested questions
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -276,7 +276,7 @@ export default function AiTutorPage() {
                 onSend={handleSend}
                 disabled={isLoading}
               />
-              <p className="text-center text-[11px] text-text-muted mt-2">
+              <p className="text-center text-[11px] text-muted-foreground mt-2">
                 Educational guidance only — not personalised investment or legal advice.
               </p>
             </div>

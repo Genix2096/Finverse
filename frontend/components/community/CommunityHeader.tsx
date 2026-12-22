@@ -82,7 +82,7 @@ export default function CommunityHeader() {
           <span>Earn XP by helping others</span>
         </span>
         <span className="flex items-center gap-1.5">
-          <Users size={14} className="text-sky-800 dark:text-sky-400" />
+          <Users size={14} className="text-info" />
           <span>Connect lessons to discussions</span>
         </span>
       </motion.div>

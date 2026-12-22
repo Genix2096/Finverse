@@ -23,15 +23,15 @@ const difficultyConfig: Record<
 > = {
   BEGINNER: {
     label: "Beginner",
-    color: "text-emerald-800 dark:text-emerald-400",
-    bg: "bg-emerald-500/10",
-    border: "border-emerald-500/20",
+    color: "text-positive",
+    bg: "bg-positive/10",
+    border: "border-positive/20",
   },
   INTERMEDIATE: {
     label: "Intermediate",
-    color: "text-amber-800 dark:text-amber-400",
-    bg: "bg-amber-500/10",
-    border: "border-amber-500/20",
+    color: "text-warning",
+    bg: "bg-warning/10",
+    border: "border-warning/20",
   },
   ADVANCED: {
     label: "Advanced",
@@ -113,14 +113,14 @@ export default function LessonPage() {
             <Link href="/learn" className="hover:text-foreground transition-colors">
               Curriculum
             </Link>
-            <ChevronRight size={13} className="text-text-muted" />
+            <ChevronRight size={13} className="text-muted-foreground" />
             <Link
               href={`/learn/${lesson.categorySlug}`}
               className="hover:text-foreground transition-colors"
             >
               {lesson.categoryName}
             </Link>
-            <ChevronRight size={13} className="text-text-muted" />
+            <ChevronRight size={13} className="text-muted-foreground" />
             <span className="text-foreground font-medium truncate max-w-xs sm:max-w-md">
               {lesson.title}
             </span>
