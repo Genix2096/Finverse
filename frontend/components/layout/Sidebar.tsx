@@ -157,7 +157,14 @@ export function Sidebar({
                         <span className="flex-1 truncate">{item.label}</span>
                       )}
                       {isExpanded && item.badge && (
-                        <span className="rounded-md border border-sidebar-border px-1.5 text-xs font-medium text-sidebar-muted">
+                        <span
+                          className={cn(
+                            "rounded-md border px-1.5 text-xs font-medium",
+                            isActive
+                              ? "border-sidebar-accent-foreground/30 text-sidebar-accent-foreground"
+                              : "border-sidebar-border text-sidebar-muted"
+                          )}
+                        >
                           {item.badge}
                         </span>
                       )}

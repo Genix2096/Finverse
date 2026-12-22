@@ -24,25 +24,25 @@ colors:
     gain: "#168765"
     loss: "#C0392B"
   dark:
-    sidebar: "#06141F"
-    sidebar-active: "#12324A"
-    sidebar-text: "#E8EEF2"
-    sidebar-muted: "#9AA3A8"
-    page: "#081C2D"
-    card: "#0F2638"
-    border: "#1D3A52"
-    text: "#F5F7FA"
-    text-muted: "#9AA3A8"
-    primary: "#3FB58F"
-    primary-hover: "#5CC7A2"
+    sidebar: "#061513"
+    sidebar-active: "#14645E"
+    sidebar-text: "#EEF5F3"
+    sidebar-muted: "#A9BFB9"
+    page: "#0A1F1C"
+    card: "#102B27"
+    border: "#24504A"
+    text: "#EEF5F3"
+    text-muted: "#9DB3AD"
+    primary: "#34C08F"
+    primary-hover: "#58D1A7"
     on-primary: "#04140E"
-    primary-tint: "#12302A"
-    on-primary-tint: "#8FD6BD"
-    reward: "#FC6A1F"
-    reward-tint: "#3A2216"
-    on-reward-tint: "#FFB58C"
-    gain: "#6FCF97"
-    loss: "#E88C7D"
+    primary-tint: "#143D33"
+    on-primary-tint: "#93E0C2"
+    reward: "#F58220"
+    reward-tint: "#3B2614"
+    on-reward-tint: "#FFBE8A"
+    gain: "#34C08F"
+    loss: "#F0958A"
 typography:
   heading: "Outfit"
   body: "Figtree"
@@ -57,8 +57,8 @@ rounded:
 
 # Design system: FinVerse (Remix A)
 
-FinVerse is a calm place to learn about money. A deep teal sidebar (navy in
-dark mode) frames the page, content sits on plain cards, green shows what to do
+FinVerse is a calm place to learn about money. A deep teal sidebar (near-black
+teal in dark mode) frames the page, content sits on plain cards, green shows what to do
 next, and orange draws the eye to a reward or to something that needs attention.
 
 The values live in `frontend/app/globals.css`. Use the token classes in
@@ -68,29 +68,29 @@ components (`bg-card`, `text-muted-foreground`), never hex codes.
 
 | Role | Class | Light | Dark |
 | --- | --- | --- | --- |
-| Sidebar | `bg-sidebar` | `#0B4740` | `#06141F` |
-| Sidebar, active item | `bg-sidebar-accent` | `#14645E` | `#12324A` |
-| Sidebar text | `text-sidebar-foreground` | `#FFFFFF` | `#E8EEF2` |
-| Sidebar text, quiet | `text-sidebar-muted` | `#C4D9D5` | `#9AA3A8` |
-| Page | `bg-background` | `#FAFCFD` | `#081C2D` |
-| Card | `bg-card` | `#FFFFFF` | `#0F2638` |
-| Quiet fill (hover, chips) | `bg-secondary` | `#F1F5F6` | `#163147` |
-| Border | `border-border` | `#DCE5E2` | `#1D3A52` |
-| Text | `text-foreground` | `#1E2933` | `#F5F7FA` |
-| Text, quiet | `text-muted-foreground` | `#64736F` | `#9AA3A8` |
-| Primary (green) | `bg-primary` | `#168765` | `#3FB58F` |
-| Primary, hover | `bg-primary-hover` | `#127054` | `#5CC7A2` |
+| Sidebar | `bg-sidebar` | `#0B4740` | `#061513` |
+| Sidebar, active item | `bg-sidebar-accent` | `#14645E` | `#14645E` |
+| Sidebar text | `text-sidebar-foreground` | `#FFFFFF` | `#EEF5F3` |
+| Sidebar text, quiet | `text-sidebar-muted` | `#C4D9D5` | `#A9BFB9` |
+| Page | `bg-background` | `#FAFCFD` | `#0A1F1C` |
+| Card | `bg-card` | `#FFFFFF` | `#102B27` |
+| Quiet fill (hover, chips) | `bg-secondary` | `#F1F5F6` | `#183934` |
+| Border | `border-border` | `#DCE5E2` | `#24504A` |
+| Text | `text-foreground` | `#1E2933` | `#EEF5F3` |
+| Text, quiet | `text-muted-foreground` | `#64736F` | `#9DB3AD` |
+| Primary (green) | `bg-primary` | `#168765` | `#34C08F` |
+| Primary, hover | `bg-primary-hover` | `#127054` | `#58D1A7` |
 | Text on primary | `text-primary-foreground` | `#FFFFFF` | `#04140E` |
-| Primary tint | `bg-primary-tint` | `#E2F2EC` | `#12302A` |
-| Text on primary tint | `text-primary-tint-foreground` | `#0F5F47` | `#8FD6BD` |
-| Reward (orange) | `bg-reward` | `#F58220` | `#FC6A1F` |
-| Reward tint | `bg-reward-tint` | `#FEECDD` | `#3A2216` |
-| Text on reward tint | `text-reward-tint-foreground` | `#944A05` | `#FFB58C` |
-| Gain | `bg-positive` | `#168765` | `#6FCF97` |
-| Loss, error, delete | `bg-destructive` | `#C0392B` | `#E88C7D` |
-| Warning | `bg-warning` | `#F58220` | `#E0B34A` |
-| Information | `bg-info` | `#2F6690` | `#7FB3DC` |
-| Current roadmap lesson | `bg-marker` | `#F58220` | `#3FB58F` |
+| Primary tint | `bg-primary-tint` | `#E2F2EC` | `#143D33` |
+| Text on primary tint | `text-primary-tint-foreground` | `#0F5F47` | `#93E0C2` |
+| Reward (orange) | `bg-reward` | `#F58220` | `#F58220` |
+| Reward tint | `bg-reward-tint` | `#FEECDD` | `#3B2614` |
+| Text on reward tint | `text-reward-tint-foreground` | `#944A05` | `#FFBE8A` |
+| Gain | `bg-positive` | `#168765` | `#34C08F` |
+| Loss, error, delete | `bg-destructive` | `#C0392B` | `#F0958A` |
+| Warning | `bg-warning` | `#F58220` | `#F58220` |
+| Information | `bg-info` | `#2F6690` | `#7FB8DC` |
+| Current roadmap lesson | `bg-marker` | `#F58220` | `#F58220` |
 
 `text-primary`, `text-reward`, `text-positive`, `text-warning`, `text-info` and
 `text-destructive` use slightly darker shades in light mode, so they can be read
@@ -104,7 +104,7 @@ as text. That is automatic.
    current roadmap lesson and gentle warnings. Never a button, never an error.
 3. **Gain and loss need more than colour.** Always add ▲ or ▼.
 4. **The sidebar follows the theme**: deep teal with a teal active item in light
-   mode, near-black navy in dark mode.
+   mode, near-black teal with the same teal active item in dark mode.
 5. **Text meets WCAG AA in both themes**: 4.5:1, or 3:1 for large text and icons.
    In light mode, solid orange belongs on a white card or an orange tint; it is
    too faint for text, which uses `text-reward` instead. White on the green button

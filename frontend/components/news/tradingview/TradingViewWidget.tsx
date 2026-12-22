@@ -61,7 +61,7 @@ export function TradingViewWidget({
       theme: effectiveTheme,
       ...(isForexCrossRates
         ? {
-            backgroundColor: effectiveTheme === "dark" ? "#0F2638" : "#FFFFFF",
+            backgroundColor: effectiveTheme === "dark" ? "#102B27" : "#FFFFFF",
           }
         : {}),
     };
