@@ -33,11 +33,13 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
 
-  /* Orange: XP, streaks, milestones and "today" only. Never buttons or errors */
+  /* Orange: highlights such as XP, streaks and "today". Never buttons or errors */
   --color-reward: var(--reward);
   --color-reward-foreground: var(--reward-foreground);
   --color-reward-tint: var(--reward-tint);
   --color-reward-tint-foreground: var(--reward-tint-foreground);
+  /* "You are here", e.g. the current roadmap lesson */
+  --color-marker: var(--marker);
   --color-info: var(--info);
   --color-positive: var(--positive);
   --color-positive-foreground: var(--positive-foreground);
@@ -50,6 +52,7 @@
   --text-color-primary: var(--primary-text);
   --text-color-positive: var(--positive-text);
   --text-color-reward: var(--reward-text);
+  --text-color-marker: var(--marker-text);
   --text-color-info: var(--info-text);
   --text-color-warning: var(--warning-text);
   --text-color-destructive: var(--destructive-text);
@@ -79,68 +82,71 @@
 :root {
   color-scheme: light;
 
-  --background: #F5F7FA;
-  --foreground: #081C2D;
+  --background: #FAFCFD;
+  --foreground: #1E2933;
 
   --card: #FFFFFF;
-  --card-foreground: #081C2D;
+  --card-foreground: #1E2933;
   --surface-elevated: #FFFFFF;
-  --surface-elevated-foreground: #081C2D;
+  --surface-elevated-foreground: #1E2933;
   --popover: #FFFFFF;
-  --popover-foreground: #081C2D;
+  --popover-foreground: #1E2933;
 
-  /* The sidebar is soft emerald here and near-black navy in dark mode */
-  --sidebar-bg: #E4EFEB;
-  --sidebar-foreground: #081C2D;
-  --sidebar-border: #C9DDD5;
-  --sidebar-accent: #FFFFFF;
-  --sidebar-accent-foreground: #165A49;
-  --sidebar-muted: #4F5D61;
-  --sidebar-primary: #1F7A63;
+  /* The sidebar is deep teal here and near-black navy in dark mode */
+  --sidebar-bg: #0B4740;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-border: #14645E;
+  --sidebar-accent: #14645E;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-muted: #C4D9D5;
+  --sidebar-primary: #FFFFFF;
+  --sidebar-ring: #FFFFFF;
 
-  --primary: #1F7A63;
-  --primary-hover: #186250;
+  --primary: #168765;
+  --primary-hover: #127054;
   --primary-foreground: #FFFFFF;
-  --primary-tint: #E3F1EC;
-  --primary-tint-foreground: #165A49;
+  --primary-tint: #E2F2EC;
+  --primary-tint-foreground: #0F5F47;
 
-  --secondary: #EDF1F4;
-  --secondary-foreground: #081C2D;
-  --muted: #EDF1F4;
-  --muted-foreground: #5E6970;
-  --accent: #EDF1F4;
-  --accent-foreground: #081C2D;
+  --secondary: #F1F5F6;
+  --secondary-foreground: #1E2933;
+  --muted: #F1F5F6;
+  --muted-foreground: #64736F;
+  --accent: #F1F5F6;
+  --accent-foreground: #1E2933;
 
-  --reward: #FC5B08;
-  --reward-tint: #FFE8DC;
-  --reward-foreground: #081C2D;
+  --reward: #F58220;
+  --reward-tint: #FEECDD;
+  --reward-foreground: #1E2933;
   --skeleton-shimmer: rgb(255 255 255 / 0.65);
-  --reward-tint-foreground: #B33F00;
+  --reward-tint-foreground: #944A05;
 
-  --positive: #15803D;
+  --positive: #168765;
   --positive-foreground: #FFFFFF;
-  --warning: #A16207;
-  --warning-foreground: #FFFFFF;
+  --warning: #F58220;
+  --warning-foreground: #1E2933;
   --destructive: #C0392B;
   --destructive-foreground: #FFFFFF;
   --info: #2F6690;
+  --marker: #F58220;
 
   /* Text versions: at least 4.5:1 on the page, on cards and on their own 10% tints */
-  --primary-text: #186250;
-  --reward-text: #B33F00;
-  --positive-text: #126E34;
-  --warning-text: #7A4B05;
+  --primary-text: #137457;
+  --reward-text: #9C4F0A;
+  --marker-text: #9C4F0A;
+  --positive-text: #137457;
+  --warning-text: #9C4F0A;
   --destructive-text: #A93226;
   --info-text: #28587C;
 
-  --border: #DDE2E6;
-  --border-subtle: #E9EDF0;
-  --border-strong: #B8C2C9;
+  --border: #DCE5E2;
+  --border-subtle: #E8EEEC;
+  --border-strong: #B4C4BF;
   --input: #FFFFFF;
-  --ring: #1F7A63;
+  --ring: #168765;
 
-  --shadow-panel: 0 1px 2px rgba(8, 28, 45, 0.04);
-  --shadow-popover: 0 12px 32px -8px rgba(8, 28, 45, 0.22);
+  --shadow-panel: 0 1px 2px rgba(30, 41, 51, 0.04);
+  --shadow-popover: 0 12px 32px -8px rgba(30, 41, 51, 0.22);
 }
 
 /* ─── Remix A: dark (default) ────────────────────────────────────── */
@@ -164,6 +170,7 @@
   --sidebar-accent-foreground: #F5F7FA;
   --sidebar-muted: #9AA3A8;
   --sidebar-primary: #3FB58F;
+  --sidebar-ring: #3FB58F;
 
   --primary: #3FB58F;
   --primary-hover: #5CC7A2;
@@ -191,9 +198,11 @@
   --destructive: #E88C7D;
   --destructive-foreground: #1F0B08;
   --info: #7FB3DC;
+  --marker: #3FB58F;
 
   --primary-text: #3FB58F;
   --reward-text: #FFB58C;
+  --marker-text: #3FB58F;
   --positive-text: #6FCF97;
   --warning-text: #E0B34A;
   --destructive-text: #E88C7D;
@@ -207,6 +216,16 @@
 
   --shadow-panel: none;
   --shadow-popover: 0 16px 40px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* Quiet text needs a slightly darker grey on a tint to stay readable (light only) */
+:root:not(.dark) :is(
+  .bg-primary-tint, .bg-primary\/5, .bg-primary\/10, .bg-primary\/15,
+  .bg-positive\/5, .bg-positive\/10, .bg-positive\/15,
+  .bg-info\/5, .bg-info\/10, .bg-warning\/5, .bg-warning\/10,
+  .bg-destructive\/5, .bg-destructive\/10, .bg-reward-tint
+) {
+  --muted-foreground: #586662;
 }
 
 /* ─── Global Reset & Body ────────────────────────────────────────── */

@@ -13,8 +13,8 @@ const LEGEND_ITEMS = [
   {
     state: "CURRENT",
     label: "Current",
-    color: "bg-primary",
-    ring: "ring-primary/30",
+    color: "bg-marker",
+    ring: "ring-marker/30",
     description: "Your active lesson",
   },
   {

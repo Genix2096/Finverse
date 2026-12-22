@@ -37,7 +37,7 @@ export function RoadmapGraph({ nodes }: RoadmapGraphProps) {
                       nodes[i - 1].state === "COMPLETED"
                         ? "bg-positive/60"
                         : nodes[i - 1].state === "CURRENT"
-                        ? "bg-primary/60"
+                        ? "bg-marker/60"
                         : "bg-border"
                     }`}
                   />
@@ -45,7 +45,7 @@ export function RoadmapGraph({ nodes }: RoadmapGraphProps) {
                 {/* Travelling dot for CURRENT node */}
                 {nodes[i - 1].state === "CURRENT" && (
                   <motion.div
-                    className="absolute left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary"
+                    className="absolute left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-marker"
                     animate={{ y: ["0%", "100%", "0%"] }}
                     transition={{ repeat: Infinity, duration: 1.8, ease: "linear" }}
                   />

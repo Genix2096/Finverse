@@ -22,12 +22,12 @@ const STATE_CONFIG = {
     cursor: "cursor-pointer",
   },
   CURRENT: {
-    ring: "ring-primary/40",
+    ring: "ring-marker/40",
     bg: "bg-secondary",
-    border: "border-primary/40",
-    dot: "bg-primary",
-    icon: <ChevronRight className="w-5 h-5 text-primary" />,
-    badge: "text-primary bg-primary/10",
+    border: "border-marker/40",
+    dot: "bg-marker",
+    icon: <ChevronRight className="w-5 h-5 text-marker" />,
+    badge: "text-marker bg-marker/10",
     badgeText: "Current",
     cursor: "cursor-pointer",
   },
@@ -87,7 +87,7 @@ export function RoadmapNodeCard({ node, index }: RoadmapNodeCardProps) {
       {/* CURRENT animated pulse ring */}
       {node.state === "CURRENT" && (
         <motion.div
-          className="absolute inset-0 rounded-xl ring-2 ring-primary/30"
+          className="absolute inset-0 rounded-xl ring-2 ring-marker/30"
           animate={{ opacity: [0.3, 0.8, 0.3] }}
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
         />

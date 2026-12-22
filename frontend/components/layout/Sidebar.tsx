@@ -91,7 +91,7 @@ export function Sidebar({
   const isExpanded = !collapsed || mobileOpen;
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground overflow-hidden">
+    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground overflow-hidden [--ring:var(--sidebar-ring)]">
       {/* Brand Header */}
       <div className="flex h-16 items-center justify-between px-4 mt-2 shrink-0">
         <Link href="/dashboard" aria-label="FinVerse dashboard" className="flex items-center gap-3 rounded-md">

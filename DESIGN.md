@@ -4,24 +4,24 @@ description: Learn Finance. Build Wealth. Make Better Decisions.
 theme: Remix A
 colors:
   light:
-    sidebar: "#E4EFEB"
-    sidebar-active: "#FFFFFF"
-    sidebar-text: "#081C2D"
-    sidebar-muted: "#4F5D61"
-    page: "#F5F7FA"
+    sidebar: "#0B4740"
+    sidebar-active: "#14645E"
+    sidebar-text: "#FFFFFF"
+    sidebar-muted: "#C4D9D5"
+    page: "#FAFCFD"
     card: "#FFFFFF"
-    border: "#DDE2E6"
-    text: "#081C2D"
-    text-muted: "#5E6970"
-    primary: "#1F7A63"
-    primary-hover: "#186250"
+    border: "#DCE5E2"
+    text: "#1E2933"
+    text-muted: "#64736F"
+    primary: "#168765"
+    primary-hover: "#127054"
     on-primary: "#FFFFFF"
-    primary-tint: "#E3F1EC"
-    on-primary-tint: "#165A49"
-    reward: "#FC5B08"
-    reward-tint: "#FFE8DC"
-    on-reward-tint: "#B33F00"
-    gain: "#15803D"
+    primary-tint: "#E2F2EC"
+    on-primary-tint: "#0F5F47"
+    reward: "#F58220"
+    reward-tint: "#FEECDD"
+    on-reward-tint: "#944A05"
+    gain: "#168765"
     loss: "#C0392B"
   dark:
     sidebar: "#06141F"
@@ -57,10 +57,9 @@ rounded:
 
 # Design system: FinVerse (Remix A)
 
-FinVerse is a calm place to learn about money. A soft emerald sidebar (navy in
-dark mode) frames the page,
-content sits on plain cards, emerald shows what to do next, and orange appears
-only when the learner has earned something.
+FinVerse is a calm place to learn about money. A deep teal sidebar (navy in
+dark mode) frames the page, content sits on plain cards, green shows what to do
+next, and orange draws the eye to a reward or to something that needs attention.
 
 The values live in `frontend/app/globals.css`. Use the token classes in
 components (`bg-card`, `text-muted-foreground`), never hex codes.
@@ -69,28 +68,29 @@ components (`bg-card`, `text-muted-foreground`), never hex codes.
 
 | Role | Class | Light | Dark |
 | --- | --- | --- | --- |
-| Sidebar | `bg-sidebar` | `#E4EFEB` | `#06141F` |
-| Sidebar, active item | `bg-sidebar-accent` | `#FFFFFF` | `#12324A` |
-| Sidebar text | `text-sidebar-foreground` | `#081C2D` | `#E8EEF2` |
-| Sidebar text, quiet | `text-sidebar-muted` | `#4F5D61` | `#9AA3A8` |
-| Page | `bg-background` | `#F5F7FA` | `#081C2D` |
+| Sidebar | `bg-sidebar` | `#0B4740` | `#06141F` |
+| Sidebar, active item | `bg-sidebar-accent` | `#14645E` | `#12324A` |
+| Sidebar text | `text-sidebar-foreground` | `#FFFFFF` | `#E8EEF2` |
+| Sidebar text, quiet | `text-sidebar-muted` | `#C4D9D5` | `#9AA3A8` |
+| Page | `bg-background` | `#FAFCFD` | `#081C2D` |
 | Card | `bg-card` | `#FFFFFF` | `#0F2638` |
-| Quiet fill (hover, chips) | `bg-secondary` | `#EDF1F4` | `#163147` |
-| Border | `border-border` | `#DDE2E6` | `#1D3A52` |
-| Text | `text-foreground` | `#081C2D` | `#F5F7FA` |
-| Text, quiet | `text-muted-foreground` | `#5E6970` | `#9AA3A8` |
-| Primary (emerald) | `bg-primary` | `#1F7A63` | `#3FB58F` |
-| Primary, hover | `bg-primary-hover` | `#186250` | `#5CC7A2` |
+| Quiet fill (hover, chips) | `bg-secondary` | `#F1F5F6` | `#163147` |
+| Border | `border-border` | `#DCE5E2` | `#1D3A52` |
+| Text | `text-foreground` | `#1E2933` | `#F5F7FA` |
+| Text, quiet | `text-muted-foreground` | `#64736F` | `#9AA3A8` |
+| Primary (green) | `bg-primary` | `#168765` | `#3FB58F` |
+| Primary, hover | `bg-primary-hover` | `#127054` | `#5CC7A2` |
 | Text on primary | `text-primary-foreground` | `#FFFFFF` | `#04140E` |
-| Primary tint | `bg-primary-tint` | `#E3F1EC` | `#12302A` |
-| Text on primary tint | `text-primary-tint-foreground` | `#165A49` | `#8FD6BD` |
-| Reward (orange) | `bg-reward` | `#FC5B08` | `#FC6A1F` |
-| Reward tint | `bg-reward-tint` | `#FFE8DC` | `#3A2216` |
-| Text on reward tint | `text-reward-tint-foreground` | `#B33F00` | `#FFB58C` |
-| Gain | `bg-positive` | `#15803D` | `#6FCF97` |
+| Primary tint | `bg-primary-tint` | `#E2F2EC` | `#12302A` |
+| Text on primary tint | `text-primary-tint-foreground` | `#0F5F47` | `#8FD6BD` |
+| Reward (orange) | `bg-reward` | `#F58220` | `#FC6A1F` |
+| Reward tint | `bg-reward-tint` | `#FEECDD` | `#3A2216` |
+| Text on reward tint | `text-reward-tint-foreground` | `#944A05` | `#FFB58C` |
+| Gain | `bg-positive` | `#168765` | `#6FCF97` |
 | Loss, error, delete | `bg-destructive` | `#C0392B` | `#E88C7D` |
-| Warning | `bg-warning` | `#A16207` | `#E0B34A` |
+| Warning | `bg-warning` | `#F58220` | `#E0B34A` |
 | Information | `bg-info` | `#2F6690` | `#7FB3DC` |
+| Current roadmap lesson | `bg-marker` | `#F58220` | `#3FB58F` |
 
 `text-primary`, `text-reward`, `text-positive`, `text-warning`, `text-info` and
 `text-destructive` use slightly darker shades in light mode, so they can be read
@@ -98,16 +98,17 @@ as text. That is automatic.
 
 ### Colour rules
 
-1. **Emerald means action.** Main buttons, links, the active state, progress and
+1. **Green means action, and gain.** Main buttons, links, the active state, progress and
    the focus ring.
-2. **Orange means reward.** XP, streaks, milestones, badges and the bar for
-   today. Never a button, never an error.
+2. **Orange means look here.** XP, streaks, milestones, the bar for today, the
+   current roadmap lesson and gentle warnings. Never a button, never an error.
 3. **Gain and loss need more than colour.** Always add ▲ or ▼.
-4. **The sidebar follows the theme**: soft emerald with a white active item in
-   light mode, near-black navy in dark mode.
+4. **The sidebar follows the theme**: deep teal with a teal active item in light
+   mode, near-black navy in dark mode.
 5. **Text meets WCAG AA in both themes**: 4.5:1, or 3:1 for large text and icons.
    In light mode, solid orange belongs on a white card or an orange tint; it is
-   too faint on the grey page.
+   too faint for text, which uses `text-reward` instead. White on the green button
+   measures 4.48:1 in light mode, the one accepted exception.
 
 ## Typography
 
@@ -175,7 +176,7 @@ new needs the same: use `useReducedMotion`, or a CSS media query.
 ## Keyboard
 
 - Every page starts with "Skip to main content", which moves to `<main id="main">`.
-- There is one focus ring: 2px emerald with a 2px gap, set once in `globals.css`.
+- There is one focus ring: 2px green (white on the teal sidebar) with a 2px gap, set once in `globals.css`.
   Don't add your own. If a field sits inside a box, put `outline-none` on the
   field and `focus-box` on the box.
 - Dialogs, menus and drawers use `useFocusTrap`: Tab stays inside, Escape closes,
