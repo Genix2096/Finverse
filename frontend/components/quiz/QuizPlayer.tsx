@@ -127,7 +127,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
       )}
 
       {/* Progress */}
-      <div className="p-5 rounded-2xl bg-card border border-border shadow-sm">
+      <div className="p-5 rounded-2xl bg-card border border-border">
         <QuizProgress
           current={currentIndex + 1}
           total={quiz.questions.length}
@@ -137,7 +137,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
       </div>
 
       {/* Question */}
-      <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-sm min-h-[400px] flex flex-col">
+      <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border min-h-[400px] flex flex-col">
         <AnimatePresence mode="wait">
           {currentQuestion && (
             <QuestionCard
@@ -181,7 +181,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
           <button
             onClick={handleSubmit}
             disabled={authLoading || submitting || answeredCount === 0}
-            className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm cursor-pointer"
+            className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
           >
             {submitting ? "Submitting…" : "Submit Quiz →"}
           </button>
@@ -189,7 +189,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
           <button
             onClick={handleNext}
             disabled={!selectedOption}
-            className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
           >
             Next →
           </button>

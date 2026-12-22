@@ -34,7 +34,7 @@ export function NewsCard({ article, index = 0, compact = false }: NewsCardProps)
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04, duration: 0.35 }}
       className="group relative flex flex-col rounded-2xl bg-card border border-border
-                 hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 overflow-hidden shadow-sm"
+                 hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 overflow-hidden"
     >
       {/* Thumbnail */}
       {!compact && article.imageUrl && (
@@ -63,7 +63,7 @@ export function NewsCard({ article, index = 0, compact = false }: NewsCardProps)
           <div className="flex items-center flex-wrap gap-2">
             {compact && <NewsCategoryBadge category={article.category} />}
             <NewsSourceBadge source={article.sourceName} />
-            <span className="flex items-center gap-1 text-xs text-muted-foreground font-mono">
+            <span className="flex items-center gap-1 text-xs text-muted-foreground">
               <Clock className="w-3 h-3" />
               {formatTimeAgo(article.publishedAt)}
             </span>
@@ -80,7 +80,7 @@ export function NewsCard({ article, index = 0, compact = false }: NewsCardProps)
           className="group/title flex-1"
         >
           <h3
-            className={`font-bold text-foreground leading-snug mb-2
+            className={`font-semibold text-foreground leading-snug mb-2
                         group-hover/title:text-primary transition-colors line-clamp-3
                         ${compact ? "text-sm" : "text-base"}`}
           >

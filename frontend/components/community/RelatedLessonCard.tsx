@@ -21,7 +21,7 @@ export default function RelatedLessonCard({ title, slug, categorySlug, descripti
         <BookOpen size={16} className="text-primary" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-0.5">
+        <p className="text-xs font-semibold text-primary mb-0.5">
           Related Lesson
         </p>
         <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">

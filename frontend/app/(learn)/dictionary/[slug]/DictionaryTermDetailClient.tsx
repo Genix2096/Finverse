@@ -12,6 +12,7 @@ import type { DictionaryTermDetail } from "@/types/dictionary";
 import { DictionaryDetailSkeleton } from "@/components/dictionary/DictionarySkeletons";
 import { RelatedTermCard } from "@/components/dictionary/RelatedTermCard";
 import { DictionaryBookmarkButton } from "@/components/dictionary/DictionaryBookmarkButton";
+import { sentenceCase } from "@/lib/utils";
 
 interface Props {
   slug: string;
@@ -60,9 +61,9 @@ export function DictionaryTermDetailClient({ slug }: Props) {
   if (error || !term) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <div className="text-center rounded-2xl border border-border bg-card p-8 max-w-md shadow-sm">
+        <div className="text-center rounded-2xl border border-border bg-card p-8 max-w-md">
           <p className="text-4xl mb-3">📚</p>
-          <h1 className="text-xl font-bold text-foreground mb-2">Term Not Found</h1>
+          <h1 className="text-xl font-semibold text-foreground mb-2">Term Not Found</h1>
           <p className="text-muted-foreground text-xs sm:text-sm mb-5">
             The term &ldquo;<span className="text-foreground">{slug}</span>&rdquo; doesn&apos;t exist in our dictionary.
           </p>
@@ -98,21 +99,21 @@ export function DictionaryTermDetailClient({ slug }: Props) {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm"
+            className="rounded-2xl border border-border bg-card p-6 sm:p-8"
           >
             <div className="flex items-start gap-4 mb-4">
               <div className="w-12 h-12 rounded-xl bg-secondary border border-border flex items-center justify-center text-2xl shrink-0">
                 {icon}
               </div>
               <div className="flex-1 min-w-0">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground leading-tight">
+                <h1 className="text-2xl sm:text-3xl font-semibold text-foreground leading-tight">
                   {term.term}
                   {term.abbreviation && (
-                    <span className="text-muted-foreground font-normal text-lg ml-2 font-mono">({term.abbreviation})</span>
+                    <span className="text-muted-foreground font-normal text-lg ml-2">({term.abbreviation})</span>
                   )}
                 </h1>
                 {term.pronunciation && (
-                  <p className="text-muted-foreground text-xs mt-1 flex items-center gap-1.5 font-mono">
+                  <p className="text-muted-foreground text-xs mt-1 flex items-center gap-1.5">
                     <Volume2 className="w-3.5 h-3.5" />
                     /{term.pronunciation}/
                   </p>
@@ -122,8 +123,8 @@ export function DictionaryTermDetailClient({ slug }: Props) {
 
             {/* Meta badges */}
             <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-border">
-              <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border font-mono ${DIFFICULTY_STYLES[term.difficulty]}`}>
-                {term.difficulty}
+              <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-md border ${DIFFICULTY_STYLES[term.difficulty]}`}>
+                {sentenceCase(term.difficulty)}
               </span>
               <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-secondary border border-border text-muted-foreground">
                 {icon} {term.category}
@@ -141,7 +142,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 }}
-            className="p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-sm"
+            className="p-5 sm:p-6 rounded-2xl bg-card border border-border"
           >
             <p className="text-foreground text-base font-medium leading-relaxed">{term.shortDefinition}</p>
           </motion.div>
@@ -151,9 +152,9 @@ export function DictionaryTermDetailClient({ slug }: Props) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-sm space-y-2"
+            className="p-5 sm:p-6 rounded-2xl bg-card border border-border space-y-2"
           >
-            <h2 className="text-foreground font-bold text-base flex items-center gap-2">
+            <h2 className="text-foreground font-semibold text-base flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-positive" />
               <span>Explanation</span>
             </h2>
@@ -168,9 +169,9 @@ export function DictionaryTermDetailClient({ slug }: Props) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
-              className="p-5 sm:p-6 rounded-2xl border border-border bg-card shadow-sm"
+              className="p-5 sm:p-6 rounded-2xl border border-border bg-card"
             >
-              <h3 className="flex items-center gap-2 text-warning font-bold text-sm mb-2">
+              <h3 className="flex items-center gap-2 text-warning font-semibold text-sm mb-2">
                 <Lightbulb className="w-4 h-4" />
                 <span>Example</span>
               </h3>
@@ -184,9 +185,9 @@ export function DictionaryTermDetailClient({ slug }: Props) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="p-5 sm:p-6 rounded-2xl border border-border bg-card shadow-sm"
+              className="p-5 sm:p-6 rounded-2xl border border-border bg-card"
             >
-              <h3 className="flex items-center gap-2 text-positive font-bold text-sm mb-2">
+              <h3 className="flex items-center gap-2 text-positive font-semibold text-sm mb-2">
                 <AlertCircle className="w-4 h-4" />
                 <span>Why It Matters</span>
               </h3>
@@ -200,9 +201,9 @@ export function DictionaryTermDetailClient({ slug }: Props) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25 }}
-              className="p-5 sm:p-6 rounded-2xl border border-border bg-card shadow-sm"
+              className="p-5 sm:p-6 rounded-2xl border border-border bg-card"
             >
-              <h3 className="flex items-center gap-2 text-positive font-bold text-sm mb-3">
+              <h3 className="flex items-center gap-2 text-positive font-semibold text-sm mb-3">
                 <BookMarked className="w-4 h-4" />
                 <span>Learn More in FinVerse</span>
               </h3>
@@ -230,7 +231,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
               transition={{ delay: 0.3 }}
               className="lg:hidden space-y-3"
             >
-              <h3 className="text-foreground font-bold text-base">Related Terms</h3>
+              <h3 className="text-foreground font-semibold text-base">Related Terms</h3>
               <div className="space-y-2">
                 {term.relatedTerms.map((rt) => (
                   <RelatedTermCard key={rt.id} term={rt} />
@@ -261,18 +262,18 @@ export function DictionaryTermDetailClient({ slug }: Props) {
             initial={{ opacity: 0, x: 12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.15 }}
-            className="p-5 rounded-2xl border border-border bg-card space-y-3 shadow-sm"
+            className="p-5 rounded-2xl border border-border bg-card space-y-3"
           >
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Term Info</h3>
+            <h3 className="text-xs font-semibold text-muted-foreground">Term Info</h3>
             {[
               { label: "Category",   value: `${icon} ${term.category}` },
-              { label: "Difficulty", value: term.difficulty },
+              { label: "Difficulty", value: sentenceCase(term.difficulty) },
               { label: "Abbreviation", value: term.abbreviation || "—" },
               { label: "Pronunciation", value: term.pronunciation ? `/${term.pronunciation}/` : "—" },
             ].map((row) => (
               <div key={row.label} className="flex justify-between items-start gap-2 text-xs">
                 <span className="text-muted-foreground">{row.label}</span>
-                <span className="text-foreground text-right max-w-[150px] font-mono">{row.value}</span>
+                <span className="text-foreground text-right max-w-[150px]">{row.value}</span>
               </div>
             ))}
           </motion.div>
@@ -285,7 +286,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
               transition={{ delay: 0.2 }}
               className="space-y-3 hidden lg:block"
             >
-              <h3 className="text-foreground font-bold text-sm">Related Terms</h3>
+              <h3 className="text-foreground font-semibold text-sm">Related Terms</h3>
               <div className="space-y-2">
                 {term.relatedTerms.map((rt) => (
                   <RelatedTermCard key={rt.id} term={rt} />
@@ -299,7 +300,7 @@ export function DictionaryTermDetailClient({ slug }: Props) {
             initial={{ opacity: 0, x: 12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.25 }}
-            className="p-4 rounded-2xl border border-dashed border-border text-center bg-card shadow-sm"
+            className="p-4 rounded-2xl border border-dashed border-border text-center bg-card"
           >
             <p className="text-xs text-muted-foreground mb-3">Continue learning</p>
             <Link

@@ -32,7 +32,7 @@ export default function CommunityStatsBar({ stats }: CommunityStatsBarProps) {
             <Icon size={16} />
           </div>
           <p className="text-lg font-mono font-medium text-foreground">{formatNumber(stats[key])}</p>
-          <p className="text-[11px] text-muted-foreground">{label}</p>
+          <p className="text-xs text-muted-foreground">{label}</p>
         </motion.div>
       ))}
     </div>

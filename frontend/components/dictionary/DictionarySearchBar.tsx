@@ -85,8 +85,8 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
       <div
         className={`flex items-center gap-3 px-4 py-3 rounded-2xl border transition-all duration-200 ${
           focused
-            ? "border-primary/50 bg-primary/5 shadow-sm"
-            : "border-border bg-card hover:border-border-strong shadow-sm"
+            ? "border-primary/50 bg-primary/5 "
+            : "border-border bg-card hover:border-border-strong "
         }`}
       >
         {loading ? (
@@ -141,14 +141,14 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
                   <div className="flex items-center gap-2">
                     <span className="text-foreground font-semibold text-sm">{term.term}</span>
                     {term.abbreviation && (
-                      <span className="text-xs text-muted-foreground font-mono">({term.abbreviation})</span>
+                      <span className="text-xs text-muted-foreground">({term.abbreviation})</span>
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{term.shortDefinition}</p>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="text-xs text-muted-foreground">{term.category}</span>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${DIFFICULTY_COLORS[term.difficulty]}`}>
+                  <span className={`text-xs font-semibold px-1.5 py-0.5 rounded border ${DIFFICULTY_COLORS[term.difficulty]}`}>
                     {term.difficulty[0]}
                   </span>
                 </div>

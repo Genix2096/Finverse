@@ -15,6 +15,7 @@ import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { learningCategories } from "@/lib/constants";
+import { sentenceCase } from "@/lib/utils";
 
 const iconMap: Record<string, React.ElementType> = {
   Wallet,
@@ -59,7 +60,7 @@ export function LearningCategoriesSection() {
             >
               <Link
                 href={`/learn/${category.id}`}
-                className="pressable block group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors duration-200 hover:border-border-strong hover:bg-secondary/40"
+                className="pressable block group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors duration-200 hover:border-border-strong hover:bg-secondary/40"
                 style={{ textDecoration: "none", color: "inherit" }}
               >
                 <div className="relative">
@@ -71,7 +72,7 @@ export function LearningCategoriesSection() {
                       <Icon size={22} />
                     </div>
                     <Badge variant={difficultyVariant} size="sm">
-                      {category.difficulty}
+                      {sentenceCase(category.difficulty)}
                     </Badge>
                   </div>
 

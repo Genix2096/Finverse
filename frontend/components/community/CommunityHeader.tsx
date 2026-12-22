@@ -9,14 +9,14 @@ export default function CommunityHeader() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8">
       <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
           <div className="flex items-center gap-2 mb-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-secondary border border-border text-positive">
               <Users size={16} />
             </div>
-            <span className="text-xs font-semibold uppercase tracking-wider font-mono text-positive">
+            <span className="text-xs font-semibold text-positive">
               Finance Community
             </span>
           </div>
@@ -24,7 +24,7 @@ export default function CommunityHeader() {
           <motion.h1
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground leading-tight"
+            className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground leading-tight"
           >
             Ask.{" "}
             <span className="text-primary">Learn.</span>{" "}
@@ -50,7 +50,7 @@ export default function CommunityHeader() {
           {isAuthenticated ? (
             <Link
               href="/community/create"
-              className="pressable flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition-all shadow-sm"
+              className="pressable flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition-all"
             >
               <Plus size={16} />
               <span>Ask a Question</span>
@@ -58,7 +58,7 @@ export default function CommunityHeader() {
           ) : (
             <Link
               href="/login"
-              className="pressable flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition-all shadow-sm"
+              className="pressable flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition-all"
             >
               <span>Sign in to participate</span>
             </Link>

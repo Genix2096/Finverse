@@ -28,7 +28,7 @@ export function LearningPathCard({
       onClick={() => onSelect?.(path.slug)}
       className={`w-full text-left p-5 rounded-2xl border transition-all duration-200 ${
         isActive
-          ? "border-primary/50 bg-primary/10 shadow-sm"
+          ? "border-primary/50 bg-primary/10 "
           : "border-border bg-card hover:border-border/80 hover:bg-secondary/60"
       }`}
     >
@@ -41,12 +41,12 @@ export function LearningPathCard({
         </div>
         <div className="flex gap-2 shrink-0">
           {isActive && (
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30">
               Active
             </span>
           )}
           {isEnrolled && !isActive && (
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-positive/20 text-positive border border-positive/30">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-positive/20 text-positive border border-positive/30">
               Enrolled
             </span>
           )}
@@ -55,7 +55,7 @@ export function LearningPathCard({
 
       {/* Title */}
       <h3
-        className={`font-bold text-sm mb-1.5 leading-snug ${
+        className={`font-semibold text-sm mb-1.5 leading-snug ${
           isActive ? "text-foreground" : "text-muted-foreground"
         }`}
       >

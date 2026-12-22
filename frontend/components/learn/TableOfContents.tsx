@@ -61,7 +61,7 @@ export function TableOfContents({ content }: TableOfContentsProps) {
       aria-label="Table of contents"
       className="p-4 rounded-xl bg-card border border-border"
     >
-      <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-3">
+      <p className="text-xs font-semibold text-muted-foreground mb-3">
         On this page
       </p>
 

@@ -83,7 +83,7 @@ export function TestimonialsSection() {
             >
               <Link
                 href={pillar.href}
-                className="pressable group relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors duration-200 hover:border-border-strong hover:bg-secondary/40"
+                className="pressable group relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-colors duration-200 hover:border-border-strong hover:bg-secondary/40"
               >
                 <div>
                   <div className="mb-4 flex items-center justify-between">
@@ -92,12 +92,12 @@ export function TestimonialsSection() {
                     >
                       <Icon size={22} />
                     </div>
-                    <span className="rounded-full border border-border bg-secondary px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                    <span className="rounded-full border border-border bg-secondary px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                       {pillar.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
                     {pillar.title}
                   </h3>
 
@@ -124,7 +124,7 @@ export function TestimonialsSection() {
         transition={{ duration: 0.5 }}
         className="mt-16 rounded-2xl border border-primary/25 bg-primary-tint p-8 sm:p-10 text-center"
       >
-        <p className="text-2xl sm:text-3xl font-extrabold text-foreground mb-3">
+        <p className="text-2xl sm:text-3xl font-semibold text-foreground mb-3">
           Take Control of Your Financial Future
         </p>
         <p className="text-sm sm:text-base text-muted-foreground mb-6 max-w-xl mx-auto">

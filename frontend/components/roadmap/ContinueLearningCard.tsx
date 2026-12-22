@@ -23,7 +23,7 @@ export function ContinueLearningCard({
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5 }}
-      className="rounded-2xl border border-border bg-card p-5 shadow-sm"
+      className="rounded-2xl border border-border bg-card p-5"
     >
       <div className="flex items-start gap-4">
         {/* Play icon */}
@@ -36,7 +36,7 @@ export function ContinueLearningCard({
         </motion.div>
 
         <div className="flex-1 min-w-0">
-          <p className="text-xs font-semibold text-positive uppercase tracking-wider mb-0.5">
+          <p className="text-xs font-semibold text-positive mb-0.5">
             Continue Learning
           </p>
           <p className="text-sm font-semibold text-foreground truncate">

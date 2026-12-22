@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { RefreshCw, CheckCircle2, Circle, Clock, ArrowUpRight } from "lucide-react";
 import type { AgentDailyPlan, AgentDailyPlanItem } from "@/types/agent";
 import { regenerateDailyPlan } from "@/lib/agent-api";
+import { sentenceCase } from "@/lib/utils";
 
 interface Props {
   plan: AgentDailyPlan;
@@ -68,12 +69,12 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
   const progressWidth = Math.min(100, plan.progressPercent);
 
   return (
-    <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm">
+    <div className="rounded-2xl border border-border bg-card overflow-hidden">
       {/* Header */}
       <div className="px-5 pt-5 pb-4 border-b border-border">
         <div className="flex items-center justify-between mb-3">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-foreground">Today&apos;s Study Plan</h2>
+            <h2 className="text-base sm:text-lg font-semibold text-foreground">Today&apos;s Study Plan</h2>
             <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-positive" />
               <span>
@@ -148,14 +149,14 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
                   <span
-                    className={`font-mono text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border ${priorityClass}`}
+                    className={` text-xs font-semibold px-1.5 py-0.5 rounded border ${priorityClass}`}
                   >
-                    {item.priority ?? "MEDIUM"}
+                    {sentenceCase(item.priority ?? "MEDIUM")}
                   </span>
-                  <span className={`text-[10px] font-semibold uppercase tracking-wider ${typeColor}`}>
-                    {item.itemType}
+                  <span className={`text-xs font-semibold ${typeColor}`}>
+                    {sentenceCase(item.itemType)}
                   </span>
-                  <span className="text-[11px] text-muted-foreground font-mono ml-auto">
+                  <span className="text-xs text-muted-foreground font-mono ml-auto">
                     {item.estimatedMinutes}m
                   </span>
                 </div>

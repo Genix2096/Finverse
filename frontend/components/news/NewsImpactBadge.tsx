@@ -59,7 +59,7 @@ export function NewsImpactBadge({
   const cfg = IMPACT_CONFIG[impact];
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold border ${cfg.bg} ${cfg.text} ${cfg.border} ${className}`}
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border ${cfg.bg} ${cfg.text} ${cfg.border} ${className}`}
     >
       <span>{cfg.emoji}</span>
       {showLabel && cfg.label}

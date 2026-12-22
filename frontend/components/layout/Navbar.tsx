@@ -46,7 +46,7 @@ export function Navbar() {
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-200 bg-background",
-          isScrolled ? "border-b border-border shadow-sm" : "border-b border-transparent"
+          isScrolled ? "border-b border-border " : "border-b border-transparent"
         )}
       >
         <Container>

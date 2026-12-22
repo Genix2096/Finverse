@@ -31,6 +31,7 @@ import AgentEmptyState from "./AgentEmptyState";
 import AgentRecommendationCard from "./AgentRecommendationCard";
 import AgentDailyPlanComponent from "./AgentDailyPlan";
 import AgentHistory from "./AgentHistory";
+import { sentenceCase } from "@/lib/utils";
 
 export default function AgentDashboard() {
   const [loading, setLoading] = useState(true);
@@ -123,7 +124,7 @@ export default function AgentDashboard() {
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* ── A. AGENT OVERVIEW HEADER & CONTEXT METRICS ───────────────────── */}
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-sm">
+      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-secondary border border-border flex items-center justify-center shrink-0 text-positive">
@@ -131,7 +132,7 @@ export default function AgentDashboard() {
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-semibold text-foreground">
                   Personal Finance Intelligence Agent
                 </h1>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-positive/10 text-positive border border-positive/20">
@@ -156,7 +157,7 @@ export default function AgentDashboard() {
             disabled={running || loading}
             className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm
               bg-primary hover:bg-primary/90 text-primary-foreground transition-all
-              disabled:opacity-50 disabled:cursor-not-allowed shadow-sm
+              disabled:opacity-50 disabled:cursor-not-allowed 
               shrink-0 cursor-pointer"
           >
             <Zap className={`w-4 h-4 ${running ? "animate-spin" : ""}`} />
@@ -169,29 +170,29 @@ export default function AgentDashboard() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-border">
             <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-                <span className="font-semibold uppercase tracking-wider text-[11px]">Current Focus</span>
+                <span className="font-semibold text-xs">Current Focus</span>
                 <Target className="w-4 h-4 text-primary" />
               </div>
               <div>
-                <p className="text-base font-bold text-foreground truncate leading-snug">
+                <p className="text-base font-semibold text-foreground truncate leading-snug">
                   {overview.currentFocus ?? "Personal Finance"}
                 </p>
-                <p className="text-xs text-muted-foreground mt-1 font-mono">
-                  {overview.knowledgeLevel ?? "BEGINNER"} · {(overview.learningGoal ?? "INVESTING").replace(/_/g, " ")}
+                <p className="text-xs text-muted-foreground mt-1">
+                  {sentenceCase(overview.knowledgeLevel ?? "BEGINNER")} · {sentenceCase(overview.learningGoal ?? "INVESTING")}
                 </p>
               </div>
             </div>
 
             <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-                <span className="font-semibold uppercase tracking-wider text-[11px]">Curriculum Progress</span>
+                <span className="font-semibold text-xs">Curriculum Progress</span>
                 <BookOpen className="w-4 h-4 text-positive" />
               </div>
               <div>
-                <p className="font-mono text-base font-bold text-foreground leading-snug">
+                <p className="font-mono text-base font-medium text-foreground leading-snug">
                   {overview.completedLessonsCount ?? 0} / {overview.totalLessonsCount ?? 97} <span className="text-xs font-normal text-muted-foreground">Lessons</span>
                 </p>
-                <p className="text-xs text-muted-foreground mt-1 font-mono">
+                <p className="text-xs text-muted-foreground mt-1">
                   Roadmap: {Math.round(overview.roadmapProgressPercent ?? 0)}% · {overview.inProgressLessonsCount ?? 0} active
                 </p>
               </div>
@@ -199,11 +200,11 @@ export default function AgentDashboard() {
 
             <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-                <span className="font-semibold uppercase tracking-wider text-[11px]">Assessment Mastery</span>
+                <span className="font-semibold text-xs">Assessment Mastery</span>
                 <Award className="w-4 h-4 text-info" />
               </div>
               <div>
-                <p className="font-mono text-base font-bold text-foreground leading-snug">
+                <p className="font-mono text-base font-medium text-foreground leading-snug">
                   {overview.overallAvgQuizScore
                     ? `${Math.round(overview.overallAvgQuizScore)}% Avg`
                     : "0.0%"}
@@ -218,14 +219,14 @@ export default function AgentDashboard() {
 
             <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-                <span className="font-semibold uppercase tracking-wider text-[11px]">Study Commitment</span>
+                <span className="font-semibold text-xs">Study Commitment</span>
                 <Clock className="w-4 h-4 text-warning" />
               </div>
               <div>
-                <p className="font-mono text-base font-bold text-foreground leading-snug">
+                <p className="font-mono text-base font-medium text-foreground leading-snug">
                   {overview.dailyStudyMinutes ?? 30} <span className="text-xs font-normal text-muted-foreground">min/day</span>
                 </p>
-                <p className="text-xs text-muted-foreground mt-1 font-mono">
+                <p className="text-xs text-muted-foreground mt-1">
                   {recommendations.length} action{recommendations.length === 1 ? "" : "s"} · {overview.currentStreakDays ?? 0}d streak
                 </p>
               </div>
@@ -292,7 +293,7 @@ export default function AgentDashboard() {
             {topRec && (
               <div>
                 <div className="flex items-center justify-between mb-2.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                  <p className="text-xs font-semibold text-primary">
                     ★ Today&apos;s Top Recommendation
                   </p>
                   <span className="text-xs text-muted-foreground">
@@ -310,7 +311,7 @@ export default function AgentDashboard() {
             {/* C. Recommendation Feed */}
             {otherRecs.length > 0 && (
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs font-semibold text-muted-foreground">
                   Up Next in Your Queue ({otherRecs.length})
                 </p>
                 <AnimatePresence>

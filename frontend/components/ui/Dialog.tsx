@@ -88,7 +88,7 @@ export function DialogHeader({ className, children, ...props }: React.HTMLAttrib
 
 export function DialogTitle({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h2 className={cn("text-lg font-semibold tracking-tight text-foreground", className)} {...props}>
+    <h2 className={cn("text-lg font-semibold text-foreground", className)} {...props}>
       {children}
     </h2>
   );

@@ -77,7 +77,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-            className="max-w-5xl text-5xl font-bold leading-[1.1] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
+            className="max-w-5xl text-5xl font-semibold leading-[1.1] sm:text-6xl md:text-7xl lg:text-8xl"
           >
             <span className="text-foreground">Learn Finance.</span>{" "}
             <span className="relative inline-block">
@@ -187,12 +187,12 @@ export function HeroSection() {
               <Calculator size={14} className="text-primary" />
             </div>
             <div>
-              <p className="text-[11px] font-medium text-foreground">SIP Calculator</p>
-              <p className="text-[10px] text-muted-foreground">Smart tool</p>
+              <p className="text-xs font-medium text-foreground">SIP Calculator</p>
+              <p className="text-xs text-muted-foreground">Smart tool</p>
             </div>
           </div>
-          <p className="text-sm font-bold text-primary font-mono">Compound Growth</p>
-          <p className="text-[10px] text-muted-foreground mt-1">Interactive projections</p>
+          <p className="text-sm font-semibold text-primary">Compound Growth</p>
+          <p className="text-xs text-muted-foreground mt-1">Interactive projections</p>
         </motion.div>
 
         <motion.div
@@ -207,8 +207,8 @@ export function HeroSection() {
               <BookOpen size={14} className="text-primary" />
             </div>
             <div>
-              <p className="text-[11px] font-medium text-foreground">Curriculum</p>
-              <p className="text-[10px] text-muted-foreground">Structured</p>
+              <p className="text-xs font-medium text-foreground">Curriculum</p>
+              <p className="text-xs text-muted-foreground">Structured</p>
             </div>
           </div>
           <p className="text-sm font-semibold text-foreground">Mutual Funds 101</p>
@@ -216,7 +216,7 @@ export function HeroSection() {
             <div className="h-1 flex-1 rounded-full bg-secondary">
               <div className="h-full w-[75%] rounded-full bg-primary" />
             </div>
-            <span className="text-[10px] text-muted-foreground">Module 3</span>
+            <span className="text-xs text-muted-foreground">Module 3</span>
           </div>
         </motion.div>
 
@@ -232,12 +232,12 @@ export function HeroSection() {
               <Bot size={14} className="text-primary" />
             </div>
             <div>
-              <p className="text-[11px] font-medium text-foreground">AI Tutor</p>
-              <p className="text-[10px] text-muted-foreground">24/7 Available</p>
+              <p className="text-xs font-medium text-foreground">AI Tutor</p>
+              <p className="text-xs text-muted-foreground">24/7 Available</p>
             </div>
           </div>
           <p className="text-xs font-medium text-foreground">&ldquo;Explain Rupee-Cost Averaging&rdquo;</p>
-          <p className="mt-1 text-[10px] text-muted-foreground">Instant finance answers</p>
+          <p className="mt-1 text-xs text-muted-foreground">Instant finance answers</p>
         </motion.div>
       </div>
     </section>

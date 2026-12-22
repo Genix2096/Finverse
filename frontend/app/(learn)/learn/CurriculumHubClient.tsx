@@ -168,16 +168,16 @@ export default function CurriculumHubClient({
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in-50 duration-300">
       {/* ── 1. Compact Curriculum Hero ─────────────────────────────── */}
-      <div className="relative rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs overflow-hidden">
+      <div className="relative rounded-2xl border border-border bg-card p-6 sm:p-8 overflow-hidden">
         <div className="relative max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <GraduationCap size={15} />
-            <span className="uppercase tracking-wider font-mono text-[10px]">
+            <span className=" text-xs">
               Financial Curriculum
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground leading-tight">
             Master the Mechanics of{" "}
             <span className="text-primary">Wealth Creation</span>
           </h1>
@@ -190,28 +190,28 @@ export default function CurriculumHubClient({
           {/* Telemetry Strip */}
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-border text-xs">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-base font-bold text-foreground">
+              <span className="font-mono text-base font-medium text-foreground">
                 {categories.length}
               </span>
               <span className="text-muted-foreground font-medium">Core Tracks</span>
             </div>
             <div className="h-3 w-px bg-border hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span className="font-mono text-base font-bold text-foreground">
+              <span className="font-mono text-base font-medium text-foreground">
                 {stats.totalLessons}+
               </span>
               <span className="text-muted-foreground font-medium">Curated Lessons</span>
             </div>
             <div className="h-3 w-px bg-border hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span className="font-mono text-base font-bold text-primary">
+              <span className="font-mono text-base font-medium text-primary">
                 100% Free
               </span>
               <span className="text-muted-foreground font-medium">Open Access</span>
             </div>
             <div className="h-3 w-px bg-border hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span className="font-mono text-base font-bold text-positive">
+              <span className=" text-base font-semibold text-positive">
                 Paced
               </span>
               <span className="text-muted-foreground font-medium">Self-Directed</span>
@@ -224,9 +224,9 @@ export default function CurriculumHubClient({
       <section aria-label="Curriculum Overview">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {/* Total Tracks */}
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-xs hover:border-border-strong transition-all flex flex-col justify-between">
+          <div className="rounded-2xl border border-border bg-card p-5 hover:border-border-strong transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-3 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="text-xs font-semibold text-muted-foreground">
                 Curriculum Tracks
               </span>
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/60 text-foreground">
@@ -234,7 +234,7 @@ export default function CurriculumHubClient({
               </div>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold text-foreground tracking-tight">
+              <p className="font-mono text-2xl font-medium text-foreground">
                 {stats.totalTracks}
               </p>
               <p className="text-xs text-muted-foreground mt-0.5">Comprehensive domains</p>
@@ -242,9 +242,9 @@ export default function CurriculumHubClient({
           </div>
 
           {/* Total Lessons */}
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-xs hover:border-border-strong transition-all flex flex-col justify-between">
+          <div className="rounded-2xl border border-border bg-card p-5 hover:border-border-strong transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-3 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="text-xs font-semibold text-muted-foreground">
                 Total Lessons
               </span>
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/60 text-foreground">
@@ -252,7 +252,7 @@ export default function CurriculumHubClient({
               </div>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold text-foreground tracking-tight">
+              <p className="font-mono text-2xl font-medium text-foreground">
                 {stats.totalLessons}
               </p>
               <p className="text-xs text-muted-foreground mt-0.5">Bite-sized modules</p>
@@ -260,9 +260,9 @@ export default function CurriculumHubClient({
           </div>
 
           {/* Lessons Completed */}
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-xs hover:border-border-strong transition-all flex flex-col justify-between">
+          <div className="rounded-2xl border border-border bg-card p-5 hover:border-border-strong transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-3 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="text-xs font-semibold text-muted-foreground">
                 Lessons Completed
               </span>
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/60 text-positive">
@@ -270,7 +270,7 @@ export default function CurriculumHubClient({
               </div>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold text-foreground tracking-tight">
+              <p className="font-mono text-2xl font-medium text-foreground">
                 {stats.completedLessons}
               </p>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -280,9 +280,9 @@ export default function CurriculumHubClient({
           </div>
 
           {/* Overall Curriculum Mastery */}
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-xs hover:border-border-strong transition-all flex flex-col justify-between">
+          <div className="rounded-2xl border border-border bg-card p-5 hover:border-border-strong transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-3 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="text-xs font-semibold text-muted-foreground">
                 Curriculum Mastery
               </span>
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/60 text-primary">
@@ -291,10 +291,10 @@ export default function CurriculumHubClient({
             </div>
             <div className="space-y-2">
               <div className="flex items-baseline justify-between">
-                <p className="font-mono text-2xl font-bold text-foreground tracking-tight">
+                <p className="font-mono text-2xl font-medium text-foreground">
                   {stats.overallPercent}%
                 </p>
-                <span className="font-mono text-[11px] text-muted-foreground">
+                <span className="font-mono text-xs text-muted-foreground">
                   {stats.completedLessons}/{stats.totalLessons}
                 </span>
               </div>
@@ -314,7 +314,7 @@ export default function CurriculumHubClient({
         {/* Section Heading & Filter Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-1">
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight flex items-center gap-2">
+            <h2 className="text-lg sm:text-xl font-semibold text-foreground flex items-center gap-2">
               <Layers size={19} className="text-primary" />
               <span>Curriculum Tracks</span>
             </h2>
@@ -324,14 +324,14 @@ export default function CurriculumHubClient({
           </div>
 
           <div className="flex items-center gap-2 self-start md:self-auto">
-            <span className="font-mono text-xs text-muted-foreground font-semibold px-3 py-1 rounded-lg bg-card border border-border shadow-xs">
+            <span className=" text-xs text-muted-foreground font-semibold px-3 py-1 rounded-lg bg-card border border-border">
               {filteredCategories.length} of {categories.length} tracks
             </span>
           </div>
         </div>
 
         {/* Toolbar: Search, Filter Pills & Sort */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 sm:p-4 rounded-2xl border border-border bg-card shadow-xs">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 sm:p-4 rounded-2xl border border-border bg-card">
           {/* Left: Search input */}
           <div className="relative flex-1 min-w-[220px]">
             <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
@@ -360,7 +360,7 @@ export default function CurriculumHubClient({
               onClick={() => setProgressFilter("all")}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                 progressFilter === "all"
-                  ? "bg-foreground text-background border-foreground shadow-xs"
+                  ? "border-primary bg-primary text-primary-foreground"
                   : "bg-secondary/60 text-muted-foreground border-border hover:text-foreground hover:bg-secondary"
               }`}
             >
@@ -371,7 +371,7 @@ export default function CurriculumHubClient({
               onClick={() => setProgressFilter("not_started")}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                 progressFilter === "not_started"
-                  ? "bg-foreground text-background border-foreground shadow-xs"
+                  ? "border-primary bg-primary text-primary-foreground"
                   : "bg-secondary/60 text-muted-foreground border-border hover:text-foreground hover:bg-secondary"
               }`}
             >
@@ -382,7 +382,7 @@ export default function CurriculumHubClient({
               onClick={() => setProgressFilter("in_progress")}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                 progressFilter === "in_progress"
-                  ? "bg-primary text-primary-foreground border-primary shadow-xs"
+                  ? "bg-primary text-primary-foreground border-primary "
                   : "bg-secondary/60 text-muted-foreground border-border hover:text-foreground hover:bg-secondary"
               }`}
             >
@@ -393,7 +393,7 @@ export default function CurriculumHubClient({
               onClick={() => setProgressFilter("completed")}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                 progressFilter === "completed"
-                  ? "bg-positive text-positive-foreground border-positive shadow-xs"
+                  ? "bg-positive text-positive-foreground border-positive "
                   : "bg-secondary/60 text-muted-foreground border-border hover:text-foreground hover:bg-secondary"
               }`}
             >
@@ -444,7 +444,7 @@ export default function CurriculumHubClient({
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-muted-foreground mx-auto">
               <Layers size={22} />
             </div>
-            <p className="text-base font-bold text-foreground">No curriculum tracks match your criteria</p>
+            <p className="text-base font-semibold text-foreground">No curriculum tracks match your criteria</p>
             <p className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed">
               Try adjusting your search query or reset the progress filter to explore all available financial tracks.
             </p>
@@ -480,7 +480,7 @@ export default function CurriculumHubClient({
         <section aria-label="Recently Added Lessons" className="space-y-4 pt-6 border-t border-border">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight flex items-center gap-2">
+              <h2 className="text-lg sm:text-xl font-semibold text-foreground flex items-center gap-2">
                 <Sparkles size={18} className="text-primary" />
                 <span>Recently Added Lessons</span>
               </h2>

@@ -118,7 +118,7 @@ export default function CategoryPage() {
         <div className="h-12 w-12 rounded-2xl bg-secondary border border-border flex items-center justify-center text-muted-foreground mb-4">
           <Layers size={24} />
         </div>
-        <h2 className="text-xl font-bold text-foreground mb-2">Track Not Found</h2>
+        <h2 className="text-xl font-semibold text-foreground mb-2">Track Not Found</h2>
         <p className="text-sm text-muted-foreground max-w-sm mb-6 leading-relaxed">
           The curriculum track you are looking for does not exist or has been relocated.
         </p>
@@ -132,7 +132,7 @@ export default function CategoryPage() {
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in-50 duration-300">
       {/* ── 1. Track Header Banner ─────────────────────────────────── */}
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs">
+      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
         {/* Breadcrumb Hierarchy */}
         <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-4">
           <Link
@@ -150,14 +150,14 @@ export default function CategoryPage() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-secondary/80 text-primary shadow-xs">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-secondary/80 text-primary">
                 <CategoryIcon name={category?.icon} size={24} className="shrink-0" />
               </div>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-semibold text-foreground">
                   {category?.name}
                 </h1>
-                <span className="text-[11px] font-mono text-muted-foreground font-semibold uppercase tracking-wider">
+                <span className="text-xs text-muted-foreground font-semibold">
                   Curriculum Track
                 </span>
               </div>
@@ -171,11 +171,11 @@ export default function CategoryPage() {
           {/* Right: Telemetry & Progress Strip */}
           <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-semibold px-3 py-1.5 rounded-xl border border-border bg-secondary text-foreground">
+              <span className=" text-xs font-semibold px-3 py-1.5 rounded-xl border border-border bg-secondary text-foreground">
                 {lessons.length} {lessons.length === 1 ? "lesson" : "lessons"} available
               </span>
               {trackStats.percent === 100 && (
-                <span className="flex items-center gap-1 font-mono text-xs font-bold px-3 py-1.5 rounded-xl border border-positive/25 bg-positive/10 text-positive">
+                <span className="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl border border-positive/25 bg-positive/10 text-positive">
                   <CheckCircle2 size={13} />
                   Mastered
                 </span>
@@ -186,7 +186,7 @@ export default function CategoryPage() {
               <div className="w-full sm:w-48 lg:w-56 space-y-1.5 pt-1">
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
                   <span>Track Completion</span>
-                  <span className="font-mono font-bold text-foreground">
+                  <span className="font-mono font-medium text-foreground">
                     {trackStats.completed}/{lessons.length} ({trackStats.percent}%)
                   </span>
                 </div>
@@ -221,7 +221,7 @@ export default function CategoryPage() {
       ) : filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card p-12 text-center space-y-3">
           <BookOpen size={24} className="mx-auto text-muted-foreground mb-1" />
-          <p className="text-base font-bold text-foreground">No lessons match your filters</p>
+          <p className="text-base font-semibold text-foreground">No lessons match your filters</p>
           <p className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed">
             Try adjusting your search query or reset the difficulty selector to see all lessons in this track.
           </p>

@@ -40,7 +40,7 @@ export function SliderField({ label, value, min, max, step, display, onChange }:
         className="slider"
         style={{ "--filled": `${filled}%` } as CSSProperties}
       />
-      <div className="flex justify-between font-mono text-[11px] text-muted-foreground">
+      <div className="flex justify-between font-mono text-xs text-muted-foreground">
         <span>{formatNumber(min)}</span>
         <span>{formatNumber(max)}</span>
       </div>

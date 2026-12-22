@@ -94,7 +94,7 @@ export function TradingViewWidget({
 
   return (
     <div
-      className={`relative w-full rounded-2xl overflow-hidden bg-card border border-border shadow-sm ${className}`}
+      className={`relative w-full rounded-2xl overflow-hidden bg-card border border-border ${className}`}
       style={{ minHeight: heightStyle }}
     >
       {title && <div className="sr-only">{title}</div>}

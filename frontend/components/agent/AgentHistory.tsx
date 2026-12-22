@@ -30,9 +30,9 @@ export default function AgentHistory({ history }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm">
+    <div className="rounded-2xl border border-border bg-card overflow-hidden">
       <div className="px-5 pt-5 pb-4 border-b border-border">
-        <h2 className="text-base sm:text-lg font-bold text-foreground">Recent History</h2>
+        <h2 className="text-base sm:text-lg font-semibold text-foreground">Recent History</h2>
         <p className="text-xs text-muted-foreground mt-0.5">Your last {history.length} recommendation outcomes</p>
       </div>
 

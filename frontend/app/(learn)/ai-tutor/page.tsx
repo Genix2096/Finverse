@@ -120,7 +120,7 @@ export default function AiTutorPage() {
               <Bot className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-foreground leading-tight">AI Finance Tutor</h1>
+              <h1 className="text-xl font-semibold text-foreground leading-tight">AI Finance Tutor</h1>
               <p className="text-xs text-muted-foreground">Financial intelligence · Indian tax &amp; market context</p>
             </div>
           </div>
@@ -150,7 +150,7 @@ export default function AiTutorPage() {
               <Bot className="w-8 h-8" />
             </div>
             <div className="text-center max-w-sm">
-              <h2 className="text-2xl font-bold text-foreground mb-2">Meet Your AI Finance Tutor</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-2">Meet Your AI Finance Tutor</h2>
               <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
                 Sign in to access your personal AI tutor — ask anything about investing, budgeting,
                 tax planning, and more. Available 24/7.
@@ -160,7 +160,7 @@ export default function AiTutorPage() {
               <Link
                 href="/login"
                 id="ai-tutor-signin-btn"
-                className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:bg-primary/90 transition-all shadow-sm"
+                className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:bg-primary/90 transition-all"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Sign In Free</span>
@@ -175,7 +175,7 @@ export default function AiTutorPage() {
 
             {/* Sample prompts preview */}
             <div className="w-full max-w-lg mt-2">
-              <p className="text-center text-xs text-muted-foreground mb-3 uppercase tracking-wider font-mono">
+              <p className="text-center text-xs text-muted-foreground mb-3">
                 Suggested Questions
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -249,7 +249,7 @@ export default function AiTutorPage() {
                   exit={{ opacity: 0, y: 8 }}
                   className="py-2.5 flex-shrink-0"
                 >
-                  <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wider font-mono">
+                  <p className="text-xs text-muted-foreground mb-2">
                     Suggested questions
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -276,7 +276,7 @@ export default function AiTutorPage() {
                 onSend={handleSend}
                 disabled={isLoading}
               />
-              <p className="text-center text-[11px] text-muted-foreground mt-2">
+              <p className="text-center text-xs text-muted-foreground mt-2">
                 Educational guidance only — not personalised investment or legal advice.
               </p>
             </div>

@@ -31,7 +31,7 @@ export default function CreatePostPage() {
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
             <PenLine size={18} className="text-primary" />
           </div>
-          <h1 className="text-2xl font-bold text-foreground">Ask a Question</h1>
+          <h1 className="text-2xl font-semibold text-foreground">Ask a Question</h1>
         </div>
         <p className="text-sm text-muted-foreground ml-12">
           Share your finance question with the FinVerse community. Earn{" "}
@@ -46,7 +46,7 @@ export default function CreatePostPage() {
         transition={{ delay: 0.1 }}
         className="mb-6 rounded-xl border border-info/20 bg-info/5 p-4"
       >
-        <p className="text-xs font-semibold text-info mb-2 uppercase tracking-wide">Tips for a great question</p>
+        <p className="text-xs font-semibold text-info mb-2">Tips for a great question</p>
         <ul className="text-xs text-muted-foreground space-y-1">
           <li>• Be specific — explain your situation clearly</li>
           <li>• Link a related lesson if your question came from learning</li>

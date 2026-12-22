@@ -161,7 +161,7 @@ export default function RoadmapPage() {
               <Map className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-semibold text-foreground">
                 Learning Roadmap
               </h1>
               <p className="text-sm sm:text-base text-muted-foreground mt-1 leading-relaxed">
@@ -183,7 +183,7 @@ export default function RoadmapPage() {
               <p className="text-sm text-muted-foreground flex-1">
                 <span className="text-primary font-semibold">Personalise your roadmap</span> — tell us your goals and we'll recommend the perfect learning path.
               </p>
-              <button className="text-xs font-bold text-primary px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-colors shrink-0">
+              <button className="text-xs font-semibold text-primary px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-colors shrink-0">
                 Start →
               </button>
             </motion.div>
@@ -266,7 +266,7 @@ export default function RoadmapPage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-xl font-bold text-foreground">
+                    <h2 className="text-xl font-semibold text-foreground">
                       {roadmap.path.title}
                     </h2>
                     <p className="text-sm text-muted-foreground mt-0.5 max-w-md">
@@ -304,8 +304,8 @@ export default function RoadmapPage() {
                 >
                   <div className="flex items-center gap-2 mb-4">
                     <AlertTriangle className="w-4 h-4 text-warning" />
-                    <h3 className="text-foreground font-bold">Weak Topics</h3>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-warning/15 text-warning border border-warning/20">
+                    <h3 className="text-foreground font-semibold">Weak Topics</h3>
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-warning/15 text-warning border border-warning/20">
                       {weakTopics.length}
                     </span>
                     <p className="text-xs text-muted-foreground ml-1">Topics where your quiz score is below 70%</p>
@@ -341,9 +341,9 @@ export default function RoadmapPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+                className="rounded-2xl border border-border bg-card p-6"
               >
-                <h3 className="text-xs font-semibold text-muted-foreground mb-5 uppercase tracking-wider">
+                <h3 className="text-xs font-semibold text-muted-foreground mb-5">
                   Your Progress
                 </h3>
                 <ProgressCircle stats={roadmap.stats} />
@@ -395,7 +395,7 @@ export default function RoadmapPage() {
                   <Link
                     href="/login"
                     id="roadmap-cta-signin"
-                    className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-all shadow-sm"
+                    className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-all"
                   >
                     <LogIn className="w-4 h-4" />
                     Sign In Free
@@ -408,7 +408,7 @@ export default function RoadmapPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="rounded-2xl border border-border bg-card p-5 grid grid-cols-2 gap-3 shadow-sm"
+                className="rounded-2xl border border-border bg-card p-5 grid grid-cols-2 gap-3"
               >
                 {[
                   {
@@ -433,7 +433,7 @@ export default function RoadmapPage() {
                   },
                 ].map((s) => (
                   <div key={s.label} className="text-center">
-                    <p className="text-xl font-bold text-foreground tabular-nums font-mono">
+                    <p className="text-xl font-medium text-foreground tabular-nums font-mono">
                       {s.value}
                       <span className="text-xs text-muted-foreground">{s.unit}</span>
                     </p>

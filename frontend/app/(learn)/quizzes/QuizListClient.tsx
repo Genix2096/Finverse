@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Trophy, Search, ArrowRight, HelpCircle } from "lucide-react";
 import type { LessonSummaryWithQuiz } from "@/types/quiz";
+import { sentenceCase } from "@/lib/utils";
 
 const DIFFICULTY_BADGE: Record<string, { bg: string; text: string; border: string }> = {
   BEGINNER: {
@@ -45,14 +46,14 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* ── Header Banner ─────────────────────────────────────── */}
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
+      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border text-positive text-xs font-semibold">
               <Trophy size={13} />
-              <span className="uppercase tracking-wider font-mono text-[10px]">Assessment Arena</span>
+              <span className=" text-xs">Assessment Arena</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground">
               Test Your Financial Mastery
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pt-1">
@@ -61,7 +62,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
           </div>
 
           <div className="shrink-0 flex items-center gap-3">
-            <span className="font-mono text-xs font-semibold text-foreground px-3.5 py-2 rounded-xl bg-secondary border border-border">
+            <span className=" text-xs font-semibold text-foreground px-3.5 py-2 rounded-xl bg-secondary border border-border">
               {quizzes.length} Quizzes Available
             </span>
           </div>
@@ -76,7 +77,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search quizzes by title or category…"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-card border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors shadow-sm"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-card border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
 
@@ -87,7 +88,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
               onClick={() => setFilter(f)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                 filter === f
-                  ? "bg-primary border-primary text-primary-foreground shadow-sm"
+                  ? "bg-primary border-primary text-primary-foreground "
                   : "bg-card border-border text-muted-foreground hover:text-foreground hover:border-border-strong"
               }`}
             >
@@ -116,33 +117,33 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.02, duration: 0.25 }}
-                className="group flex flex-col justify-between p-5 rounded-2xl border border-border bg-card hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 shadow-sm"
+                className="group flex flex-col justify-between p-5 rounded-2xl border border-border bg-card hover:border-border-strong hover:bg-secondary/40 transition-all duration-200"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider truncate">
+                    <span className="text-xs font-semibold text-muted-foreground truncate">
                       {quiz.categoryName}
                     </span>
                     <span
-                      className={`font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${badge.bg} ${badge.text} ${badge.border}`}
+                      className={` text-xs font-semibold px-2 py-0.5 rounded-md border ${badge.bg} ${badge.text} ${badge.border}`}
                     >
-                      {quiz.difficulty}
+                      {sentenceCase(quiz.difficulty)}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 mb-3">
+                  <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 mb-3">
                     {quiz.lessonTitle}
                   </h3>
                 </div>
 
                 <div className="pt-3.5 border-t border-border flex items-center justify-between mt-auto">
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className=" text-xs text-muted-foreground">
                     {quiz.questionCount} Questions
                   </span>
 
                   <Link
                     href={`/quizzes/${quiz.lessonSlug}`}
-                    className="pressable inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 transition-all shadow-sm"
+                    className="pressable inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 transition-all"
                   >
                     <span>Start</span>
                     <ArrowRight size={12} />

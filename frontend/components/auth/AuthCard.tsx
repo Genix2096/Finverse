@@ -21,7 +21,7 @@ export function AuthCard({
   footerLinkHref,
 }: AuthCardProps) {
   return (
-    <div className="w-full rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm text-card-foreground">
+    <div className="w-full rounded-2xl border border-border bg-card p-6 sm:p-8 text-card-foreground">
       {/* Brand Logo */}
       <div className="flex items-center justify-center gap-2 mb-6">
         <LogoMark />
@@ -32,7 +32,7 @@ export function AuthCard({
 
       {/* Header */}
       <div className="text-center mb-6">
-        <h1 className="text-xl font-bold text-foreground mb-1">{title}</h1>
+        <h1 className="text-xl font-semibold text-foreground mb-1">{title}</h1>
         <p className="text-sm text-muted-foreground">{subtitle}</p>
       </div>
 

@@ -44,7 +44,7 @@ export function AiNewsAnalysis({ slug }: AiNewsAnalysisProps) {
   };
 
   return (
-    <div className="rounded-2xl bg-card border border-primary/20 overflow-hidden shadow-sm">
+    <div className="rounded-2xl bg-card border border-primary/20 overflow-hidden">
       {/* Header button */}
       <button
         onClick={handleAnalyze}
@@ -59,7 +59,7 @@ export function AiNewsAnalysis({ slug }: AiNewsAnalysisProps) {
             <Sparkles className="w-4 h-4 text-primary" />
           </div>
           <div className="text-left">
-            <p className="text-sm font-bold text-foreground">AI News Analysis</p>
+            <p className="text-sm font-semibold text-foreground">AI News Analysis</p>
             <p className="text-xs text-muted-foreground">
               {isAuthenticated
                 ? analysis

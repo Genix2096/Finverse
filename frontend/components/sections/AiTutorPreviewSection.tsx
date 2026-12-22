@@ -42,12 +42,12 @@ export function AiTutorPreviewSection() {
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5">
             <Sparkles size={14} className="text-primary" />
-            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+            <span className="text-xs font-semibold text-primary">
               AI Powered
             </span>
           </div>
 
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h2 className="mt-3 text-3xl font-semibold text-foreground sm:text-4xl lg:text-5xl">
             Your personal{" "}
             <span className="text-primary">AI Finance Tutor</span>
           </h2>
@@ -181,14 +181,14 @@ export function AiTutorPreviewSection() {
 
             {/* Suggested Questions */}
             <div className="border-t border-border px-4 py-3">
-              <p className="mb-2 text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+              <p className="mb-2 text-xs font-medium text-muted-foreground">
                 Suggested
               </p>
               <div className="flex flex-wrap gap-2">
                 {suggestedQuestions.slice(0, 2).map((q) => (
                   <span
                     key={q}
-                    className="rounded-lg border border-primary/20 bg-primary/10 px-3 py-1.5 text-[11px] text-primary"
+                    className="rounded-lg border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs text-primary"
                   >
                     {q}
                   </span>

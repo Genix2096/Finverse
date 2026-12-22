@@ -94,7 +94,7 @@ export default function NewsPageClient({
                 <TrendingUp className="w-3.5 h-3.5" />
                 Finance News &amp; Market Intelligence
               </div>
-              <h1 className="text-3xl sm:text-4xl font-black text-foreground tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-semibold text-foreground">
                 Financial News
               </h1>
             </div>
@@ -102,7 +102,7 @@ export default function NewsPageClient({
 
           {/* Navigation Switcher Pills */}
           <div className="inline-flex items-center p-1 rounded-xl bg-secondary border border-border text-xs font-medium self-start sm:self-auto">
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card text-foreground shadow-xs font-semibold">
+            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card text-foreground font-semibold">
               <Newspaper className="w-3.5 h-3.5 text-primary" />
               <span>News Feed</span>
             </span>
@@ -124,7 +124,7 @@ export default function NewsPageClient({
       {/* ── Featured Intelligence (only on all news, page 0) ───────────────── */}
       {featuredArticles.length > 0 && !searchQuery && !activeCategory && page === 0 && (
         <section className="mb-10">
-          <h2 className="text-base font-bold text-foreground mb-4 flex items-center gap-2">
+          <h2 className="text-base font-semibold text-foreground mb-4 flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-primary" />
             <span>Featured Market Intelligence</span>
           </h2>

@@ -159,7 +159,7 @@ export default function CreatePostForm() {
           <span className="flex items-center gap-2">
             <BookOpen size={14} className="text-primary" />
             Related Lesson
-            <span className="rounded-md border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">Optional</span>
+            <span className="rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground">Optional</span>
           </span>
         </label>
 
@@ -238,7 +238,7 @@ export default function CreatePostForm() {
         <motion.button
           type="submit"
           disabled={isLoading}
-          className="flex-2 rounded-xl bg-primary hover:bg-primary/90 px-8 py-3 text-sm font-semibold text-primary-foreground transition-all disabled:opacity-60 shadow-sm"
+          className="flex-2 rounded-xl bg-primary hover:bg-primary/90 px-8 py-3 text-sm font-semibold text-primary-foreground transition-all disabled:opacity-60"
         >
           {isLoading ? "Posting…" : "Post Question"}
         </motion.button>

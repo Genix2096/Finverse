@@ -100,7 +100,7 @@ export function GrowthChart({ data }: GrowthChartProps) {
           tickLine={false}
           axisLine={false}
           interval="preserveStartEnd"
-          tickFormatter={(v) => `Yr ${v}`}
+          minTickGap={12}
         />
         <YAxis
           tick={{ fill: "var(--muted-foreground)", fontSize: 11, fontFamily: "var(--font-mono)" }}

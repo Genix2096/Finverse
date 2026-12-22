@@ -10,14 +10,14 @@ interface MarkdownRendererProps {
 
 const components: Components = {
   h1: ({ children }) => (
-    <h1 className="text-3xl font-extrabold text-foreground mt-8 mb-4 tracking-tight leading-tight border-b border-border pb-2">
+    <h1 className="text-3xl font-semibold text-foreground mt-8 mb-4 leading-tight border-b border-border pb-2">
       {children}
     </h1>
   ),
   h2: ({ children }) => (
     <h2
       id={String(children).toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")}
-      className="text-2xl font-bold text-foreground mt-10 mb-3 tracking-tight leading-snug scroll-mt-20"
+      className="text-2xl font-semibold text-foreground mt-10 mb-3 leading-snug scroll-mt-20"
     >
       {children}
     </h2>
@@ -81,7 +81,7 @@ const components: Components = {
     </pre>
   ),
   strong: ({ children }) => (
-    <strong className="font-bold text-foreground">{children}</strong>
+    <strong className="font-semibold text-foreground">{children}</strong>
   ),
   em: ({ children }) => (
     <em className="italic text-foreground/90">{children}</em>
@@ -107,7 +107,7 @@ const components: Components = {
     </div>
   ),
   th: ({ children }) => (
-    <th className="border-b border-border p-3 text-left font-semibold text-foreground bg-secondary/60 text-xs tracking-wider uppercase">
+    <th className="border-b border-border p-3 text-left font-semibold text-foreground bg-secondary/60 text-xs">
       {children}
     </th>
   ),

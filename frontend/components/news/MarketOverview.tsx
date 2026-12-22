@@ -66,13 +66,13 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
               <BarChart3 className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-foreground">Interactive Market Chart</h2>
+              <h2 className="text-lg font-semibold text-foreground">Interactive Market Chart</h2>
               <p className="text-xs text-muted-foreground">
                 Technical indicators, candlestick intervals, and symbol search (defaults to S&amp;P BSE SENSEX)
               </p>
             </div>
           </div>
-          <span className="hidden sm:inline-flex text-[11px] font-mono px-2.5 py-1 rounded-md bg-secondary text-muted-foreground border border-border">
+          <span className="hidden sm:inline-flex text-xs px-2.5 py-1 rounded-md bg-secondary text-muted-foreground border border-border">
             BSE:SENSEX • Daily
           </span>
         </div>
@@ -91,7 +91,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
             <Activity className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-foreground">Market Performance Overview</h2>
+            <h2 className="text-lg font-semibold text-foreground">Market Performance Overview</h2>
             <p className="text-xs text-muted-foreground">
               Switch between Indian Indices, US Indices, Forex, Commodities, and Crypto
             </p>
@@ -105,7 +105,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
               <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                 📊 Multi-Asset Market Overview
               </span>
-              <span className="text-[11px] text-muted-foreground">Indices • Forex • Commodities • Crypto</span>
+              <span className="text-xs text-muted-foreground">Indices • Forex • Commodities • Crypto</span>
             </div>
             <TradingViewMarketOverview height={560} />
           </div>
@@ -116,7 +116,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
               <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                 💱 Currency Cross Rates
               </span>
-              <span className="text-[11px] text-muted-foreground">USD • INR • EUR • GBP • JPY</span>
+              <span className="text-xs text-muted-foreground">USD • INR • EUR • GBP • JPY</span>
             </div>
             <TradingViewForexCrossRates height={560} />
           </div>
@@ -130,7 +130,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
             <TrendingUp className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-foreground">Equities Heatmap &amp; Macro Calendar</h2>
+            <h2 className="text-lg font-semibold text-foreground">Equities Heatmap &amp; Macro Calendar</h2>
             <p className="text-xs text-muted-foreground">
               Sector-wise stock movements and upcoming high-impact economic releases
             </p>
@@ -150,7 +150,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
                 <Calendar className="w-3.5 h-3.5 text-primary" />
                 Economic Calendar
               </span>
-              <span className="text-[11px] text-muted-foreground">Global Announcements</span>
+              <span className="text-xs text-muted-foreground">Global Announcements</span>
             </div>
             <TradingViewEconomicCalendar height={560} />
           </div>
@@ -165,9 +165,9 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
               <Coins className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
+              <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
                 Digital Assets &amp; Cryptocurrencies
-                <span className="text-[10px] font-normal uppercase tracking-wider px-2 py-0.5 rounded-full bg-secondary border border-border text-muted-foreground">
+                <span className="text-xs font-normal px-2 py-0.5 rounded-full bg-secondary border border-border text-muted-foreground">
                   Secondary Market
                 </span>
               </h2>
@@ -188,7 +188,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
             <ShieldAlert className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-foreground">Understanding Market Dynamics</h2>
+            <h2 className="text-lg font-semibold text-foreground">Understanding Market Dynamics</h2>
             <p className="text-xs text-muted-foreground">
               Educational context behind common market upward and downward trends
             </p>
@@ -199,9 +199,9 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
           {MARKET_EXPLANATIONS.map((exp) => (
             <div
               key={exp.topic}
-              className="rounded-2xl bg-card border border-border p-5 shadow-sm hover:border-border-strong transition-colors"
+              className="rounded-2xl bg-card border border-border p-5 hover:border-border-strong transition-colors"
             >
-              <h3 className="text-base font-bold text-foreground mb-2 flex items-center gap-2">
+              <h3 className="text-base font-semibold text-foreground mb-2 flex items-center gap-2">
                 <span>{exp.emoji}</span>
                 <span>{exp.topic}</span>
               </h3>
@@ -226,7 +226,7 @@ export function MarketOverview({ marketNews = [] }: MarketOverviewProps) {
         <section className="space-y-4 pt-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
                 📰 Latest Market News &amp; Analysis
               </h2>
               <p className="text-xs text-muted-foreground">

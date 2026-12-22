@@ -66,7 +66,7 @@ export function CalculatorPreviewSection() {
                   <p className="text-xs text-muted-foreground">Systematic Investment Plan</p>
                 </div>
               </div>
-              <span className="rounded-full bg-primary-tint px-2.5 py-1 text-[10px] font-semibold text-primary">
+              <span className="rounded-full bg-primary-tint px-2.5 py-1 text-xs font-semibold text-primary">
                 INTERACTIVE
               </span>
             </div>
@@ -124,11 +124,11 @@ export function CalculatorPreviewSection() {
                           style={{ height: `${((bar.returns - bar.invested) / maxValue) * 64}px` }}
                         />
                       </div>
-                      <span className="text-[9px] text-muted-foreground">{bar.month}</span>
+                      <span className="text-xs text-muted-foreground">{bar.month}</span>
                     </div>
                   ))}
                 </div>
-                <div className="mt-2 flex items-center gap-4 text-[10px] text-muted-foreground">
+                <div className="mt-2 flex items-center gap-4 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-sm bg-info" />
                     Invested
@@ -151,7 +151,7 @@ export function CalculatorPreviewSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-4">
+            <p className="text-sm font-medium text-muted-foreground mb-4">
               More Calculators
             </p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -166,7 +166,7 @@ export function CalculatorPreviewSection() {
                     transition={{ duration: 0.4, delay: idx * 0.08 }}
                   >
                     <Link href="/calculators" style={{ textDecoration: "none", color: "inherit" }}>
-                      <div className="group flex cursor-pointer items-start gap-4 rounded-xl border border-border bg-card p-4 shadow-sm transition-all duration-200 hover:bg-secondary/40 hover:border-border-strong hover:-translate-y-0.5">
+                      <div className="group flex cursor-pointer items-start gap-4 rounded-xl border border-border bg-card p-4 transition-all duration-200 hover:bg-secondary/40 hover:border-border-strong hover:-translate-y-0.5">
                         <div
                           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-tint text-primary"
                         >

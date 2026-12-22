@@ -54,13 +54,13 @@ export default function CalculatorsPage() {
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* ── Header Banner ─────────────────────────────────────── */}
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
+      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border text-positive text-xs font-semibold">
             <Calculator size={13} />
-            <span className="uppercase tracking-wider font-mono text-[10px]">Financial Modeling</span>
+            <span className=" text-xs">Financial Modeling</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground">
             Financial Calculators
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pt-1">
@@ -81,7 +81,7 @@ export default function CalculatorsPage() {
               onClick={() => setActiveId(calc.id)}
               className={`flex flex-col items-start gap-2.5 p-4 sm:p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                 isActive
-                  ? "bg-secondary border-border-strong shadow-sm"
+                  ? "border-primary bg-primary-tint"
                   : "bg-card border-border hover:border-border-strong hover:bg-secondary/40"
               }`}
             >
@@ -91,7 +91,7 @@ export default function CalculatorsPage() {
                 <Icon size={17} />
               </div>
               <div>
-                <p className={`text-sm font-bold ${isActive ? "text-foreground" : "text-muted-foreground"}`}>
+                <p className={`text-sm font-semibold ${isActive ? "text-foreground" : "text-muted-foreground"}`}>
                   {calc.label}
                 </p>
                 <p className="text-xs text-muted-foreground line-clamp-2 mt-1 leading-relaxed hidden sm:block">
@@ -111,7 +111,7 @@ export default function CalculatorsPage() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.2 }}
-          className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm"
+          className="rounded-2xl border border-border bg-card p-6 sm:p-8"
         >
           <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border">
             <div
@@ -120,7 +120,7 @@ export default function CalculatorsPage() {
               <active.icon size={18} />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-foreground tracking-tight">{active.fullLabel}</h2>
+              <h2 className="text-base sm:text-lg font-semibold text-foreground">{active.fullLabel}</h2>
               <p className="text-xs text-muted-foreground">{active.description}</p>
             </div>
           </div>

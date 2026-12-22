@@ -23,10 +23,10 @@ export default function QuizProgress({
       <div className="flex items-center justify-between text-sm">
         <span className="text-muted-foreground font-medium">
           Question{" "}
-          <span className="text-foreground font-bold">{current}</span>
+          <span className="text-foreground font-semibold">{current}</span>
           <span className="text-muted-foreground"> / {total}</span>
         </span>
-        <span className="text-primary font-semibold font-mono">
+        <span className="text-primary font-medium font-mono">
           {score} / {maxScore} pts
         </span>
       </div>

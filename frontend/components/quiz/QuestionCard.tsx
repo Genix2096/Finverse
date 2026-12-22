@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import type { QuizQuestion } from "@/types/quiz";
 import OptionButton from "./OptionButton";
+import { sentenceCase } from "@/lib/utils";
 
 interface QuestionCardProps {
   question: QuizQuestion;
@@ -46,7 +47,7 @@ export default function QuestionCard({
             DIFFICULTY_STYLES[question.difficulty] ?? DIFFICULTY_STYLES.BEGINNER
           }`}
         >
-          {question.difficulty}
+          {sentenceCase(question.difficulty)}
         </span>
         <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-secondary text-muted-foreground border border-border ml-auto">
           {question.points} pts

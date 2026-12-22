@@ -69,7 +69,7 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
           <span className="text-muted-foreground/40 hidden sm:inline" aria-hidden="true">
             /
           </span>
-          <span className="font-semibold text-foreground tracking-tight">
+          <span className="font-semibold text-foreground">
             {formattedSection}
           </span>
         </nav>
@@ -90,7 +90,7 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
             aria-label="User account menu"
             aria-expanded={profileOpen}
           >
-            <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold shadow-xs">
+            <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center text-xs font-semibold">
               {user?.firstName?.[0]?.toUpperCase() || "U"}
             </div>
           </button>
@@ -107,7 +107,7 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
                   <p className="text-xs font-semibold text-foreground truncate">
                     {user?.firstName ? `${user.firstName} ${user.lastName || ""}` : "Learner"}
                   </p>
-                  <p className="text-[10px] text-muted-foreground truncate">{user?.email}</p>
+                  <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
                 </div>
 
                 <Link

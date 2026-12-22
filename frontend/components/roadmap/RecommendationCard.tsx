@@ -27,7 +27,7 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.2 }}
-      className="relative rounded-2xl border border-border bg-card shadow-sm overflow-hidden"
+      className="relative rounded-2xl border border-border bg-card overflow-hidden"
     >
       <div className="p-6">
         {/* Header */}
@@ -36,14 +36,14 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
             <Zap className="w-4 h-4 text-primary" />
           </div>
           <div>
-            <p className="text-xs font-semibold text-primary uppercase tracking-wider">
+            <p className="text-xs font-semibold text-primary">
               Up Next
             </p>
             <p className="text-xs text-muted-foreground">{pathTitle}</p>
           </div>
           <div className="ml-auto text-right">
             <p className="text-xs text-muted-foreground">Progress</p>
-            <p className="text-sm font-bold text-foreground font-mono">
+            <p className="text-sm font-medium text-foreground font-mono">
               {completedNodes}/{totalNodes}
             </p>
           </div>
@@ -51,7 +51,7 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
 
         {/* Lesson info */}
         <div className="mb-5">
-          <h3 className="text-base sm:text-lg font-bold text-foreground leading-tight mb-2">
+          <h3 className="text-base sm:text-lg font-semibold text-foreground leading-tight mb-2">
             {nextLesson.title}
           </h3>
           <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 mb-3">
@@ -94,7 +94,7 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
         <Link
           href={`/learn/${nextLesson.categorySlug}/${nextLesson.slug}`}
           id="recommendation-start-btn"
-          className="pressable group flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm text-primary-foreground bg-primary hover:bg-primary/90 transition-all shadow-sm"
+          className="pressable group flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm text-primary-foreground bg-primary hover:bg-primary/90 transition-all"
         >
           <span>Start Learning</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

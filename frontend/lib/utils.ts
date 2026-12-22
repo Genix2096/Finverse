@@ -53,3 +53,8 @@ export function randomInt(min: number, max: number): number {
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
+
+/** "BEGINNER" → "Beginner", for labels the API sends in capitals */
+export function sentenceCase(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase().replace(/_/g, " ");
+}

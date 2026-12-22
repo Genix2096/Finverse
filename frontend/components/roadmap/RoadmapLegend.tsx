@@ -41,7 +41,7 @@ export function RoadmapLegend() {
       transition={{ delay: 0.2 }}
       className="flex flex-wrap items-center gap-4 px-4 py-3 rounded-xl bg-card border border-border"
     >
-      <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mr-2">
+      <span className="text-xs font-semibold text-muted-foreground mr-2">
         Legend
       </span>
       {LEGEND_ITEMS.map((item) => (

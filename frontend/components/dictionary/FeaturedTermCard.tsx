@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import type { DictionaryTermSummary } from "@/types/dictionary";
+import { sentenceCase } from "@/lib/utils";
 
 interface FeaturedTermCardProps {
   term: DictionaryTermSummary;
@@ -34,21 +35,21 @@ export function FeaturedTermCard({ term, index = 0 }: FeaturedTermCardProps) {
       <Link
         href={`/dictionary/${term.slug}`}
         id={`featured-term-${term.slug}`}
-        className="pressable flex flex-col h-full p-5 rounded-2xl border border-border bg-card hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 shadow-sm"
+        className="pressable flex flex-col h-full p-5 rounded-2xl border border-border bg-card hover:border-border-strong hover:bg-secondary/40 transition-all duration-200"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-2 mb-3">
           <span className="text-2xl">{CATEGORY_ICONS[term.category] ?? "📚"}</span>
-          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${DIFFICULTY_COLORS[term.difficulty]}`}>
-            {term.difficulty}
+          <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${DIFFICULTY_COLORS[term.difficulty]}`}>
+            {sentenceCase(term.difficulty)}
           </span>
         </div>
 
         {/* Term */}
-        <h3 className="text-foreground font-bold text-sm mb-1 leading-snug group-hover:text-primary transition-colors">
+        <h3 className="text-foreground font-semibold text-sm mb-1 leading-snug group-hover:text-primary transition-colors">
           {term.term}
           {term.abbreviation && (
-            <span className="text-muted-foreground font-normal ml-1.5 text-xs font-mono">({term.abbreviation})</span>
+            <span className="text-muted-foreground font-normal ml-1.5 text-xs">({term.abbreviation})</span>
           )}
         </h3>
 

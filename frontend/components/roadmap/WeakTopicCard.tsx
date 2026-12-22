@@ -46,11 +46,11 @@ export function WeakTopicCard({ topic, index = 0 }: WeakTopicCardProps) {
         <div className="flex items-center gap-2 min-w-0">
           <span className="shrink-0 text-muted-foreground"><CategoryIcon name={topic.categoryIcon} size={18} /></span>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-foreground truncate">{topic.categoryName}</p>
+            <p className="text-sm font-semibold text-foreground truncate">{topic.categoryName}</p>
             <p className="text-xs text-muted-foreground">{topic.attemptCount} quiz attempt{topic.attemptCount > 1 ? "s" : ""}</p>
           </div>
         </div>
-        <span className={`text-xl font-black shrink-0 ${scoreColor}`}>{pct}%</span>
+        <span className={`text-xl font-semibold shrink-0 ${scoreColor}`}>{pct}%</span>
       </div>
 
       {/* Score bar */}

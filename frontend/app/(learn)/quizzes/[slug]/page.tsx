@@ -30,11 +30,11 @@ export default async function QuizPage({ params }: Params) {
   return (
     <div className="max-w-3xl mx-auto py-6 sm:py-8 space-y-6">
       {/* Quiz header */}
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-positive/10 text-positive border border-positive/20 mb-3 font-mono">
+      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-positive/10 text-positive border border-positive/20 mb-3">
           Interactive Assessment
         </span>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground leading-tight">
+        <h1 className="text-2xl sm:text-3xl font-semibold text-foreground leading-tight">
           {quiz.lessonTitle}
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground mt-2">

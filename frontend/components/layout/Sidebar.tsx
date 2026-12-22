@@ -152,7 +152,7 @@ export function Sidebar({
                         <span className="flex-1 truncate">{item.label}</span>
                       )}
                       {isExpanded && item.badge && (
-                        <span className="rounded-md border border-sidebar-border px-1.5 text-[11px] font-medium text-sidebar-muted">
+                        <span className="rounded-md border border-sidebar-border px-1.5 text-xs font-medium text-sidebar-muted">
                           {item.badge}
                         </span>
                       )}
@@ -174,7 +174,7 @@ export function Sidebar({
               !isExpanded && "justify-center p-1.5"
             )}
           >
-            <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">
+            <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-semibold text-xs shrink-0">
               {user.firstName?.[0]?.toUpperCase() || "U"}
             </div>
             {isExpanded && (

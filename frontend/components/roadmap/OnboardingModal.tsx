@@ -99,7 +99,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
           <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-border">
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-primary" />
-              <span className="font-bold text-foreground">Personalise Your Roadmap</span>
+              <span className="font-semibold text-foreground">Personalise Your Roadmap</span>
             </div>
             <button
               onClick={onDismiss}
@@ -131,7 +131,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
               {/* Step 1: Knowledge */}
               {step === "knowledge" && (
                 <motion.div key="knowledge" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                  <h2 className="text-xl font-black text-foreground mb-1">What's your finance knowledge level?</h2>
+                  <h2 className="text-xl font-semibold text-foreground mb-1">What's your finance knowledge level?</h2>
                   <p className="text-sm text-muted-foreground mb-5">We'll recommend the perfect starting point.</p>
                   <div className="space-y-3">
                     {KNOWLEDGE_OPTIONS.map((opt) => (
@@ -146,12 +146,12 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
                       >
                         <span className="text-2xl">{opt.emoji}</span>
                         <div>
-                          <p className="font-bold text-foreground text-sm">{opt.label}</p>
+                          <p className="font-semibold text-foreground text-sm">{opt.label}</p>
                           <p className="text-xs text-muted-foreground">{opt.description}</p>
                         </div>
                         {knowledge === opt.value && (
                           <div className="ml-auto w-5 h-5 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
-                            <span className="text-xs font-bold">✓</span>
+                            <span className="text-xs font-semibold">✓</span>
                           </div>
                         )}
                       </button>
@@ -163,7 +163,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
               {/* Step 2: Goal */}
               {step === "goal" && (
                 <motion.div key="goal" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                  <h2 className="text-xl font-black text-foreground mb-1">What's your primary learning goal?</h2>
+                  <h2 className="text-xl font-semibold text-foreground mb-1">What's your primary learning goal?</h2>
                   <p className="text-sm text-muted-foreground mb-5">We'll map you to the most relevant path.</p>
                   <div className="grid grid-cols-2 gap-3">
                     {GOAL_OPTIONS.map((opt) => (
@@ -178,8 +178,8 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
                       >
                         <span className="text-2xl">{opt.emoji}</span>
                         <div>
-                          <p className="font-bold text-foreground text-xs">{opt.label}</p>
-                          <p className="text-[10px] text-muted-foreground">{opt.description}</p>
+                          <p className="font-semibold text-foreground text-xs">{opt.label}</p>
+                          <p className="text-xs text-muted-foreground">{opt.description}</p>
                         </div>
                       </button>
                     ))}
@@ -190,7 +190,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
               {/* Step 3: Study Time */}
               {step === "time" && (
                 <motion.div key="time" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                  <h2 className="text-xl font-black text-foreground mb-1">How much time can you study daily?</h2>
+                  <h2 className="text-xl font-semibold text-foreground mb-1">How much time can you study daily?</h2>
                   <p className="text-sm text-muted-foreground mb-5">We'll estimate your completion time accordingly.</p>
                   <div className="space-y-3">
                     {TIME_OPTIONS.map((opt) => (
@@ -205,12 +205,12 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
                       >
                         <span className="text-2xl">{opt.emoji}</span>
                         <div>
-                          <p className="font-bold text-foreground text-sm">{opt.label}</p>
+                          <p className="font-semibold text-foreground text-sm">{opt.label}</p>
                           <p className="text-xs text-muted-foreground">{opt.description}</p>
                         </div>
                         {time === opt.value && (
                           <div className="ml-auto w-5 h-5 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
-                            <span className="text-xs font-bold">✓</span>
+                            <span className="text-xs font-semibold">✓</span>
                           </div>
                         )}
                       </button>
@@ -230,11 +230,11 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
                   >
                     🎉
                   </motion.div>
-                  <h2 className="text-xl font-black text-foreground mb-2">Your roadmap is ready!</h2>
+                  <h2 className="text-xl font-semibold text-foreground mb-2">Your roadmap is ready!</h2>
                   {result?.recommendedPath && (
                     <div className="mt-4 p-4 rounded-xl bg-primary/10 border border-primary/25 text-left">
                       <p className="text-xs text-muted-foreground mb-1">Recommended Path</p>
-                      <p className="font-bold text-foreground text-sm">{result.recommendedPath.title}</p>
+                      <p className="font-semibold text-foreground text-sm">{result.recommendedPath.title}</p>
                       <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{result.recommendedPath.description}</p>
                     </div>
                   )}
@@ -250,7 +250,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
             <button
               onClick={handleNext}
               disabled={!canNext() || loading}
-              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm"
+              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             >
               {loading ? (
                 <div className="w-4 h-4 rounded-full border-2 border-primary-foreground border-t-transparent animate-spin" />

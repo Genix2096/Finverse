@@ -113,12 +113,12 @@ export default function CommunityPage() {
 
               {/* Feed or Error State */}
               {error ? (
-                <div className="rounded-2xl border border-border bg-card p-8 sm:p-10 text-center space-y-4 shadow-sm">
+                <div className="rounded-2xl border border-border bg-card p-8 sm:p-10 text-center space-y-4">
                   <div className="h-12 w-12 rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center mx-auto">
                     <AlertCircle size={24} />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-foreground">Discussions Unavailable</h3>
+                    <h3 className="text-base font-semibold text-foreground">Discussions Unavailable</h3>
                     <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto leading-relaxed">
                       {error}
                     </p>
@@ -150,8 +150,8 @@ export default function CommunityPage() {
               {stats && <CommunityStatsBar stats={stats} />}
 
               {/* Category list */}
-              <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-                <h3 className="text-sm font-bold text-foreground mb-3">Categories</h3>
+              <div className="rounded-2xl border border-border bg-card p-5">
+                <h3 className="text-sm font-semibold text-foreground mb-3">Categories</h3>
                 <ul className="flex flex-col gap-1">
                   {categories.map((cat) => (
                     <li key={cat.id}>

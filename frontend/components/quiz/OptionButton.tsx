@@ -29,7 +29,7 @@ export default function OptionButton({
   const getStyles = () => {
     if (!revealed) {
       if (selected)
-        return "border-primary bg-primary/10 text-foreground shadow-sm";
+        return "border-primary bg-primary/10 text-foreground ";
       return "border-border bg-card text-foreground hover:border-border-strong hover:bg-secondary/40";
     }
     if (isCorrect)
@@ -50,7 +50,7 @@ export default function OptionButton({
     >
       {/* Label badge */}
       <span
-        className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold transition-colors ${
+        className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-semibold transition-colors ${
           revealed && isCorrect
             ? "bg-positive text-positive-foreground"
             : revealed && isSelectedWrong

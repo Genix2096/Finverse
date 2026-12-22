@@ -12,7 +12,7 @@ export function RelatedNews({ articles }: RelatedNewsProps) {
 
   return (
     <section aria-label="Related news">
-      <h2 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
+      <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
         <span className="text-primary">📰</span>
         Related Articles
       </h2>

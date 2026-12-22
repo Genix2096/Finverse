@@ -10,7 +10,7 @@ export function AccountSettings() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-foreground">Settings</h1>
+      <h1 className="text-2xl font-semibold text-foreground">Settings</h1>
 
       <section aria-labelledby="account-heading" className="rounded-2xl border border-border bg-card p-5 space-y-4">
         <h2 id="account-heading" className="text-base font-semibold text-foreground">Account</h2>

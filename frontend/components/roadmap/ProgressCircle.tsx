@@ -76,7 +76,7 @@ export function ProgressCircle({ stats }: ProgressCircleProps) {
         </svg>
         {/* Center text */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-bold text-foreground tabular-nums">
+          <span className="text-3xl font-semibold text-foreground tabular-nums">
             {isInView ? <AnimatedCounter value={pct} /> : 0}
             <span className="text-lg text-muted-foreground">%</span>
           </span>
@@ -92,7 +92,7 @@ export function ProgressCircle({ stats }: ProgressCircleProps) {
           { label: "Total", value: stats.totalNodes, color: "text-foreground" },
         ].map((s) => (
           <div key={s.label} className="flex flex-col items-center gap-1">
-            <span className={`text-2xl font-bold tabular-nums ${s.color}`}>
+            <span className={`text-2xl font-semibold tabular-nums ${s.color}`}>
               {s.value}
             </span>
             <span className="text-xs text-muted-foreground">{s.label}</span>

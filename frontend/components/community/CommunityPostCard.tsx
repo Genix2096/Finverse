@@ -35,13 +35,13 @@ export default function CommunityPostCard({
       {/* Pinned / Solved badges */}
       <div className="flex items-center gap-2 mb-3 flex-wrap">
         {post.pinned && (
-          <span className="flex items-center gap-1 rounded-md bg-warning/10 border border-warning/20 px-2 py-0.5 text-[10px] font-semibold text-warning uppercase tracking-wide">
+          <span className="flex items-center gap-1 rounded-md bg-warning/10 border border-warning/20 px-2 py-0.5 text-xs font-semibold text-warning">
             <Pin size={10} />
             Pinned
           </span>
         )}
         {post.locked && (
-          <span className="flex items-center gap-1 rounded-md bg-destructive/10 border border-destructive/20 px-2 py-0.5 text-[10px] font-semibold text-destructive uppercase tracking-wide">
+          <span className="flex items-center gap-1 rounded-md bg-destructive/10 border border-destructive/20 px-2 py-0.5 text-xs font-semibold text-destructive">
             <Lock size={10} />
             Locked
           </span>
@@ -50,7 +50,7 @@ export default function CommunityPostCard({
 
         {/* Category */}
         <span
-          className="rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide bg-primary-tint text-primary-tint-foreground"
+          className="rounded-md px-2 py-0.5 text-xs font-semibold bg-primary-tint text-primary-tint-foreground"
         >
           {post.category.icon} {post.category.name}
         </span>
@@ -85,7 +85,7 @@ export default function CommunityPostCard({
       <div className="flex items-center justify-between flex-wrap gap-3">
         {/* Author + time */}
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-xs font-bold text-primary">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
             {post.author.firstName.charAt(0)}
           </div>
           <span className="text-xs text-muted-foreground">

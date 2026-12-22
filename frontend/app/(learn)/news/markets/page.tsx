@@ -45,7 +45,7 @@ export default async function MarketsPage() {
             <Newspaper className="w-3.5 h-3.5" />
             <span>News Feed</span>
           </Link>
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card text-foreground shadow-xs font-semibold">
+          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card text-foreground font-semibold">
             <TrendingUp className="w-3.5 h-3.5 text-primary" />
             <span>Market Dashboard</span>
           </span>
@@ -58,7 +58,7 @@ export default async function MarketsPage() {
           <BarChart2 className="w-6 h-6" />
         </div>
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-foreground">
             Financial Market Dashboard
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">

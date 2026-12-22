@@ -25,11 +25,11 @@ export function SectionHeading({
     >
       <div className="space-y-1">
         {badge && (
-          <span className="inline-block rounded-full bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary mb-1">
+          <span className="inline-block rounded-full bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-xs font-semibold text-primary mb-1">
             {badge}
           </span>
         )}
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+        <h2 className="text-xl sm:text-2xl font-semibold text-foreground">
           {title}
         </h2>
         {description && (

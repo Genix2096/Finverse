@@ -31,10 +31,10 @@ function ScoreCircle({ pct, passed }: { pct: number; passed: boolean }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className={`text-3xl font-black ${passed ? "text-positive" : "text-warning"}`}>
+        <span className={`text-3xl font-semibold ${passed ? "text-positive" : "text-warning"}`}>
           {Math.round(pct)}%
         </span>
-        <span className={`text-xs font-bold mt-0.5 ${passed ? "text-positive" : "text-warning"}`}>
+        <span className={`text-xs font-semibold mt-0.5 ${passed ? "text-positive" : "text-warning"}`}>
           {passed ? "PASSED" : "TRY AGAIN"}
         </span>
       </div>
@@ -51,9 +51,9 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
       className="space-y-6"
     >
       {/* Hero result card */}
-      <div className="p-8 rounded-2xl bg-card border border-border shadow-sm text-center space-y-6">
+      <div className="p-8 rounded-2xl bg-card border border-border text-center space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-foreground mb-1">
+          <h2 className="text-2xl font-semibold text-foreground mb-1">
             {result.perfectScore
               ? "🏆 Perfect Score!"
               : result.passed
@@ -73,8 +73,8 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
             { label: "XP Earned", value: `+${result.totalXpGained}`, icon: "⚡" },
           ].map((stat) => (
             <div key={stat.label} className="p-3 rounded-xl bg-secondary border border-border">
-              <p className="text-xl font-bold text-foreground">{stat.icon}</p>
-              <p className="text-base font-bold text-foreground mt-1">{stat.value}</p>
+              <p className="text-xl font-semibold text-foreground">{stat.icon}</p>
+              <p className="text-base font-semibold text-foreground mt-1">{stat.value}</p>
               <p className="text-xs text-muted-foreground">{stat.label}</p>
             </div>
           ))}
@@ -87,9 +87,9 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="p-5 rounded-2xl bg-card border border-warning/30 shadow-sm"
+          className="p-5 rounded-2xl bg-card border border-warning/30"
         >
-          <h3 className="text-warning font-bold mb-3 flex items-center gap-2">
+          <h3 className="text-warning font-semibold mb-3 flex items-center gap-2">
             🏅 New Badges Unlocked!
           </h3>
           <div className="flex flex-wrap gap-3">
@@ -109,15 +109,15 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7 }}
-          className="p-5 rounded-2xl bg-card border border-primary/30 shadow-sm"
+          className="p-5 rounded-2xl bg-card border border-primary/30"
         >
-          <h3 className="text-primary font-bold mb-3">🏆 Achievements Unlocked!</h3>
+          <h3 className="text-primary font-semibold mb-3">🏆 Achievements Unlocked!</h3>
           <div className="space-y-2">
             {result.newAchievementsUnlocked.map((a) => (
               <div key={a.id} className="flex items-center gap-3 p-3 rounded-lg bg-secondary border border-border">
                 <span className="text-2xl">{a.icon}</span>
                 <div>
-                  <p className="text-sm font-bold text-foreground">{a.name}</p>
+                  <p className="text-sm font-semibold text-foreground">{a.name}</p>
                   <p className="text-xs text-muted-foreground">{a.description}</p>
                 </div>
                 {a.xpReward > 0 && (
@@ -130,8 +130,8 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
       )}
 
       {/* Question-by-question review */}
-      <div className="p-5 rounded-2xl bg-card border border-border shadow-sm space-y-4">
-        <h3 className="font-bold text-foreground">Answer Review</h3>
+      <div className="p-5 rounded-2xl bg-card border border-border space-y-4">
+        <h3 className="font-semibold text-foreground">Answer Review</h3>
         <div className="space-y-4">
           {result.results.map((r) => (
             <div key={r.questionId} className={`p-4 rounded-xl border ${r.correct ? "border-positive/30 bg-positive/5" : "border-destructive/30 bg-destructive/5"}`}>
@@ -167,7 +167,7 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
         </button>
         <Link
           href="/quizzes"
-          className="pressable flex-1 text-center px-5 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-all shadow-sm cursor-pointer"
+          className="pressable flex-1 text-center px-5 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-all cursor-pointer"
         >
           Browse All Quizzes →
         </Link>

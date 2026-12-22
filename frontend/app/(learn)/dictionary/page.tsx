@@ -145,7 +145,7 @@ export default function DictionaryPage() {
               <BookOpen className="w-6 h-6 text-primary" />
             </div>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-foreground mb-3">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-foreground mb-3">
             Finance <span className="text-primary">Dictionary</span>
           </h1>
           <p className="text-muted-foreground text-base max-w-xl mx-auto mb-8">
@@ -165,7 +165,7 @@ export default function DictionaryPage() {
               <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary">
                 <BookOpen size={13} />
               </span>
-              <h2 className="text-foreground font-bold text-lg">Featured Key Terms</h2>
+              <h2 className="text-foreground font-semibold text-lg">Featured Key Terms</h2>
               <span className="text-xs text-muted-foreground ml-1">Essential concepts to know</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -177,7 +177,7 @@ export default function DictionaryPage() {
         )}
 
         {/* ── Main Layout: Sidebar + Terms ──────────────────────── */}
-        <div className="grid lg:grid-cols-[260px_1fr] gap-8">
+        <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-8">
 
           {/* ── Sidebar ─────────────────────────────────────────── */}
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
@@ -197,7 +197,7 @@ export default function DictionaryPage() {
 
             {/* Difficulty filter */}
             <div>
-              <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Difficulty</h3>
+              <h3 className="text-xs font-semibold text-muted-foreground mb-3">Difficulty</h3>
               <div className="space-y-2">
                 {DIFFICULTIES.map((d) => (
                   <button
@@ -207,7 +207,7 @@ export default function DictionaryPage() {
                       setActiveDifficulty(prev => prev === d ? null : d);
                       setCurrentPage(0);
                     }}
-                    className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all duration-200 cursor-pointer ${
+                    className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-200 cursor-pointer ${
                       activeDifficulty === d
                         ? DIFFICULTY_STYLES[d]
                         : "border-border text-muted-foreground hover:text-foreground hover:border-border-strong bg-card"
@@ -226,7 +226,7 @@ export default function DictionaryPage() {
 
             {/* Category filter */}
             <div>
-              <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Category</h3>
+              <h3 className="text-xs font-semibold text-muted-foreground mb-3">Category</h3>
               {catLoading ? (
                 <div className="space-y-2">
                   {Array.from({ length: 6 }).map((_, i) => (
@@ -255,7 +255,7 @@ export default function DictionaryPage() {
             {/* Recently Added */}
             {recentTerms.length > 0 && (
               <div>
-                <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Recently Added</h3>
+                <h3 className="text-xs font-semibold text-muted-foreground mb-3">Recently Added</h3>
                 <div className="space-y-2">
                   {recentTerms.map((term) => (
                     <a

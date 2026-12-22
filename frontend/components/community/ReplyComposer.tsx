@@ -43,7 +43,7 @@ export default function ReplyComposer({
         <p className="text-sm text-muted-foreground mb-3">Sign in to reply to this discussion</p>
         <button
           onClick={() => router.push("/login")}
-          className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-all shadow-sm"
+          className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-all"
         >
           Sign In
         </button>
@@ -77,7 +77,7 @@ export default function ReplyComposer({
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       {!compact && (
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-xs font-bold text-primary">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
             {user?.firstName.charAt(0)}
           </div>
           <span className="text-sm text-muted-foreground">{user?.firstName}</span>
@@ -99,7 +99,7 @@ export default function ReplyComposer({
           )}
           aria-label="Write your reply"
         />
-        <div className="absolute bottom-2.5 right-3 text-[11px] text-muted-foreground">
+        <div className="absolute bottom-2.5 right-3 text-xs text-muted-foreground">
           {content.length}/{MAX_REPLY_LENGTH}
         </div>
       </div>
@@ -110,7 +110,7 @@ export default function ReplyComposer({
         <button
           type="submit"
           disabled={isLoading || content.trim().length < 2}
-          className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2 text-sm font-semibold text-primary-foreground transition-all disabled:opacity-50 shadow-sm"
+          className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2 text-sm font-semibold text-primary-foreground transition-all disabled:opacity-50"
         >
           <Send size={14} />
           {isLoading ? "Posting…" : parentReplyId ? "Reply" : "Post Reply"}

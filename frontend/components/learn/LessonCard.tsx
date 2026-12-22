@@ -48,28 +48,28 @@ export function LessonCard({
   const diff = difficultyConfig[lesson.difficulty] ?? difficultyConfig.BEGINNER;
 
   return (
-    <div className="group relative flex flex-col justify-between p-5 rounded-2xl border border-border bg-card hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 shadow-xs">
+    <div className="group relative flex flex-col justify-between p-5 rounded-2xl border border-border bg-card hover:border-border-strong hover:bg-secondary/40 transition-all duration-200">
       <div>
         {/* Header Meta: Category, Completion & Difficulty */}
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider truncate">
+          <span className="text-xs font-semibold text-muted-foreground truncate">
             {lesson.categoryName}
           </span>
 
           <div className="flex items-center gap-1.5 shrink-0">
             {isCompleted ? (
-              <span className="flex items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border bg-positive/10 text-positive border-positive/25">
+              <span className="flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-md border bg-positive/10 text-positive border-positive/25">
                 <CheckCircle2 size={10} />
                 Completed
               </span>
             ) : progressPercent > 0 ? (
-              <span className="font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border bg-primary/10 text-primary border-primary/25">
+              <span className=" text-xs font-semibold px-2 py-0.5 rounded-md border bg-primary/10 text-primary border-primary/25">
                 {progressPercent}% Done
               </span>
             ) : null}
 
             <span
-              className={`font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${diff.bgClass} ${diff.colorClass} ${diff.borderClass}`}
+              className={` text-xs font-semibold px-2 py-0.5 rounded-md border ${diff.bgClass} ${diff.colorClass} ${diff.borderClass}`}
             >
               {diff.label}
             </span>
@@ -79,7 +79,7 @@ export function LessonCard({
         {/* Lesson Title */}
         <Link
           href={`/learn/${lesson.categorySlug}/${lesson.slug}`}
-          className="text-base font-bold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 mb-2 block tracking-tight"
+          className="text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 mb-2 block"
         >
           {lesson.title}
         </Link>
@@ -92,7 +92,7 @@ export function LessonCard({
 
       {/* Footer Meta */}
       <div className="flex items-center justify-between pt-3.5 border-t border-border mt-auto">
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <Clock size={13} className="text-muted-foreground/80" />
           <span>{lesson.estimatedReadingTime} min read</span>
         </div>

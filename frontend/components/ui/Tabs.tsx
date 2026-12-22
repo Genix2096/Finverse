@@ -85,7 +85,7 @@ export function TabsTrigger({
           ? cn(
               "px-3 py-1.5 rounded-md",
               isSelected
-                ? "bg-card text-foreground font-semibold shadow-sm"
+                ? "bg-card text-foreground font-semibold "
                 : "text-muted-foreground hover:text-foreground"
             )
           : cn(

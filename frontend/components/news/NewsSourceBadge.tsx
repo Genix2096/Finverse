@@ -28,7 +28,7 @@ export function NewsCategoryBadge({ category, className = "" }: NewsCategoryBadg
   const meta = getCategoryMeta(category);
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-primary-tint text-primary-tint-foreground ${className}`}
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-tint text-primary-tint-foreground ${className}`}
     >
       <span>{meta.emoji}</span>
       {meta.label}

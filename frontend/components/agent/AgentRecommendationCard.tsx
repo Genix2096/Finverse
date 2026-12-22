@@ -108,7 +108,7 @@ export default function AgentRecommendationCard({
       exit={{ opacity: 0, y: -8, scale: 0.98 }}
       className={`relative rounded-2xl border transition-all duration-200 overflow-hidden ${
         featured
-          ? "border-border-strong bg-card shadow-sm"
+          ? "border-border-strong bg-card "
           : "border-border bg-card hover:border-border-strong hover:bg-secondary/40"
       }`}
     >
@@ -138,7 +138,7 @@ export default function AgentRecommendationCard({
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
                 <AgentPriorityBadge priority={rec.priority} score={rec.priorityScore} />
                 <span
-                  className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border border-border bg-secondary text-muted-foreground"
+                  className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium border border-border bg-secondary text-muted-foreground"
                 >
                   {meta.category} · {meta.label}
                 </span>
@@ -147,7 +147,7 @@ export default function AgentRecommendationCard({
                   ~{rec.estimatedMinutes} min
                 </span>
               </div>
-              <h3 className={`font-bold text-foreground leading-snug ${featured ? "text-base sm:text-lg" : "text-sm sm:text-base"}`}>
+              <h3 className={`font-semibold text-foreground leading-snug ${featured ? "text-base sm:text-lg" : "text-sm sm:text-base"}`}>
                 {rec.title}
               </h3>
               {rec.description && (
@@ -185,7 +185,7 @@ export default function AgentRecommendationCard({
               {rec.reason && (
                 <div className="mt-3.5 ml-0 sm:ml-13 p-3.5 rounded-xl bg-secondary/50 border border-border">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-positive">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-positive">
                       <Sparkles className="w-3 h-3" />
                       Recommendation Rationale
                     </span>
@@ -193,7 +193,7 @@ export default function AgentRecommendationCard({
                       <button
                         type="button"
                         onClick={() => setShowReasoning(!showReasoning)}
-                        className="text-[11px] text-muted-foreground hover:text-foreground underline underline-offset-2 transition-colors cursor-pointer"
+                        className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-2 transition-colors cursor-pointer"
                       >
                         {showReasoning ? "Hide scoring factors" : "View scoring factors"}
                       </button>
@@ -229,7 +229,7 @@ export default function AgentRecommendationCard({
                 disabled={acting}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold
                   bg-primary hover:bg-primary/90 text-primary-foreground transition-all
-                  disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer"
+                  disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Accept &amp; Start</span>
@@ -245,7 +245,7 @@ export default function AgentRecommendationCard({
                 <span>Dismiss</span>
               </button>
             </div>
-            <span className="text-[11px] text-muted-foreground font-mono">
+            <span className="text-xs text-muted-foreground">
               Target: {targetUrl}
             </span>
           </div>

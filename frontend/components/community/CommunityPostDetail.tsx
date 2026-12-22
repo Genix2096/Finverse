@@ -73,31 +73,31 @@ export default function CommunityPostDetail({
         {/* Status badges */}
         <div className="flex flex-wrap items-center gap-2 mb-4">
           {post.pinned && (
-            <span className="flex items-center gap-1 rounded-md bg-warning/10 border border-warning/20 px-2 py-0.5 text-[10px] font-semibold text-warning uppercase tracking-wide">
+            <span className="flex items-center gap-1 rounded-md bg-warning/10 border border-warning/20 px-2 py-0.5 text-xs font-semibold text-warning">
               <Pin size={10} /> Pinned
             </span>
           )}
           {post.locked && (
-            <span className="flex items-center gap-1 rounded-md bg-destructive/10 border border-destructive/20 px-2 py-0.5 text-[10px] font-semibold text-destructive uppercase tracking-wide">
+            <span className="flex items-center gap-1 rounded-md bg-destructive/10 border border-destructive/20 px-2 py-0.5 text-xs font-semibold text-destructive">
               <Lock size={10} /> Locked
             </span>
           )}
           {post.solved && <SolvedBadge />}
           <span
-            className="rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide bg-primary-tint text-primary-tint-foreground"
+            className="rounded-md px-2 py-0.5 text-xs font-semibold bg-primary-tint text-primary-tint-foreground"
           >
             {post.category.icon} {post.category.name}
           </span>
         </div>
 
         {/* Title */}
-        <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug mb-4">
+        <h1 className="text-2xl md:text-3xl font-semibold text-foreground leading-snug mb-4">
           {post.title}
         </h1>
 
         {/* Author row */}
         <div className="flex items-center gap-3 mb-6">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-sm font-bold text-primary">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-sm font-semibold text-primary">
             {post.author.firstName.charAt(0)}
           </div>
           <div>

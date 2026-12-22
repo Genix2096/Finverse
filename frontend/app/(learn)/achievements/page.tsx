@@ -48,13 +48,13 @@ export default function AchievementsPage() {
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm"
+        className="rounded-2xl border border-border bg-card p-6 sm:p-8"
       >
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border text-positive text-xs font-semibold mb-3">
           <Award size={13} />
-          <span className="uppercase tracking-wider font-mono text-[10px]">Milestones &amp; Honors</span>
+          <span className=" text-xs">Milestones &amp; Honors</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground">
           Your Achievements
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 leading-relaxed">
@@ -71,11 +71,11 @@ export default function AchievementsPage() {
           className="grid sm:grid-cols-2 gap-4 sm:gap-5"
         >
           {/* XP card */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-sm">
+          <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border">
             <div className="flex items-center justify-between mb-3.5">
               <div>
-                <p className="text-primary text-xs font-semibold uppercase tracking-wider font-mono">Level {xp.level}</p>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-foreground">{xp.levelTitle}</h2>
+                <p className="text-primary text-xs font-medium font-mono">Level {xp.level}</p>
+                <h2 className="text-xl sm:text-2xl font-semibold text-foreground">{xp.levelTitle}</h2>
               </div>
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary border border-border text-reward">
                 <Zap size={18} />
@@ -94,19 +94,19 @@ export default function AchievementsPage() {
                   transition={{ duration: 0.8, delay: 0.2 }}
                 />
               </div>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {xp.xpNeededForNextLevel - xp.xpProgressInLevel} XP to Level {xp.level + 1}
               </p>
             </div>
           </div>
 
           {/* Streak card */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-sm">
+          <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border">
             <div className="flex items-center justify-between mb-3.5">
               <div>
-                <p className="text-reward text-xs font-semibold uppercase tracking-wider font-mono">Daily Streak</p>
+                <p className="text-reward text-xs font-semibold">Daily Streak</p>
                 <div className="flex items-end gap-1.5">
-                  <span className="text-2xl sm:text-3xl font-extrabold text-foreground font-mono leading-none">{streak.currentStreak}</span>
+                  <span className="text-2xl sm:text-3xl font-medium text-foreground font-mono leading-none">{streak.currentStreak}</span>
                   <span className="text-xs text-muted-foreground mb-0.5">days</span>
                 </div>
               </div>
@@ -116,7 +116,7 @@ export default function AchievementsPage() {
             </div>
             <div className="space-y-1.5 pt-2 border-t border-border">
               <p className="text-xs text-muted-foreground">
-                Record: <span className="text-foreground font-semibold font-mono">{streak.longestStreak} days</span>
+                Record: <span className="text-foreground font-medium font-mono">{streak.longestStreak} days</span>
               </p>
               <p className={`text-xs font-semibold ${streak.activeToday ? "text-positive" : "text-reward"}`}>
                 {streak.activeToday ? "✓ Active today" : "Complete an assessment today to maintain streak"}
@@ -134,7 +134,7 @@ export default function AchievementsPage() {
             onClick={() => setTab(t)}
             className={`px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm border transition-all cursor-pointer ${
               tab === t
-                ? "bg-secondary border-border text-foreground shadow-sm"
+                ? "border-primary bg-primary-tint text-primary-tint-foreground"
                 : "bg-card border-border text-muted-foreground hover:text-foreground hover:bg-secondary/60"
             }`}
           >
@@ -149,7 +149,7 @@ export default function AchievementsPage() {
           {/* Earned */}
           {earnedBadges.length > 0 && (
             <div>
-              <h3 className="text-foreground font-bold text-sm mb-3.5 flex items-center gap-2">
+              <h3 className="text-foreground font-semibold text-sm mb-3.5 flex items-center gap-2">
                 <span className="text-positive">●</span> Earned ({earnedBadges.length})
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -159,10 +159,10 @@ export default function AchievementsPage() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: i * 0.03 }}
-                    className="p-4 rounded-2xl border border-border bg-card hover:border-primary/30 hover:bg-secondary text-center space-y-2 shadow-sm transition-all"
+                    className="p-4 rounded-2xl border border-border bg-card hover:border-primary/30 hover:bg-secondary text-center space-y-2 transition-all"
                   >
                     <span className="text-3xl block mb-1">{badge.icon}</span>
-                    <p className="text-sm font-bold text-foreground">{badge.name}</p>
+                    <p className="text-sm font-semibold text-foreground">{badge.name}</p>
                     <p className="text-xs text-muted-foreground leading-snug">{badge.description}</p>
                   </motion.div>
                 ))}
@@ -173,7 +173,7 @@ export default function AchievementsPage() {
           {/* Locked */}
           {lockedBadges.length > 0 && (
             <div>
-              <h3 className="text-muted-foreground font-semibold text-xs uppercase tracking-wider mb-3.5">
+              <h3 className="text-muted-foreground font-semibold text-xs mb-3.5">
                 🔒 Locked ({lockedBadges.length})
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -183,7 +183,7 @@ export default function AchievementsPage() {
                     className="p-4 rounded-2xl border border-border/60 bg-secondary/30 text-center space-y-2"
                   >
                     <span className="text-3xl block mb-1 grayscale opacity-50">{badge.icon}</span>
-                    <p className="text-sm font-bold text-muted-foreground">{badge.name}</p>
+                    <p className="text-sm font-semibold text-muted-foreground">{badge.name}</p>
                     <p className="text-xs text-muted-foreground leading-snug">{badge.description}</p>
                   </div>
                 ))}
@@ -203,7 +203,7 @@ export default function AchievementsPage() {
           {/* Unlocked */}
           {unlockedAch.length > 0 && (
             <div>
-              <h3 className="text-foreground font-bold text-sm mb-3.5 flex items-center gap-2">
+              <h3 className="text-foreground font-semibold text-sm mb-3.5 flex items-center gap-2">
                 <span className="text-positive">●</span> Unlocked ({unlockedAch.length})
               </h3>
               <div className="space-y-2.5">
@@ -213,19 +213,19 @@ export default function AchievementsPage() {
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.03 }}
-                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-card border border-border shadow-sm"
+                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-card border border-border"
                   >
                     <span className="text-2xl shrink-0">{ach.icon}</span>
                     <div className="flex-1 min-w-0">
-                      <p className="font-bold text-foreground text-sm truncate">{ach.name}</p>
+                      <p className="font-semibold text-foreground text-sm truncate">{ach.name}</p>
                       <p className="text-xs text-muted-foreground truncate">{ach.description}</p>
                     </div>
                     {ach.xpReward > 0 && (
-                      <span className="font-mono text-xs font-bold text-reward-tint-foreground px-2.5 py-1 rounded-lg bg-reward-tint whitespace-nowrap">
+                      <span className="font-mono text-xs font-medium text-reward-tint-foreground px-2.5 py-1 rounded-lg bg-reward-tint whitespace-nowrap">
                         +{ach.xpReward} XP
                       </span>
                     )}
-                    <span className="text-positive text-sm font-bold">✓</span>
+                    <span className="text-positive text-sm font-semibold">✓</span>
                   </motion.div>
                 ))}
               </div>
@@ -235,7 +235,7 @@ export default function AchievementsPage() {
           {/* Locked */}
           {lockedAch.length > 0 && (
             <div>
-              <h3 className="text-muted-foreground font-semibold text-xs uppercase tracking-wider mb-3.5">
+              <h3 className="text-muted-foreground font-semibold text-xs mb-3.5">
                 🔒 Locked ({lockedAch.length})
               </h3>
               <div className="space-y-2.5">
@@ -246,7 +246,7 @@ export default function AchievementsPage() {
                   >
                     <span className="text-2xl grayscale opacity-50 shrink-0">{ach.icon}</span>
                     <div className="flex-1 min-w-0">
-                      <p className="font-bold text-muted-foreground text-sm truncate">{ach.name}</p>
+                      <p className="font-semibold text-muted-foreground text-sm truncate">{ach.name}</p>
                       <p className="text-xs text-muted-foreground truncate">{ach.description}</p>
                     </div>
                     {ach.xpReward > 0 && (
