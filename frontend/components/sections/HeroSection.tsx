@@ -83,7 +83,7 @@ export function HeroSection() {
             <span className="relative inline-block">
               <span className="text-primary">Build Wealth.</span>
               <svg
-                className="absolute -bottom-4 left-0 w-full"
+                className="absolute -bottom-1.5 left-0 sm:-bottom-4 w-full"
                 viewBox="0 0 500 16"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"

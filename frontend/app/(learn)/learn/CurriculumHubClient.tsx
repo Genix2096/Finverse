@@ -204,7 +204,7 @@ export default function CurriculumHubClient({
             </div>
             <div className="h-3 w-px bg-border hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span className="font-mono text-base font-medium text-primary">
+              <span className="text-base font-semibold text-primary">
                 100% Free
               </span>
               <span className="text-muted-foreground font-medium">Open Access</span>

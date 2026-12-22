@@ -35,7 +35,7 @@ export function SipCalculator() {
   }, [monthly, rate, years]);
 
   return (
-    <div className="grid lg:grid-cols-[1fr_340px] gap-6">
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
       {/* Inputs */}
       <div className="space-y-6 p-6 rounded-2xl bg-card border border-border shadow-panel">
         <h3 className="font-semibold text-foreground flex items-center gap-2">

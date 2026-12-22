@@ -192,7 +192,7 @@ export default function AgentDashboard() {
                 </div>
                 <div>
                   <p className="font-mono text-base font-medium text-foreground leading-snug">
-                    {overview.completedLessonsCount ?? 0} / {overview.totalLessonsCount ?? 97} <span className="text-xs font-normal text-muted-foreground">Lessons</span>
+                    {overview.completedLessonsCount ?? 0} / {overview.totalLessonsCount ?? 97} <span className="font-sans text-xs font-normal text-muted-foreground">Lessons</span>
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
                     Roadmap: {Math.round(overview.roadmapProgressPercent ?? 0)}% · {overview.inProgressLessonsCount ?? 0} active
@@ -226,7 +226,7 @@ export default function AgentDashboard() {
                 </div>
                 <div>
                   <p className="font-mono text-base font-medium text-foreground leading-snug">
-                    {overview.dailyStudyMinutes ?? 30} <span className="text-xs font-normal text-muted-foreground">min/day</span>
+                    {overview.dailyStudyMinutes ?? 30} <span className="font-sans text-xs font-normal text-muted-foreground">min/day</span>
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
                     {recommendations.length} action{recommendations.length === 1 ? "" : "s"} · {overview.currentStreakDays ?? 0}d streak

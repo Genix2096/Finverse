@@ -36,7 +36,7 @@ function ScoreCircle({ pct, passed }: { pct: number; passed: boolean }) {
           {Math.round(pct)}%
         </span>
         <span className={`text-xs font-semibold mt-0.5 ${passed ? "text-positive" : "text-warning"}`}>
-          {passed ? "PASSED" : "TRY AGAIN"}
+          {passed ? "Passed" : "Try again"}
         </span>
       </div>
     </div>
