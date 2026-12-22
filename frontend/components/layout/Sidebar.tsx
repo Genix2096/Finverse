@@ -20,7 +20,9 @@ import {
   ChevronRight,
   X,
   LogOut,
+  User,
 } from "lucide-react";
+import { UserAvatar } from "@/components/profile/UserAvatar";
 import { LogoMark } from "@/components/ui/Logo";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { cn } from "@/lib/utils";
@@ -43,6 +45,7 @@ const navGroups: NavGroup[] = [
       { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
       { label: "Curriculum", href: "/learn", icon: BookOpen },
       { label: "Roadmap", href: "/roadmap", icon: Map },
+      { label: "Profile", href: "/profile", icon: User },
     ],
   },
   {
@@ -186,9 +189,7 @@ export function Sidebar({
               !isExpanded && "justify-center p-1.5"
             )}
           >
-            <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-semibold text-xs shrink-0">
-              {user.firstName?.[0]?.toUpperCase() || "U"}
-            </div>
+            <UserAvatar look={user} size={36} />
             {isExpanded && (
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-sidebar-foreground truncate">

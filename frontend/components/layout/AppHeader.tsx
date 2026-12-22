@@ -9,6 +9,7 @@ import {
   Zap,
   Map,
   Settings,
+  User,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { HeaderSearch } from "@/components/layout/HeaderSearch";
@@ -20,6 +21,7 @@ import {
   DropdownTrigger,
 } from "@/components/ui/Dropdown";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { UserAvatar } from "@/components/profile/UserAvatar";
 
 interface AppHeaderProps {
   onToggleMobileSidebar: () => void;
@@ -37,6 +39,7 @@ const SECTION_LABELS: Record<string, string> = {
   dictionary: "Dictionary",
   community: "Community",
   achievements: "Achievements",
+  profile: "Profile",
   settings: "Settings",
 };
 
@@ -92,12 +95,10 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
           <DropdownTrigger>
             <button
               type="button"
-              className="flex items-center rounded-lg p-0.5 cursor-pointer"
+              className="flex items-center rounded-full p-0.5 cursor-pointer"
               aria-label="User account menu"
             >
-              <span className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center text-xs font-semibold">
-                {user?.firstName?.[0]?.toUpperCase() || "U"}
-              </span>
+              <UserAvatar look={user} size={36} />
             </button>
           </DropdownTrigger>
           <DropdownMenu
@@ -112,6 +113,7 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
               </div>
             }
           >
+            <DropdownItem href="/profile" icon={<User size={14} />}>Profile</DropdownItem>
             <DropdownItem href="/agent" icon={<Sparkles size={14} />}>Finance Agent</DropdownItem>
             <DropdownItem href="/roadmap" icon={<Map size={14} />}>Learning Roadmap</DropdownItem>
             <DropdownItem href="/achievements" icon={<Zap size={14} />}>Achievements</DropdownItem>
