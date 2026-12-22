@@ -64,11 +64,11 @@ export default async function NewsDetailPage({ params }: PageProps) {
         <span>Back to News</span>
       </Link>
 
-      <div className="grid lg:grid-cols-[1fr_320px] gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8">
         {/* ── Main Article ──────────────────────────────────────────────── */}
         <article className="space-y-6">
           {/* Header Card */}
-          <div className="rounded-2xl bg-card border border-border p-6 sm:p-8 shadow-sm">
+          <div className="rounded-2xl bg-card border border-border p-6 sm:p-8">
             {/* Category + impact */}
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <NewsCategoryBadge category={article.category as NewsCategory} />
@@ -76,7 +76,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
             </div>
 
             {/* Headline */}
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground leading-tight mb-4">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground leading-tight mb-4">
               {article.title}
             </h1>
 
@@ -123,7 +123,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
 
           {/* Description / Excerpt */}
           {article.description && (
-            <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-sm">
+            <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border">
               <p className="text-base sm:text-lg text-foreground leading-relaxed font-medium">
                 {article.description}
               </p>
@@ -132,7 +132,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
 
           {/* Content (RSS excerpt) */}
           {article.content && (
-            <div className="rounded-2xl bg-card border border-border p-6 sm:p-8 shadow-sm">
+            <div className="rounded-2xl bg-card border border-border p-6 sm:p-8">
               <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-line">
                 {article.content}
               </p>
@@ -171,8 +171,8 @@ export default async function NewsDetailPage({ params }: PageProps) {
         <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
           {/* Related Lessons */}
           {relatedLessons.length > 0 && (
-            <div className="rounded-2xl bg-card border border-border p-5 shadow-sm">
-              <h2 className="text-sm font-bold text-foreground mb-3 flex items-center gap-2">
+            <div className="rounded-2xl bg-card border border-border p-5">
+              <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
                 <span>📚</span>
                 <span>Learn More on FinVerse</span>
               </h2>
@@ -191,7 +191,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
 
           {/* Related Articles */}
           {article.related.length > 0 && (
-            <div className="rounded-2xl bg-card border border-border p-5 shadow-sm">
+            <div className="rounded-2xl bg-card border border-border p-5">
               <RelatedNews articles={article.related} />
             </div>
           )}

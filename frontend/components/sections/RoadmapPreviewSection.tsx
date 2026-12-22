@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CheckCircle2, Lock, Clock, ChevronRight, Zap } from "lucide-react";
 import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { roadmapSteps } from "@/lib/constants";
 
 const statusConfig = {
@@ -13,25 +13,19 @@ const statusConfig = {
     icon: CheckCircle2,
     badgeVariant: "success" as const,
     badgeLabel: "Available",
-    lineColor: "#10B981",
-    dotColor: "#10B981",
-    dotGlow: "shadow-[0_0_12px_rgba(16,185,129,0.5)]",
+    dotColor: "var(--positive)",
   },
   "coming-soon": {
     icon: Zap,
     badgeVariant: "warning" as const,
     badgeLabel: "Coming Soon",
-    lineColor: "#F59E0B",
-    dotColor: "#F59E0B",
-    dotGlow: "shadow-[0_0_12px_rgba(245,158,11,0.5)]",
+    dotColor: "var(--warning)",
   },
   locked: {
     icon: Lock,
     badgeVariant: "default" as const,
     badgeLabel: "Locked",
-    lineColor: "rgba(255,255,255,0.1)",
-    dotColor: "#52525B",
-    dotGlow: "",
+    dotColor: "var(--muted-foreground)",
   },
 };
 
@@ -47,7 +41,7 @@ export function RoadmapPreviewSection() {
 
       <div className="relative mx-auto max-w-3xl">
         {/* Vertical connecting line */}
-        <div className="absolute left-6 top-6 bottom-6 w-px bg-gradient-to-b from-[#10B981] via-[#F59E0B] to-border hidden sm:block" />
+        <div className="absolute left-6 top-6 bottom-6 w-px bg-border-strong hidden sm:block" />
 
         <div className="flex flex-col gap-6">
           {roadmapSteps.map((step, idx) => {
@@ -70,8 +64,8 @@ export function RoadmapPreviewSection() {
                     className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 transition-all duration-300 ${
                       isLocked
                         ? "border-border bg-secondary"
-                        : "bg-card group-hover:scale-110"
-                    } ${config.dotGlow}`}
+                        : "bg-card"
+                    }`}
                     style={{ borderColor: config.dotColor }}
                   >
                     <StatusIcon
@@ -83,16 +77,11 @@ export function RoadmapPreviewSection() {
 
                 {/* Card */}
                 <div
-                  className={`flex-1 rounded-2xl border bg-card p-5 transition-all duration-300 ${
+                  className={`flex-1 rounded-2xl border bg-card p-5 ${
                     !isLocked
-                      ? "hover:bg-secondary/40 hover:border-border-strong hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
-                      : "cursor-not-allowed border-border"
+                      ? "border-border"
+                      : "border-border opacity-80"
                   }`}
-                  style={{
-                    borderColor: isLocked
-                      ? undefined
-                      : `${config.dotColor}40`,
-                  }}
                 >
                   {/* Header Row */}
                   <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
@@ -145,15 +134,12 @@ export function RoadmapPreviewSection() {
         transition={{ duration: 0.5 }}
         className="mt-14 text-center"
       >
-        <Link href="/roadmap">
-          <Button
+        <ButtonLink href="/roadmap"
             variant="primary"
             size="lg"
-            rightIcon={<ChevronRight size={16} />}
-          >
+            rightIcon={<ChevronRight size={16} />}>
             View Full Roadmap
-          </Button>
-        </Link>
+          </ButtonLink>
       </motion.div>
     </SectionWrapper>
   );

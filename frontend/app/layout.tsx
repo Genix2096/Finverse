@@ -1,8 +1,15 @@
 import type { Metadata, Viewport } from "next";
+import { DM_Mono, Figtree, Outfit } from "next/font/google";
 import "./globals.css";
+import { SkipLink } from "@/components/layout/SkipLink";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { siteConfig } from "@/lib/constants";
 import { AuthProvider } from "@/context/AuthContext";
+
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
+// Not a variable font, so each weight is listed
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono" });
 
 export const metadata: Metadata = {
   title: {
@@ -43,8 +50,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFCFD" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1F1C" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -56,8 +63,13 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${outfit.variable} ${figtree.variable} ${dmMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen bg-background font-sans antialiased text-foreground">
+        <SkipLink />
         <ThemeProvider>
           <AuthProvider>
             {children}

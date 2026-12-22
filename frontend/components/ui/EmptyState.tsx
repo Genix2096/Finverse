@@ -26,11 +26,11 @@ export function EmptyState({
       )}
     >
       {icon && (
-        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-muted-foreground shadow-sm">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-muted-foreground">
           {icon}
         </div>
       )}
-      <h3 className="text-base sm:text-lg font-semibold text-foreground tracking-tight">
+      <h3 className="text-base sm:text-lg font-semibold text-foreground">
         {title}
       </h3>
       {description && (

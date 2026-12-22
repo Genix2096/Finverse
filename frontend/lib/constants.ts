@@ -61,7 +61,6 @@ export const features: Feature[] = [
     description:
       "Master finance through curated modules from budgeting basics to advanced investing strategies, organized into clear learning paths.",
     tag: "Core",
-    color: "#FF6B35",
   },
   {
     id: "roadmap",
@@ -70,7 +69,6 @@ export const features: Feature[] = [
     description:
       "Follow a personalized financial roadmap that guides you from zero to financial freedom, step by step.",
     tag: "Guided",
-    color: "#3B82F6",
   },
   {
     id: "ai-tutor",
@@ -79,7 +77,6 @@ export const features: Feature[] = [
     description:
       "Ask anything about finance. Get instant, accurate answers powered by advanced AI — available 24/7.",
     tag: "AI Powered",
-    color: "#8B5CF6",
   },
   {
     id: "calculators",
@@ -88,7 +85,6 @@ export const features: Feature[] = [
     description:
       "Plan your financial future with interactive calculators for SIP, EMI, compound interest, retirement, and more.",
     tag: "Tools",
-    color: "#10B981",
   },
   {
     id: "quiz",
@@ -97,7 +93,6 @@ export const features: Feature[] = [
     description:
       "Test your knowledge, earn experience points, unlock achievements, and track your progress on the leaderboard.",
     tag: "Gamified",
-    color: "#F59E0B",
   },
   {
     id: "community",
@@ -106,7 +101,6 @@ export const features: Feature[] = [
     description:
       "Connect with fellow learners. Share insights, ask questions, and grow together in our open community.",
     tag: "Community",
-    color: "#EC4899",
   },
   {
     id: "news",
@@ -115,7 +109,6 @@ export const features: Feature[] = [
     description:
       "Stay ahead with curated financial news, market updates, and analysis — all in one place.",
     tag: "Real-time",
-    color: "#14B8A6",
   },
   {
     id: "dictionary",
@@ -124,7 +117,6 @@ export const features: Feature[] = [
     description:
       "Instantly look up definitions for 500+ finance terms with clear, jargon-free explanations.",
     tag: "Reference",
-    color: "#6366F1",
   },
 ];
 
@@ -137,8 +129,6 @@ export const learningCategories: LearningCategory[] = [
     icon: "Wallet",
     moduleCount: 8,
     difficulty: "Beginner",
-    color: "#FF6B35",
-    gradient: "from-orange-500/20 to-orange-600/5",
   },
   {
     id: "investing-basics",
@@ -147,8 +137,6 @@ export const learningCategories: LearningCategory[] = [
     icon: "TrendingUp",
     moduleCount: 5,
     difficulty: "Intermediate",
-    color: "#3B82F6",
-    gradient: "from-blue-500/20 to-blue-600/5",
   },
   {
     id: "taxation",
@@ -157,8 +145,6 @@ export const learningCategories: LearningCategory[] = [
     icon: "FileText",
     moduleCount: 8,
     difficulty: "Intermediate",
-    color: "#8B5CF6",
-    gradient: "from-violet-500/20 to-violet-600/5",
   },
   {
     id: "insurance",
@@ -167,8 +153,6 @@ export const learningCategories: LearningCategory[] = [
     icon: "Shield",
     moduleCount: 6,
     difficulty: "Beginner",
-    color: "#10B981",
-    gradient: "from-emerald-500/20 to-emerald-600/5",
   },
   {
     id: "retirement-planning",
@@ -177,8 +161,6 @@ export const learningCategories: LearningCategory[] = [
     icon: "PiggyBank",
     moduleCount: 5,
     difficulty: "Advanced",
-    color: "#F59E0B",
-    gradient: "from-amber-500/20 to-amber-600/5",
   },
   {
     id: "cryptocurrency",
@@ -187,8 +169,6 @@ export const learningCategories: LearningCategory[] = [
     icon: "Coins",
     moduleCount: 5,
     difficulty: "Advanced",
-    color: "#EC4899",
-    gradient: "from-pink-500/20 to-pink-600/5",
   },
 ];
 
@@ -248,28 +228,24 @@ export const calculatorPreviews: CalculatorPreview[] = [
     title: "SIP Calculator",
     description: "Calculate returns on your monthly SIP investments",
     icon: "TrendingUp",
-    color: "#3B82F6",
   },
   {
     id: "compound-interest",
     title: "Compound Interest",
     description: "See how your money grows over time",
     icon: "BarChart3",
-    color: "#10B981",
   },
   {
     id: "emi",
     title: "EMI Calculator",
     description: "Plan your loan repayments efficiently",
     icon: "CreditCard",
-    color: "#8B5CF6",
   },
   {
     id: "retirement",
     title: "Retirement Planner",
     description: "Build your retirement corpus step by step",
     icon: "Sunset",
-    color: "#F59E0B",
   },
 ];
 

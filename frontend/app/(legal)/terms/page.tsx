@@ -16,7 +16,7 @@ export default function TermsPage() {
     <div className="relative flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-1 py-16 sm:py-24">
+      <main id="main" tabIndex={-1} className="outline-none flex-1 py-16 sm:py-24">
         <Container size="md">
           {/* Header */}
           <div className="mb-12 text-center">
@@ -24,7 +24,7 @@ export default function TermsPage() {
               <FileText size={14} />
               <span>Legal Agreement</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground">
               Terms and Conditions
             </h1>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -33,14 +33,14 @@ export default function TermsPage() {
           </div>
 
           {/* Critical Disclaimer Banner */}
-          <div className="mb-10 rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/30 dark:border-amber-500/30 p-5 sm:p-6 shadow-sm">
+          <div className="mb-10 rounded-2xl border border-warning/30 bg-warning/10 p-5 sm:p-6">
             <div className="flex items-start gap-3.5">
-              <ShieldAlert className="h-6 w-6 shrink-0 text-amber-800 dark:text-amber-400 mt-0.5" />
+              <ShieldAlert className="h-6 w-6 shrink-0 text-warning mt-0.5" />
               <div>
-                <h2 className="text-sm font-bold uppercase tracking-wide text-amber-950 dark:text-amber-200">
+                <h2 className="text-sm font-semibold text-warning">
                   Important Financial Education Disclaimer
                 </h2>
-                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-stone-800 dark:text-amber-100/90">
+                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-foreground">
                   FinVerse is strictly an educational and informational platform. FinVerse is not a registered investment advisor, broker, dealer, financial planner, or tax advisory service. None of the content, calculations, roadmap nodes, or AI Tutor replies constitute financial, legal, tax, or investment advice. Always consult a qualified, certified financial professional before making financial or investment decisions.
                 </p>
               </div>
@@ -51,7 +51,7 @@ export default function TermsPage() {
           <div className="space-y-10 text-sm leading-relaxed text-muted-foreground">
             {/* Section 1 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">1. Acceptance of Terms</h2>
+              <h2 className="text-lg font-semibold text-foreground">1. Acceptance of Terms</h2>
               <p>
                 By creating an account, accessing, or using FinVerse (&quot;the Platform&quot;), you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions (&quot;Terms&quot;). If you do not agree with any part of these Terms, you must not access or use the Platform.
               </p>
@@ -59,7 +59,7 @@ export default function TermsPage() {
 
             {/* Section 2 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">2. Purpose of the Platform</h2>
+              <h2 className="text-lg font-semibold text-foreground">2. Purpose of the Platform</h2>
               <p>
                 FinVerse provides interactive financial education modules, calculators (SIP, EMI, Compound Interest, Lumpsum, Retirement), dictionary definitions, curated news summaries, and an educational AI Finance Tutor. All features are designed solely for self-directed personal learning and conceptual understanding.
               </p>
@@ -70,7 +70,7 @@ export default function TermsPage() {
 
             {/* Section 3 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">3. User Accounts and Security</h2>
+              <h2 className="text-lg font-semibold text-foreground">3. User Accounts and Security</h2>
               <p>
                 To access features such as bookmarking, progress tracking, community discussions, and the AI Finance Tutor, you must register an account. You agree to:
               </p>
@@ -84,7 +84,7 @@ export default function TermsPage() {
 
             {/* Section 4 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">4. Community Guidelines & Prohibited Conduct</h2>
+              <h2 className="text-lg font-semibold text-foreground">4. Community Guidelines & Prohibited Conduct</h2>
               <p>
                 FinVerse hosts a community forum intended for peer learning and educational discussion. When posting content, you agree not to:
               </p>
@@ -102,7 +102,7 @@ export default function TermsPage() {
 
             {/* Section 5 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">5. AI Finance Tutor Usage</h2>
+              <h2 className="text-lg font-semibold text-foreground">5. AI Finance Tutor Usage</h2>
               <p>
                 The AI Finance Tutor is an artificial intelligence system trained to explain educational concepts. AI responses may occasionally be incomplete or inaccurate. The AI Tutor is programmed not to provide buy/sell advice or stock recommendations. You must independently verify any information before acting upon it.
               </p>
@@ -110,7 +110,7 @@ export default function TermsPage() {
 
             {/* Section 6 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">6. Intellectual Property</h2>
+              <h2 className="text-lg font-semibold text-foreground">6. Intellectual Property</h2>
               <p>
                 All original curriculum content, lesson structures, interactive quizzes, dictionary definitions, platform designs, code, and graphics are the intellectual property of FinVerse and are protected by applicable copyright laws. You are granted a limited, personal, non-commercial license to view and complete modules for educational purposes.
               </p>
@@ -118,7 +118,7 @@ export default function TermsPage() {
 
             {/* Section 7 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">7. Limitation of Liability</h2>
+              <h2 className="text-lg font-semibold text-foreground">7. Limitation of Liability</h2>
               <p>
                 To the fullest extent permitted by law, FinVerse, its creators, and contributors shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising from your use of the Platform, educational materials, calculators, or AI responses. You assume full responsibility for your financial decisions.
               </p>
@@ -126,7 +126,7 @@ export default function TermsPage() {
 
             {/* Section 8 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">8. Changes to These Terms</h2>
+              <h2 className="text-lg font-semibold text-foreground">8. Changes to These Terms</h2>
               <p>
                 We may revise these Terms as the Platform evolves. When material changes are made, the &quot;Last updated&quot; date and policy version will be updated. Continued use of FinVerse following modifications constitutes your acceptance of the revised Terms.
               </p>

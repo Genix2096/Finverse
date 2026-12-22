@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TrendingUp } from "lucide-react";
+import { LogoMark } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
 import { siteConfig, footerSections } from "@/lib/constants";
 
@@ -31,10 +31,8 @@ export function Footer() {
                 className="mb-4 inline-flex items-center gap-2.5"
                 aria-label={siteConfig.name}
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-                  <TrendingUp size={18} />
-                </div>
-                <span className="text-xl font-bold tracking-tight text-foreground">
+                <LogoMark />
+                <span className="font-heading text-xl font-semibold text-foreground">
                   FinVerse
                 </span>
               </Link>
@@ -63,7 +61,7 @@ export function Footer() {
             {/* Links Columns */}
             {footerSections.map((section) => (
               <div key={section.title} className="col-span-1">
-                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground">
+                <h3 className="mb-3 text-xs font-semibold text-foreground">
                   {section.title}
                 </h3>
                 <ul className="flex flex-col gap-2.5">

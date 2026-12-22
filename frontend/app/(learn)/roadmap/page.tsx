@@ -30,14 +30,16 @@ import type {
   OnboardingStatus,
   WeakTopicAnalysis,
 } from "@/types/roadmap";
+import { LearningPathsSkeleton, RoadmapSkeleton } from "@/components/ui/PageSkeletons";
+import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
 
 const DEFAULT_PATH = "personal-finance-fundamentals";
 
 export default function RoadmapPage() {
-  const { user } = useAuth();
+  const { user, isLoading: authLoading } = useAuth();
   const isAuthenticated = !!user;
 
-  const [paths, setPaths] = useState<LearningPath[]>([]);
+  const [paths, setPaths] = useState<LearningPath[] | null>(null);
   const [activePath, setActivePath] = useState<string>(DEFAULT_PATH);
   const [roadmap, setRoadmap] = useState<RoadmapData | null>(null);
   const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
@@ -161,7 +163,7 @@ export default function RoadmapPage() {
               <Map className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-semibold text-foreground">
                 Learning Roadmap
               </h1>
               <p className="text-sm sm:text-base text-muted-foreground mt-1 leading-relaxed">
@@ -176,21 +178,24 @@ export default function RoadmapPage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="mt-4 flex items-center gap-3 px-4 py-3 rounded-xl bg-violet-500/8 border border-violet-500/20 cursor-pointer hover:bg-violet-500/12 transition-colors"
-              onClick={() => setShowOnboarding(true)}
+              className="mt-4 flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/8 border border-primary/20"
             >
-              <Sparkles className="w-4 h-4 text-violet-700 dark:text-violet-400 flex-shrink-0" />
+              <Sparkles className="w-4 h-4 text-primary flex-shrink-0" />
               <p className="text-sm text-muted-foreground flex-1">
-                <span className="text-violet-700 dark:text-violet-400 font-semibold">Personalise your roadmap</span> — tell us your goals and we'll recommend the perfect learning path.
+                <span className="text-primary font-semibold">Personalise your roadmap</span> — tell us your goals and we'll recommend the perfect learning path.
               </p>
-              <button className="text-xs font-bold text-violet-700 dark:text-violet-400 px-3 py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/20 hover:bg-violet-500/20 transition-colors shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowOnboarding(true)}
+                className="text-xs font-semibold text-primary px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-colors shrink-0 cursor-pointer"
+              >
                 Start →
               </button>
             </motion.div>
           )}
 
           {/* Auth prompt for guests */}
-          {!isAuthenticated && (
+          {!isAuthenticated && !authLoading && (
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -217,16 +222,18 @@ export default function RoadmapPage() {
         </motion.div>
 
         {/* ── Path Selector ───────────────────────────────────────────── */}
-        {paths.length > 0 && (
-          <div className="mb-8">
-            <LearningPathSelector
-              paths={paths}
-              activePath={activePath}
-              onSelect={handlePathSelect}
-              isAuthenticated={isAuthenticated}
-            />
-          </div>
-        )}
+        <SkeletonSwap loading={paths === null && !error} skeleton={<LearningPathsSkeleton />}>
+          {() => paths && paths.length > 0 && (
+            <div className="mb-8">
+              <LearningPathSelector
+                paths={paths}
+                activePath={activePath}
+                onSelect={handlePathSelect}
+                isAuthenticated={isAuthenticated}
+              />
+            </div>
+          )}
+        </SkeletonSwap>
 
         {/* ── Error State ─────────────────────────────────────────────── */}
         {error && (
@@ -235,215 +242,199 @@ export default function RoadmapPage() {
           </div>
         )}
 
-        {/* ── Loading State ───────────────────────────────────────────── */}
-        {loading && !error && (
-          <div className="grid lg:grid-cols-[1fr_340px] gap-8">
-            <div className="space-y-3">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-20 rounded-xl bg-secondary animate-pulse"
-                />
-              ))}
-            </div>
-            <div className="space-y-4">
-              <div className="h-64 rounded-xl bg-secondary animate-pulse" />
-              <div className="h-48 rounded-xl bg-secondary animate-pulse" />
-            </div>
-          </div>
-        )}
+        {!error && (
+          <SkeletonSwap loading={loading} skeleton={<RoadmapSkeleton />}>
+            {() => roadmap && (
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8 items-start">
 
-        {/* ── Main Content ────────────────────────────────────────────── */}
-        {!loading && !error && roadmap && (
-          <div className="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
+                {/* ── Left: Roadmap Graph ─────────────────────────── */}
+                <div className="space-y-6">
+                  {/* Legend */}
+                  <RoadmapLegend />
 
-            {/* ── Left: Roadmap Graph ─────────────────────────── */}
-            <div className="space-y-6">
-              {/* Legend */}
-              <RoadmapLegend />
+                  {/* Path header + progress */}
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h2 className="text-xl font-semibold text-foreground">
+                          {roadmap.path.title}
+                        </h2>
+                        <p className="text-sm text-muted-foreground mt-0.5 max-w-md">
+                          {roadmap.path.description}
+                        </p>
+                      </div>
+                      {switchingPath && (
+                        <span className="text-xs text-primary">
+                          Saving…
+                        </span>
+                      )}
+                    </div>
 
-              {/* Path header + progress */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h2 className="text-xl font-bold text-foreground">
-                      {roadmap.path.title}
-                    </h2>
-                    <p className="text-sm text-muted-foreground mt-0.5 max-w-md">
-                      {roadmap.path.description}
-                    </p>
+                    {/* Inline progress bar */}
+                    {roadmap.stats.completedNodes > 0 && (
+                      <PathProgress
+                        progressPercentage={roadmap.stats.progressPercentage}
+                        completedNodes={roadmap.stats.completedNodes}
+                        totalNodes={roadmap.stats.totalNodes}
+                        pathTitle={roadmap.path.title}
+                      />
+                    )}
                   </div>
-                  {switchingPath && (
-                    <span className="text-xs text-primary animate-pulse">
-                      Saving…
-                    </span>
+
+                  {/* Graph */}
+                  <RoadmapGraph nodes={roadmap.nodes} />
+
+                  {/* ── Weak Topics Section ──────────────────────── */}
+                  {isAuthenticated && weakTopics.length > 0 && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.4 }}
+                      className="pt-4"
+                    >
+                      <div className="flex items-center gap-2 mb-4">
+                        <AlertTriangle className="w-4 h-4 text-warning" />
+                        <h3 className="text-foreground font-semibold">Weak Topics</h3>
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-warning/15 text-warning border border-warning/20">
+                          {weakTopics.length}
+                        </span>
+                        <p className="text-xs text-muted-foreground ml-1">Topics where your quiz score is below 70%</p>
+                      </div>
+
+                      <div className="space-y-3">
+                        {shownWeakTopics.map((topic, i) => (
+                          <WeakTopicCard key={topic.categoryId} topic={topic} index={i} />
+                        ))}
+                      </div>
+
+                      {weakTopics.length > 2 && (
+                        <button
+                          onClick={() => setShowAllWeakTopics(!showAllWeakTopics)}
+                          className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                        >
+                          {showAllWeakTopics ? (
+                            <><ChevronUp className="w-3.5 h-3.5" /> Show less</>
+                          ) : (
+                            <><ChevronDown className="w-3.5 h-3.5" /> Show {weakTopics.length - 2} more</>
+                          )}
+                        </button>
+                      )}
+                    </motion.div>
                   )}
                 </div>
 
-                {/* Inline progress bar */}
-                {roadmap.stats.completedNodes > 0 && (
-                  <PathProgress
-                    progressPercentage={roadmap.stats.progressPercentage}
-                    completedNodes={roadmap.stats.completedNodes}
-                    totalNodes={roadmap.stats.totalNodes}
-                    pathTitle={roadmap.path.title}
-                    pathColor={roadmap.path.color || "#FF6B35"}
-                  />
-                )}
-              </div>
+                {/* ── Right: Sidebar ──────────────────────────────── */}
+                <div className="space-y-6 lg:sticky lg:top-6">
 
-              {/* Graph */}
-              <RoadmapGraph nodes={roadmap.nodes} />
-
-              {/* ── Weak Topics Section ──────────────────────── */}
-              {isAuthenticated && weakTopics.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 }}
-                  className="pt-4"
-                >
-                  <div className="flex items-center gap-2 mb-4">
-                    <AlertTriangle className="w-4 h-4 text-amber-800 dark:text-amber-400" />
-                    <h3 className="text-foreground font-bold">Weak Topics</h3>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-500/20">
-                      {weakTopics.length}
-                    </span>
-                    <p className="text-xs text-muted-foreground ml-1">Topics where your quiz score is below 70%</p>
-                  </div>
-
-                  <div className="space-y-3">
-                    {shownWeakTopics.map((topic, i) => (
-                      <WeakTopicCard key={topic.categoryId} topic={topic} index={i} />
-                    ))}
-                  </div>
-
-                  {weakTopics.length > 2 && (
-                    <button
-                      onClick={() => setShowAllWeakTopics(!showAllWeakTopics)}
-                      className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {showAllWeakTopics ? (
-                        <><ChevronUp className="w-3.5 h-3.5" /> Show less</>
-                      ) : (
-                        <><ChevronDown className="w-3.5 h-3.5" /> Show {weakTopics.length - 2} more</>
-                      )}
-                    </button>
-                  )}
-                </motion.div>
-              )}
-            </div>
-
-            {/* ── Right: Sidebar ──────────────────────────────── */}
-            <div className="space-y-6 lg:sticky lg:top-6">
-
-              {/* Progress Circle */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
-              >
-                <h3 className="text-xs font-semibold text-muted-foreground mb-5 uppercase tracking-wider">
-                  Your Progress
-                </h3>
-                <ProgressCircle stats={roadmap.stats} />
-              </motion.div>
-
-              {/* Estimated Completion */}
-              {isAuthenticated && (
-                <EstimatedCompletionCard
-                  stats={roadmap.stats}
-                  dailyStudyMinutes={onboarding?.dailyStudyMinutes ?? 30}
-                />
-              )}
-
-              {/* Continue Learning (authenticated + enrolled) */}
-              {isAuthenticated && roadmap.enrollment && (
-                <ContinueLearningCard
-                  enrollment={roadmap.enrollment}
-                  categorySlug={
-                    roadmap.nodes.find(
-                      (n) => n.lessonSlug === roadmap.enrollment?.currentLessonSlug
-                    )?.categorySlug
-                  }
-                />
-              )}
-
-              {/* Recommendation (authenticated) */}
-              {isAuthenticated && recommendation && (
-                <RecommendationCard recommendation={recommendation} />
-              )}
-
-              {/* Guest CTA */}
-              {!isAuthenticated && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
-                  className="rounded-2xl border border-dashed border-border bg-card/50 p-6 text-center"
-                >
-                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 mx-auto mb-3">
-                    <Sparkles className="w-6 h-6 text-primary" />
-                  </div>
-                  <h3 className="font-semibold text-foreground mb-1.5">
-                    Unlock Your Roadmap
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Sign in to track progress, get personalised recommendations,
-                    and continue where you left off.
-                  </p>
-                  <Link
-                    href="/login"
-                    id="roadmap-cta-signin"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-all shadow-sm"
+                  {/* Progress Circle */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 }}
+                    className="rounded-2xl border border-border bg-card p-6"
                   >
-                    <LogIn className="w-4 h-4" />
-                    Sign In Free
-                  </Link>
-                </motion.div>
-              )}
+                    <h3 className="text-xs font-semibold text-muted-foreground mb-5">
+                      Your Progress
+                    </h3>
+                    <ProgressCircle stats={roadmap.stats} />
+                  </motion.div>
 
-              {/* Path stats */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="rounded-2xl border border-border bg-card p-5 grid grid-cols-2 gap-3 shadow-sm"
-              >
-                {[
-                  {
-                    label: "Total Lessons",
-                    value: roadmap.path.nodeCount,
-                    unit: "",
-                  },
-                  {
-                    label: "Est. Duration",
-                    value: Math.ceil(roadmap.path.estimatedTotalMinutes / 60),
-                    unit: "h",
-                  },
-                  {
-                    label: "Completed",
-                    value: roadmap.stats.completedNodes,
-                    unit: "",
-                  },
-                  {
-                    label: "Remaining",
-                    value: roadmap.stats.remainingNodes,
-                    unit: "",
-                  },
-                ].map((s) => (
-                  <div key={s.label} className="text-center">
-                    <p className="text-xl font-bold text-foreground tabular-nums font-mono">
-                      {s.value}
-                      <span className="text-xs text-muted-foreground">{s.unit}</span>
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{s.label}</p>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-          </div>
+                  {/* Estimated Completion */}
+                  {isAuthenticated && (
+                    <EstimatedCompletionCard
+                      stats={roadmap.stats}
+                      dailyStudyMinutes={onboarding?.dailyStudyMinutes ?? 30}
+                    />
+                  )}
+
+                  {/* Continue Learning (authenticated + enrolled) */}
+                  {isAuthenticated && roadmap.enrollment && (
+                    <ContinueLearningCard
+                      enrollment={roadmap.enrollment}
+                      categorySlug={
+                        roadmap.nodes.find(
+                          (n) => n.lessonSlug === roadmap.enrollment?.currentLessonSlug
+                        )?.categorySlug
+                      }
+                    />
+                  )}
+
+                  {/* Recommendation (authenticated) */}
+                  {isAuthenticated && recommendation && (
+                    <RecommendationCard recommendation={recommendation} />
+                  )}
+
+                  {/* Guest CTA */}
+                  {!isAuthenticated && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.3 }}
+                      className="rounded-2xl border border-dashed border-border bg-card/50 p-6 text-center"
+                    >
+                      <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 mx-auto mb-3">
+                        <Sparkles className="w-6 h-6 text-primary" />
+                      </div>
+                      <h3 className="font-semibold text-foreground mb-1.5">
+                        Unlock Your Roadmap
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        Sign in to track progress, get personalised recommendations,
+                        and continue where you left off.
+                      </p>
+                      <Link
+                        href="/login"
+                        id="roadmap-cta-signin"
+                        className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-all"
+                      >
+                        <LogIn className="w-4 h-4" />
+                        Sign In Free
+                      </Link>
+                    </motion.div>
+                  )}
+
+                  {/* Path stats */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 }}
+                    className="rounded-2xl border border-border bg-card p-5 grid grid-cols-2 gap-3"
+                  >
+                    {[
+                      {
+                        label: "Total Lessons",
+                        value: roadmap.path.nodeCount,
+                        unit: "",
+                      },
+                      {
+                        label: "Est. Duration",
+                        value: Math.ceil(roadmap.path.estimatedTotalMinutes / 60),
+                        unit: "h",
+                      },
+                      {
+                        label: "Completed",
+                        value: roadmap.stats.completedNodes,
+                        unit: "",
+                      },
+                      {
+                        label: "Remaining",
+                        value: roadmap.stats.remainingNodes,
+                        unit: "",
+                      },
+                    ].map((s) => (
+                      <div key={s.label} className="text-center">
+                        <p className="text-xl font-medium text-foreground tabular-nums font-mono">
+                          {s.value}
+                          <span className="text-xs text-muted-foreground">{s.unit}</span>
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{s.label}</p>
+                      </div>
+                    ))}
+                  </motion.div>
+                </div>
+              </div>
+            )}
+          </SkeletonSwap>
         )}
       </div>
     </div>

@@ -21,7 +21,6 @@ const platformPillars = [
     icon: BookOpen,
     href: "/learn",
     badge: "Curriculum",
-    color: "#FF6B35",
   },
   {
     title: "Visual Learning Roadmap",
@@ -29,7 +28,6 @@ const platformPillars = [
     icon: Map,
     href: "/roadmap",
     badge: "Guided Path",
-    color: "#3B82F6",
   },
   {
     title: "5 Financial Calculators",
@@ -37,7 +35,6 @@ const platformPillars = [
     icon: Calculator,
     href: "/calculators",
     badge: "Interactive Tools",
-    color: "#10B981",
   },
   {
     title: "24/7 AI Finance Tutor",
@@ -45,7 +42,6 @@ const platformPillars = [
     icon: Bot,
     href: "/ai-tutor",
     badge: "AI Powered",
-    color: "#8B5CF6",
   },
   {
     title: "Community Discussions",
@@ -53,7 +49,6 @@ const platformPillars = [
     icon: Users,
     href: "/community",
     badge: "Collaborative",
-    color: "#EC4899",
   },
   {
     title: "Finance Dictionary",
@@ -61,7 +56,6 @@ const platformPillars = [
     icon: BookMarked,
     href: "/dictionary",
     badge: "Reference",
-    color: "#6366F1",
   },
 ];
 
@@ -89,25 +83,21 @@ export function TestimonialsSection() {
             >
               <Link
                 href={pillar.href}
-                className="group relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md dark:border-[rgba(255,255,255,0.08)] dark:bg-[rgba(255,255,255,0.03)] dark:hover:border-[rgba(255,107,53,0.35)] dark:hover:bg-[rgba(255,255,255,0.06)] dark:hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+                className="pressable group relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-colors duration-200 hover:border-border-strong hover:bg-secondary/40"
               >
                 <div>
                   <div className="mb-4 flex items-center justify-between">
                     <div
-                      className="flex h-11 w-11 items-center justify-center rounded-xl transition-transform group-hover:scale-105"
-                      style={{
-                        background: `${pillar.color}20`,
-                        color: pillar.color,
-                      }}
+                      className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-tint text-primary"
                     >
                       <Icon size={22} />
                     </div>
-                    <span className="rounded-full border border-border bg-secondary px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                    <span className="rounded-full border border-border bg-secondary px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                       {pillar.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
                     {pillar.title}
                   </h3>
 
@@ -132,9 +122,9 @@ export function TestimonialsSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mt-16 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-8 sm:p-10 text-center"
+        className="mt-16 rounded-2xl border border-primary/25 bg-primary-tint p-8 sm:p-10 text-center"
       >
-        <p className="text-2xl sm:text-3xl font-extrabold text-foreground mb-3">
+        <p className="text-2xl sm:text-3xl font-semibold text-foreground mb-3">
           Take Control of Your Financial Future
         </p>
         <p className="text-sm sm:text-base text-muted-foreground mb-6 max-w-xl mx-auto">
@@ -143,7 +133,7 @@ export function TestimonialsSection() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/register"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-[rgba(255,107,53,0.3)] hover:bg-[#E55A24] hover:shadow-[rgba(255,107,53,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+            className="pressable inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover transition-colors"
           >
             Create Free Account
             <ChevronRight size={16} />

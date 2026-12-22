@@ -56,7 +56,6 @@ export default function CommunityBookmarkButton({
 
   return (
     <motion.button
-      whileTap={{ scale: 0.9 }}
       onClick={handleClick}
       disabled={isLoading}
       aria-label={bookmarked ? "Remove bookmark" : "Bookmark this post"}
@@ -71,7 +70,7 @@ export default function CommunityBookmarkButton({
     >
       <Bookmark
         size={isSm ? 13 : 15}
-        className={bookmarked ? "fill-[#FF6B35]" : ""}
+        className={bookmarked ? "fill-primary" : ""}
       />
     </motion.button>
   );

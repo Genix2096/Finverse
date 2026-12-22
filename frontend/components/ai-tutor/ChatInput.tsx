@@ -40,7 +40,7 @@ export function ChatInput({
   const canSend = !disabled && value.trim().length > 0;
 
   return (
-    <div className="relative flex items-end gap-3 p-3 rounded-2xl bg-card border border-border focus-within:border-primary/50 focus-within:bg-card transition-all duration-200 shadow-sm">
+    <div className="focus-box relative flex items-end gap-3 p-3 rounded-2xl bg-card border border-border transition-all duration-200">
       <textarea
         ref={textareaRef}
         id="ai-tutor-input"
@@ -58,12 +58,10 @@ export function ChatInput({
         aria-label="Send message"
         onClick={onSend}
         disabled={!canSend}
-        whileHover={canSend ? { scale: 1.05 } : {}}
-        whileTap={canSend ? { scale: 0.95 } : {}}
         className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-200 ${
           canSend
-            ? "bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer shadow-sm"
-            : "bg-secondary text-text-muted cursor-not-allowed border border-border"
+            ? "bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer "
+            : "bg-secondary text-muted-foreground cursor-not-allowed border border-border"
         }`}
       >
         <ArrowUp size={16} strokeWidth={2.5} />

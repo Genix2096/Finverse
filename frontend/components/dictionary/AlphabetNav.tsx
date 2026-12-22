@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ScrollRow } from "@/components/ui/ScrollRow";
 
 interface AlphabetNavProps {
   usedLetters: string[];
@@ -14,20 +15,19 @@ export function AlphabetNav({ usedLetters, activeLetter, onLetterClick }: Alphab
   const usedSet = new Set(usedLetters.map((l) => l.toUpperCase()));
 
   return (
-    <div
+    <ScrollRow
       role="navigation"
       aria-label="Browse dictionary alphabetically"
-      className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-hide"
+      className="items-center gap-1 pb-1"
     >
       {/* All button */}
       <motion.button
-        whileTap={{ scale: 0.9 }}
         onClick={() => onLetterClick(null)}
         id="dict-alpha-all"
         aria-pressed={activeLetter === null}
-        className={`flex-shrink-0 w-9 h-9 rounded-xl text-xs font-bold transition-all duration-150 cursor-pointer ${
+        className={`flex-shrink-0 w-9 h-9 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer ${
           activeLetter === null
-            ? "bg-primary text-primary-foreground shadow-sm"
+            ? "bg-primary text-primary-foreground "
             : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent"
         }`}
       >
@@ -41,16 +41,15 @@ export function AlphabetNav({ usedLetters, activeLetter, onLetterClick }: Alphab
         return (
           <motion.button
             key={letter}
-            whileTap={enabled ? { scale: 0.9 } : undefined}
             onClick={enabled ? () => onLetterClick(letter) : undefined}
             id={`dict-alpha-${letter}`}
             aria-pressed={active}
-            aria-disabled={!enabled}
-            className={`flex-shrink-0 w-9 h-9 rounded-xl text-xs font-bold transition-all duration-150 ${
+            disabled={!enabled}
+            className={`flex-shrink-0 w-9 h-9 rounded-xl text-xs font-semibold transition-all duration-150 ${
               !enabled
                 ? "text-muted-foreground/30 cursor-not-allowed"
                 : active
-                ? "bg-primary text-primary-foreground shadow-sm cursor-pointer"
+                ? "bg-primary text-primary-foreground cursor-pointer"
                 : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer"
             }`}
           >
@@ -58,6 +57,6 @@ export function AlphabetNav({ usedLetters, activeLetter, onLetterClick }: Alphab
           </motion.button>
         );
       })}
-    </div>
+    </ScrollRow>
   );
 }

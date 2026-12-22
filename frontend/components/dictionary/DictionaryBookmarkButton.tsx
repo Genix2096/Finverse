@@ -50,7 +50,6 @@ export function DictionaryBookmarkButton({
 
   return (
     <motion.button
-      whileTap={{ scale: 0.85 }}
       onClick={handleClick}
       id={`dict-bookmark-${termSlug}`}
       aria-label={saved ? "Remove bookmark" : "Bookmark this term"}

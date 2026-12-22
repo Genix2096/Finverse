@@ -3,6 +3,7 @@
 import { useState, useEffect, use } from "react";
 import { notFound } from "next/navigation";
 import CommunityPostDetail from "@/components/community/CommunityPostDetail";
+import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
 import { CommunityPostDetailSkeleton } from "@/components/community/CommunitySkeleton";
 import { getPostBySlug, getReplies } from "@/lib/community-api";
 import type { CommunityPostDetail as PostDetailType, CommunityReply } from "@/types/community";
@@ -59,9 +60,8 @@ export default function CommunityPostDetailPage({ params }: Props) {
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 md:px-8 py-6">
-      {isLoadingPost ? (
-        <CommunityPostDetailSkeleton />
-      ) : post ? (
+      <SkeletonSwap loading={isLoadingPost} skeleton={<CommunityPostDetailSkeleton />}>
+        {() => post ? (
         <CommunityPostDetail
           post={post}
           replies={replies}
@@ -69,6 +69,7 @@ export default function CommunityPostDetailPage({ params }: Props) {
           isLoadingReplies={isLoadingReplies}
         />
       ) : null}
+      </SkeletonSwap>
     </div>
   );
 }

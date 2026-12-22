@@ -20,40 +20,36 @@ const STATE_CONFIG = {
     badge: "text-positive bg-positive/10",
     badgeText: "Completed",
     cursor: "cursor-pointer",
-    glowClass: "",
   },
   CURRENT: {
-    ring: "ring-primary/40",
+    ring: "ring-marker/40",
     bg: "bg-secondary",
-    border: "border-primary/40",
-    dot: "bg-primary",
-    icon: <ChevronRight className="w-5 h-5 text-primary" />,
-    badge: "text-primary bg-primary/10",
+    border: "border-marker/40",
+    dot: "bg-marker",
+    icon: <ChevronRight className="w-5 h-5 text-marker" />,
+    badge: "text-marker bg-marker/10",
     badgeText: "Current",
     cursor: "cursor-pointer",
-    glowClass: "",
   },
   RECOMMENDED: {
-    ring: "ring-purple-500/30",
+    ring: "ring-primary/30",
     bg: "bg-card",
-    border: "border-purple-500/30",
-    dot: "bg-purple-500 dark:bg-purple-400",
-    icon: <Star className="w-5 h-5 text-purple-700 dark:text-purple-400" />,
-    badge: "text-purple-700 dark:text-purple-400 bg-purple-500/10",
+    border: "border-primary/30",
+    dot: "bg-primary",
+    icon: <Star className="w-5 h-5 text-primary" />,
+    badge: "text-primary bg-primary/10",
     badgeText: "Recommended",
     cursor: "cursor-pointer",
-    glowClass: "",
   },
   UNLOCKED: {
     ring: "ring-border",
     bg: "bg-card",
     border: "border-border",
-    dot: "bg-amber-500 dark:bg-amber-400",
-    icon: <BookOpen className="w-5 h-5 text-amber-800 dark:text-amber-400" />,
-    badge: "text-amber-800 dark:text-amber-400 bg-amber-500/10",
+    dot: "bg-info",
+    icon: <BookOpen className="w-5 h-5 text-info" />,
+    badge: "text-info bg-info/10",
     badgeText: "Unlocked",
     cursor: "cursor-pointer",
-    glowClass: "",
   },
   LOCKED: {
     ring: "ring-border/40",
@@ -64,14 +60,13 @@ const STATE_CONFIG = {
     badge: "text-muted-foreground bg-secondary",
     badgeText: "Locked",
     cursor: "cursor-not-allowed",
-    glowClass: "",
   },
 } as const;
 
 const DIFFICULTY_COLORS = {
-  BEGINNER: "text-emerald-800 dark:text-emerald-400",
-  INTERMEDIATE: "text-amber-800 dark:text-amber-400",
-  ADVANCED: "text-rose-700 dark:text-rose-400",
+  BEGINNER: "text-positive",
+  INTERMEDIATE: "text-warning",
+  ADVANCED: "text-destructive",
 } as const;
 
 export function RoadmapNodeCard({ node, index }: RoadmapNodeCardProps) {
@@ -83,17 +78,16 @@ export function RoadmapNodeCard({ node, index }: RoadmapNodeCardProps) {
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.06, duration: 0.4 }}
-      whileHover={isClickable ? { scale: 1.01, x: 4 } : {}}
       className={`
         relative flex items-center gap-4 p-4 rounded-xl border ring-1
         transition-all duration-200 group
-        ${config.bg} ${config.border} ${config.ring} ${config.glowClass} ${config.cursor}
+        ${config.bg} ${config.border} ${config.ring} ${config.cursor}
       `}
     >
       {/* CURRENT animated pulse ring */}
       {node.state === "CURRENT" && (
         <motion.div
-          className="absolute inset-0 rounded-xl ring-2 ring-primary/30"
+          className="absolute inset-0 rounded-xl ring-2 ring-marker/30"
           animate={{ opacity: [0.3, 0.8, 0.3] }}
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
         />

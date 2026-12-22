@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
-
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -19,11 +17,15 @@
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-primary: var(--sidebar-primary);
 
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-tint: var(--primary-tint);
+  --color-primary-tint-foreground: var(--primary-tint-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -31,7 +33,14 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
 
-  --color-brand-orange: var(--brand-orange);
+  /* Orange: highlights such as XP, streaks and "today". Never buttons or errors */
+  --color-reward: var(--reward);
+  --color-reward-foreground: var(--reward-foreground);
+  --color-reward-tint: var(--reward-tint);
+  --color-reward-tint-foreground: var(--reward-tint-foreground);
+  /* "You are here", e.g. the current roadmap lesson */
+  --color-marker: var(--marker);
+  --color-info: var(--info);
   --color-positive: var(--positive);
   --color-positive-foreground: var(--positive-foreground);
   --color-warning: var(--warning);
@@ -42,6 +51,9 @@
   /* Text only (text-primary, ...): the fills above are too light to read as text */
   --text-color-primary: var(--primary-text);
   --text-color-positive: var(--positive-text);
+  --text-color-reward: var(--reward-text);
+  --text-color-marker: var(--marker-text);
+  --text-color-info: var(--info-text);
   --text-color-warning: var(--warning-text);
   --text-color-destructive: var(--destructive-text);
 
@@ -51,135 +63,169 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-outfit), var(--font-figtree), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), var(--font-figtree), ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --radius-2xl: 24px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
   --radius-full: 9999px;
 
-  --shadow-sidebar: var(--shadow-sidebar);
   --shadow-panel: var(--shadow-panel);
+  --shadow-popover: var(--shadow-popover);
 }
 
-/* ─── Light Theme Palette ────────────────────────────────────────── */
+/* ─── Remix A: light ─────────────────────────────────────────────── */
 :root {
-  --background: #F5F5F7;
-  --foreground: #18181B;
+  color-scheme: light;
+
+  --background: #FAFCFD;
+  --foreground: #1E2933;
 
   --card: #FFFFFF;
-  --card-foreground: #18181B;
-
+  --card-foreground: #1E2933;
   --surface-elevated: #FFFFFF;
-  --surface-elevated-foreground: #18181B;
-
-  --sidebar-bg: #FFFFFF;
-  --sidebar-foreground: #18181B;
-  --sidebar-border: rgba(24, 24, 27, 0.08);
-  --sidebar-accent: #F0F0F3;
-  --sidebar-accent-foreground: #18181B;
-  --sidebar-muted: #666673;
-
+  --surface-elevated-foreground: #1E2933;
   --popover: #FFFFFF;
-  --popover-foreground: #18181B;
+  --popover-foreground: #1E2933;
 
-  --primary: #FF6B35;
-  --primary-foreground: #18181B;
+  /* The sidebar is deep teal here and near-black teal in dark mode */
+  --sidebar-bg: #0B4740;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-border: #14645E;
+  --sidebar-accent: #14645E;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-muted: #C4D9D5;
+  --sidebar-primary: #FFFFFF;
+  --sidebar-ring: #FFFFFF;
 
-  --secondary: #F0F0F3;
-  --secondary-foreground: #18181B;
+  --primary: #168765;
+  --primary-hover: #127054;
+  --primary-foreground: #FFFFFF;
+  --primary-tint: #E2F2EC;
+  --primary-tint-foreground: #0F5F47;
 
-  --muted: #F0F0F3;
-  --muted-foreground: #626270;
-  --text-muted: #666673;
+  --secondary: #F1F5F6;
+  --secondary-foreground: #1E2933;
+  --muted: #F1F5F6;
+  --muted-foreground: #64736F;
+  --accent: #F1F5F6;
+  --accent-foreground: #1E2933;
 
-  --accent: #F0F0F3;
-  --accent-foreground: #18181B;
+  --reward: #F58220;
+  --reward-tint: #FEECDD;
+  --reward-foreground: #1E2933;
+  --skeleton-shimmer: rgb(255 255 255 / 0.65);
+  --reward-tint-foreground: #944A05;
 
-  --brand-orange: #FF6B35;
-  --positive: #16834B;
+  --positive: #168765;
   --positive-foreground: #FFFFFF;
-  --warning: #D97706;
-  --warning-foreground: #18181B;
-  --destructive: #DC2626;
+  --warning: #F58220;
+  --warning-foreground: #1E2933;
+  --destructive: #C0392B;
   --destructive-foreground: #FFFFFF;
+  --info: #2F6690;
+  --marker: #F58220;
 
-  /* At least 4.5:1 on the page, on cards and on their own 10% tints */
-  --primary-text: #B23A0A;
-  --positive-text: #116B3E;
-  --warning-text: #92400E;
-  --destructive-text: #B91C1C;
+  /* Text versions: at least 4.5:1 on the page, on cards and on their own 10% tints */
+  --primary-text: #137457;
+  --reward-text: #9C4F0A;
+  --marker-text: #9C4F0A;
+  --positive-text: #137457;
+  --warning-text: #9C4F0A;
+  --destructive-text: #A93226;
+  --info-text: #28587C;
 
-  --border: rgba(24, 24, 27, 0.09);
-  --border-subtle: rgba(24, 24, 27, 0.05);
-  --border-strong: rgba(24, 24, 27, 0.16);
+  --border: #DCE5E2;
+  --border-subtle: #E8EEEC;
+  --border-strong: #B4C4BF;
   --input: #FFFFFF;
-  --ring: #FF6B35;
-  --radius: 14px;
+  --ring: #168765;
 
-  --shadow-sidebar: 0 4px 24px -2px rgba(20, 20, 35, 0.07), 0 1px 3px rgba(20, 20, 35, 0.04);
-  --shadow-panel: 0 4px 20px -2px rgba(20, 20, 35, 0.05), 0 1px 3px rgba(20, 20, 35, 0.03);
+  --shadow-panel: 0 1px 2px rgba(30, 41, 51, 0.04);
+  --shadow-popover: 0 12px 32px -8px rgba(30, 41, 51, 0.22);
 }
 
-/* ─── Dark Theme Palette (Default Direction) ─────────────────────── */
+/* ─── Remix A: dark (default) ────────────────────────────────────── */
 .dark {
-  --background: #0A0A0A;
-  --foreground: #FAFAFA;
+  color-scheme: dark;
 
-  --card: #111111;
-  --card-foreground: #FAFAFA;
+  --background: #0A1F1C;
+  --foreground: #EEF5F3;
 
-  --surface-elevated: #222222;
-  --surface-elevated-foreground: #FAFAFA;
+  --card: #102B27;
+  --card-foreground: #EEF5F3;
+  --surface-elevated: #102B27;
+  --surface-elevated-foreground: #EEF5F3;
+  --popover: #102B27;
+  --popover-foreground: #EEF5F3;
 
-  --sidebar-bg: #0F0F0F;
-  --sidebar-foreground: #FAFAFA;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-accent: #1A1A1A;
-  --sidebar-accent-foreground: #FAFAFA;
-  --sidebar-muted: #8A8A94;
+  --sidebar-bg: #061513;
+  --sidebar-foreground: #EEF5F3;
+  --sidebar-border: #17403A;
+  --sidebar-accent: #14645E;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-muted: #A9BFB9;
+  --sidebar-primary: #FFFFFF;
+  --sidebar-ring: #34C08F;
 
-  --popover: #161616;
-  --popover-foreground: #FAFAFA;
+  --primary: #34C08F;
+  --primary-hover: #58D1A7;
+  --primary-foreground: #04140E;
+  --primary-tint: #143D33;
+  --primary-tint-foreground: #93E0C2;
 
-  --primary: #FF6B35;
-  --primary-foreground: #18181B;
+  --secondary: #183934;
+  --secondary-foreground: #EEF5F3;
+  --muted: #183934;
+  --muted-foreground: #9DB3AD;
+  --accent: #183934;
+  --accent-foreground: #EEF5F3;
 
-  --secondary: #1A1A1A;
-  --secondary-foreground: #FAFAFA;
+  --reward: #F58220;
+  --reward-tint: #3B2614;
+  --reward-foreground: #0A1F1C;
+  --skeleton-shimmer: rgb(255 255 255 / 0.06);
+  --reward-tint-foreground: #FFBE8A;
 
-  --muted: #1A1A1A;
-  --muted-foreground: #A1A1AA;
-  --text-muted: #8A8A94;
+  --positive: #34C08F;
+  --positive-foreground: #04140E;
+  --warning: #F58220;
+  --warning-foreground: #0A1F1C;
+  --destructive: #F0958A;
+  --destructive-foreground: #1F0B08;
+  --info: #7FB8DC;
+  --marker: #F58220;
 
-  --accent: #1A1A1A;
-  --accent-foreground: #FAFAFA;
+  --primary-text: #45CC9C;
+  --reward-text: #FFB273;
+  --marker-text: #FFB273;
+  --positive-text: #45CC9C;
+  --warning-text: #FFB273;
+  --destructive-text: #F0958A;
+  --info-text: #8CC1E2;
 
-  --brand-orange: #FF6B35;
-  --positive: #55D98A;
-  --positive-foreground: #0A0A0A;
-  --warning: #F59E0B;
-  --warning-foreground: #0A0A0A;
-  --destructive: #EF4444;
-  --destructive-foreground: #0A0A0A;
+  --border: #24504A;
+  --border-subtle: #1B403A;
+  --border-strong: #3E756C;
+  --input: #0D2622;
+  --ring: #34C08F;
 
-  --primary-text: #FF6B35;
-  --positive-text: #55D98A;
-  --warning-text: #F59E0B;
-  --destructive-text: #F87171;
+  --shadow-panel: none;
+  --shadow-popover: 0 16px 40px -8px rgba(0, 0, 0, 0.55);
+}
 
-  --border: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-strong: rgba(255, 255, 255, 0.15);
-  --input: #141414;
-  --ring: #FF6B35;
-  --radius: 14px;
-
-  --shadow-sidebar: 0 12px 36px -4px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
-  --shadow-panel: 0 8px 30px -4px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+/* Quiet text needs a slightly darker grey on a tint to stay readable (light only) */
+:root:not(.dark) :is(
+  .bg-primary-tint, .bg-primary\/5, .bg-primary\/10, .bg-primary\/15,
+  .bg-positive\/5, .bg-positive\/10, .bg-positive\/15,
+  .bg-info\/5, .bg-info\/10, .bg-warning\/5, .bg-warning\/10,
+  .bg-destructive\/5, .bg-destructive\/10, .bg-reward-tint
+) {
+  --muted-foreground: #586662;
 }
 
 /* ─── Global Reset & Body ────────────────────────────────────────── */
@@ -205,6 +251,15 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+}
+
 /* ─── Scrollbars ────────────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
@@ -216,7 +271,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: var(--border-strong);
   border-radius: 9999px;
 }
 
@@ -225,7 +280,16 @@ body {
 }
 
 /* ─── Focus Styles ──────────────────────────────────────────────── */
-:focus-visible {
+/* One ring for everything. A field inside a box turns its own ring off
+   (outline-none) and the box shows it instead (.focus-box). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.focus-box:has(input:focus-visible, textarea:focus-visible) {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
@@ -239,28 +303,128 @@ body {
   }
 }
 
-/* ─── Custom Utility Classes ─────────────────────────────────────── */
-.gradient-text {
-  background-image: linear-gradient(135deg, #D9480F 0%, #E85D2A 50%, #D9480F 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* ─── Range slider ──────────────────────────────────────────────── */
+.slider {
+  --track: linear-gradient(
+    to right,
+    var(--primary) var(--filled, 0%),
+    var(--primary-tint) var(--filled, 0%)
+  );
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
 }
 
-.dark .gradient-text {
-  background-image: linear-gradient(135deg, #FF6B35 0%, #FFA07A 50%, #FF6B35 100%);
+.slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--track);
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
+.slider::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--track);
 }
 
-.dark .glass {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -6px;
+  border: 3px solid var(--card);
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--card);
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* ─── Press feedback (see lib/motion.ts) ────────────────────────── */
+:root {
+  --press-scale: 0.97;
+  --ease-spring: linear(0, 0.36 9%, 0.78 19%, 1.02 29%, 1.08 37%, 1.06 47%, 1 66%, 0.995 80%, 1);
+}
+
+button:not([data-press="off"]),
+.pressable {
+  transition:
+    scale 320ms var(--ease-spring),
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled, [data-press="off"]):active,
+  .pressable:active {
+    scale: var(--press-scale);
+    transition-duration: 80ms, 150ms, 150ms, 150ms, 150ms;
+  }
+
+  /* Pressing a button inside a card presses the button, not the card */
+  .pressable:has(button:active) {
+    scale: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ─── Skeletons ─────────────────────────────────────────────────── */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--secondary);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--skeleton-shimmer), transparent);
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+/* loading.tsx files are drawn by the server: wait 150ms, then fade in */
+.skeleton-page {
+  animation: skeleton-appear 200ms ease-out 150ms backwards;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes skeleton-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    display: none;
+  }
+
+  .skeleton-page {
+    animation-duration: 1ms;
+  }
 }

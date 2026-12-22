@@ -61,7 +61,7 @@ export function TradingViewWidget({
       theme: effectiveTheme,
       ...(isForexCrossRates
         ? {
-            backgroundColor: effectiveTheme === "dark" ? "#111111" : "#ffffff",
+            backgroundColor: effectiveTheme === "dark" ? "#102B27" : "#FFFFFF",
           }
         : {}),
     };
@@ -94,7 +94,7 @@ export function TradingViewWidget({
 
   return (
     <div
-      className={`relative w-full rounded-2xl overflow-hidden bg-card border border-border shadow-sm ${className}`}
+      className={`relative w-full rounded-2xl overflow-hidden bg-card border border-border ${className}`}
       style={{ minHeight: heightStyle }}
     >
       {title && <div className="sr-only">{title}</div>}
@@ -102,12 +102,12 @@ export function TradingViewWidget({
       {/* Loading Skeleton Placeholder */}
       {(!mounted || !resolvedTheme || !loaded) && (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center bg-card/90 backdrop-blur-xs z-10 p-6 text-center transition-opacity duration-300"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-card/90 z-10 p-6 text-center transition-opacity duration-300"
           style={{ height: heightStyle }}
           aria-hidden="true"
         >
           <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin mb-3" />
-          <p className="text-xs font-medium text-muted-foreground animate-pulse">
+          <p className="text-xs font-medium text-muted-foreground">
             Loading market data…
           </p>
         </div>

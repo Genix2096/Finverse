@@ -92,9 +92,9 @@ export default function CreatePostForm() {
           placeholder="e.g. What is the difference between SIP and lump-sum investing?"
           maxLength={300}
           className={cn(
-            "w-full rounded-xl border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all",
-            "focus:ring-1 focus:ring-primary/30",
-            errors.title ? "border-destructive/50" : "border-border focus:border-primary/50"
+            "w-full rounded-xl border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-all",
+            "",
+            errors.title ? "border-destructive/50" : "border-border"
           )}
           aria-describedby={errors.title ? "title-error" : undefined}
         />
@@ -113,9 +113,9 @@ export default function CreatePostForm() {
             value={form.categoryId}
             onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
             className={cn(
-              "w-full appearance-none rounded-xl border bg-card px-4 py-3 text-sm outline-none transition-all pr-10",
+              "w-full appearance-none rounded-xl border bg-card px-4 py-3 text-sm transition-all pr-10",
               form.categoryId ? "text-foreground" : "text-muted-foreground",
-              errors.categoryId ? "border-destructive/50" : "border-border focus:border-primary/50"
+              errors.categoryId ? "border-destructive/50" : "border-border"
             )}
             aria-describedby={errors.categoryId ? "cat-error" : undefined}
           >
@@ -144,9 +144,9 @@ export default function CreatePostForm() {
           placeholder="Describe your question or topic in detail. The more context you provide, the better answers you'll receive."
           rows={8}
           className={cn(
-            "w-full rounded-xl border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none resize-none transition-all",
-            "focus:ring-1 focus:ring-primary/30",
-            errors.content ? "border-destructive/50" : "border-border focus:border-primary/50"
+            "w-full rounded-xl border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground resize-none transition-all",
+            "",
+            errors.content ? "border-destructive/50" : "border-border"
           )}
           aria-describedby={errors.content ? "content-error" : undefined}
         />
@@ -159,7 +159,7 @@ export default function CreatePostForm() {
           <span className="flex items-center gap-2">
             <BookOpen size={14} className="text-primary" />
             Related Lesson
-            <span className="rounded-md border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">Optional</span>
+            <span className="rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground">Optional</span>
           </span>
         </label>
 
@@ -186,13 +186,13 @@ export default function CreatePostForm() {
               onChange={(e) => { setLessonQuery(e.target.value); setShowLessonDropdown(true); }}
               onFocus={() => setShowLessonDropdown(true)}
               placeholder="Search for a related lesson…"
-              className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50 transition-all"
+              className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-all"
             />
             {showLessonDropdown && lessonResults.length > 0 && (
               <motion.ul
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="absolute z-20 mt-1 w-full rounded-xl border border-border bg-popover shadow-xl overflow-hidden"
+                className="absolute z-20 mt-1 w-full rounded-xl border border-border bg-popover shadow-popover overflow-hidden"
               >
                 {lessonResults.map((lesson) => (
                   <li key={lesson.id}>
@@ -236,11 +236,9 @@ export default function CreatePostForm() {
           Cancel
         </button>
         <motion.button
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
           type="submit"
           disabled={isLoading}
-          className="flex-2 rounded-xl bg-primary hover:bg-primary/90 px-8 py-3 text-sm font-semibold text-primary-foreground transition-all disabled:opacity-60 shadow-sm"
+          className="flex-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-3 text-sm font-semibold whitespace-nowrap text-primary-foreground sm:px-8 transition-all disabled:opacity-60"
         >
           {isLoading ? "Posting…" : "Post Question"}
         </motion.button>

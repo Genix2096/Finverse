@@ -19,19 +19,19 @@ export function WeakTopicCard({ topic, index = 0 }: WeakTopicCardProps) {
   const scoreColor = isVeryWeak
     ? "text-destructive"
     : isWeak
-    ? "text-amber-800 dark:text-amber-400"
+    ? "text-warning"
     : "text-primary";
 
   const barColor = isVeryWeak
     ? "bg-destructive"
     : isWeak
-    ? "bg-amber-500"
+    ? "bg-warning"
     : "bg-primary";
 
   const borderColor = isVeryWeak
     ? "border-destructive/25 bg-destructive/5"
     : isWeak
-    ? "border-amber-500/25 bg-amber-500/5"
+    ? "border-warning/25 bg-warning/5"
     : "border-primary/25 bg-primary/5";
 
   return (
@@ -46,11 +46,11 @@ export function WeakTopicCard({ topic, index = 0 }: WeakTopicCardProps) {
         <div className="flex items-center gap-2 min-w-0">
           <span className="shrink-0 text-muted-foreground"><CategoryIcon name={topic.categoryIcon} size={18} /></span>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-foreground truncate">{topic.categoryName}</p>
+            <p className="text-sm font-semibold text-foreground truncate">{topic.categoryName}</p>
             <p className="text-xs text-muted-foreground">{topic.attemptCount} quiz attempt{topic.attemptCount > 1 ? "s" : ""}</p>
           </div>
         </div>
-        <span className={`text-xl font-black shrink-0 ${scoreColor}`}>{pct}%</span>
+        <span className={`text-xl font-semibold shrink-0 ${scoreColor}`}>{pct}%</span>
       </div>
 
       {/* Score bar */}

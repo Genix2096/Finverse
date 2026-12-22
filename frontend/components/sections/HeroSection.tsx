@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { heroStats } from "@/lib/constants";
 
@@ -46,14 +46,8 @@ export function HeroSection() {
     >
       {/* Background Effects */}
       <div className="pointer-events-none absolute inset-0">
-        {/* Radial orange glow top */}
-        <div className="absolute inset-x-0 top-0 h-[600px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(255,107,53,0.18)_0%,transparent_60%)]" />
         {/* Grid pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_0%,black_40%,transparent_100%)]" />
-        {/* Floating orbs */}
-        <div className="absolute left-[10%] top-1/3 h-72 w-72 rounded-full bg-[#FF6B35] opacity-[0.05] blur-[120px]" />
-        <div className="absolute right-[10%] top-1/4 h-56 w-56 rounded-full bg-[#8B5CF6] opacity-[0.05] blur-[100px]" />
-        <div className="absolute bottom-1/4 left-1/4 h-40 w-40 rounded-full bg-[#3B82F6] opacity-[0.05] blur-[80px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] opacity-60 bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_0%,black_40%,transparent_100%)]" />
       </div>
 
       <Container>
@@ -67,9 +61,9 @@ export function HeroSection() {
           >
             <a
               href="#features"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[rgba(255,107,53,0.25)] bg-[rgba(255,107,53,0.07)] px-4 py-2 text-sm font-medium text-primary dark:text-[#FF8C5A] transition-all duration-200 hover:border-[rgba(255,107,53,0.4)] hover:bg-[rgba(255,107,53,0.12)]"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary-tint px-4 py-2 text-sm font-medium text-primary-tint-foreground transition-colors duration-200 hover:border-primary/50"
             >
-              <span className="flex h-1.5 w-1.5 rounded-full bg-[#FF6B35] animate-pulse" />
+              <span className="flex h-1.5 w-1.5 rounded-full bg-primary" />
               <span>Interactive Personal Finance Platform</span>
               <ArrowRight
                 size={14}
@@ -83,13 +77,13 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-            className="max-w-5xl text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
+            className="max-w-5xl text-[clamp(2.25rem,6vw,5.5rem)] font-semibold leading-[1.1]"
           >
-            <span className="text-[#18181B] dark:text-white">Learn Finance.</span>{" "}
+            <span className="text-foreground">Learn Finance.</span>{" "}
             <span className="relative inline-block">
-              <span className="gradient-text">Build Wealth.</span>
+              <span className="text-primary">Build Wealth.</span>
               <svg
-                className="absolute -bottom-4 left-0 w-full"
+                className="absolute -bottom-1.5 left-0 w-full lg:-bottom-3"
                 viewBox="0 0 500 16"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -97,20 +91,14 @@ export function HeroSection() {
               >
                 <path
                   d="M4 12 Q250 4 496 10"
-                  stroke="url(#underline-gradient)"
+                  stroke="var(--primary)"
                   strokeWidth="3"
                   strokeLinecap="round"
                 />
-                <defs>
-                  <linearGradient id="underline-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#FF6B35" stopOpacity="0.8" />
-                    <stop offset="100%" stopColor="#FFB347" stopOpacity="0.8" />
-                  </linearGradient>
-                </defs>
               </svg>
             </span>{" "}
             <br className="hidden sm:block" />
-            <span className="text-[#27272A] dark:text-white">Make Better Decisions.</span>
+            <span className="text-foreground">Make Better Decisions.</span>
           </motion.h1>
 
           {/* Sub-headline */}
@@ -118,7 +106,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
-            className="mt-8 max-w-2xl text-lg leading-relaxed text-[#52525B] dark:text-neutral-300 md:text-xl"
+            className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
           >
             FinVerse is your interactive platform for mastering personal finance.
             Learn budgeting, debt management, and investing through structured paths,
@@ -132,16 +120,13 @@ export function HeroSection() {
             transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" }}
             className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
           >
-            <Link href="/learn">
-              <Button
+            <ButtonLink href="/learn"
                 variant="primary"
                 size="xl"
                 rightIcon={<ArrowRight size={18} />}
-                className="min-w-[200px]"
-              >
+                className="min-w-[200px]">
                 Start Learning Free
-              </Button>
-            </Link>
+              </ButtonLink>
             <Button
               variant="secondary"
               size="xl"
@@ -169,13 +154,13 @@ export function HeroSection() {
               return (
                 <div
                   key={idx}
-                  className="glass rounded-2xl p-5 text-center transition-all duration-300 hover:border-primary/30 shadow-sm hover:shadow-md dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
+                  className="rounded-2xl border border-border bg-card p-5 text-center shadow-panel"
                 >
                   <Icon
                     size={20}
-                    className="mx-auto mb-2 text-[#FF6B35] opacity-80"
+                    className="mx-auto mb-2 text-primary"
                   />
-                  <p className="text-2xl font-extrabold text-foreground dark:text-white sm:text-3xl font-mono tabular-nums">
+                  <p className="text-2xl font-mono font-medium text-foreground sm:text-3xl">
                     {stat.prefix}
                     {stat.value}
                     {stat.suffix}
@@ -189,49 +174,49 @@ export function HeroSection() {
       </Container>
 
       {/* Floating Feature Cards */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden hidden lg:block">
+      <div className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[1360px]:block">
         <motion.div
           variants={floatVariants}
           initial="initial"
           animate="animate"
-          className="absolute left-[4%] top-[32%] rounded-2xl glass p-4 shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+          className="absolute left-[2%] top-[32%] rounded-2xl border border-border bg-card p-4 shadow-panel"
           style={{ width: 190 }}
         >
           <div className="flex items-center gap-2 mb-2">
-            <div className="h-7 w-7 rounded-lg bg-[rgba(16,185,129,0.15)] flex items-center justify-center">
-              <Calculator size={14} className="text-emerald-800 dark:text-emerald-400" />
+            <div className="h-7 w-7 rounded-lg bg-primary-tint flex items-center justify-center">
+              <Calculator size={14} className="text-primary" />
             </div>
             <div>
-              <p className="text-[11px] font-medium text-foreground dark:text-white">SIP Calculator</p>
-              <p className="text-[10px] text-muted-foreground">Smart tool</p>
+              <p className="text-xs font-medium text-foreground">SIP Calculator</p>
+              <p className="text-xs text-muted-foreground">Smart tool</p>
             </div>
           </div>
-          <p className="text-sm font-bold text-emerald-800 dark:text-emerald-400 font-mono">Compound Growth</p>
-          <p className="text-[10px] text-muted-foreground mt-1">Interactive projections</p>
+          <p className="text-sm font-semibold text-primary">Compound Growth</p>
+          <p className="text-xs text-muted-foreground mt-1">Interactive projections</p>
         </motion.div>
 
         <motion.div
           variants={floatVariantsDelayed}
           initial="initial"
           animate="animate"
-          className="absolute right-[4%] top-[28%] rounded-2xl glass p-4 shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+          className="absolute right-[2%] top-[28%] rounded-2xl border border-border bg-card p-4 shadow-panel"
           style={{ width: 190 }}
         >
           <div className="flex items-center gap-2 mb-2">
-            <div className="h-7 w-7 rounded-lg bg-[rgba(255,107,53,0.15)] flex items-center justify-center">
-              <BookOpen size={14} className="text-[#FF6B35]" />
+            <div className="h-7 w-7 rounded-lg bg-primary-tint flex items-center justify-center">
+              <BookOpen size={14} className="text-primary" />
             </div>
             <div>
-              <p className="text-[11px] font-medium text-foreground dark:text-white">Curriculum</p>
-              <p className="text-[10px] text-muted-foreground">Structured</p>
+              <p className="text-xs font-medium text-foreground">Curriculum</p>
+              <p className="text-xs text-muted-foreground">Structured</p>
             </div>
           </div>
-          <p className="text-sm font-semibold text-foreground dark:text-white">Mutual Funds 101</p>
+          <p className="text-sm font-semibold text-foreground">Mutual Funds 101</p>
           <div className="mt-2 flex items-center gap-1.5">
             <div className="h-1 flex-1 rounded-full bg-secondary">
-              <div className="h-full w-[75%] rounded-full bg-[#FF6B35]" />
+              <div className="h-full w-[75%] rounded-full bg-primary" />
             </div>
-            <span className="text-[10px] text-muted-foreground">Module 3</span>
+            <span className="text-xs text-muted-foreground">Module 3</span>
           </div>
         </motion.div>
 
@@ -239,25 +224,22 @@ export function HeroSection() {
           variants={floatVariants}
           initial="initial"
           animate="animate"
-          className="absolute left-[6%] bottom-[28%] rounded-2xl glass p-4 shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+          className="absolute left-[3%] bottom-[28%] hidden rounded-2xl border border-border bg-card p-4 shadow-panel 2xl:block"
           style={{ width: 190 }}
         >
           <div className="flex items-center gap-2 mb-2">
-            <div className="h-7 w-7 rounded-lg bg-[rgba(139,92,246,0.15)] flex items-center justify-center">
-              <Bot size={14} className="text-purple-700 dark:text-purple-400" />
+            <div className="h-7 w-7 rounded-lg bg-primary-tint flex items-center justify-center">
+              <Bot size={14} className="text-primary" />
             </div>
             <div>
-              <p className="text-[11px] font-medium text-foreground dark:text-white">AI Tutor</p>
-              <p className="text-[10px] text-muted-foreground">24/7 Available</p>
+              <p className="text-xs font-medium text-foreground">AI Tutor</p>
+              <p className="text-xs text-muted-foreground">24/7 Available</p>
             </div>
           </div>
-          <p className="text-xs font-medium text-foreground dark:text-white">&ldquo;Explain Rupee-Cost Averaging&rdquo;</p>
-          <p className="mt-1 text-[10px] text-muted-foreground">Instant finance answers</p>
+          <p className="text-xs font-medium text-foreground">&ldquo;Explain Rupee-Cost Averaging&rdquo;</p>
+          <p className="mt-1 text-xs text-muted-foreground">Instant finance answers</p>
         </motion.div>
       </div>
-
-      {/* Bottom Fade */}
-      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 }

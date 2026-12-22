@@ -15,7 +15,7 @@ interface DictionarySearchBarProps {
 
 const DIFFICULTY_COLORS: Record<string, string> = {
   BEGINNER:     "text-positive bg-positive/10 border-positive/20",
-  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+  INTERMEDIATE: "text-warning bg-warning/10 border-warning/20",
   ADVANCED:     "text-destructive bg-destructive/10 border-destructive/20",
 };
 
@@ -83,10 +83,10 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
     <div className={`relative w-full ${fullPage ? "max-w-2xl mx-auto" : "max-w-xl"}`}>
       {/* Input */}
       <div
-        className={`flex items-center gap-3 px-4 py-3 rounded-2xl border transition-all duration-200 ${
+        className={`focus-box flex items-center gap-3 px-4 py-3 rounded-2xl border transition-colors duration-200 ${
           focused
-            ? "border-primary/50 bg-primary/5 shadow-sm"
-            : "border-border bg-card hover:border-border-strong shadow-sm"
+            ? "border-primary/50 bg-primary/5 "
+            : "border-border bg-card hover:border-border-strong "
         }`}
       >
         {loading ? (
@@ -128,7 +128,7 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.15 }}
-            className="absolute top-full mt-2 left-0 right-0 z-50 bg-popover border border-border rounded-2xl shadow-2xl overflow-hidden"
+            className="absolute top-full mt-2 left-0 right-0 z-50 bg-popover border border-border rounded-2xl shadow-popover overflow-hidden"
           >
             {results.map((term) => (
               <Link
@@ -141,14 +141,14 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
                   <div className="flex items-center gap-2">
                     <span className="text-foreground font-semibold text-sm">{term.term}</span>
                     {term.abbreviation && (
-                      <span className="text-xs text-muted-foreground font-mono">({term.abbreviation})</span>
+                      <span className="text-xs text-muted-foreground">({term.abbreviation})</span>
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{term.shortDefinition}</p>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="text-xs text-muted-foreground">{term.category}</span>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${DIFFICULTY_COLORS[term.difficulty]}`}>
+                  <span className={`text-xs font-semibold px-1.5 py-0.5 rounded border ${DIFFICULTY_COLORS[term.difficulty]}`}>
                     {term.difficulty[0]}
                   </span>
                 </div>
@@ -172,12 +172,12 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute top-full mt-2 left-0 right-0 z-50 bg-popover border border-border rounded-2xl shadow-2xl px-4 py-6 text-center"
+            className="absolute top-full mt-2 left-0 right-0 z-50 bg-popover border border-border rounded-2xl shadow-popover px-4 py-6 text-center"
           >
             <p className="text-muted-foreground text-sm">
               No terms found for <span className="text-foreground font-semibold">"{query}"</span>
             </p>
-            <p className="text-text-muted text-xs mt-1">Try a different keyword or browse by category</p>
+            <p className="text-muted-foreground text-xs mt-1">Try a different keyword or browse by category</p>
           </motion.div>
         )}
       </AnimatePresence>

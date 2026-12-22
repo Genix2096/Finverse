@@ -1,14 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { readableColor } from "@/lib/utils";
 
 interface PathProgressProps {
   progressPercentage: number;
   completedNodes: number;
   totalNodes: number;
   pathTitle: string;
-  pathColor?: string;
 }
 
 export function PathProgress({
@@ -16,7 +14,6 @@ export function PathProgress({
   completedNodes,
   totalNodes,
   pathTitle,
-  pathColor = "#FF6B35",
 }: PathProgressProps) {
   return (
     <motion.div
@@ -27,7 +24,7 @@ export function PathProgress({
       {/* Label row */}
       <div className="flex items-center justify-between text-xs">
         <span className="text-muted-foreground truncate max-w-[60%]">{pathTitle}</span>
-        <span className="font-bold" style={{ color: readableColor(pathColor) }}>
+        <span className="font-mono font-medium text-primary">
           {progressPercentage}%
         </span>
       </div>
@@ -35,8 +32,7 @@ export function PathProgress({
       {/* Bar */}
       <div className="h-2 bg-secondary rounded-full overflow-hidden">
         <motion.div
-          className="h-full rounded-full"
-          style={{ backgroundColor: pathColor }}
+          className="h-full rounded-full bg-primary"
           initial={{ width: 0 }}
           animate={{ width: `${progressPercentage}%` }}
           transition={{ duration: 1, ease: "easeOut" }}

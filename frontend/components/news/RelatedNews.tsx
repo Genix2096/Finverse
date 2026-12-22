@@ -12,7 +12,7 @@ export function RelatedNews({ articles }: RelatedNewsProps) {
 
   return (
     <section aria-label="Related news">
-      <h2 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
+      <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
         <span className="text-primary">📰</span>
         Related Articles
       </h2>
@@ -21,7 +21,7 @@ export function RelatedNews({ articles }: RelatedNewsProps) {
           <Link
             key={article.id}
             href={`/news/${article.slug}`}
-            className="group flex gap-3 p-3 rounded-xl bg-secondary/40 border border-border
+            className="pressable group flex gap-3 p-3 rounded-xl bg-secondary/40 border border-border
                        hover:border-primary/30 hover:bg-secondary transition-all duration-200"
           >
             {article.imageUrl && (

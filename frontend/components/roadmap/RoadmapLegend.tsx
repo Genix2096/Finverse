@@ -6,29 +6,29 @@ const LEGEND_ITEMS = [
   {
     state: "COMPLETED",
     label: "Completed",
-    color: "bg-[#55D98A]",
-    ring: "ring-[#55D98A]/30",
+    color: "bg-positive",
+    ring: "ring-positive/30",
     description: "You've finished this lesson",
   },
   {
     state: "CURRENT",
     label: "Current",
-    color: "bg-[#FF6B35]",
-    ring: "ring-[#FF6B35]/30",
+    color: "bg-marker",
+    ring: "ring-marker/30",
     description: "Your active lesson",
   },
   {
     state: "UNLOCKED",
     label: "Unlocked",
-    color: "bg-amber-400",
-    ring: "ring-amber-400/30",
+    color: "bg-info",
+    ring: "ring-info/30",
     description: "Ready to start",
   },
   {
     state: "LOCKED",
     label: "Locked",
-    color: "bg-zinc-600",
-    ring: "ring-zinc-600/30",
+    color: "bg-muted-foreground",
+    ring: "ring-muted-foreground/30",
     description: "Complete prerequisites first",
   },
 ] as const;
@@ -41,7 +41,7 @@ export function RoadmapLegend() {
       transition={{ delay: 0.2 }}
       className="flex flex-wrap items-center gap-4 px-4 py-3 rounded-xl bg-card border border-border"
     >
-      <span className="text-xs font-semibold text-text-muted uppercase tracking-wider mr-2">
+      <span className="text-xs font-semibold text-muted-foreground mr-2">
         Legend
       </span>
       {LEGEND_ITEMS.map((item) => (

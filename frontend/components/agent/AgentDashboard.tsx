@@ -26,11 +26,13 @@ import {
   getDailyPlan,
   getAgentHistory,
 } from "@/lib/agent-api";
-import AgentLoadingSkeleton from "./AgentLoadingSkeleton";
+import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
+import AgentLoadingSkeleton, { AgentMetricsSkeleton } from "./AgentLoadingSkeleton";
 import AgentEmptyState from "./AgentEmptyState";
 import AgentRecommendationCard from "./AgentRecommendationCard";
 import AgentDailyPlanComponent from "./AgentDailyPlan";
 import AgentHistory from "./AgentHistory";
+import { sentenceCase } from "@/lib/utils";
 
 export default function AgentDashboard() {
   const [loading, setLoading] = useState(true);
@@ -123,7 +125,7 @@ export default function AgentDashboard() {
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* ── A. AGENT OVERVIEW HEADER & CONTEXT METRICS ───────────────────── */}
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-sm">
+      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-secondary border border-border flex items-center justify-center shrink-0 text-positive">
@@ -131,11 +133,11 @@ export default function AgentDashboard() {
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-semibold text-foreground">
                   Personal Finance Intelligence Agent
                 </h1>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-positive/10 text-positive border border-positive/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-positive animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-positive" />
                   {running ? "Analysing Context…" : "Active"}
                 </span>
                 {aiEnhanced && (
@@ -156,7 +158,7 @@ export default function AgentDashboard() {
             disabled={running || loading}
             className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm
               bg-primary hover:bg-primary/90 text-primary-foreground transition-all
-              disabled:opacity-50 disabled:cursor-not-allowed shadow-sm
+              disabled:opacity-50 disabled:cursor-not-allowed 
               shrink-0 cursor-pointer"
           >
             <Zap className={`w-4 h-4 ${running ? "animate-spin" : ""}`} />
@@ -165,73 +167,75 @@ export default function AgentDashboard() {
         </div>
 
         {/* Context Overview Metrics Grid */}
-        {overview && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-border">
-            <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
-              <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-                <span className="font-semibold uppercase tracking-wider text-[11px]">Current Focus</span>
-                <Target className="w-4 h-4 text-primary" />
+        <SkeletonSwap loading={loading && !overview} skeleton={<AgentMetricsSkeleton />}>
+          {() => overview && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 pt-4 border-t border-border">
+              <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
+                <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+                  <span className="font-semibold text-xs">Current Focus</span>
+                  <Target className="w-4 h-4 text-primary" />
+                </div>
+                <div>
+                  <p className="text-base font-semibold text-foreground truncate leading-snug">
+                    {overview.currentFocus ?? "Personal Finance"}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {sentenceCase(overview.knowledgeLevel ?? "BEGINNER")} · {sentenceCase(overview.learningGoal ?? "INVESTING")}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-base font-bold text-foreground truncate leading-snug">
-                  {overview.currentFocus ?? "Personal Finance"}
-                </p>
-                <p className="text-xs text-muted-foreground mt-1 font-mono">
-                  {overview.knowledgeLevel ?? "BEGINNER"} · {(overview.learningGoal ?? "INVESTING").replace(/_/g, " ")}
-                </p>
-              </div>
-            </div>
 
-            <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
-              <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-                <span className="font-semibold uppercase tracking-wider text-[11px]">Curriculum Progress</span>
-                <BookOpen className="w-4 h-4 text-positive" />
+              <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
+                <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+                  <span className="font-semibold text-xs">Curriculum Progress</span>
+                  <BookOpen className="w-4 h-4 text-positive" />
+                </div>
+                <div>
+                  <p className="font-mono text-base font-medium text-foreground leading-snug">
+                    {overview.completedLessonsCount ?? 0} / {overview.totalLessonsCount ?? 97} <span className="font-sans text-xs font-normal text-muted-foreground">Lessons</span>
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Roadmap: {Math.round(overview.roadmapProgressPercent ?? 0)}% · {overview.inProgressLessonsCount ?? 0} active
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="font-mono text-base font-bold text-foreground leading-snug">
-                  {overview.completedLessonsCount ?? 0} / {overview.totalLessonsCount ?? 97} <span className="text-xs font-normal text-muted-foreground">Lessons</span>
-                </p>
-                <p className="text-xs text-muted-foreground mt-1 font-mono">
-                  Roadmap: {Math.round(overview.roadmapProgressPercent ?? 0)}% · {overview.inProgressLessonsCount ?? 0} active
-                </p>
-              </div>
-            </div>
 
-            <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
-              <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-                <span className="font-semibold uppercase tracking-wider text-[11px]">Assessment Mastery</span>
-                <Award className="w-4 h-4 text-sky-400" />
+              <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
+                <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+                  <span className="font-semibold text-xs">Assessment Mastery</span>
+                  <Award className="w-4 h-4 text-info" />
+                </div>
+                <div>
+                  <p className="font-mono text-base font-medium text-foreground leading-snug">
+                    {overview.overallAvgQuizScore
+                      ? `${Math.round(overview.overallAvgQuizScore)}% Avg`
+                      : "0.0%"}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1 truncate">
+                    {overview.weakTopics && overview.weakTopics.length > 0
+                      ? `Review: ${overview.weakTopics.join(", ")}`
+                      : "Zero weak topics below 70%"}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="font-mono text-base font-bold text-foreground leading-snug">
-                  {overview.overallAvgQuizScore
-                    ? `${Math.round(overview.overallAvgQuizScore)}% Avg`
-                    : "0.0%"}
-                </p>
-                <p className="text-xs text-muted-foreground mt-1 truncate">
-                  {overview.weakTopics && overview.weakTopics.length > 0
-                    ? `Review: ${overview.weakTopics.join(", ")}`
-                    : "Zero weak topics below 70%"}
-                </p>
-              </div>
-            </div>
 
-            <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
-              <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-                <span className="font-semibold uppercase tracking-wider text-[11px]">Study Commitment</span>
-                <Clock className="w-4 h-4 text-amber-400" />
-              </div>
-              <div>
-                <p className="font-mono text-base font-bold text-foreground leading-snug">
-                  {overview.dailyStudyMinutes ?? 30} <span className="text-xs font-normal text-muted-foreground">min/day</span>
-                </p>
-                <p className="text-xs text-muted-foreground mt-1 font-mono">
-                  {recommendations.length} action{recommendations.length === 1 ? "" : "s"} · {overview.currentStreakDays ?? 0}d streak
-                </p>
+              <div className="p-4 sm:p-5 rounded-xl bg-secondary/50 border border-border hover:border-border-strong transition-colors flex flex-col justify-between">
+                <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+                  <span className="font-semibold text-xs">Study Commitment</span>
+                  <Clock className="w-4 h-4 text-warning" />
+                </div>
+                <div>
+                  <p className="font-mono text-base font-medium text-foreground leading-snug">
+                    {overview.dailyStudyMinutes ?? 30} <span className="font-sans text-xs font-normal text-muted-foreground">min/day</span>
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {recommendations.length} action{recommendations.length === 1 ? "" : "s"} · {overview.currentStreakDays ?? 0}d streak
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </SkeletonSwap>
 
         {/* Agent summary banner */}
         <AnimatePresence>
@@ -266,80 +270,84 @@ export default function AgentDashboard() {
       )}
 
       {/* ── Loading state ───────────────────────────────────────────────── */}
-      {loading && <AgentLoadingSkeleton />}
-
-      {/* ── Empty state (no recommendations yet) ────────────────────────── */}
-      {!loading && recommendations.length === 0 && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7">
-            <AgentEmptyState onRun={handleRunAgent} isRunning={running} />
-          </div>
-          <div className="lg:col-span-5 space-y-6">
-            {dailyPlan && (
-              <AgentDailyPlanComponent plan={dailyPlan} onUpdate={setDailyPlan} />
-            )}
-            <AgentHistory history={history} />
-          </div>
-        </div>
-      )}
-
-      {/* ── Main Content (B, C, D, E, F) ─────────────────────────────────── */}
-      {!loading && recommendations.length > 0 && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left column (7/12): B. Today's Top Recommendation + C. Recommendation Feed */}
-          <div className="lg:col-span-7 space-y-5">
-            {/* B. Today's Top Recommendation */}
-            {topRec && (
-              <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                    ★ Today&apos;s Top Recommendation
-                  </p>
-                  <span className="text-xs text-muted-foreground">
-                    Highest Priority Action
-                  </span>
+      <SkeletonSwap loading={loading} skeleton={<AgentLoadingSkeleton />}>
+        {() => (
+          <>
+            {/* ── Empty state (no recommendations yet) ────────────────────────── */}
+            {recommendations.length === 0 && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="lg:col-span-7">
+                  <AgentEmptyState onRun={handleRunAgent} isRunning={running} />
                 </div>
-                <AgentRecommendationCard
-                  recommendation={topRec}
-                  onUpdate={handleRecUpdate}
-                  featured
-                />
+                <div className="lg:col-span-5 space-y-6">
+                  {dailyPlan && (
+                    <AgentDailyPlanComponent plan={dailyPlan} onUpdate={setDailyPlan} />
+                  )}
+                  <AgentHistory history={history} />
+                </div>
               </div>
             )}
 
-            {/* C. Recommendation Feed */}
-            {otherRecs.length > 0 && (
-              <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Up Next in Your Queue ({otherRecs.length})
-                </p>
-                <AnimatePresence>
-                  {otherRecs.map((rec) => (
-                    <AgentRecommendationCard
-                      key={rec.id}
-                      recommendation={rec}
-                      onUpdate={handleRecUpdate}
-                      compact
-                    />
-                  ))}
-                </AnimatePresence>
+            {/* ── Main Content (B, C, D, E, F) ─────────────────────────────────── */}
+            {recommendations.length > 0 && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                {/* Left column (7/12): B. Today's Top Recommendation + C. Recommendation Feed */}
+                <div className="lg:col-span-7 space-y-5">
+                  {/* B. Today's Top Recommendation */}
+                  {topRec && (
+                    <div>
+                      <div className="flex items-center justify-between mb-2.5">
+                        <p className="text-xs font-semibold text-primary">
+                          ★ Today&apos;s Top Recommendation
+                        </p>
+                        <span className="text-xs text-muted-foreground">
+                          Highest Priority Action
+                        </span>
+                      </div>
+                      <AgentRecommendationCard
+                        recommendation={topRec}
+                        onUpdate={handleRecUpdate}
+                        featured
+                      />
+                    </div>
+                  )}
+
+                  {/* C. Recommendation Feed */}
+                  {otherRecs.length > 0 && (
+                    <div className="space-y-3">
+                      <p className="text-xs font-semibold text-muted-foreground">
+                        Up Next in Your Queue ({otherRecs.length})
+                      </p>
+                      <AnimatePresence>
+                        {otherRecs.map((rec) => (
+                          <AgentRecommendationCard
+                            key={rec.id}
+                            recommendation={rec}
+                            onUpdate={handleRecUpdate}
+                            compact
+                          />
+                        ))}
+                      </AnimatePresence>
+                    </div>
+                  )}
+                </div>
+
+                {/* Right column (5/12): D. Daily Learning Plan + F. History */}
+                <div className="lg:col-span-5 space-y-6">
+                  {dailyPlan && (
+                    <AgentDailyPlanComponent plan={dailyPlan} onUpdate={setDailyPlan} />
+                  )}
+                  <AgentHistory history={history} />
+                </div>
               </div>
             )}
-          </div>
-
-          {/* Right column (5/12): D. Daily Learning Plan + F. History */}
-          <div className="lg:col-span-5 space-y-6">
-            {dailyPlan && (
-              <AgentDailyPlanComponent plan={dailyPlan} onUpdate={setDailyPlan} />
-            )}
-            <AgentHistory history={history} />
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </SkeletonSwap>
 
       {/* ── Financial Education Disclaimer ──────────────────────────────── */}
       <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-card border border-border text-xs text-muted-foreground leading-relaxed">
-        <ShieldAlert className="w-4 h-4 text-text-muted shrink-0 mt-0.5" />
+        <ShieldAlert className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
         <p>
           <strong className="text-foreground font-semibold">Educational Guidance Only:</strong> The FinVerse Personal Finance Intelligence Agent analyses your learning progress and quiz scores to recommend educational lessons, quizzes, and articles. It does not provide personalised investment, tax, or brokerage advice.
         </p>

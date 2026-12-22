@@ -29,7 +29,7 @@ export default function OptionButton({
   const getStyles = () => {
     if (!revealed) {
       if (selected)
-        return "border-primary bg-primary/10 text-foreground shadow-sm";
+        return "border-primary bg-primary/10 text-foreground ";
       return "border-border bg-card text-foreground hover:border-border-strong hover:bg-secondary/40";
     }
     if (isCorrect)
@@ -44,15 +44,15 @@ export default function OptionButton({
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.08 }}
-      whileHover={!disabled ? { scale: 1.01 } : undefined}
-      whileTap={!disabled ? { scale: 0.99 } : undefined}
       onClick={() => !disabled && onClick(option.id)}
       disabled={disabled}
+      aria-pressed={selected}
+      data-option
       className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 text-left cursor-pointer disabled:cursor-not-allowed ${getStyles()}`}
     >
       {/* Label badge */}
       <span
-        className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold transition-colors ${
+        className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-semibold transition-colors ${
           revealed && isCorrect
             ? "bg-positive text-positive-foreground"
             : revealed && isSelectedWrong

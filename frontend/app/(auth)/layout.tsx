@@ -15,9 +15,9 @@ export default function AuthLayout({
 }) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background text-foreground p-4">
-      <div className="w-full max-w-md">
+      <main id="main" tabIndex={-1} className="w-full max-w-md outline-none">
         {children}
-      </div>
+      </main>
     </div>
   );
 }

@@ -107,4 +107,56 @@ describe("QuizPlayer", () => {
 
     expect(screen.queryByRole("link", { name: "log in" })).toBeNull();
   });
+
+  describe("keyboard", () => {
+    const press = (key: string) => fireEvent.keyDown(document.activeElement ?? document.body, { key });
+    const isPicked = (name: RegExp) =>
+      screen.getByRole("button", { name }).getAttribute("aria-pressed") === "true";
+    const twoQuestions: QuizDto = {
+      ...quiz,
+      totalQuestions: 2,
+      questions: [
+        quiz.questions[0],
+        { ...quiz.questions[0], id: "q2", questionText: "What is a loan?", displayOrder: 2 },
+      ],
+    };
+
+    it("picks an option by number and ignores numbers without one", () => {
+      render(<QuizPlayer quiz={quiz} />);
+
+      press("2");
+      expect(isPicked(/A loan/)).toBe(true);
+      press("4");
+      expect(isPicked(/A loan/)).toBe(true);
+    });
+
+    it("moves between options with the arrow keys", () => {
+      render(<QuizPlayer quiz={quiz} />);
+      screen.getByRole("button", { name: /A spending plan/ }).focus();
+
+      press("ArrowDown");
+      expect(isPicked(/A loan/)).toBe(true);
+      press("ArrowDown");
+      expect(isPicked(/A spending plan/)).toBe(true);
+    });
+
+    it("continues with Enter, and only submits on the last question", async () => {
+      const submit = vi.spyOn(quizApi, "submit").mockClear().mockResolvedValue(result);
+      render(<QuizPlayer quiz={twoQuestions} />);
+
+      press("Enter");
+      expect(screen.getByText("What is a budget?")).toBeTruthy();
+
+      press("1");
+      press("Enter");
+      const second = await screen.findByText("What is a loan?");
+      expect(document.activeElement).toBe(second);
+      expect(submit).not.toHaveBeenCalled();
+
+      press("2");
+      press("Enter");
+      expect(await screen.findByText("Answer Review")).toBeTruthy();
+      expect(submit).toHaveBeenCalledTimes(1);
+    });
+  });
 });

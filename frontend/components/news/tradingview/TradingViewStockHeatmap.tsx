@@ -37,7 +37,7 @@ export function TradingViewStockHeatmap({
           <span>🇺🇸</span>
           <span>S&P 500 Equities Heatmap (US Market)</span>
         </div>
-        <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+        <div className="flex items-center gap-1 text-xs text-muted-foreground">
           <Info className="w-3.5 h-3.5 text-primary shrink-0" />
           <span>Grouped by Sector &amp; Market Cap</span>
         </div>

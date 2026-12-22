@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <div className="relative flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-1 py-16 sm:py-24">
+      <main id="main" tabIndex={-1} className="outline-none flex-1 py-16 sm:py-24">
         <Container size="md">
           {/* Header */}
           <div className="mb-12 text-center">
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
               <ShieldCheck size={14} />
               <span>Data Protection</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground">
               Privacy Policy
             </h1>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -36,18 +36,18 @@ export default function PrivacyPage() {
           <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-border bg-card p-4 text-center">
               <Lock className="mx-auto mb-2 h-5 w-5 text-primary" />
-              <p className="text-xs font-bold text-foreground">Encrypted Passwords</p>
-              <p className="text-[11px] text-muted-foreground mt-1">Salted BCrypt hashing</p>
+              <p className="text-xs font-semibold text-foreground">Encrypted Passwords</p>
+              <p className="text-xs text-muted-foreground mt-1">Salted BCrypt hashing</p>
             </div>
             <div className="rounded-xl border border-border bg-card p-4 text-center">
               <EyeOff className="mx-auto mb-2 h-5 w-5 text-primary" />
-              <p className="text-xs font-bold text-foreground">No Ad Trackers</p>
-              <p className="text-[11px] text-muted-foreground mt-1">Zero third-party advertising</p>
+              <p className="text-xs font-semibold text-foreground">No Ad Trackers</p>
+              <p className="text-xs text-muted-foreground mt-1">Zero third-party advertising</p>
             </div>
             <div className="rounded-xl border border-border bg-card p-4 text-center">
               <Database className="mx-auto mb-2 h-5 w-5 text-primary" />
-              <p className="text-xs font-bold text-foreground">Minimal Data</p>
-              <p className="text-[11px] text-muted-foreground mt-1">Only data needed for learning</p>
+              <p className="text-xs font-semibold text-foreground">Minimal Data</p>
+              <p className="text-xs text-muted-foreground mt-1">Only data needed for learning</p>
             </div>
           </div>
 
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
           <div className="space-y-10 text-sm leading-relaxed text-muted-foreground">
             {/* Section 1 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">1. Introduction</h2>
+              <h2 className="text-lg font-semibold text-foreground">1. Introduction</h2>
               <p>
                 FinVerse (&quot;we&quot;, &quot;our&quot;, or &quot;the Platform&quot;) respects your privacy and is committed to protecting your personal data. This Privacy Policy describes how we collect, store, and process your information when you use our web application.
               </p>
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
 
             {/* Section 2 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">2. Information We Collect</h2>
+              <h2 className="text-lg font-semibold text-foreground">2. Information We Collect</h2>
               <p>We collect only the information necessary to provide you with educational services:</p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>
@@ -89,7 +89,7 @@ export default function PrivacyPage() {
 
             {/* Section 3 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">3. How We Use Your Information</h2>
+              <h2 className="text-lg font-semibold text-foreground">3. How We Use Your Information</h2>
               <p>We process your data exclusively for educational and operational platform purposes:</p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>Authenticating your account and maintaining secure sessions via JSON Web Tokens (JWT).</li>
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
 
             {/* Section 4 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">4. AI Tutor Data Handling</h2>
+              <h2 className="text-lg font-semibold text-foreground">4. AI Tutor Data Handling</h2>
               <p>
                 When you interact with the AI Finance Tutor, your prompts and conversation history turns are transmitted to OpenAI-compatible AI API endpoints to generate educational replies.
               </p>
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
 
             {/* Section 5 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">5. Data Sharing and Third Parties</h2>
+              <h2 className="text-lg font-semibold text-foreground">5. Data Sharing and Third Parties</h2>
               <p>
                 We do not sell, rent, monetize, or trade your personal information with third-party data brokers or marketing firms. Data is only processed by essential infrastructure providers:
               </p>
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
 
             {/* Section 6 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">6. Data Security</h2>
+              <h2 className="text-lg font-semibold text-foreground">6. Data Security</h2>
               <p>
                 We implement technical and organizational security measures to protect your information, including HTTPS/TLS 1.3 in-transit encryption, BCrypt password hashing, Spring Security authentication filters, and PostgreSQL row-level and role-level isolation.
               </p>
@@ -133,7 +133,7 @@ export default function PrivacyPage() {
 
             {/* Section 7 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">7. Your Data Rights</h2>
+              <h2 className="text-lg font-semibold text-foreground">7. Your Data Rights</h2>
               <p>
                 You have the right to access your account profile, correct outdated personal information, or delete your account. To correct information, contact us through our official project repository.
               </p>

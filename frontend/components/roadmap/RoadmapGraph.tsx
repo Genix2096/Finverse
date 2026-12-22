@@ -18,7 +18,7 @@ export function RoadmapGraph({ nodes }: RoadmapGraphProps) {
       {nodes.map((node, i) => (
         <div key={node.id} className="relative">
           {/* Animated connector line between nodes */}
-          {i < nodes.length - 1 && (
+          {i > 0 && (
             <div className="flex justify-center">
               <div className="relative w-px h-6 overflow-hidden">
                 <motion.div
@@ -31,21 +31,21 @@ export function RoadmapGraph({ nodes }: RoadmapGraphProps) {
                     ease: "easeOut",
                   }}
                 >
-                  {/* Gradient line: completed → next state color */}
+                  {/* Coloured up to the point the learner has reached */}
                   <div
                     className={`w-full h-full ${
-                      node.state === "COMPLETED"
-                        ? "bg-gradient-to-b from-emerald-500/60 to-amber-400/40"
-                        : node.state === "CURRENT"
-                        ? "bg-gradient-to-b from-primary/60 to-amber-400/20"
-                        : "bg-gradient-to-b from-border to-border/40"
+                      nodes[i - 1].state === "COMPLETED"
+                        ? "bg-positive/60"
+                        : nodes[i - 1].state === "CURRENT"
+                        ? "bg-marker/60"
+                        : "bg-border"
                     }`}
                   />
                 </motion.div>
                 {/* Travelling dot for CURRENT node */}
-                {node.state === "CURRENT" && (
+                {nodes[i - 1].state === "CURRENT" && (
                   <motion.div
-                    className="absolute left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary"
+                    className="absolute left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-marker"
                     animate={{ y: ["0%", "100%", "0%"] }}
                     transition={{ repeat: Infinity, duration: 1.8, ease: "linear" }}
                   />

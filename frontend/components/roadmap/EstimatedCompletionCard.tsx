@@ -24,9 +24,9 @@ export function EstimatedCompletionCard({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.35 }}
-      className="p-5 rounded-2xl bg-card border border-border space-y-4 shadow-sm"
+      className="p-5 rounded-2xl bg-card border border-border space-y-4"
     >
-      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+      <h3 className="text-xs font-semibold text-muted-foreground">
         Estimated Completion
       </h3>
 
@@ -34,18 +34,18 @@ export function EstimatedCompletionCard({
       <div className="flex items-end gap-1">
         {hoursLeft > 0 && (
           <>
-            <span className="text-3xl font-extrabold text-foreground font-mono">{hoursLeft}</span>
-            <span className="text-muted-foreground text-sm mb-1 font-mono">h</span>
+            <span className="text-3xl font-medium text-foreground font-mono">{hoursLeft}</span>
+            <span className="text-muted-foreground text-sm mb-1">h</span>
           </>
         )}
         {minsLeft > 0 && (
           <>
-            <span className="text-3xl font-extrabold text-foreground font-mono ml-1">{minsLeft}</span>
-            <span className="text-muted-foreground text-sm mb-1 font-mono">min</span>
+            <span className="text-3xl font-medium text-foreground font-mono ml-1">{minsLeft}</span>
+            <span className="text-muted-foreground text-sm mb-1">min</span>
           </>
         )}
         {stats.estimatedMinutesLeft === 0 && (
-          <span className="text-2xl font-bold text-positive">🎉 Done!</span>
+          <span className="text-2xl font-semibold text-positive">🎉 Done!</span>
         )}
       </div>
 
@@ -59,12 +59,12 @@ export function EstimatedCompletionCard({
       <div className="grid grid-cols-3 gap-2 pt-1 border-t border-border">
         {[
           { label: "Done", value: stats.completedNodes, color: "text-positive" },
-          { label: "Left", value: stats.remainingNodes, color: "text-amber-800 dark:text-amber-400" },
+          { label: "Left", value: stats.remainingNodes, color: "text-warning" },
           { label: "Total", value: stats.totalNodes, color: "text-foreground" },
         ].map((s) => (
           <div key={s.label} className="text-center">
-            <p className={`text-lg font-bold font-mono ${s.color}`}>{s.value}</p>
-            <p className="text-[10px] text-text-muted uppercase tracking-wider">{s.label}</p>
+            <p className={`text-lg font-medium font-mono ${s.color}`}>{s.value}</p>
+            <p className="text-xs text-muted-foreground">{s.label}</p>
           </div>
         ))}
       </div>

@@ -22,7 +22,10 @@ import { DictionaryTermCard } from "@/components/dictionary/DictionaryTermCard";
 import { DictionaryCategoryCard } from "@/components/dictionary/DictionaryCategoryCard";
 import { FeaturedTermCard } from "@/components/dictionary/FeaturedTermCard";
 import { AlphabetNav } from "@/components/dictionary/AlphabetNav";
-import { DictionaryTermSkeleton, DictionaryCategorySkeleton } from "@/components/dictionary/DictionarySkeletons";
+import { sentenceCase } from "@/lib/utils";
+import { ScrollRow } from "@/components/ui/ScrollRow";
+import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
+import { DictionaryTermSkeleton, FeaturedTermsSkeleton, DictionaryCategorySkeleton } from "@/components/dictionary/DictionarySkeletons";
 
 type Difficulty = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
 
@@ -30,8 +33,8 @@ const DIFFICULTIES: Difficulty[] = ["BEGINNER", "INTERMEDIATE", "ADVANCED"];
 
 const DIFFICULTY_STYLES: Record<Difficulty, string> = {
   BEGINNER:     "text-positive bg-positive/10 border-positive/25",
-  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/25",
-  ADVANCED:     "text-red-700 dark:text-red-400 bg-red-500/10 border-red-500/25",
+  INTERMEDIATE: "text-warning bg-warning/10 border-warning/25",
+  ADVANCED:     "text-destructive bg-destructive/10 border-destructive/25",
 };
 
 export default function DictionaryPage() {
@@ -141,11 +144,11 @@ export default function DictionaryPage() {
           className="text-center mb-10"
         >
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF6B35]/15 border border-[#FF6B35]/20">
-              <BookOpen className="w-6 h-6 text-[#FF6B35]" />
+            <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/15 border border-primary/20">
+              <BookOpen className="w-6 h-6 text-primary" />
             </div>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-foreground mb-3">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-foreground mb-3">
             Finance <span className="text-primary">Dictionary</span>
           </h1>
           <p className="text-muted-foreground text-base max-w-xl mx-auto mb-8">
@@ -159,25 +162,29 @@ export default function DictionaryPage() {
         </motion.div>
 
         {/* ── Featured Terms ─────────────────────────────────────── */}
-        {!isSearchMode && featured.length > 0 && (
-          <section className="mb-12">
-            <div className="flex items-center gap-2 mb-5">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary">
-                <BookOpen size={13} />
-              </span>
-              <h2 className="text-foreground font-bold text-lg">Featured Key Terms</h2>
-              <span className="text-xs text-muted-foreground ml-1">Essential concepts to know</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {featured.slice(0, 8).map((term, i) => (
-                <FeaturedTermCard key={term.id} term={term} index={i} />
-              ))}
-            </div>
-          </section>
+        {!isSearchMode && (
+          <SkeletonSwap loading={catLoading} skeleton={<FeaturedTermsSkeleton />}>
+            {() => featured.length > 0 && (
+              <section className="mb-12">
+                <div className="flex items-center gap-2 mb-5">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary">
+                    <BookOpen size={13} />
+                  </span>
+                  <h2 className="text-foreground font-semibold text-lg">Featured Key Terms</h2>
+                  <span className="text-xs text-muted-foreground ml-1">Essential concepts to know</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                  {featured.slice(0, 8).map((term, i) => (
+                    <FeaturedTermCard key={term.id} term={term} index={i} />
+                  ))}
+                </div>
+              </section>
+            )}
+          </SkeletonSwap>
         )}
 
         {/* ── Main Layout: Sidebar + Terms ──────────────────────── */}
-        <div className="grid lg:grid-cols-[260px_1fr] gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-8">
 
           {/* ── Sidebar ─────────────────────────────────────────── */}
           <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
@@ -197,17 +204,18 @@ export default function DictionaryPage() {
 
             {/* Difficulty filter */}
             <div>
-              <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Difficulty</h3>
-              <div className="space-y-2">
+              <h3 className="text-xs font-semibold text-muted-foreground mb-3">Difficulty</h3>
+              <div className="flex flex-wrap gap-2 lg:flex-col">
                 {DIFFICULTIES.map((d) => (
                   <button
                     key={d}
                     id={`dict-difficulty-${d.toLowerCase()}`}
+                    aria-pressed={activeDifficulty === d}
                     onClick={() => {
                       setActiveDifficulty(prev => prev === d ? null : d);
                       setCurrentPage(0);
                     }}
-                    className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all duration-200 cursor-pointer ${
+                    className={`flex items-center gap-2.5 px-3 lg:w-full py-2.5 rounded-xl border text-xs font-semibold transition-all duration-200 cursor-pointer ${
                       activeDifficulty === d
                         ? DIFFICULTY_STYLES[d]
                         : "border-border text-muted-foreground hover:text-foreground hover:border-border-strong bg-card"
@@ -215,9 +223,9 @@ export default function DictionaryPage() {
                   >
                     <span className={`w-2 h-2 rounded-full ${
                       d === "BEGINNER" ? "bg-positive" :
-                      d === "INTERMEDIATE" ? "bg-amber-500" : "bg-destructive"
+                      d === "INTERMEDIATE" ? "bg-warning" : "bg-destructive"
                     }`} />
-                    {d}
+                    {sentenceCase(d)}
                     {activeDifficulty === d && <span className="ml-auto">✓</span>}
                   </button>
                 ))}
@@ -226,15 +234,16 @@ export default function DictionaryPage() {
 
             {/* Category filter */}
             <div>
-              <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Category</h3>
-              {catLoading ? (
-                <div className="space-y-2">
+              <h3 className="text-xs font-semibold text-muted-foreground mb-3">Category</h3>
+              <SkeletonSwap loading={catLoading} skeleton={
+                <div className="-m-1 flex gap-2 overflow-x-auto p-1 lg:flex-col lg:overflow-visible">
                   {Array.from({ length: 6 }).map((_, i) => (
                     <DictionaryCategorySkeleton key={i} />
                   ))}
                 </div>
-              ) : (
-                <div className="space-y-2">
+              }>
+                {() => (
+                <ScrollRow className="gap-2 lg:w-full lg:flex-col">
                   {categories.map((cat, i) => (
                     <DictionaryCategoryCard
                       key={cat.name}
@@ -248,15 +257,16 @@ export default function DictionaryPage() {
                       }}
                     />
                   ))}
-                </div>
-              )}
+                </ScrollRow>
+                )}
+              </SkeletonSwap>
             </div>
 
             {/* Recently Added */}
             {recentTerms.length > 0 && (
               <div>
-                <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Recently Added</h3>
-                <div className="space-y-2">
+                <h3 className="text-xs font-semibold text-muted-foreground mb-3">Recently Added</h3>
+                <div className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-1">
                   {recentTerms.map((term) => (
                     <a
                       key={term.id}
@@ -300,7 +310,7 @@ export default function DictionaryPage() {
                   </p>
                 ) : (
                   <p className="text-sm text-muted-foreground">
-                    {terms?.totalElements ?? 0} terms
+                    {terms ? `${terms.totalElements} terms` : "Loading terms"}
                     {activeCategory && ` · ${activeCategory}`}
                     {activeDifficulty && ` · ${activeDifficulty}`}
                     {activeLetter && ` · Starting with ${activeLetter}`}
@@ -310,13 +320,14 @@ export default function DictionaryPage() {
             </div>
 
             {/* Terms Grid */}
-            {loading && !isSearchMode ? (
-              <div className="space-y-3">
+            <SkeletonSwap loading={loading && !isSearchMode} skeleton={
+                <div className="space-y-3">
                 {Array.from({ length: 8 }).map((_, i) => (
                   <DictionaryTermSkeleton key={i} />
                 ))}
               </div>
-            ) : displayTerms.length > 0 ? (
+              }>
+              {() => displayTerms.length > 0 ? (
               <div className="space-y-3">
                 {displayTerms.map((term, i) => (
                   <DictionaryTermCard key={term.id} term={term} index={i} />
@@ -343,6 +354,7 @@ export default function DictionaryPage() {
                 </button>
               </motion.div>
             )}
+            </SkeletonSwap>
 
             {/* Pagination */}
             {!isSearchMode && terms && terms.totalPages > 1 && (

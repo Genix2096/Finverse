@@ -9,6 +9,9 @@ export const metadata: Metadata = {
     "Test your financial knowledge with interactive quizzes on investing, taxes, insurance, and more.",
 };
 
+// Otherwise the list is fixed when the site is built
+export const dynamic = "force-dynamic";
+
 export default async function QuizzesPage() {
   let quizzes: LessonSummaryWithQuiz[] = [];
   try {

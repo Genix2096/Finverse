@@ -16,7 +16,6 @@ export function CategoryCard({
   progressPercent = 0,
   completedLessons = 0,
 }: CategoryCardProps) {
-  const tint = category.color || "#FF6B35";
   const count = category.lessonCount ?? 0;
   const isCompleted = count > 0 && completedLessons >= count;
 
@@ -25,7 +24,7 @@ export function CategoryCard({
       href={`/learn/${category.slug}`}
       id={`category-card-${category.slug}`}
       aria-label={`Browse ${category.name} curriculum track`}
-      className="group relative flex h-full min-w-0 flex-col justify-between rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xs hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="pressable group relative flex h-full min-w-0 flex-col justify-between rounded-2xl border border-border bg-card p-5 sm:p-6 hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <div>
         {/* Top Header: Icon & Link Affordance */}
@@ -36,7 +35,7 @@ export function CategoryCard({
 
           <div className="flex items-center gap-1.5">
             {isCompleted && (
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-positive/10 border border-positive/20 text-positive text-[10px] font-mono font-semibold">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-positive/10 border border-positive/20 text-positive text-xs font-semibold">
                 <CheckCircle2 size={11} />
                 Done
               </span>
@@ -48,7 +47,7 @@ export function CategoryCard({
         </div>
 
         {/* Track Title */}
-        <h3 className="mt-4 text-base font-bold leading-snug text-foreground group-hover:text-primary transition-colors tracking-tight">
+        <h3 className="mt-4 text-base font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">
           {category.name}
         </h3>
 
@@ -61,18 +60,17 @@ export function CategoryCard({
       {/* Progress & Lesson Count Footer */}
       <div className="mt-5 border-t border-border pt-3.5 space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-mono text-[11px] font-medium text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             {count} {count === 1 ? "lesson" : "lessons"}
           </span>
 
           {progressPercent > 0 ? (
-            <span className="font-mono text-[11px] font-bold text-foreground">
+            <span className="text-xs font-semibold text-foreground">
               {progressPercent}% completed
             </span>
           ) : (
             <span
-              className="h-2 w-2 rounded-full"
-              style={{ backgroundColor: tint, opacity: 0.85 }}
+              className="h-2 w-2 rounded-full bg-border-strong"
               aria-hidden="true"
             />
           )}

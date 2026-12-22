@@ -16,7 +16,7 @@ export default function CookiesPage() {
     <div className="relative flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-1 py-16 sm:py-24">
+      <main id="main" tabIndex={-1} className="outline-none flex-1 py-16 sm:py-24">
         <Container size="md">
           {/* Header */}
           <div className="mb-12 text-center">
@@ -24,7 +24,7 @@ export default function CookiesPage() {
               <Cookie size={14} />
               <span>Storage Policy</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground">
               Cookie &amp; Storage Policy
             </h1>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -33,11 +33,11 @@ export default function CookiesPage() {
           </div>
 
           {/* Quick Summary Banner */}
-          <div className="mb-10 rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+          <div className="mb-10 rounded-2xl border border-border bg-card p-5 sm:p-6">
             <div className="flex items-start gap-3.5">
               <CheckCircle2 className="h-6 w-6 shrink-0 text-primary mt-0.5" />
               <div>
-                <h2 className="text-sm font-bold text-foreground">
+                <h2 className="text-sm font-semibold text-foreground">
                   No Third-Party Advertising or Tracking Cookies
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -51,7 +51,7 @@ export default function CookiesPage() {
           <div className="space-y-10 text-sm leading-relaxed text-muted-foreground">
             {/* Section 1 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">1. What Are Cookies and Local Storage?</h2>
+              <h2 className="text-lg font-semibold text-foreground">1. What Are Cookies and Local Storage?</h2>
               <p>
                 Cookies and local storage are small text files or key-value entries stored in your web browser by websites you visit. They enable the web application to remember your login session, saved preferences, and interface settings across page reloads.
               </p>
@@ -59,7 +59,7 @@ export default function CookiesPage() {
 
             {/* Section 2 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">2. Technologies Used by FinVerse</h2>
+              <h2 className="text-lg font-semibold text-foreground">2. Technologies Used by FinVerse</h2>
               <p>FinVerse utilizes the following strictly necessary client storage keys:</p>
 
               <div className="overflow-x-auto mt-3">
@@ -104,7 +104,7 @@ export default function CookiesPage() {
 
             {/* Section 3 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">3. What We Do Not Use</h2>
+              <h2 className="text-lg font-semibold text-foreground">3. What We Do Not Use</h2>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li><strong className="text-foreground">No Advertising Cookies:</strong> We do not host third-party marketing networks, affiliate trackers, or banner ad cookies.</li>
                 <li><strong className="text-foreground">No Social Media Trackers:</strong> We do not load external tracking pixels from social media platforms.</li>
@@ -114,7 +114,7 @@ export default function CookiesPage() {
 
             {/* Section 4 */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-foreground">4. How to Control or Clear Browser Storage</h2>
+              <h2 className="text-lg font-semibold text-foreground">4. How to Control or Clear Browser Storage</h2>
               <p>
                 You have full control over your stored browser data. You can clear your cookies and local storage at any time through your browser settings:
               </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,10 +18,11 @@ import {
   Newspaper,
   ChevronLeft,
   ChevronRight,
-  TrendingUp,
   X,
   LogOut,
 } from "lucide-react";
+import { LogoMark } from "@/components/ui/Logo";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 
@@ -45,15 +46,15 @@ const navGroups: NavGroup[] = [
     ],
   },
   {
-    title: "Intelligence & AI",
+    title: "Intelligence and AI",
     items: [
       { label: "Finance Agent", href: "/agent", icon: Sparkles, badge: "AI" },
       { label: "AI Tutor", href: "/ai-tutor", icon: Bot, badge: "AI" },
-      { label: "News & Intel", href: "/news", icon: Newspaper },
+      { label: "News and Intel", href: "/news", icon: Newspaper },
     ],
   },
   {
-    title: "Tools & Practice",
+    title: "Tools and practice",
     items: [
       { label: "Calculators", href: "/calculators", icon: Calculator },
       { label: "Quiz Arena", href: "/quizzes", icon: Trophy },
@@ -84,32 +85,28 @@ export function Sidebar({
   const pathname = usePathname();
   const { user, logout } = useAuth();
 
+  const drawerRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(drawerRef, mobileOpen, () => onCloseMobile?.());
+
   const isExpanded = !collapsed || mobileOpen;
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground rounded-2xl border border-sidebar-border shadow-sidebar overflow-hidden">
+    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground overflow-hidden [--ring:var(--sidebar-ring)]">
       {/* Brand Header */}
-      <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-4 shrink-0">
-        <Link href="/dashboard" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm group-hover:opacity-90 transition-opacity">
-            <TrendingUp size={18} />
-          </div>
+      <div className="flex h-16 items-center justify-between px-4 mt-2 shrink-0">
+        <Link href="/dashboard" aria-label="FinVerse dashboard" className="flex items-center gap-3 rounded-md">
+          <LogoMark />
           {isExpanded && (
-            <div className="flex flex-col min-w-0">
-              <span className="text-base font-bold tracking-tight text-foreground leading-none">
-                Fin<span className="text-primary">Verse</span>
-              </span>
-              <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-mono mt-0.5 truncate">
-                Intelligence Hub
-              </span>
-            </div>
+            <span className="font-heading text-xl font-semibold text-sidebar-foreground leading-none">
+              FinVerse
+            </span>
           )}
         </Link>
 
         {mobileOpen && onCloseMobile && (
           <button
             onClick={onCloseMobile}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary lg:hidden cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-sidebar-muted hover:text-sidebar-foreground hover:bg-sidebar-accent lg:hidden cursor-pointer"
             aria-label="Close menu"
           >
             <X size={18} />
@@ -122,7 +119,7 @@ export function Sidebar({
         {navGroups.map((group) => (
           <div key={group.title} className="space-y-1">
             {isExpanded && (
-              <p className="px-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+              <p className="px-3 text-xs font-medium text-sidebar-muted mb-1.5">
                 {group.title}
               </p>
             )}
@@ -137,11 +134,12 @@ export function Sidebar({
                     <Link
                       href={item.href}
                       onClick={onCloseMobile}
+                      aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "group relative flex items-center gap-2.5 px-2.5 py-2 text-xs sm:text-sm font-medium rounded-xl transition-all duration-150",
+                        "group relative flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors duration-150",
                         isActive
-                          ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold border border-sidebar-border shadow-xs"
-                          : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
+                          ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                          : "text-sidebar-muted hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
                         !isExpanded && "justify-center px-2"
                       )}
                       title={!isExpanded ? item.label : undefined}
@@ -151,20 +149,24 @@ export function Sidebar({
                         className={cn(
                           "shrink-0 transition-colors",
                           isActive
-                            ? "text-primary"
-                            : "text-muted-foreground group-hover:text-foreground"
+                            ? "text-sidebar-primary"
+                            : "text-sidebar-muted group-hover:text-sidebar-foreground"
                         )}
                       />
                       {isExpanded && (
                         <span className="flex-1 truncate">{item.label}</span>
                       )}
                       {isExpanded && item.badge && (
-                        <span className="rounded-md bg-primary/10 border border-primary/20 px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wider text-primary">
+                        <span
+                          className={cn(
+                            "rounded-md border px-1.5 text-xs font-medium",
+                            isActive
+                              ? "border-sidebar-accent-foreground/30 text-sidebar-accent-foreground"
+                              : "border-sidebar-border text-sidebar-muted"
+                          )}
+                        >
                           {item.badge}
                         </span>
-                      )}
-                      {isActive && (
-                        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 rounded-r-full bg-primary" />
                       )}
                     </Link>
                   </li>
@@ -180,26 +182,26 @@ export function Sidebar({
         {user && (
           <div
             className={cn(
-              "flex items-center gap-2.5 p-2 rounded-xl bg-card/60 border border-sidebar-border",
+              "flex items-center gap-2.5 p-2 rounded-xl bg-sidebar-accent/50",
               !isExpanded && "justify-center p-1.5"
             )}
           >
-            <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">
+            <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-semibold text-xs shrink-0">
               {user.firstName?.[0]?.toUpperCase() || "U"}
             </div>
             {isExpanded && (
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-foreground truncate">
+                <p className="text-sm font-medium text-sidebar-foreground truncate">
                   {user.firstName ? `${user.firstName} ${user.lastName || ""}` : "Learner"}
                 </p>
-                <p className="text-[10px] text-muted-foreground truncate">{user.email}</p>
+                <p className="text-xs text-sidebar-muted truncate">{user.email}</p>
               </div>
             )}
             {isExpanded && (
               <button
                 onClick={() => logout()}
                 title="Sign out"
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-secondary transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-sidebar-muted hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors cursor-pointer"
                 aria-label="Sign out"
               >
                 <LogOut size={14} />
@@ -213,7 +215,7 @@ export function Sidebar({
           <button
             onClick={() => setCollapsed(!collapsed)}
             className={cn(
-              "flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer",
+              "flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium text-sidebar-muted hover:bg-sidebar-accent/50 hover:text-sidebar-foreground transition-colors cursor-pointer",
               !isExpanded && "justify-center px-1"
             )}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
@@ -235,11 +237,11 @@ export function Sidebar({
 
   return (
     <>
-      {/* Desktop Floating Persistent Sidebar */}
+      {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex flex-col shrink-0 h-screen sticky top-0 py-3 pl-3 pr-1 transition-all duration-300 ease-in-out z-40",
-          collapsed ? "w-[80px]" : "w-[264px]"
+          "hidden lg:flex flex-col shrink-0 h-screen sticky top-0 border-r border-sidebar-border bg-sidebar transition-[width] dark:border-transparent duration-300 motion-reduce:transition-none ease-in-out z-40",
+          collapsed ? "w-[72px]" : "w-60"
         )}
       >
         {sidebarContent}
@@ -255,14 +257,19 @@ export function Sidebar({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={onCloseMobile}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs lg:hidden"
+              className="fixed inset-0 z-50 bg-black/60 lg:hidden"
             />
             <motion.div
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
+              tabIndex={-1}
               initial={{ x: -280 }}
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ type: "spring", damping: 25, stiffness: 280 }}
-              className="fixed top-0 bottom-0 left-0 z-50 w-[270px] p-3 shadow-2xl lg:hidden"
+              className="fixed top-0 bottom-0 left-0 z-50 w-[270px] shadow-popover lg:hidden"
             >
               {sidebarContent}
             </motion.div>

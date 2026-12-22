@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { X } from "lucide-react";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import { cn } from "@/lib/utils";
 
 export interface DialogProps {
@@ -11,21 +12,16 @@ export interface DialogProps {
 }
 
 export function Dialog({ open, onOpenChange, children }: DialogProps) {
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  useFocusTrap(containerRef, open, () => onOpenChange(false));
+
   React.useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape" && open) {
-        onOpenChange(false);
-      }
-    }
-    if (open) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    }
+    if (!open) return;
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [open, onOpenChange]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -33,12 +29,12 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-black/60 transition-opacity"
         onClick={() => onOpenChange(false)}
         aria-hidden="true"
       />
       {/* Dialog container */}
-      <div className="relative z-50 w-full max-w-lg">{children}</div>
+      <div ref={containerRef} tabIndex={-1} className="relative z-50 max-h-full w-full max-w-lg overflow-y-auto rounded-2xl outline-none">{children}</div>
     </div>
   );
 }
@@ -58,11 +54,13 @@ export function DialogContent({
       role="dialog"
       aria-modal="true"
       className={cn(
-        "relative w-full rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-panel animate-in fade-in-0 zoom-in-95",
+        "relative w-full rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-popover animate-in fade-in-0 zoom-in-95",
         className
       )}
       {...props}
     >
+      {children}
+      {/* Last, so a dialog opens with the focus on its first field */}
       {onClose && (
         <button
           type="button"
@@ -73,7 +71,6 @@ export function DialogContent({
           <X size={16} />
         </button>
       )}
-      {children}
     </div>
   );
 }
@@ -88,7 +85,7 @@ export function DialogHeader({ className, children, ...props }: React.HTMLAttrib
 
 export function DialogTitle({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h2 className={cn("text-lg font-semibold tracking-tight text-foreground", className)} {...props}>
+    <h2 className={cn("text-lg font-semibold text-foreground", className)} {...props}>
       {children}
     </h2>
   );

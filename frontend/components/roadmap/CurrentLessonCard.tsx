@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ChevronRight, BookOpen, Clock } from "lucide-react";
 import type { RoadmapNode } from "@/types/roadmap";
+import { sentenceCase } from "@/lib/utils";
 
 interface CurrentLessonCardProps {
   node: RoadmapNode;
@@ -11,8 +12,8 @@ interface CurrentLessonCardProps {
 }
 
 const DIFFICULTY_COLORS = {
-  BEGINNER: "text-emerald-800 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-  INTERMEDIATE: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+  BEGINNER: "text-positive bg-positive/10 border-positive/20",
+  INTERMEDIATE: "text-warning bg-warning/10 border-warning/20",
   ADVANCED: "text-destructive bg-destructive/10 border-destructive/20",
 } as const;
 
@@ -22,7 +23,7 @@ export function CurrentLessonCard({ node, pathTitle }: CurrentLessonCardProps) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.15 }}
-      className="relative overflow-hidden p-5 rounded-2xl bg-card border border-primary/30 shadow-sm"
+      className="relative overflow-hidden p-5 rounded-2xl bg-card border border-primary/30"
     >
       {/* Animated ring */}
       <motion.div
@@ -38,13 +39,13 @@ export function CurrentLessonCard({ node, pathTitle }: CurrentLessonCardProps) {
           animate={{ scale: [1, 1.4, 1] }}
           transition={{ repeat: Infinity, duration: 1.6 }}
         />
-        <span className="text-xs font-bold text-primary uppercase tracking-wider">
+        <span className="text-xs font-semibold text-primary">
           Current Lesson
         </span>
       </div>
 
       {/* Lesson info */}
-      <h3 className="text-foreground font-bold text-base leading-snug mb-1.5">
+      <h3 className="text-foreground font-semibold text-base leading-snug mb-1.5">
         {node.nodeTitle || node.lessonTitle}
       </h3>
 
@@ -54,7 +55,7 @@ export function CurrentLessonCard({ node, pathTitle }: CurrentLessonCardProps) {
 
       <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
         <span className={`flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium ${DIFFICULTY_COLORS[node.difficulty]}`}>
-          {node.difficulty}
+          {sentenceCase(node.difficulty)}
         </span>
         <span className="flex items-center gap-1">
           <Clock className="w-3 h-3" />
@@ -70,7 +71,7 @@ export function CurrentLessonCard({ node, pathTitle }: CurrentLessonCardProps) {
       <Link
         href={`/learn/${node.categorySlug}/${node.lessonSlug}`}
         id={`current-lesson-cta-${node.lessonSlug}`}
-        className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-all shadow-sm group"
+        className="pressable flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-all group"
       >
         <span>Continue Learning</span>
         <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

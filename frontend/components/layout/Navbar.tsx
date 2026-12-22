@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, TrendingUp, ChevronRight, LayoutDashboard, LogOut } from "lucide-react";
+import { Menu, X, ChevronRight, LayoutDashboard, LogOut } from "lucide-react";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import { cn } from "@/lib/utils";
 import { navLinks, siteConfig } from "@/lib/constants";
-import { Button } from "@/components/ui/Button";
+import { LogoMark } from "@/components/ui/Logo";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useAuth } from "@/context/AuthContext";
@@ -23,6 +25,10 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Includes the button that opens the menu, so it stays reachable
+  const menuRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(menuRef, isMobileOpen, () => setIsMobileOpen(false));
 
   useEffect(() => {
     if (isMobileOpen) {
@@ -41,11 +47,11 @@ export function Navbar() {
   }
 
   return (
-    <>
+    <div ref={menuRef}>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-200 bg-background/95 backdrop-blur",
-          isScrolled ? "border-b border-border shadow-sm" : "border-b border-transparent"
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-200 bg-background",
+          isScrolled ? "border-b border-border " : "border-b border-transparent"
         )}
       >
         <Container>
@@ -56,21 +62,19 @@ export function Navbar() {
               className="flex items-center gap-2.5"
               aria-label={siteConfig.name}
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <TrendingUp size={18} />
-              </div>
-              <span className="text-xl font-bold tracking-tight text-foreground">
+              <LogoMark />
+              <span className="font-heading text-xl font-semibold text-foreground">
                 FinVerse
               </span>
             </Link>
 
             {/* Desktop Nav */}
-            <ul className="hidden md:flex items-center gap-1">
+            <ul className="hidden xl:flex items-center gap-1">
               {navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted"
+                    className="whitespace-nowrap px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted"
                   >
                     {item.label}
                   </Link>
@@ -79,15 +83,13 @@ export function Navbar() {
             </ul>
 
             {/* Desktop CTA */}
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden xl:flex items-center gap-3">
               <ThemeToggle />
               {isAuthenticated ? (
                 <>
-                  <Link href="/dashboard">
-                    <Button variant="ghost" size="sm" leftIcon={<LayoutDashboard size={15} />}>
+                  <ButtonLink href="/dashboard" variant="ghost" size="sm" leftIcon={<LayoutDashboard size={15} />}>
                       Dashboard
-                    </Button>
-                  </Link>
+                    </ButtonLink>
                   <Button
                     variant="secondary"
                     size="sm"
@@ -99,20 +101,15 @@ export function Navbar() {
                 </>
               ) : (
                 <>
-                  <Link href="/login">
-                    <Button variant="ghost" size="sm">
+                  <ButtonLink href="/login" variant="ghost" size="sm">
                       Sign In
-                    </Button>
-                  </Link>
-                  <Link href="/register">
-                    <Button
+                    </ButtonLink>
+                  <ButtonLink href="/register"
                       variant="primary"
                       size="sm"
-                      rightIcon={<ChevronRight size={16} />}
-                    >
+                      rightIcon={<ChevronRight size={16} />}>
                       Get Started Free
-                    </Button>
-                  </Link>
+                    </ButtonLink>
                 </>
               )}
             </div>
@@ -120,7 +117,7 @@ export function Navbar() {
             {/* Mobile Menu Toggle */}
             <button
               id="navbar-mobile-toggle"
-              className="flex md:hidden items-center justify-center h-9 w-9 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="flex xl:hidden items-center justify-center h-9 w-9 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
               onClick={() => setIsMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation"
               aria-expanded={isMobileOpen}
@@ -139,7 +136,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="fixed inset-0 top-16 z-40 bg-background/95 backdrop-blur border-t border-border md:hidden"
+            className="fixed inset-0 top-16 z-40 bg-background border-t border-border overflow-y-auto xl:hidden"
           >
             <Container>
               <div className="py-6 flex flex-col gap-4">
@@ -169,11 +166,9 @@ export function Navbar() {
                 <div className="flex flex-col gap-3 pt-2">
                   {isAuthenticated ? (
                     <>
-                      <Link href="/dashboard" onClick={() => setIsMobileOpen(false)}>
-                        <Button variant="secondary" className="w-full" leftIcon={<LayoutDashboard size={16} />}>
+                      <ButtonLink href="/dashboard" onClick={() => setIsMobileOpen(false)} variant="secondary" className="w-full" leftIcon={<LayoutDashboard size={16} />}>
                           Dashboard
-                        </Button>
-                      </Link>
+                        </ButtonLink>
                       <Button
                         variant="secondary"
                         className="w-full"
@@ -185,16 +180,12 @@ export function Navbar() {
                     </>
                   ) : (
                     <>
-                      <Link href="/login" onClick={() => setIsMobileOpen(false)}>
-                        <Button variant="secondary" className="w-full">
+                      <ButtonLink href="/login" onClick={() => setIsMobileOpen(false)} variant="secondary" className="w-full">
                           Sign In
-                        </Button>
-                      </Link>
-                      <Link href="/register" onClick={() => setIsMobileOpen(false)}>
-                        <Button variant="primary" className="w-full" rightIcon={<ChevronRight size={16} />}>
+                        </ButtonLink>
+                      <ButtonLink href="/register" onClick={() => setIsMobileOpen(false)} variant="primary" className="w-full" rightIcon={<ChevronRight size={16} />}>
                           Get Started Free
-                        </Button>
-                      </Link>
+                        </ButtonLink>
                     </>
                   )}
                 </div>
@@ -203,6 +194,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }

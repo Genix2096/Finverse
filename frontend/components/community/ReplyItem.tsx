@@ -57,14 +57,14 @@ export default function ReplyItem({
         {/* Author row */}
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-xs font-bold text-primary">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-xs font-semibold text-primary">
               {reply.author.firstName.charAt(0)}
             </div>
             <div>
               <p className="text-sm font-semibold text-foreground leading-none mb-0.5">
                 {reply.author.displayName}
               </p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Level {reply.author.level} ·{" "}
                 {formatDistanceToNow(new Date(reply.createdAt), { addSuffix: true })}
               </p>

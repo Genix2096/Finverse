@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { TrendingUp } from "lucide-react";
+import { LogoMark } from "@/components/ui/Logo";
 
 interface AuthCardProps {
   title: string;
@@ -21,20 +21,18 @@ export function AuthCard({
   footerLinkHref,
 }: AuthCardProps) {
   return (
-    <div className="w-full rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm text-card-foreground">
+    <div className="w-full rounded-2xl border border-border bg-card p-6 sm:p-8 text-card-foreground">
       {/* Brand Logo */}
       <div className="flex items-center justify-center gap-2 mb-6">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <TrendingUp size={18} />
-        </div>
-        <span className="font-bold text-xl tracking-tight text-foreground">
+        <LogoMark />
+        <span className="font-heading font-semibold text-xl text-foreground">
           FinVerse
         </span>
       </div>
 
       {/* Header */}
       <div className="text-center mb-6">
-        <h1 className="text-xl font-bold text-foreground mb-1">{title}</h1>
+        <h1 className="text-xl font-semibold text-foreground mb-1">{title}</h1>
         <p className="text-sm text-muted-foreground">{subtitle}</p>
       </div>
 

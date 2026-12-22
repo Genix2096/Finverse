@@ -81,21 +81,20 @@ export interface NewsCategoryMeta {
   value: NewsCategory;
   label: string;
   emoji: string;
-  color: string;
 }
 
 export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
-  { value: "INDIA_MARKETS",    label: "Indian Markets",   emoji: "🇮🇳", color: "#FF6B35" },
-  { value: "GLOBAL_MARKETS",   label: "Global Markets",   emoji: "🌍", color: "#3B82F6" },
-  { value: "STOCKS",           label: "Stocks",           emoji: "📈", color: "#10B981" },
-  { value: "MUTUAL_FUNDS",     label: "Mutual Funds",     emoji: "💼", color: "#8B5CF6" },
-  { value: "BANKING",          label: "Banking",          emoji: "🏦", color: "#F59E0B" },
-  { value: "PERSONAL_FINANCE", label: "Personal Finance", emoji: "💰", color: "#EC4899" },
-  { value: "TAX",              label: "Tax",              emoji: "📋", color: "#14B8A6" },
-  { value: "ECONOMY",          label: "Economy",          emoji: "🏛️", color: "#6366F1" },
-  { value: "IPO",              label: "IPO",              emoji: "🚀", color: "#F97316" },
-  { value: "FINTECH",          label: "FinTech",          emoji: "⚡", color: "#06B6D4" },
-  { value: "COMMODITIES",      label: "Commodities",      emoji: "🥇", color: "#EAB308" },
+  { value: "INDIA_MARKETS",    label: "Indian Markets",   emoji: "🇮🇳" },
+  { value: "GLOBAL_MARKETS",   label: "Global Markets",   emoji: "🌍" },
+  { value: "STOCKS",           label: "Stocks",           emoji: "📈" },
+  { value: "MUTUAL_FUNDS",     label: "Mutual Funds",     emoji: "💼" },
+  { value: "BANKING",          label: "Banking",          emoji: "🏦" },
+  { value: "PERSONAL_FINANCE", label: "Personal Finance", emoji: "💰" },
+  { value: "TAX",              label: "Tax",              emoji: "📋" },
+  { value: "ECONOMY",          label: "Economy",          emoji: "🏛️" },
+  { value: "IPO",              label: "IPO",              emoji: "🚀" },
+  { value: "FINTECH",          label: "FinTech",          emoji: "⚡" },
+  { value: "COMMODITIES",      label: "Commodities",      emoji: "🥇" },
 ];
 
 export function getCategoryMeta(cat: NewsCategory): NewsCategoryMeta {

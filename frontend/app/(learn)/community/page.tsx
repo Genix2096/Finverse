@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { CommunityPageSkeleton } from "@/components/ui/PageSkeletons";
 import CommunityPageClient from "./_page";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function CommunityPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<CommunityPageSkeleton />}>
       <CommunityPageClient />
     </Suspense>
   );

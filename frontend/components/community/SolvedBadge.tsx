@@ -13,9 +13,9 @@ export default function SolvedBadge({ size = "md", className }: SolvedBadgeProps
   return (
     <span
       className={cn(
-        "flex items-center gap-1 rounded-md font-semibold uppercase tracking-wide",
-        "bg-[rgba(16,185,129,0.12)] border border-[rgba(16,185,129,0.25)] text-emerald-800 dark:text-emerald-400",
-        isSm ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-xs",
+        "flex items-center gap-1 rounded-md font-semibold ",
+        "bg-positive/10 border border-positive/25 text-positive",
+        isSm ? "px-2 py-0.5 text-xs" : "px-2.5 py-1 text-xs",
         className
       )}
       role="status"

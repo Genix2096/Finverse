@@ -1,39 +1,41 @@
 "use client";
 
 import { forwardRef } from "react";
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, ComponentProps } from "react";
+import Link from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";
+import { pressable } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer",
+  "inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer",
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground hover:opacity-95 active:scale-[0.99] shadow-sm",
+          "bg-primary text-primary-foreground hover:bg-primary-hover",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border active:scale-[0.99]",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border",
         outline:
-          "border border-border bg-card/40 text-foreground hover:bg-secondary hover:text-foreground active:scale-[0.99]",
+          "border border-border bg-card text-foreground hover:bg-secondary hover:text-foreground",
         ghost:
           "text-muted-foreground hover:text-foreground hover:bg-secondary/70",
         positive:
-          "bg-positive text-positive-foreground hover:opacity-95 shadow-sm active:scale-[0.99]",
+          "bg-positive text-positive-foreground hover:opacity-90",
         emerald:
-          "bg-positive text-positive-foreground hover:opacity-95 shadow-sm active:scale-[0.99]",
+          "bg-positive text-positive-foreground hover:opacity-90",
         destructive:
-          "bg-destructive text-destructive-foreground hover:opacity-95 shadow-sm active:scale-[0.99]",
+          "bg-destructive text-destructive-foreground hover:opacity-90",
         link:
           "text-primary underline-offset-4 hover:underline p-0 h-auto font-normal",
       },
       size: {
-        sm: "h-8 px-3 text-xs rounded-md",
-        md: "h-9 px-4 text-sm rounded-lg",
+        sm: "h-8 px-3 text-sm rounded-md",
+        md: "h-10 px-5 text-sm rounded-lg",
         lg: "h-11 px-5 text-base rounded-xl",
         xl: "h-12 px-6 text-base rounded-xl",
-        icon: "h-9 w-9 rounded-lg",
+        icon: "h-10 w-10 rounded-lg",
       },
     },
     defaultVariants: {
@@ -86,5 +88,31 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 );
 
 Button.displayName = "Button";
+
+interface ButtonLinkProps
+  extends ComponentProps<typeof Link>,
+    VariantProps<typeof buttonVariants> {
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+}
+
+/** A link that looks like a button. Use this instead of a Button inside a Link */
+export function ButtonLink({
+  className,
+  variant,
+  size,
+  leftIcon,
+  rightIcon,
+  children,
+  ...props
+}: ButtonLinkProps) {
+  return (
+    <Link className={cn(buttonVariants({ variant, size }), pressable, className)} {...props}>
+      {leftIcon}
+      {children}
+      {rightIcon}
+    </Link>
+  );
+}
 
 export { buttonVariants };

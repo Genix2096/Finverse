@@ -15,9 +15,9 @@ const STATUS_CONFIG: Record<
   { icon: React.ReactNode; color: string; label: string }
 > = {
   COMPLETED:  { icon: <CheckCircle2 className="w-4 h-4" />, color: "text-positive",   label: "Completed" },
-  ACCEPTED:   { icon: <TrendingUp   className="w-4 h-4" />, color: "text-sky-800 dark:text-sky-400",   label: "In Progress" },
-  DISMISSED:  { icon: <XCircle      className="w-4 h-4" />, color: "text-text-muted", label: "Dismissed" },
-  EXPIRED:    { icon: <Clock        className="w-4 h-4" />, color: "text-text-muted", label: "Expired" },
+  ACCEPTED:   { icon: <TrendingUp   className="w-4 h-4" />, color: "text-info",   label: "In Progress" },
+  DISMISSED:  { icon: <XCircle      className="w-4 h-4" />, color: "text-muted-foreground", label: "Dismissed" },
+  EXPIRED:    { icon: <Clock        className="w-4 h-4" />, color: "text-muted-foreground", label: "Expired" },
 };
 
 export default function AgentHistory({ history }: Props) {
@@ -30,9 +30,9 @@ export default function AgentHistory({ history }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm">
+    <div className="rounded-2xl border border-border bg-card overflow-hidden">
       <div className="px-5 pt-5 pb-4 border-b border-border">
-        <h2 className="text-base sm:text-lg font-bold text-foreground">Recent History</h2>
+        <h2 className="text-base sm:text-lg font-semibold text-foreground">Recent History</h2>
         <p className="text-xs text-muted-foreground mt-0.5">Your last {history.length} recommendation outcomes</p>
       </div>
 
@@ -45,7 +45,7 @@ export default function AgentHistory({ history }: Props) {
           };
           const statusCfg = STATUS_CONFIG[item.status] ?? {
             icon: <Clock className="w-4 h-4" />,
-            color: "text-text-muted",
+            color: "text-muted-foreground",
             label: item.status,
           };
 

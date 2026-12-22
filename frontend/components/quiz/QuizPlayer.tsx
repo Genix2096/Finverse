@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useEffectEvent } from "react";
 import { AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -30,6 +30,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showXp, setShowXp] = useState(false);
   const [score, setScore] = useState(0);
+  const [hasMoved, setHasMoved] = useState(false);
 
   const currentQuestion = quiz.questions[currentIndex];
   const isLastQuestion   = currentIndex === quiz.questions.length - 1;
@@ -44,12 +45,14 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
 
   const handleNext = () => {
     if (currentIndex < quiz.questions.length - 1) {
+      setHasMoved(true);
       setCurrentIndex((i) => i + 1);
     }
   };
 
   const handlePrev = () => {
     if (currentIndex > 0) {
+      setHasMoved(true);
       setCurrentIndex((i) => i - 1);
     }
   };
@@ -94,6 +97,31 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
     }
   };
 
+  // 1–4 pick an option; Enter continues, and submits on the last question
+  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    if (phase !== "quiz" || !currentQuestion || event.repeat) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target as HTMLElement;
+    if (target.closest("input, textarea, select, [role='menu'], [role='dialog']")) return;
+
+    if (/^[1-9]$/.test(event.key)) {
+      const option = currentQuestion.options[Number(event.key) - 1];
+      if (option) handleSelect(option.id);
+      return;
+    }
+    if (event.key !== "Enter" || !selectedOption) return;
+    // Enter on any other control, or on an option not picked yet, presses that control
+    if (target.closest("a, button") && !target.closest("[data-option][aria-pressed='true']")) return;
+    event.preventDefault();
+    if (!isLastQuestion) handleNext();
+    else if (!authLoading && !submitting) handleSubmit();
+  });
+
+  useEffect(() => {
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   if (phase === "result" && result) {
     return (
       <>
@@ -127,7 +155,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
       )}
 
       {/* Progress */}
-      <div className="p-5 rounded-2xl bg-card border border-border shadow-sm">
+      <div className="p-5 rounded-2xl bg-card border border-border">
         <QuizProgress
           current={currentIndex + 1}
           total={quiz.questions.length}
@@ -137,7 +165,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
       </div>
 
       {/* Question */}
-      <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-sm min-h-[400px] flex flex-col">
+      <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border min-h-[400px] flex flex-col">
         <AnimatePresence mode="wait">
           {currentQuestion && (
             <QuestionCard
@@ -149,6 +177,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
               revealed={false}
               correctOptionId={null}
               onSelect={handleSelect}
+              takesFocus={hasMoved}
             />
           )}
         </AnimatePresence>
@@ -164,11 +193,11 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
       )}
 
       {/* Navigation */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-2 sm:gap-4">
         <button
           onClick={handlePrev}
           disabled={currentIndex === 0}
-          className="px-5 py-2.5 rounded-xl border border-border text-muted-foreground hover:text-foreground hover:bg-secondary disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm font-medium cursor-pointer"
+          className="whitespace-nowrap px-4 py-2.5 sm:px-5 rounded-xl border border-border text-muted-foreground hover:text-foreground hover:bg-secondary disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm font-medium cursor-pointer"
         >
           ← Previous
         </button>
@@ -181,7 +210,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
           <button
             onClick={handleSubmit}
             disabled={authLoading || submitting || answeredCount === 0}
-            className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm cursor-pointer"
+            className="whitespace-nowrap px-4 py-2.5 sm:px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
           >
             {submitting ? "Submitting…" : "Submit Quiz →"}
           </button>
@@ -189,12 +218,16 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
           <button
             onClick={handleNext}
             disabled={!selectedOption}
-            className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm cursor-pointer"
+            className="whitespace-nowrap px-4 py-2.5 sm:px-5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
           >
             Next →
           </button>
         )}
       </div>
+
+      <p className="hidden text-center text-xs text-muted-foreground sm:block">
+        Keyboard: arrow keys or 1–{currentQuestion?.options.length ?? 4} to pick, Enter to {isLastQuestion ? "submit" : "continue"}
+      </p>
     </div>
   );
 }

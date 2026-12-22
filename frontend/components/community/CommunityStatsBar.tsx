@@ -10,15 +10,15 @@ interface CommunityStatsBarProps {
 }
 
 const items = [
-  { label: "Discussions",   key: "totalPosts",   icon: MessageSquare, color: "#FF6B35" },
-  { label: "Members",       key: "totalMembers", icon: Users,         color: "#6366F1" },
-  { label: "Solved",        key: "solvedPosts",  icon: CheckCircle2,  color: "#10B981" },
+  { label: "Discussions",   key: "totalPosts",   icon: MessageSquare },
+  { label: "Members",       key: "totalMembers", icon: Users },
+  { label: "Solved",        key: "solvedPosts",  icon: CheckCircle2 },
 ] as const;
 
 export default function CommunityStatsBar({ stats }: CommunityStatsBarProps) {
   return (
     <div className="grid grid-cols-3 gap-3">
-      {items.map(({ label, key, icon: Icon, color }, i) => (
+      {items.map(({ label, key, icon: Icon }, i) => (
         <motion.div
           key={key}
           initial={{ opacity: 0, y: 8 }}
@@ -27,13 +27,12 @@ export default function CommunityStatsBar({ stats }: CommunityStatsBarProps) {
           className="flex flex-col items-center gap-1 rounded-xl border border-border bg-card p-4"
         >
           <div
-            className="flex h-8 w-8 items-center justify-center rounded-lg mb-1"
-            style={{ backgroundColor: color + "18", border: `1px solid ${color}25` }}
+            className="flex h-8 w-8 items-center justify-center rounded-lg mb-1 bg-primary-tint text-primary-tint-foreground"
           >
-            <Icon size={16} style={{ color }} />
+            <Icon size={16} />
           </div>
-          <p className="text-lg font-bold text-foreground">{formatNumber(stats[key])}</p>
-          <p className="text-[11px] text-muted-foreground">{label}</p>
+          <p className="text-lg font-mono font-medium text-foreground">{formatNumber(stats[key])}</p>
+          <p className="text-xs text-muted-foreground">{label}</p>
         </motion.div>
       ))}
     </div>

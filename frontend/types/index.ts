@@ -14,7 +14,6 @@ export interface Feature {
   title: string;
   description: string;
   tag?: string;
-  color?: string;
 }
 
 // ─── Learning Categories ─────────────────────────────────────────
@@ -25,8 +24,6 @@ export interface LearningCategory {
   icon: string;
   moduleCount: number;
   difficulty: "Beginner" | "Intermediate" | "Advanced";
-  color: string;
-  gradient: string;
 }
 
 // ─── Roadmap ─────────────────────────────────────────────────────
@@ -74,7 +71,6 @@ export interface CalculatorPreview {
   title: string;
   description: string;
   icon: string;
-  color: string;
 }
 
 // ─── AI Tutor ────────────────────────────────────────────────────

@@ -119,8 +119,8 @@ export function RegisterForm() {
               autoComplete="given-name"
               required
               disabled={loading}
-              className={`w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 ${
-                errors.firstName ? "border-destructive focus:ring-destructive" : ""
+              className={`w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground disabled:opacity-50 ${
+                errors.firstName ? "border-destructive " : ""
               }`}
             />
           </div>
@@ -144,8 +144,8 @@ export function RegisterForm() {
               autoComplete="family-name"
               required
               disabled={loading}
-              className={`w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 ${
-                errors.lastName ? "border-destructive focus:ring-destructive" : ""
+              className={`w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground disabled:opacity-50 ${
+                errors.lastName ? "border-destructive " : ""
               }`}
             />
           </div>
@@ -172,8 +172,8 @@ export function RegisterForm() {
             autoComplete="email"
             required
             disabled={loading}
-            className={`w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 ${
-              errors.email ? "border-destructive focus:ring-destructive" : ""
+            className={`w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground disabled:opacity-50 ${
+              errors.email ? "border-destructive " : ""
             }`}
           />
         </div>
@@ -230,7 +230,7 @@ export function RegisterForm() {
               checked={form.termsAccepted}
               onChange={handleCheckboxChange}
               disabled={loading}
-              className="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-2 focus:ring-ring focus:ring-offset-background cursor-pointer accent-[#FF6B35]"
+              className="mt-0.5 h-4 w-4 rounded border-input text-primary cursor-pointer accent-primary"
               required
             />
             <span className="leading-tight">
@@ -239,7 +239,7 @@ export function RegisterForm() {
                 href="/terms"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80 focus:outline-none focus:ring-1 focus:ring-ring rounded-sm"
+                className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80 rounded-sm"
               >
                 Terms and Conditions
               </Link>
@@ -264,7 +264,7 @@ export function RegisterForm() {
               checked={form.privacyAccepted}
               onChange={handleCheckboxChange}
               disabled={loading}
-              className="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-2 focus:ring-ring focus:ring-offset-background cursor-pointer accent-[#FF6B35]"
+              className="mt-0.5 h-4 w-4 rounded border-input text-primary cursor-pointer accent-primary"
               required
             />
             <span className="leading-tight">
@@ -273,7 +273,7 @@ export function RegisterForm() {
                 href="/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80 focus:outline-none focus:ring-1 focus:ring-ring rounded-sm"
+                className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80 rounded-sm"
               >
                 Privacy Policy
               </Link>

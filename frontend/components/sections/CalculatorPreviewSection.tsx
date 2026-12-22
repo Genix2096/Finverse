@@ -12,7 +12,7 @@ import {
   IndianRupee,
 } from "lucide-react";
 import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { calculatorPreviews } from "@/lib/constants";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -53,34 +53,32 @@ export function CalculatorPreviewSection() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="relative"
         >
-          {/* Glow */}
-          <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(59,130,246,0.1)_0%,transparent_70%)]" />
 
-          <div className="relative rounded-2xl border border-border bg-card shadow-lg dark:border-[rgba(59,130,246,0.2)] dark:bg-[#0D0D0D] dark:shadow-[0_8px_48px_rgba(0,0,0,0.6)] overflow-hidden">
+          <div className="relative rounded-2xl border border-border bg-card shadow-panel overflow-hidden">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/15 border border-blue-500/25">
-                  <TrendingUp size={16} className="text-blue-700 dark:text-blue-400" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-tint">
+                  <TrendingUp size={16} className="text-primary" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-foreground">SIP Calculator</p>
                   <p className="text-xs text-muted-foreground">Systematic Investment Plan</p>
                 </div>
               </div>
-              <span className="rounded-full bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 text-[10px] font-semibold text-blue-700 dark:text-blue-400">
+              <span className="rounded-full bg-primary-tint px-2.5 py-1 text-xs font-semibold text-primary">
                 INTERACTIVE
               </span>
             </div>
 
             <div className="p-5">
               {/* Result Banner */}
-              <div className="mb-5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4">
+              <div className="mb-5 rounded-xl border border-positive/20 bg-positive/10 p-4">
                 <p className="text-xs text-muted-foreground mb-1">Estimated Corpus at 60 months</p>
                 <div className="flex items-baseline gap-2">
-                  <IndianRupee size={20} className="text-emerald-800 dark:text-emerald-400 mb-0.5" />
-                  <p className="text-3xl font-extrabold text-emerald-800 dark:text-emerald-400">2,14,500</p>
-                  <div className="flex items-center gap-1 text-emerald-800 dark:text-emerald-400 text-xs font-medium">
+                  <IndianRupee size={20} className="text-positive mb-0.5" />
+                  <p className="text-3xl font-mono font-medium text-positive">2,14,500</p>
+                  <div className="flex items-center gap-1 text-positive text-xs font-medium">
                     <ArrowUpRight size={14} />
                     +43%
                   </div>
@@ -101,9 +99,9 @@ export function CalculatorPreviewSection() {
                     <span className="text-muted-foreground">{field.label}</span>
                     <span className="font-semibold text-foreground">{field.value}</span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-secondary dark:bg-white/10">
+                  <div className="h-1.5 w-full rounded-full bg-primary-tint">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-400"
+                      className="h-full rounded-full bg-primary"
                       style={{ width: `${field.percent}%` }}
                     />
                   </div>
@@ -118,25 +116,25 @@ export function CalculatorPreviewSection() {
                     <div key={bar.month} className="flex flex-col items-center gap-1 flex-1">
                       <div className="relative w-full flex flex-col items-center gap-0.5">
                         <div
-                          className="w-full rounded-t-sm bg-blue-500/25"
+                          className="w-full rounded-t-sm bg-info"
                           style={{ height: `${(bar.invested / maxValue) * 64}px` }}
                         />
                         <div
-                          className="w-full rounded-t-sm bg-blue-500 dark:bg-blue-400"
+                          className="w-full rounded-t-sm bg-primary"
                           style={{ height: `${((bar.returns - bar.invested) / maxValue) * 64}px` }}
                         />
                       </div>
-                      <span className="text-[9px] text-muted-foreground">{bar.month}</span>
+                      <span className="text-xs text-muted-foreground">{bar.month}</span>
                     </div>
                   ))}
                 </div>
-                <div className="mt-2 flex items-center gap-4 text-[10px] text-muted-foreground">
+                <div className="mt-2 flex items-center gap-4 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-sm bg-blue-500/30" />
+                    <span className="h-2 w-2 rounded-sm bg-info" />
                     Invested
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-sm bg-blue-500 dark:bg-blue-400" />
+                    <span className="h-2 w-2 rounded-sm bg-primary" />
                     Returns
                   </span>
                 </div>
@@ -153,7 +151,7 @@ export function CalculatorPreviewSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-4">
+            <p className="text-sm font-medium text-muted-foreground mb-4">
               More Calculators
             </p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -168,15 +166,11 @@ export function CalculatorPreviewSection() {
                     transition={{ duration: 0.4, delay: idx * 0.08 }}
                   >
                     <Link href="/calculators" style={{ textDecoration: "none", color: "inherit" }}>
-                      <div className="group flex cursor-pointer items-start gap-4 rounded-xl border border-border bg-card p-4 shadow-sm transition-all duration-200 hover:bg-secondary/40 hover:border-border-strong hover:-translate-y-0.5 dark:border-[rgba(255,255,255,0.06)] dark:bg-[rgba(255,255,255,0.02)] dark:hover:bg-[rgba(255,255,255,0.05)]">
+                      <div className="group flex cursor-pointer items-start gap-4 rounded-xl border border-border bg-card p-4 transition-all duration-200 hover:bg-secondary/40 hover:border-border-strong hover:-translate-y-0.5">
                         <div
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-110"
-                          style={{
-                            background: `${calc.color}18`,
-                            border: `1px solid ${calc.color}30`,
-                          }}
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-tint text-primary"
                         >
-                          <Icon size={18} style={{ color: calc.color }} />
+                          <Icon size={18} />
                         </div>
                         <div className="min-w-0">
                           <p className="text-sm font-semibold text-foreground mb-0.5">
@@ -213,23 +207,20 @@ export function CalculatorPreviewSection() {
                 "Integrated with your learning journey",
               ].map((point) => (
                 <li key={point} className="flex items-center gap-2.5 text-xs text-muted-foreground">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B35]" />
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                   {point}
                 </li>
               ))}
             </ul>
           </motion.div>
 
-          <Link href="/calculators">
-            <Button
+          <ButtonLink href="/calculators"
               variant="primary"
               size="lg"
               rightIcon={<ChevronRight size={16} />}
-              className="w-full sm:w-auto"
-            >
+              className="w-full sm:w-auto">
               Explore All Calculators
-            </Button>
-          </Link>
+            </ButtonLink>
         </div>
       </div>
     </SectionWrapper>

@@ -13,18 +13,18 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex antialiased">
-      {/* Floating Desktop Sidebar & Mobile Drawer */}
+      {/* Desktop Sidebar & Mobile Drawer */}
       <Sidebar
         mobileOpen={mobileSidebarOpen}
         onCloseMobile={() => setMobileSidebarOpen(false)}
       />
 
       {/* Main Workspace Frame */}
-      <div className="flex flex-1 flex-col min-w-0 min-h-screen overflow-x-hidden">
+      <div className="flex flex-1 flex-col min-w-0 min-h-screen overflow-x-clip">
         <AppHeader
           onToggleMobileSidebar={() => setMobileSidebarOpen((prev) => !prev)}
         />
-        <main className="flex-1 w-full mx-auto px-4 py-5 sm:px-6 sm:py-7 md:px-8 max-w-[1536px] transition-all">
+        <main id="main" tabIndex={-1} className="outline-none flex-1 w-full mx-auto px-4 py-5 sm:px-6 sm:py-7 md:px-8 max-w-[1536px] transition-all">
           {children}
         </main>
       </div>

@@ -24,7 +24,7 @@ export function SectionWrapper({
     <section
       id={id}
       className={cn(
-        "relative w-full overflow-hidden",
+        "relative isolate w-full overflow-hidden",
         !noPaddingTop && "pt-16 md:pt-24 lg:pt-28",
         !noPaddingBottom && "pb-16 md:pb-24 lg:pb-28",
         className
@@ -33,7 +33,7 @@ export function SectionWrapper({
     >
       {withGrid && (
         <div
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(128,128,128,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(128,128,128,0.06)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_50%,#000_60%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--border-subtle)_1px,transparent_1px),linear-gradient(to_bottom,var(--border-subtle)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_50%,#000_60%,transparent_100%)]"
           aria-hidden="true"
         />
       )}
@@ -69,12 +69,12 @@ export function SectionHeader({
     >
       {badge && (
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3.5 py-1">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <span className="text-xs font-semibold text-muted-foreground">
             {badge}
           </span>
         </div>
       )}
-      <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h2 className="mt-2 text-3xl font-semibold text-foreground sm:text-4xl">
         {title}{" "}
         {titleHighlight && (
           <span className="text-primary">{titleHighlight}</span>
