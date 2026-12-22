@@ -1,131 +1,113 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronRight, CheckCircle2, Clock } from "lucide-react";
-import type { LessonProgress } from "@/types/learn";
+import { ChevronRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
+import { Progress } from "@/components/ui/Progress";
+import { getLessonsByCategory } from "@/lib/learn-api";
+import type { LessonProgress } from "@/types/learn";
+import type { Recommendation } from "@/types/dashboard";
+import { CardLink, DashboardCard } from "./DashboardCard";
 
 interface ContinueLearningProps {
   progress: LessonProgress[];
+  recommendation: Recommendation | null;
 }
 
-export default function ContinueLearning({ progress }: ContinueLearningProps) {
-  const inProgress = progress.filter((p) => !p.completed).slice(0, 3);
+/** Where the lesson sits in its topic, or null until that is known */
+function useLessonPosition(categorySlug?: string, lessonSlug?: string) {
+  const [position, setPosition] = useState<{ slug: string; text: string } | null>(null);
 
-  if (inProgress.length === 0) {
+  useEffect(() => {
+    if (!categorySlug || !lessonSlug) return;
+    let current = true;
+    getLessonsByCategory(categorySlug)
+      .then((lessons) => {
+        const index = lessons.findIndex((l) => l.slug === lessonSlug);
+        if (current && index >= 0) {
+          setPosition({ slug: lessonSlug, text: `Lesson ${index + 1} of ${lessons.length}` });
+        }
+      })
+      .catch(() => {
+        // The card works without it
+      });
+    return () => {
+      current = false;
+    };
+  }, [categorySlug, lessonSlug]);
+
+  return position?.slug === lessonSlug ? position?.text : null;
+}
+
+export default function ContinueLearning({ progress, recommendation }: ContinueLearningProps) {
+  const inProgress = progress.filter((p) => !p.completed && p.lesson);
+  const [current, ...others] = inProgress;
+  const lesson = current?.lesson ?? recommendation?.nextLesson;
+  const percent = current?.progressPercentage ?? 0;
+  const position = useLessonPosition(lesson?.categorySlug, lesson?.slug);
+
+  if (!lesson) {
     return (
-      <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between shadow-xs hover:border-border-strong transition-all h-full">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/60 text-foreground">
-              <BookOpen size={16} />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-foreground tracking-tight">
-                Curriculum Queue
-              </h3>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Active modules in your learning stream
-              </p>
-            </div>
-          </div>
+      <DashboardCard title="Continue learning">
+        <p className="max-w-prose text-muted-foreground">
+          You have no lessons in progress. Pick one from the curriculum, or follow a roadmap.
+        </p>
+        <div className="mt-auto flex flex-wrap gap-3 pt-6">
+          <ButtonLink href="/learn">Browse the curriculum</ButtonLink>
+          <ButtonLink href="/roadmap" variant="outline">View roadmap</ButtonLink>
         </div>
-
-        <div className="flex flex-col items-center justify-center my-auto py-10 px-4 text-center rounded-xl bg-secondary/35 border border-border/80">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-muted-foreground mb-2.5">
-            <CheckCircle2 size={18} />
-          </div>
-          <p className="text-sm font-semibold text-foreground">Queue Ready</p>
-          <p className="text-xs text-muted-foreground mt-1 max-w-xs leading-relaxed">
-            You have no lessons currently paused. Explore the curriculum catalog to launch your next module.
-          </p>
-          <ButtonLink href="/learn" className="mt-4" size="sm">Explore Curriculum</ButtonLink>
-        </div>
-      </div>
+      </DashboardCard>
     );
   }
 
+  const minutesLeft = Math.max(1, Math.round(lesson.estimatedReadingTime * (1 - percent / 100)));
+  const timeLeft = `${minutesLeft} min${current ? " left" : ""}`;
+
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between shadow-xs hover:border-border-strong transition-all h-full">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/60 text-foreground">
-            <BookOpen size={16} />
-          </div>
-          <div>
-            <h3 className="text-base font-bold text-foreground tracking-tight">
-              Continue Learning
-            </h3>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              Pick up where you left off
-            </p>
-          </div>
-        </div>
-        <Link
-          href="/learn"
-          className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
-        >
-          View all
-        </Link>
+    <DashboardCard
+      title={current ? "Continue learning" : "Start your next lesson"}
+      aside={<CardLink href="/learn">All lessons</CardLink>}
+    >
+      <span className="self-start rounded-md bg-primary-tint px-2.5 py-1 text-sm font-medium text-primary-tint-foreground">
+        {lesson.categoryName}
+      </span>
+      <h3 className="mt-3 text-2xl font-semibold text-foreground">{lesson.title}</h3>
+      <p className="mt-2 line-clamp-2 max-w-prose text-muted-foreground">{lesson.description}</p>
+
+      <Progress
+        value={percent}
+        aria-label="Lesson progress"
+        className="mt-6 h-2 bg-primary-tint"
+        indicatorClassName="rounded-full"
+      />
+      <p className="mt-2 text-sm text-muted-foreground">
+        {position ? `${position}, ${timeLeft}` : timeLeft}
+      </p>
+
+      <div className="mt-auto flex flex-wrap gap-3 pt-6">
+        <ButtonLink href={`/learn/${lesson.categorySlug}/${lesson.slug}`}>
+          {current ? "Resume lesson" : "Start lesson"}
+        </ButtonLink>
+        <ButtonLink href="/roadmap" variant="outline">View roadmap</ButtonLink>
       </div>
 
-      <div className="space-y-3 my-auto">
-        {inProgress.map((p) => {
-          const lesson = p.lesson;
-          return (
-            <Link
-              key={p.lessonId}
-              href={
-                lesson
-                  ? `/learn/${lesson.categorySlug}/${lesson.slug}`
-                  : `/learn`
-              }
-              className="pressable flex items-center justify-between p-3.5 rounded-xl border border-border/80 bg-secondary/35 hover:bg-secondary/60 hover:border-border-strong transition-all group"
-            >
-              <div className="min-w-0 flex-1 mr-3">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
-                    {lesson?.categoryName || "Finance"}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    {lesson?.estimatedReadingTime && (
-                      <span className="flex items-center gap-1 text-[10px] text-muted-foreground font-mono">
-                        <Clock size={11} />
-                        {lesson.estimatedReadingTime}m
-                      </span>
-                    )}
-                    {lesson?.difficulty && (
-                      <span className="rounded-md bg-secondary border border-border/60 px-1.5 py-0.2 text-[9px] font-semibold uppercase font-mono text-muted-foreground">
-                        {lesson.difficulty}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <p className="text-xs font-bold text-foreground truncate group-hover:text-primary transition-colors">
-                  {lesson?.title || `Lesson ${p.lessonId}`}
-                </p>
-
-                <div className="flex items-center gap-2.5 mt-2">
-                  <div className="h-1.5 flex-1 max-w-[140px] rounded-full bg-secondary overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-primary transition-all duration-300"
-                      style={{ width: `${Math.max(p.progressPercentage, 5)}%` }}
-                    />
-                  </div>
-                  <span className="text-[10px] font-mono font-medium text-muted-foreground">
-                    {p.progressPercentage}%
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-muted-foreground group-hover:text-foreground group-hover:bg-primary/10 transition-colors">
-                <ChevronRight size={15} />
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </div>
+      {others.length > 0 && (
+        <ul className="mt-6 border-t border-border pt-2" aria-label="Also in progress">
+          {others.slice(0, 2).map((p) => (
+            <li key={p.lessonId}>
+              <Link
+                href={`/learn/${p.lesson.categorySlug}/${p.lesson.slug}`}
+                className="pressable -mx-2 flex items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-secondary/60"
+              >
+                <span className="min-w-0 flex-1 truncate text-foreground">{p.lesson.title}</span>
+                <span className="font-mono text-muted-foreground">{p.progressPercentage}%</span>
+                <ChevronRight size={16} aria-hidden="true" className="text-muted-foreground" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </DashboardCard>
   );
 }
