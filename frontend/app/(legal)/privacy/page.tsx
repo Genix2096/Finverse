@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  const lastUpdated = "November 2026";
+  const lastUpdated = "December 2026";
 
   return (
     <div className="relative flex min-h-screen flex-col bg-background text-foreground">
@@ -67,13 +67,13 @@ export default function PrivacyPage() {
               <p>We collect only the information necessary to provide you with educational services:</p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>
-                  <strong className="text-foreground">Account Information:</strong> First name, last name, and email address provided during registration.
+                  <strong className="text-foreground">Account Information:</strong> First name, last name, and email address provided during registration; a username we create for you, which you can change; the avatar you choose; and, only if you add it, your date of birth.
                 </li>
                 <li>
                   <strong className="text-foreground">Authentication Credentials:</strong> Passwords are cryptographically salted and hashed using BCrypt before storage; plain-text passwords are never stored or accessible by administrators.
                 </li>
                 <li>
-                  <strong className="text-foreground">Learning Activity &amp; Progress:</strong> Completed lessons, quiz attempt scores, earned experience points (XP), learning streak, and saved bookmarks.
+                  <strong className="text-foreground">Learning Activity &amp; Progress:</strong> Completed lessons, quiz attempt scores, earned experience points (XP), learning streak, the days you were active, the learning paths you completed, and saved bookmarks.
                 </li>
                 <li>
                   <strong className="text-foreground">Community Contributions:</strong> Posts, replies, and likes you explicitly create within the public community forum.
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>Authenticating your account and maintaining secure sessions via JSON Web Tokens (JWT).</li>
                 <li>Recording module completion status and generating personalized roadmap progress.</li>
-                <li>Displaying community discussions and public profile names.</li>
+                <li>Displaying community discussions. Others see your username, avatar and level. We never show them your real name, email address or date of birth.</li>
                 <li>Preventing malicious activity, spam, and unauthorized API abuse.</li>
               </ul>
             </section>
@@ -135,10 +135,10 @@ export default function PrivacyPage() {
             <section className="space-y-3">
               <h2 className="text-lg font-semibold text-foreground">7. Your Data Rights</h2>
               <p>
-                You have the right to access your account profile, correct outdated personal information, or delete your account. To correct information, contact us through our official project repository.
+                You have the right to access your account profile, correct outdated personal information, or delete your account. You can correct your name, username and date of birth yourself on the Profile page. To correct anything else, contact us through our official project repository.
               </p>
               <p>
-                You can delete your account yourself on the Settings page. This permanently erases your name, email address, password, learning progress, achievements, and bookmarks. Your community posts and replies stay visible, without your name, as written by &quot;Deleted user&quot;. If you want them removed, delete them before you delete your account.
+                You can delete your account yourself on the Settings page. This permanently erases your name, username, avatar, date of birth, email address, password, learning progress, achievements, and bookmarks. Your community posts and replies stay visible, without your username or avatar, as written by &quot;Deleted user&quot;. If you want them removed, delete them before you delete your account.
               </p>
             </section>
           </div>
