@@ -37,25 +37,6 @@ public class ProgressController {
     @Operation(summary = "Get XP summary and level progress for authenticated user")
     public ResponseEntity<ApiResponse<XpSummaryDto>> getXpSummary(
             @AuthenticationPrincipal User user) {
-        int totalXp    = user.getXpPoints();
-        int level      = user.getLevel();
-        int xpForLevel = xpService.xpForLevel(level);
-        int xpForNext  = xpService.xpForLevel(level + 1);
-        int progress   = totalXp - xpForLevel;
-        int needed     = xpForNext - xpForLevel;
-        double pct     = needed > 0 ? Math.round((double) progress / needed * 1000) / 10.0 : 100.0;
-
-        XpSummaryDto dto = XpSummaryDto.builder()
-            .totalXp(totalXp)
-            .level(level)
-            .xpForCurrentLevel(xpForLevel)
-            .xpForNextLevel(xpForNext)
-            .xpProgressInLevel(progress)
-            .xpNeededForNextLevel(needed)
-            .progressPercent(pct)
-            .levelTitle(xpService.levelTitle(level))
-            .build();
-
-        return ResponseEntity.ok(ApiResponse.success(dto));
+        return ResponseEntity.ok(ApiResponse.success(xpService.summary(user)));
     }
 }

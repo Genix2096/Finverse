@@ -1,5 +1,6 @@
 package com.finverse.service;
 
+import com.finverse.dto.XpSummaryDto;
 import com.finverse.entity.User;
 import com.finverse.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -90,6 +91,28 @@ public class XpService {
         // levels beyond 10
         return LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1]
             + XP_PER_LEVEL_AFTER_10 * (level - LEVEL_THRESHOLDS.length);
+    }
+
+    /** Total XP, level and the progress towards the next level. */
+    public XpSummaryDto summary(User user) {
+        int totalXp    = user.getXpPoints();
+        int level      = user.getLevel();
+        int xpForLevel = xpForLevel(level);
+        int xpForNext  = xpForLevel(level + 1);
+        int progress   = totalXp - xpForLevel;
+        int needed     = xpForNext - xpForLevel;
+        double pct     = needed > 0 ? Math.round((double) progress / needed * 1000) / 10.0 : 100.0;
+
+        return XpSummaryDto.builder()
+            .totalXp(totalXp)
+            .level(level)
+            .xpForCurrentLevel(xpForLevel)
+            .xpForNextLevel(xpForNext)
+            .xpProgressInLevel(progress)
+            .xpNeededForNextLevel(needed)
+            .progressPercent(pct)
+            .levelTitle(levelTitle(level))
+            .build();
     }
 
     /** Human-readable level title. */
