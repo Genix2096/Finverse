@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { PasswordInput } from "@/components/auth/PasswordInput";
 import { Button } from "@/components/ui/Button";
 import {
@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/Dialog";
+import { HoldButton } from "@/components/ui/HoldButton";
 import { api, ApiError } from "@/lib/api";
 import { endLogin } from "@/lib/auth";
 
@@ -24,6 +25,7 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const holdButton = useRef<HTMLButtonElement>(null);
 
   function close() {
     if (loading) return;
@@ -32,8 +34,8 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
     setError(null);
   }
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  // Only runs once the hold is complete
+  async function deleteAccount() {
     setLoading(true);
     setError(null);
     try {
@@ -47,7 +49,7 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
   }
 
   return (
-    <section aria-labelledby="delete-heading" className="rounded-xl border border-destructive/40 bg-card p-5 space-y-3">
+    <section aria-labelledby="delete-heading" className="rounded-2xl border border-destructive/40 bg-card p-5 space-y-3">
       <h2 id="delete-heading" className="text-base font-semibold text-foreground">Delete account</h2>
       <p className="text-sm text-muted-foreground">
         This permanently deletes your name, email address, password, progress, XP, achievements and bookmarks.
@@ -58,10 +60,16 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
 
       <Dialog open={open} onOpenChange={close}>
         <DialogContent onClose={close} aria-labelledby="delete-dialog-title">
-          <form onSubmit={handleSubmit}>
+          <form
+            onSubmit={(e) => {
+              // Enter in the password field moves on to the hold button; it never deletes
+              e.preventDefault();
+              holdButton.current?.focus();
+            }}
+          >
             <DialogHeader>
               <DialogTitle id="delete-dialog-title">Delete your account?</DialogTitle>
-              <DialogDescription>This can&apos;t be undone. Enter your password to confirm.</DialogDescription>
+              <DialogDescription>This can&apos;t be undone. Enter your password, then press and hold the red button.</DialogDescription>
             </DialogHeader>
             <PasswordInput
               id="delete-password"
@@ -75,9 +83,15 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
             />
             <DialogFooter>
               <Button type="button" variant="secondary" onClick={close} disabled={loading}>Keep my account</Button>
-              <Button type="submit" variant="destructive" disabled={loading || !password} isLoading={loading}>
-                Delete permanently
-              </Button>
+              <HoldButton
+                buttonRef={holdButton}
+                label="Press and hold to delete your account"
+                onHoldComplete={deleteAccount}
+                disabled={!password}
+                isLoading={loading}
+              >
+                Hold to delete
+              </HoldButton>
             </DialogFooter>
           </form>
         </DialogContent>
