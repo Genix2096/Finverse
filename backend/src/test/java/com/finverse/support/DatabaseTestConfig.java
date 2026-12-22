@@ -14,7 +14,6 @@ import com.finverse.service.UsernameService;
 import com.finverse.service.XpService;
 import jakarta.persistence.EntityManagerFactory;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
@@ -31,8 +30,9 @@ import javax.sql.DataSource;
  * The real repositories and profile services on a temporary database with all
  * migrations applied. Set up by hand instead of with Spring Boot, which would
  * read .env and could connect to the real database.
+ *
+ * Not marked @Configuration, because the app's own component scan would find it.
  */
-@Configuration
 @EnableJpaAuditing
 @EnableTransactionManagement
 @EnableJpaRepositories("com.finverse.repository")
