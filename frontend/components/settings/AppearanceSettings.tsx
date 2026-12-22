@@ -1,17 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
+import { useMounted } from "@/lib/useMounted";
 import { Switch } from "@/components/ui/Switch";
 
 export function AppearanceSettings() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // The server doesn't know the theme, so the switch waits for the browser
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   return (
     <section aria-labelledby="appearance-heading" className="rounded-2xl border border-border bg-card p-5 space-y-4">

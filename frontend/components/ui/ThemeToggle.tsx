@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "next-themes";
+import { useMounted } from "@/lib/useMounted";
 import { Sun, Moon } from "lucide-react";
 import { fade, spring, squash } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -13,12 +13,7 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
   const { setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // The server doesn't know the theme, so the icon waits for the browser
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   const isDark = resolvedTheme === "dark";
   const label = `Switch to ${isDark ? "light" : "dark"} theme`;

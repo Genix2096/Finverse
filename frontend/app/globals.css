@@ -35,6 +35,7 @@
 
   /* Orange: XP, streaks, milestones and "today" only. Never buttons or errors */
   --color-reward: var(--reward);
+  --color-reward-foreground: var(--reward-foreground);
   --color-reward-tint: var(--reward-tint);
   --color-reward-tint-foreground: var(--reward-tint-foreground);
   --color-info: var(--info);
@@ -112,6 +113,8 @@
 
   --reward: #FC5B08;
   --reward-tint: #FFE8DC;
+  --reward-foreground: #081C2D;
+  --skeleton-shimmer: rgb(255 255 255 / 0.65);
   --reward-tint-foreground: #B33F00;
 
   --positive: #15803D;
@@ -177,6 +180,8 @@
 
   --reward: #FC6A1F;
   --reward-tint: #3A2216;
+  --reward-foreground: #081C2D;
+  --skeleton-shimmer: rgb(255 255 255 / 0.06);
   --reward-tint-foreground: #FFB58C;
 
   --positive: #6FCF97;
@@ -350,5 +355,44 @@ button:not([data-press="off"]),
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ─── Skeletons ─────────────────────────────────────────────────── */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--secondary);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--skeleton-shimmer), transparent);
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+/* loading.tsx files are drawn by the server: wait 150ms, then fade in */
+.skeleton-page {
+  animation: skeleton-appear 200ms ease-out 150ms backwards;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes skeleton-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    display: none;
   }
 }
