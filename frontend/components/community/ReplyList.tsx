@@ -26,6 +26,13 @@ export default function ReplyList({
   isLoading,
 }: ReplyListProps) {
   const [replies, setReplies] = useState<CommunityReply[]>(initialReplies);
+  const [loadedReplies, setLoadedReplies] = useState(initialReplies);
+
+  // The replies arrive after the post, so this list has already been drawn empty
+  if (initialReplies !== loadedReplies) {
+    setLoadedReplies(initialReplies);
+    setReplies(initialReplies);
+  }
 
   const handleNewReply = useCallback((newReply: CommunityReply) => {
     setReplies((prev) => [
