@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Menu,
-  Search,
   LogOut,
   Sparkles,
   Zap,
@@ -13,6 +12,7 @@ import {
   Settings,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { HeaderSearch } from "@/components/layout/HeaderSearch";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface AppHeaderProps {
@@ -75,20 +75,9 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
         </nav>
       </div>
 
-      {/* Right Controls: Search, Streak, Theme Toggle, Profile */}
+      {/* Right Controls: Search, Theme Toggle, Profile */}
       <div className="flex items-center gap-2.5 sm:gap-3">
-        {/* Dictionary Search Shortcut */}
-        <Link
-          href="/dictionary"
-          className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground bg-card border border-border px-3 py-1.5 rounded-lg hover:border-border-strong transition-all"
-          title="Search financial dictionary"
-        >
-          <Search size={14} className="text-muted-foreground" />
-          <span className="hidden md:inline">Dictionary</span>
-          <kbd className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground">
-            /
-          </kbd>
-        </Link>
+        <HeaderSearch />
 
         {/* Global Dark / Light Theme Toggle */}
         <ThemeToggle />

@@ -20,7 +20,7 @@ export function AppShell({ children }: AppShellProps) {
       />
 
       {/* Main Workspace Frame */}
-      <div className="flex flex-1 flex-col min-w-0 min-h-screen overflow-x-hidden">
+      <div className="flex flex-1 flex-col min-w-0 min-h-screen overflow-x-clip">
         <AppHeader
           onToggleMobileSidebar={() => setMobileSidebarOpen((prev) => !prev)}
         />

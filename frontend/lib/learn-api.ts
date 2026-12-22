@@ -49,6 +49,12 @@ export async function getLessons(params?: {
   return res.data;
 }
 
+/** Finds lessons by title, description or category name */
+export async function searchLessons(q: string): Promise<LessonSummary[]> {
+  const res = await api.get<LessonSummary[]>(`/lessons/search?q=${encodeURIComponent(q)}`);
+  return res.data;
+}
+
 export async function getLesson(slug: string): Promise<LessonDetail> {
   const res = await api.get<LessonDetail>(`/lessons/${slug}`);
   return res.data;
