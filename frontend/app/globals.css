@@ -89,14 +89,14 @@
   --popover: #FFFFFF;
   --popover-foreground: #081C2D;
 
-  /* The sidebar is navy in both themes */
-  --sidebar-bg: #081C2D;
-  --sidebar-foreground: #F5F7FA;
-  --sidebar-border: #12324A;
-  --sidebar-accent: #12324A;
-  --sidebar-accent-foreground: #F5F7FA;
-  --sidebar-muted: #9AA3A8;
-  --sidebar-primary: #3FB58F;
+  /* The sidebar is soft emerald here and near-black navy in dark mode */
+  --sidebar-bg: #E4EFEB;
+  --sidebar-foreground: #081C2D;
+  --sidebar-border: #C9DDD5;
+  --sidebar-accent: #FFFFFF;
+  --sidebar-accent-foreground: #165A49;
+  --sidebar-muted: #4F5D61;
+  --sidebar-primary: #1F7A63;
 
   --primary: #1F7A63;
   --primary-hover: #186250;

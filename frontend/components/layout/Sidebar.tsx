@@ -233,7 +233,7 @@ export function Sidebar({
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex flex-col shrink-0 h-screen sticky top-0 bg-sidebar transition-[width] duration-300 motion-reduce:transition-none ease-in-out z-40",
+          "hidden lg:flex flex-col shrink-0 h-screen sticky top-0 border-r border-sidebar-border bg-sidebar transition-[width] dark:border-transparent duration-300 motion-reduce:transition-none ease-in-out z-40",
           collapsed ? "w-[72px]" : "w-60"
         )}
       >

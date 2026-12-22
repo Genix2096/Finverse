@@ -4,10 +4,10 @@ description: Learn Finance. Build Wealth. Make Better Decisions.
 theme: Remix A
 colors:
   light:
-    sidebar: "#081C2D"
-    sidebar-active: "#12324A"
-    sidebar-text: "#F5F7FA"
-    sidebar-muted: "#9AA3A8"
+    sidebar: "#E4EFEB"
+    sidebar-active: "#FFFFFF"
+    sidebar-text: "#081C2D"
+    sidebar-muted: "#4F5D61"
     page: "#F5F7FA"
     card: "#FFFFFF"
     border: "#DDE2E6"
@@ -57,7 +57,8 @@ rounded:
 
 # Design system: FinVerse (Remix A)
 
-FinVerse is a calm place to learn about money. A navy sidebar frames the page,
+FinVerse is a calm place to learn about money. A soft emerald sidebar (navy in
+dark mode) frames the page,
 content sits on plain cards, emerald shows what to do next, and orange appears
 only when the learner has earned something.
 
@@ -68,10 +69,10 @@ components (`bg-card`, `text-muted-foreground`), never hex codes.
 
 | Role | Class | Light | Dark |
 | --- | --- | --- | --- |
-| Sidebar | `bg-sidebar` | `#081C2D` | `#06141F` |
-| Sidebar, active item | `bg-sidebar-accent` | `#12324A` | `#12324A` |
-| Sidebar text | `text-sidebar-foreground` | `#F5F7FA` | `#E8EEF2` |
-| Sidebar text, quiet | `text-sidebar-muted` | `#9AA3A8` | `#9AA3A8` |
+| Sidebar | `bg-sidebar` | `#E4EFEB` | `#06141F` |
+| Sidebar, active item | `bg-sidebar-accent` | `#FFFFFF` | `#12324A` |
+| Sidebar text | `text-sidebar-foreground` | `#081C2D` | `#E8EEF2` |
+| Sidebar text, quiet | `text-sidebar-muted` | `#4F5D61` | `#9AA3A8` |
 | Page | `bg-background` | `#F5F7FA` | `#081C2D` |
 | Card | `bg-card` | `#FFFFFF` | `#0F2638` |
 | Quiet fill (hover, chips) | `bg-secondary` | `#EDF1F4` | `#163147` |
@@ -102,7 +103,8 @@ as text. That is automatic.
 2. **Orange means reward.** XP, streaks, milestones, badges and the bar for
    today. Never a button, never an error.
 3. **Gain and loss need more than colour.** Always add ▲ or ▼.
-4. **The sidebar is navy in both themes.**
+4. **The sidebar follows the theme**: soft emerald with a white active item in
+   light mode, near-black navy in dark mode.
 5. **Text meets WCAG AA in both themes**: 4.5:1, or 3:1 for large text and icons.
    In light mode, solid orange belongs on a white card or an orange tint; it is
    too faint on the grey page.
