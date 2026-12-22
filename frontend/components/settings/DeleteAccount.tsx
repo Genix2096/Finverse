@@ -52,7 +52,8 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
     <section aria-labelledby="delete-heading" className="rounded-2xl border border-destructive/40 bg-card p-5 space-y-3">
       <h2 id="delete-heading" className="text-base font-semibold text-foreground">Delete account</h2>
       <p className="text-sm text-muted-foreground">
-        This permanently deletes your name, email address, password, progress, XP, achievements and bookmarks.
+        This permanently deletes your profile (name, username, date of birth and avatar), email address, password,
+        progress, XP, achievements and bookmarks.
         Your community posts and replies stay, shown as written by &quot;Deleted user&quot;. To remove any of them,
         delete them before you delete your account.
       </p>
