@@ -124,28 +124,4 @@ public class CommunityPostController {
     public ResponseEntity<ApiResponse<CommunityStatsDto>> getStats() {
         return ResponseEntity.ok(ApiResponse.success(postService.getStats()));
     }
-
-    // ── User Activity ─────────────────────────────────────────────
-
-    @GetMapping("/users/{userId}/posts")
-    @Operation(summary = "Get posts by a specific user")
-    public ResponseEntity<ApiResponse<Page<CommunityPostSummaryDto>>> getUserPosts(
-            @AuthenticationPrincipal User currentUser,
-            @PathVariable UUID userId,
-            @RequestParam(defaultValue = "0")  @Min(0) @Max(100_000) int page,
-            @RequestParam(defaultValue = "20") @Min(1) @Max(1_000) int size) {
-        return ResponseEntity.ok(ApiResponse.success(
-                postService.getUserPosts(userId, page, size, currentUser)));
-    }
-
-    @GetMapping("/users/{userId}/replies")
-    @Operation(summary = "Get replies by a specific user")
-    public ResponseEntity<ApiResponse<Page<CommunityReplyDto>>> getUserReplies(
-            @AuthenticationPrincipal User currentUser,
-            @PathVariable UUID userId,
-            @RequestParam(defaultValue = "0")  @Min(0) @Max(100_000) int page,
-            @RequestParam(defaultValue = "20") @Min(1) @Max(1_000) int size) {
-        return ResponseEntity.ok(ApiResponse.success(
-                replyService.getUserReplies(userId, page, size, currentUser)));
-    }
 }

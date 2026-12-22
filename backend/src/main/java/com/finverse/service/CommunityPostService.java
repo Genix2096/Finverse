@@ -140,14 +140,6 @@ public class CommunityPostService {
         return toDetailDto(post, currentUser);
     }
 
-    // ── User Posts ────────────────────────────────────────────────
-
-    public Page<CommunityPostSummaryDto> getUserPosts(UUID userId, int page, int size, User currentUser) {
-        Pageable pageable = PageRequest.of(page, size);
-        Page<CommunityPost> posts = postRepository.findByUserId(userId, pageable);
-        return enrichPage(posts, currentUser);
-    }
-
     // ── Stats ─────────────────────────────────────────────────────
 
     public CommunityStatsDto getStats() {
@@ -271,11 +263,11 @@ public class CommunityPostService {
     public static CommunityUserDto toUserDto(User u) {
         boolean deleted = User.DELETED_USER_ID.equals(u.getId());
         return CommunityUserDto.builder()
-                .id(u.getId())
-                .firstName(u.getFirstName())
-                .displayName(deleted ? u.getFullName() : u.getFirstName() + " " + u.getLastName().charAt(0) + ".")
+                .username(deleted ? u.getFullName() : u.getHandle())
+                .avatarId(u.getAvatarId())
+                .avatarBg(u.getAvatarBackground())
+                .selectedFrame(u.getSelectedFrame())
                 .level(u.getLevel())
-                .xp(u.getXpPoints())
                 .build();
     }
 }

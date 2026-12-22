@@ -27,12 +27,6 @@ public interface CommunityReplyRepository extends JpaRepository<CommunityReply, 
            "ORDER BY r.createdAt ASC")
     List<CommunityReply> findChildReplies(@Param("parentId") UUID parentId);
 
-    /** Replies by user (for user profile page). */
-    @Query("SELECT r FROM CommunityReply r JOIN FETCH r.post " +
-           "WHERE r.user.id = :userId AND r.deleted = false " +
-           "ORDER BY r.createdAt DESC")
-    Page<CommunityReply> findByUserId(@Param("userId") UUID userId, Pageable pageable);
-
     long countByPostIdAndDeletedFalse(UUID postId);
 
     @Modifying

@@ -65,7 +65,6 @@ public class SecurityConfig {
         "/community/posts",
         "/community/posts/**",
         "/community/stats",
-        "/community/users/**",
         // News — public reading and searching (bookmarks/AI analysis require auth)
         "/news",
         "/news/featured",

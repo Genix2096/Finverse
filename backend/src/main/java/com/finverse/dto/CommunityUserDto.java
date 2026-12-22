@@ -1,21 +1,22 @@
 package com.finverse.dto;
 
+import com.finverse.entity.AvatarBackground;
+import com.finverse.entity.AvatarFrame;
 import lombok.Builder;
 import lombok.Data;
 
-import java.util.UUID;
-
 /**
- * Safe public user info for community display.
- * Never exposes email, JWT, or internal identifiers.
+ * Everything the forum shows about the author of a post or reply. Forum pages
+ * are public, so nothing private may be added here: no id, real name, email,
+ * date of birth or XP.
  */
 @Data
 @Builder
 public class CommunityUserDto {
-    private UUID   id;
-    private String firstName;
-    private String displayName;
-    private int    level;
-    private int    xp;
-    private long   postCount;
+
+    private String           username;
+    private int              avatarId;
+    private AvatarBackground avatarBg;
+    private AvatarFrame      selectedFrame;
+    private int              level;
 }

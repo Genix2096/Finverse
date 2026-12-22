@@ -63,13 +63,6 @@ public interface CommunityPostRepository extends JpaRepository<CommunityPost, UU
 
     boolean existsBySlug(String slug);
 
-    // ── User posts ─────────────────────────────────────────────────
-
-    @Query("SELECT p FROM CommunityPost p JOIN FETCH p.category " +
-           "WHERE p.user.id = :userId AND p.deleted = false " +
-           "ORDER BY p.createdAt DESC")
-    Page<CommunityPost> findByUserId(@Param("userId") UUID userId, Pageable pageable);
-
     // ── Counts ─────────────────────────────────────────────────────
 
     /** Includes deleted posts. */

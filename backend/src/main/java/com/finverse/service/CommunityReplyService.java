@@ -179,17 +179,4 @@ public class CommunityReplyService {
                 .updatedAt(r.getUpdatedAt())
                 .build();
     }
-
-    // ── User Replies ─────────────────────────────────────────────
-
-    public Page<CommunityReplyDto> getUserReplies(UUID userId, int page, int size, User currentUser) {
-        Pageable pageable = PageRequest.of(page, Math.min(size, 50));
-        Page<CommunityReply> replies = replyRepository.findByUserId(userId, pageable);
-        Set<UUID> likedIds = currentUser != null
-                ? replyLikeRepository.findLikedReplyIds(
-                        currentUser.getId(),
-                        replies.stream().map(CommunityReply::getId).collect(Collectors.toSet()))
-                : Set.of();
-        return replies.map(r -> toDto(r, currentUser, likedIds, false));
-    }
 }
