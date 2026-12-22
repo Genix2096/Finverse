@@ -1,3 +1,5 @@
+import type { AvatarLook } from "@/types/profile";
+
 // ─── Community Category ──────────────────────────────────────────
 export interface CommunityCategory {
   id: string;
@@ -11,13 +13,12 @@ export interface CommunityCategory {
 }
 
 // ─── Community User ──────────────────────────────────────────────
-export interface CommunityUser {
-  id: string;
-  firstName: string;
-  displayName: string;
+/** All that the forum shows about an author */
+export interface CommunityUser extends Omit<AvatarLook, "avatarId"> {
+  /** Null for a deleted account, which gets a neutral icon */
+  avatarId: number | null;
+  username: string;
   level: number;
-  xp: number;
-  postCount: number;
 }
 
 // ─── Community Post Summary ──────────────────────────────────────

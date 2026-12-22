@@ -76,6 +76,7 @@ class CommunityPostServiceTest {
 
         assertThat(CommunityPostService.toUserDto(author).getUsername()).isEqualTo("priya1234");
         assertThat(CommunityPostService.toUserDto(deleted).getUsername()).isEqualTo("Deleted user");
+        assertThat(CommunityPostService.toUserDto(deleted).getAvatarId()).isNull();
     }
 
     /** Forum pages are public. Add a field here only if everyone on the internet may see it. */

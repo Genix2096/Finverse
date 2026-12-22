@@ -264,7 +264,7 @@ public class CommunityPostService {
         boolean deleted = User.DELETED_USER_ID.equals(u.getId());
         return CommunityUserDto.builder()
                 .username(deleted ? u.getFullName() : u.getHandle())
-                .avatarId(u.getAvatarId())
+                .avatarId(deleted ? null : u.getAvatarId())
                 .avatarBg(u.getAvatarBackground())
                 .selectedFrame(u.getSelectedFrame())
                 .level(u.getLevel())

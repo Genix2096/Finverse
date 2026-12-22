@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { UserAvatar } from "@/components/profile/UserAvatar";
 import type { CommunityReply } from "@/types/community";
 import { createReply, MAX_REPLY_LENGTH } from "@/lib/community-api";
 import { useAuth } from "@/context/AuthContext";
@@ -77,10 +78,8 @@ export default function ReplyComposer({
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       {!compact && (
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
-            {user?.firstName.charAt(0)}
-          </div>
-          <span className="text-sm text-muted-foreground">{user?.firstName}</span>
+          <UserAvatar look={user} size={36} />
+          <span className="text-sm text-muted-foreground">{user?.username}</span>
         </div>
       )}
 

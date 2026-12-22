@@ -15,7 +15,8 @@ import lombok.Data;
 public class CommunityUserDto {
 
     private String           username;
-    private int              avatarId;
+    /** Null for a deleted account. */
+    private Integer          avatarId;
     private AvatarBackground avatarBg;
     private AvatarFrame      selectedFrame;
     private int              level;

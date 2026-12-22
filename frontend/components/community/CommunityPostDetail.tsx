@@ -7,6 +7,7 @@ import {
   ChevronRight, Eye, Flag, Lock, Pin, Share2, CheckCircle2
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { UserAvatar } from "@/components/profile/UserAvatar";
 import type { CommunityPostDetail, CommunityReply } from "@/types/community";
 import { markPostSolved } from "@/lib/community-api";
 import SolvedBadge from "./SolvedBadge";
@@ -97,11 +98,9 @@ export default function CommunityPostDetail({
 
         {/* Author row */}
         <div className="flex items-center gap-3 mb-6">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-sm font-semibold text-primary">
-            {post.author.firstName.charAt(0)}
-          </div>
+          <UserAvatar look={post.author} size={44} />
           <div>
-            <p className="text-sm font-medium text-foreground">{post.author.displayName}</p>
+            <p className="text-sm font-medium text-foreground">{post.author.username}</p>
             <p className="text-xs text-muted-foreground">
               Level {post.author.level} ·{" "}
               {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}

@@ -7,6 +7,7 @@ import {
   Lock, BookOpen, Clock
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { UserAvatar } from "@/components/profile/UserAvatar";
 import type { CommunityPostSummary } from "@/types/community";
 import SolvedBadge from "./SolvedBadge";
 import LikeButton from "./LikeButton";
@@ -84,15 +85,12 @@ export default function CommunityPostCard({
       {/* Footer */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         {/* Author + time */}
-        <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
-            {post.author.firstName.charAt(0)}
-          </div>
-          <span className="text-xs text-muted-foreground">
-            {post.author.displayName}
-          </span>
+        <div className="flex flex-wrap items-center gap-x-2">
+          <UserAvatar look={post.author} size={36} />
+          <span className="text-xs font-medium text-foreground">{post.author.username}</span>
+          <span className="whitespace-nowrap text-xs text-muted-foreground">Level {post.author.level}</span>
           <span className="text-muted-foreground/60">·</span>
-          <span className="flex items-center gap-1 text-xs text-muted-foreground">
+          <span className="flex items-center gap-1 whitespace-nowrap text-xs text-muted-foreground">
             <Clock size={11} />
             {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}
           </span>
