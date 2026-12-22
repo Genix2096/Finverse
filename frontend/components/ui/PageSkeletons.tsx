@@ -350,14 +350,14 @@ export function ProfileSkeleton() {
           </div>
         </div>
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {times(3).map((i) => <Skeleton key={i} className="h-[102px] rounded-xl" />)}
+          {times(3).map((i) => <Skeleton key={i} className="h-[110px] rounded-xl" />)}
         </div>
         <Skeleton className="mt-4 h-5 w-[34rem] max-w-full" />
       </SkeletonCard>
       <SkeletonCard>
         <Skeleton className="h-7 w-40" />
         <Skeleton className="mt-1 h-5 w-80 max-w-full" />
-        <Skeleton className="mt-4 h-28 rounded-xl sm:h-36" />
+        <Skeleton className="mt-4 h-[121px] rounded-xl sm:h-[155px]" />
         <Skeleton className="mt-4 h-4 w-52" />
       </SkeletonCard>
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -376,17 +376,17 @@ export function ProfileSkeleton() {
           <SkeletonCard>
             <Skeleton className="h-7 w-32" />
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {times(3).map((i) => <Skeleton key={i} className="h-[102px] rounded-xl" />)}
+              {times(3).map((i) => <Skeleton key={i} className="h-[110px] rounded-xl" />)}
             </div>
           </SkeletonCard>
         </div>
         <div className="min-w-0 space-y-6">
-          <SkeletonCard className="h-[392px]">
+          <SkeletonCard className="h-[402px]">
             <Skeleton className="h-7 w-40" />
             <Skeleton className="mt-1 h-5 w-48" />
             {times(3).map((i) => <Skeleton key={i} className="mt-5 h-[58px] rounded-lg" />)}
           </SkeletonCard>
-          <SkeletonCard className="h-[300px]">
+          <SkeletonCard className="h-[328px]">
             <Skeleton className="h-7 w-32" />
             <Skeleton className="mt-1 h-10 w-full" />
             <Skeleton className="mt-5 h-[58px] rounded-lg" />
