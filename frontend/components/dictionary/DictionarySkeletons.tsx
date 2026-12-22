@@ -1,4 +1,4 @@
-import { Skeleton } from "@/components/ui/Skeleton";
+import { Skeleton, SkeletonCard } from "@/components/ui/Skeleton";
 
 export function DictionaryTermSkeleton() {
   return (
@@ -68,6 +68,25 @@ export function DictionaryDetailSkeleton() {
         <Skeleton className="h-4 w-20" />
         <Skeleton className="h-4 w-full" />
         <Skeleton className="h-4 w-3/4" />
+      </div>
+    </div>
+  );
+}
+
+/** Matches the "Featured Key Terms" row, which holds up to eight cards */
+export function FeaturedTermsSkeleton() {
+  return (
+    <div className="mb-12">
+      <Skeleton className="mb-5 h-7 w-56" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {Array.from({ length: 8 }, (_, i) => (
+          <SkeletonCard key={i} className="p-5 sm:p-5">
+            <Skeleton className="h-8 w-8" />
+            <Skeleton className="mt-3 h-5 w-32 max-w-full" />
+            <Skeleton className="mt-1 h-[58px] w-full" />
+            <Skeleton className="mt-7 h-4 w-20" />
+          </SkeletonCard>
+        ))}
       </div>
     </div>
   );

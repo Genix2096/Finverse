@@ -1,7 +1,7 @@
 import { Skeleton, SkeletonCard } from "@/components/ui/Skeleton";
 import { LessonCardSkeleton } from "@/components/learn/SkeletonCard";
 import { NewsCardSkeleton } from "@/components/news/NewsSkeleton";
-import { DictionaryCategorySkeleton, DictionaryTermSkeleton } from "@/components/dictionary/DictionarySkeletons";
+import { DictionaryCategorySkeleton, DictionaryTermSkeleton, FeaturedTermsSkeleton } from "@/components/dictionary/DictionarySkeletons";
 import { CommunityFeedSkeleton } from "@/components/community/CommunitySkeleton";
 import { cn } from "@/lib/utils";
 
@@ -239,6 +239,7 @@ export function DictionarySkeleton() {
         <Skeleton className="mt-3 h-14 w-[36rem] max-w-full" />
         <Skeleton className="mb-10 mt-6 h-12 w-[42rem] max-w-full rounded-xl" />
       </div>
+      <FeaturedTermsSkeleton />
       <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div className="hidden space-y-2 lg:block">
           {times(6).map((i) => <DictionaryCategorySkeleton key={i} />)}

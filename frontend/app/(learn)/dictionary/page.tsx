@@ -22,8 +22,9 @@ import { DictionaryTermCard } from "@/components/dictionary/DictionaryTermCard";
 import { DictionaryCategoryCard } from "@/components/dictionary/DictionaryCategoryCard";
 import { FeaturedTermCard } from "@/components/dictionary/FeaturedTermCard";
 import { AlphabetNav } from "@/components/dictionary/AlphabetNav";
+import { sentenceCase } from "@/lib/utils";
 import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
-import { DictionaryTermSkeleton, DictionaryCategorySkeleton } from "@/components/dictionary/DictionarySkeletons";
+import { DictionaryTermSkeleton, FeaturedTermsSkeleton, DictionaryCategorySkeleton } from "@/components/dictionary/DictionarySkeletons";
 
 type Difficulty = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
 
@@ -160,21 +161,25 @@ export default function DictionaryPage() {
         </motion.div>
 
         {/* ── Featured Terms ─────────────────────────────────────── */}
-        {!isSearchMode && featured.length > 0 && (
-          <section className="mb-12">
-            <div className="flex items-center gap-2 mb-5">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary">
-                <BookOpen size={13} />
-              </span>
-              <h2 className="text-foreground font-semibold text-lg">Featured Key Terms</h2>
-              <span className="text-xs text-muted-foreground ml-1">Essential concepts to know</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {featured.slice(0, 8).map((term, i) => (
-                <FeaturedTermCard key={term.id} term={term} index={i} />
-              ))}
-            </div>
-          </section>
+        {!isSearchMode && (
+          <SkeletonSwap loading={catLoading} skeleton={<FeaturedTermsSkeleton />}>
+            {() => featured.length > 0 && (
+              <section className="mb-12">
+                <div className="flex items-center gap-2 mb-5">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary">
+                    <BookOpen size={13} />
+                  </span>
+                  <h2 className="text-foreground font-semibold text-lg">Featured Key Terms</h2>
+                  <span className="text-xs text-muted-foreground ml-1">Essential concepts to know</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {featured.slice(0, 8).map((term, i) => (
+                    <FeaturedTermCard key={term.id} term={term} index={i} />
+                  ))}
+                </div>
+              </section>
+            )}
+          </SkeletonSwap>
         )}
 
         {/* ── Main Layout: Sidebar + Terms ──────────────────────── */}
@@ -204,6 +209,7 @@ export default function DictionaryPage() {
                   <button
                     key={d}
                     id={`dict-difficulty-${d.toLowerCase()}`}
+                    aria-pressed={activeDifficulty === d}
                     onClick={() => {
                       setActiveDifficulty(prev => prev === d ? null : d);
                       setCurrentPage(0);
@@ -218,7 +224,7 @@ export default function DictionaryPage() {
                       d === "BEGINNER" ? "bg-positive" :
                       d === "INTERMEDIATE" ? "bg-warning" : "bg-destructive"
                     }`} />
-                    {d}
+                    {sentenceCase(d)}
                     {activeDifficulty === d && <span className="ml-auto">✓</span>}
                   </button>
                 ))}
@@ -303,7 +309,7 @@ export default function DictionaryPage() {
                   </p>
                 ) : (
                   <p className="text-sm text-muted-foreground">
-                    {terms?.totalElements ?? 0} terms
+                    {terms ? `${terms.totalElements} terms` : "Loading terms"}
                     {activeCategory && ` · ${activeCategory}`}
                     {activeDifficulty && ` · ${activeDifficulty}`}
                     {activeLetter && ` · Starting with ${activeLetter}`}

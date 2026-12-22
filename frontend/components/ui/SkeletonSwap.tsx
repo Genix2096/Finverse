@@ -31,28 +31,43 @@ export function RouteSkeleton({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** True while the skeleton should be in place, visible or still invisible */
+/** How long a server-drawn skeleton has been on screen before React took over */
+function elapsedFade(skeleton: HTMLElement | null) {
+  if (!skeleton?.getAnimations) return 0;
+  const [fadeIn] = skeleton.getAnimations();
+  // No animation left means that it has already finished
+  return fadeIn ? Number(fadeIn.currentTime ?? 0) : SHOW_AFTER_MS;
+}
+
 function useSkeletonTiming(loading: boolean) {
+  const skeletonRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [done, setDone] = useState(!loading);
-  const [takesOver, setTakesOver] = useState(false);
+  // The first skeleton fades in with CSS, so it also shows before the scripts load
+  const [firstLoad, setFirstLoad] = useState(loading);
   const shownAt = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    if (Date.now() - routeSkeletonLeftAt < 100) {
+      skeletonRef.current?.getAnimations?.().forEach((animation) => animation.finish());
+    }
+  }, []);
 
   useEffect(() => {
     if (loading) {
-      const continues = Date.now() - routeSkeletonLeftAt < 100;
+      const elapsed = elapsedFade(skeletonRef.current);
       const timer = setTimeout(() => {
         shownAt.current = Date.now();
-        setTakesOver(continues);
         setVisible(true);
         setDone(false);
-      }, continues ? 0 : SHOW_AFTER_MS);
+      }, Math.max(0, SHOW_AFTER_MS - elapsed));
       return () => clearTimeout(timer);
     }
 
     const finish = () => {
       shownAt.current = null;
       setVisible(false);
+      setFirstLoad(false);
       setDone(true);
     };
     if (shownAt.current === null) {
@@ -63,7 +78,7 @@ function useSkeletonTiming(loading: boolean) {
     return () => clearTimeout(timer);
   }, [loading]);
 
-  return { visible, takesOver, showContent: done && !loading };
+  return { skeletonRef, visible, firstLoad, showContent: done && !loading };
 }
 
 interface SkeletonSwapProps {
@@ -79,7 +94,7 @@ interface SkeletonSwapProps {
  * The skeleton takes up its space from the start, even while invisible.
  */
 export function SkeletonSwap({ loading, skeleton, children, className }: SkeletonSwapProps) {
-  const { visible, takesOver, showContent } = useSkeletonTiming(loading);
+  const { skeletonRef, visible, firstLoad, showContent } = useSkeletonTiming(loading);
   const reduceMotion = useReducedMotion();
   const transition = reduceMotion ? { duration: 0 } : fade;
 
@@ -93,10 +108,13 @@ export function SkeletonSwap({ loading, skeleton, children, className }: Skeleto
         ) : (
           <motion.div
             key="skeleton"
+            ref={skeletonRef}
+            className={firstLoad ? "skeleton-page" : undefined}
             initial={{ opacity: 0 }}
-            animate={{ opacity: visible ? 1 : 0 }}
-            exit={{ opacity: 0, transition }}
-            transition={takesOver ? { duration: 0 } : transition}
+            animate={{ opacity: 1 }}
+            // A skeleton that never became visible must not flash on its way out
+            exit={{ opacity: 0, transition: visible ? transition : { duration: 0 } }}
+            transition={transition}
           >
             <span role="status" className="sr-only">{visible ? "Loading" : ""}</span>
             {skeleton}
