@@ -60,12 +60,12 @@ export function CategoryCard({
       {/* Progress & Lesson Count Footer */}
       <div className="mt-5 border-t border-border pt-3.5 space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className=" text-xs font-medium text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             {count} {count === 1 ? "lesson" : "lessons"}
           </span>
 
           {progressPercent > 0 ? (
-            <span className=" text-xs font-semibold text-foreground">
+            <span className="text-xs font-semibold text-foreground">
               {progressPercent}% completed
             </span>
           ) : (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { newsServerApi } from "@/lib/news-api";
 import NewsPageClient from "./_page";
-import { NewsGridSkeleton } from "@/components/news/NewsSkeleton";
+import { NewsSkeleton } from "@/components/ui/PageSkeletons";
 
 export const metadata: Metadata = {
   title: "Finance News & Market Intelligence | FinVerse",
@@ -23,12 +23,7 @@ export default async function NewsPage() {
 
   return (
     <Suspense
-      fallback={
-        <div className="max-w-7xl mx-auto px-4 py-10">
-          <NewsGridSkeleton count={6} />
-        </div>
-      }
-    >
+      fallback={<NewsSkeleton />}>
       <NewsPageClient
         initialPage={initialPage}
         featuredArticles={featuredArticles ?? []}

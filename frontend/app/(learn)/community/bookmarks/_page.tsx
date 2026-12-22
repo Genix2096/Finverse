@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Bookmark } from "lucide-react";
 import CommunityPostCard from "@/components/community/CommunityPostCard";
 import EmptyCommunityState from "@/components/community/EmptyCommunityState";
+import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
 import { CommunityFeedSkeleton } from "@/components/community/CommunitySkeleton";
 import { getCommunityBookmarks } from "@/lib/community-api";
 import type { CommunityPostSummary } from "@/types/community";
@@ -58,9 +59,8 @@ export default function CommunityBookmarksPage() {
         </div>
       </motion.div>
 
-      {isLoading ? (
-        <CommunityFeedSkeleton />
-      ) : posts.length === 0 ? (
+      <SkeletonSwap loading={isLoading} skeleton={<CommunityFeedSkeleton />}>
+        {() => posts.length === 0 ? (
         <EmptyCommunityState message="You haven't bookmarked any discussions yet. Browse the community and save what's useful!" />
       ) : (
         <div className="flex flex-col gap-3">
@@ -74,6 +74,7 @@ export default function CommunityBookmarksPage() {
           ))}
         </div>
       )}
+      </SkeletonSwap>
     </div>
   );
 }

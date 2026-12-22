@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { MessageSquare } from "lucide-react";
 import type { CommunityReply } from "@/types/community";
 import { acceptReply } from "@/lib/community-api";
+import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
+import { RepliesSkeleton } from "./CommunitySkeleton";
 import ReplyItem from "./ReplyItem";
 import ReplyComposer from "./ReplyComposer";
 
@@ -75,25 +77,8 @@ export default function ReplyList({
       </div>
 
       {/* Replies */}
-      {isLoading ? (
-        <div className="space-y-4">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="animate-pulse rounded-xl border border-border bg-card p-4">
-              <div className="flex gap-3 mb-3">
-                <div className="h-8 w-8 rounded-full bg-secondary" />
-                <div>
-                  <div className="h-3.5 w-24 rounded bg-secondary mb-1" />
-                  <div className="h-3 w-16 rounded bg-secondary/80" />
-                </div>
-              </div>
-              <div className="space-y-1.5">
-                <div className="h-3.5 w-full rounded bg-secondary/80" />
-                <div className="h-3.5 w-4/5 rounded bg-secondary/80" />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : replies.length === 0 ? (
+      <SkeletonSwap loading={isLoading ?? false} skeleton={<RepliesSkeleton />}>
+        {() => replies.length === 0 ? (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -116,6 +101,7 @@ export default function ReplyList({
           ))}
         </div>
       )}
+      </SkeletonSwap>
     </div>
   );
 }

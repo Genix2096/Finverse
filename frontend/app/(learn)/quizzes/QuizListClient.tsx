@@ -51,7 +51,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border text-positive text-xs font-semibold">
               <Trophy size={13} />
-              <span className=" text-xs">Assessment Arena</span>
+              <span className="text-xs">Assessment Arena</span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground">
               Test Your Financial Mastery
@@ -62,7 +62,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
           </div>
 
           <div className="shrink-0 flex items-center gap-3">
-            <span className=" text-xs font-semibold text-foreground px-3.5 py-2 rounded-xl bg-secondary border border-border">
+            <span className="text-xs font-semibold text-foreground px-3.5 py-2 rounded-xl bg-secondary border border-border">
               {quizzes.length} Quizzes Available
             </span>
           </div>
@@ -125,7 +125,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
                       {quiz.categoryName}
                     </span>
                     <span
-                      className={` text-xs font-semibold px-2 py-0.5 rounded-md border ${badge.bg} ${badge.text} ${badge.border}`}
+                      className={`text-xs font-semibold px-2 py-0.5 rounded-md border ${badge.bg} ${badge.text} ${badge.border}`}
                     >
                       {sentenceCase(quiz.difficulty)}
                     </span>
@@ -137,7 +137,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
                 </div>
 
                 <div className="pt-3.5 border-t border-border flex items-center justify-between mt-auto">
-                  <span className=" text-xs text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     {quiz.questionCount} Questions
                   </span>
 

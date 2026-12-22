@@ -107,7 +107,7 @@ export function TradingViewWidget({
           aria-hidden="true"
         >
           <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin mb-3" />
-          <p className="text-xs font-medium text-muted-foreground animate-pulse">
+          <p className="text-xs font-medium text-muted-foreground">
             Loading market data…
           </p>
         </div>

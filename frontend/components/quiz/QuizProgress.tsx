@@ -50,7 +50,7 @@ export default function QuizProgress({
               i < current - 1
                 ? "bg-primary"
                 : i === current - 1
-                ? "bg-primary/80 animate-pulse"
+                ? "bg-primary/80"
                 : "bg-secondary"
             }`}
           />

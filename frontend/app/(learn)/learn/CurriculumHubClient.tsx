@@ -172,7 +172,7 @@ export default function CurriculumHubClient({
         <div className="relative max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <GraduationCap size={15} />
-            <span className=" text-xs">
+            <span className="text-xs">
               Financial Curriculum
             </span>
           </div>
@@ -211,7 +211,7 @@ export default function CurriculumHubClient({
             </div>
             <div className="h-3 w-px bg-border hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span className=" text-base font-semibold text-positive">
+              <span className="text-base font-semibold text-positive">
                 Paced
               </span>
               <span className="text-muted-foreground font-medium">Self-Directed</span>
@@ -324,7 +324,7 @@ export default function CurriculumHubClient({
           </div>
 
           <div className="flex items-center gap-2 self-start md:self-auto">
-            <span className=" text-xs text-muted-foreground font-semibold px-3 py-1 rounded-lg bg-card border border-border">
+            <span className="text-xs text-muted-foreground font-semibold px-3 py-1 rounded-lg bg-card border border-border">
               {filteredCategories.length} of {categories.length} tracks
             </span>
           </div>

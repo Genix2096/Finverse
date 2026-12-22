@@ -63,13 +63,13 @@ export function LessonCard({
                 Completed
               </span>
             ) : progressPercent > 0 ? (
-              <span className=" text-xs font-semibold px-2 py-0.5 rounded-md border bg-primary/10 text-primary border-primary/25">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-md border bg-primary/10 text-primary border-primary/25">
                 {progressPercent}% Done
               </span>
             ) : null}
 
             <span
-              className={` text-xs font-semibold px-2 py-0.5 rounded-md border ${diff.bgClass} ${diff.colorClass} ${diff.borderClass}`}
+              className={`text-xs font-semibold px-2 py-0.5 rounded-md border ${diff.bgClass} ${diff.colorClass} ${diff.borderClass}`}
             >
               {diff.label}
             </span>

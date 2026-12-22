@@ -98,7 +98,7 @@ export function LessonFilters({
       </select>
 
       {totalResults !== undefined && (
-        <span className=" text-xs text-muted-foreground font-semibold shrink-0 px-2">
+        <span className="text-xs text-muted-foreground font-semibold shrink-0 px-2">
           {totalResults} {totalResults === 1 ? "lesson" : "lessons"}
         </span>
       )}

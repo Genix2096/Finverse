@@ -22,6 +22,7 @@ import { DictionaryTermCard } from "@/components/dictionary/DictionaryTermCard";
 import { DictionaryCategoryCard } from "@/components/dictionary/DictionaryCategoryCard";
 import { FeaturedTermCard } from "@/components/dictionary/FeaturedTermCard";
 import { AlphabetNav } from "@/components/dictionary/AlphabetNav";
+import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
 import { DictionaryTermSkeleton, DictionaryCategorySkeleton } from "@/components/dictionary/DictionarySkeletons";
 
 type Difficulty = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
@@ -227,13 +228,14 @@ export default function DictionaryPage() {
             {/* Category filter */}
             <div>
               <h3 className="text-xs font-semibold text-muted-foreground mb-3">Category</h3>
-              {catLoading ? (
+              <SkeletonSwap loading={catLoading} skeleton={
                 <div className="space-y-2">
                   {Array.from({ length: 6 }).map((_, i) => (
                     <DictionaryCategorySkeleton key={i} />
                   ))}
                 </div>
-              ) : (
+              }>
+                {() => (
                 <div className="space-y-2">
                   {categories.map((cat, i) => (
                     <DictionaryCategoryCard
@@ -249,7 +251,8 @@ export default function DictionaryPage() {
                     />
                   ))}
                 </div>
-              )}
+                )}
+              </SkeletonSwap>
             </div>
 
             {/* Recently Added */}
@@ -310,13 +313,14 @@ export default function DictionaryPage() {
             </div>
 
             {/* Terms Grid */}
-            {loading && !isSearchMode ? (
-              <div className="space-y-3">
+            <SkeletonSwap loading={loading && !isSearchMode} skeleton={
+                <div className="space-y-3">
                 {Array.from({ length: 8 }).map((_, i) => (
                   <DictionaryTermSkeleton key={i} />
                 ))}
               </div>
-            ) : displayTerms.length > 0 ? (
+              }>
+              {() => displayTerms.length > 0 ? (
               <div className="space-y-3">
                 {displayTerms.map((term, i) => (
                   <DictionaryTermCard key={term.id} term={term} index={i} />
@@ -343,6 +347,7 @@ export default function DictionaryPage() {
                 </button>
               </motion.div>
             )}
+            </SkeletonSwap>
 
             {/* Pagination */}
             {!isSearchMode && terms && terms.totalPages > 1 && (

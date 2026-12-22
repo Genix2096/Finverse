@@ -58,7 +58,7 @@ export default function CalculatorsPage() {
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border text-positive text-xs font-semibold">
             <Calculator size={13} />
-            <span className=" text-xs">Financial Modeling</span>
+            <span className="text-xs">Financial Modeling</span>
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground">
             Financial Calculators

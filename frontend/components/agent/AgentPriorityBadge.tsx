@@ -49,7 +49,7 @@ export default function AgentPriorityBadge({ priority, score, className = "" }: 
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold
         ring-1 ${config.bg} ${config.text} ${config.ring} ${className}`}
     >
-      <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+      <span className="w-1.5 h-1.5 rounded-full bg-current" />
       {config.label}
       {score !== undefined && (
         <span className="font-normal">· {Math.round(score)}</span>

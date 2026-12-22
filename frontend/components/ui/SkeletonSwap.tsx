@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { fade } from "@/lib/motion";
 
@@ -9,19 +9,44 @@ export const SHOW_AFTER_MS = 150;
 /** Once visible, a skeleton stays at least this long, so it can't flash */
 export const STAY_FOR_MS = 300;
 
+let routeSkeletonLeftAt = 0;
+
+/**
+ * For loading.tsx: fades in after the same short delay (see .skeleton-page).
+ * A SkeletonSwap that takes over from it carries on without fading in again.
+ */
+export function RouteSkeleton({ children }: { children: React.ReactNode }) {
+  useLayoutEffect(() => {
+    const startedAt = Date.now();
+    return () => {
+      if (Date.now() - startedAt > SHOW_AFTER_MS) routeSkeletonLeftAt = Date.now();
+    };
+  }, []);
+
+  return (
+    <div className="skeleton-page" aria-busy="true">
+      <span role="status" className="sr-only">Loading</span>
+      {children}
+    </div>
+  );
+}
+
 /** True while the skeleton should be in place, visible or still invisible */
 function useSkeletonTiming(loading: boolean) {
   const [visible, setVisible] = useState(false);
   const [done, setDone] = useState(!loading);
+  const [takesOver, setTakesOver] = useState(false);
   const shownAt = useRef<number | null>(null);
 
   useEffect(() => {
     if (loading) {
+      const continues = Date.now() - routeSkeletonLeftAt < 100;
       const timer = setTimeout(() => {
         shownAt.current = Date.now();
+        setTakesOver(continues);
         setVisible(true);
         setDone(false);
-      }, SHOW_AFTER_MS);
+      }, continues ? 0 : SHOW_AFTER_MS);
       return () => clearTimeout(timer);
     }
 
@@ -38,7 +63,7 @@ function useSkeletonTiming(loading: boolean) {
     return () => clearTimeout(timer);
   }, [loading]);
 
-  return { visible, showContent: done && !loading };
+  return { visible, takesOver, showContent: done && !loading };
 }
 
 interface SkeletonSwapProps {
@@ -54,7 +79,7 @@ interface SkeletonSwapProps {
  * The skeleton takes up its space from the start, even while invisible.
  */
 export function SkeletonSwap({ loading, skeleton, children, className }: SkeletonSwapProps) {
-  const { visible, showContent } = useSkeletonTiming(loading);
+  const { visible, takesOver, showContent } = useSkeletonTiming(loading);
   const reduceMotion = useReducedMotion();
   const transition = reduceMotion ? { duration: 0 } : fade;
 
@@ -70,8 +95,8 @@ export function SkeletonSwap({ loading, skeleton, children, className }: Skeleto
             key="skeleton"
             initial={{ opacity: 0 }}
             animate={{ opacity: visible ? 1 : 0 }}
-            exit={{ opacity: 0 }}
-            transition={transition}
+            exit={{ opacity: 0, transition }}
+            transition={takesOver ? { duration: 0 } : transition}
           >
             <span role="status" className="sr-only">{visible ? "Loading" : ""}</span>
             {skeleton}
