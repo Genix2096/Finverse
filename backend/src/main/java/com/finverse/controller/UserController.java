@@ -9,6 +9,7 @@ import com.finverse.exception.FinVerseException;
 import com.finverse.security.ClientIpResolver;
 import com.finverse.security.LoginRateLimiter;
 import com.finverse.security.SessionCookie;
+import com.finverse.service.AccountDeletionMailer;
 import com.finverse.service.AccountDeletionService;
 import com.finverse.service.DashboardService;
 import com.finverse.service.UserService;
@@ -39,6 +40,7 @@ public class UserController {
     private final UserService       userService;
     private final DashboardService  dashboardService;
     private final AccountDeletionService accountDeletionService;
+    private final AccountDeletionMailer accountDeletionMailer;
     private final LoginRateLimiter  loginRateLimiter;
     private final ClientIpResolver  clientIpResolver;
     private final SessionCookie     sessionCookie;
@@ -80,6 +82,7 @@ public class UserController {
     @Operation(
         summary = "Delete my account",
         description = "Makes the account inactive after checking the password, and signs the user out everywhere. "
+            + "The user gets an email about it. "
             + "Logging in within 15 days brings it back; after that it is permanently deleted. "
             + "Community posts and replies stay, shown as written by \"Anonymous\". "
             + "Wrong passwords count towards the login attempt limit."
@@ -100,6 +103,7 @@ public class UserController {
             if (ex.getStatus() == HttpStatus.UNAUTHORIZED) throw new FinVerseException(ex.getMessage());
             throw ex;
         }
+        accountDeletionMailer.send(currentUser);
         sessionCookie.clear(httpResponse);
         return ResponseEntity.ok(ApiResponse.success("Your account is now inactive and will be deleted in 15 days. Log in before then to keep it.", null));
     }
