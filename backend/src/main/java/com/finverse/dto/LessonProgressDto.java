@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Data
@@ -20,4 +21,9 @@ public class LessonProgressDto {
     private boolean         completed;
     private int             lastReadPosition;
     private LocalDateTime   lastOpened;
+    /** Streak length, only set when finishing this lesson made the streak go up */
+    private Integer         newStreak;
+    /** Badges earned by finishing this lesson */
+    @Builder.Default
+    private List<BadgeDto>  newBadgesUnlocked = List.of();
 }

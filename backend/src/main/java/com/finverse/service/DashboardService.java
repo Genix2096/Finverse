@@ -56,7 +56,7 @@ public class DashboardService {
         UserDto userDto = userService.toDto(user);
 
         // ── XP Summary ───────────────────────────────────────────
-        XpSummaryDto xpSummary = buildXpSummary(user);
+        XpSummaryDto xpSummary = xpService.summary(user);
 
         // ── Streak ───────────────────────────────────────────────
         StreakDto streak = streakService.getStreak(userId);
@@ -162,27 +162,6 @@ public class DashboardService {
     }
 
     // ─── Private Helpers ─────────────────────────────────────────
-
-    private XpSummaryDto buildXpSummary(User user) {
-        int totalXp    = user.getXpPoints();
-        int level      = user.getLevel();
-        int xpForLevel = xpService.xpForLevel(level);
-        int xpForNext  = xpService.xpForLevel(level + 1);
-        int progress   = totalXp - xpForLevel;
-        int needed     = xpForNext - xpForLevel;
-        double pct     = needed > 0 ? Math.round((double) progress / needed * 1000) / 10.0 : 100.0;
-
-        return XpSummaryDto.builder()
-            .totalXp(totalXp)
-            .level(level)
-            .xpForCurrentLevel(xpForLevel)
-            .xpForNextLevel(xpForNext)
-            .xpProgressInLevel(progress)
-            .xpNeededForNextLevel(needed)
-            .progressPercent(pct)
-            .levelTitle(xpService.levelTitle(level))
-            .build();
-    }
 
     private QuizAttemptSummaryDto toAttemptSummary(QuizAttempt a) {
         double pct = a.getMaxScore() > 0 ? (double) a.getScore() / a.getMaxScore() * 100 : 0;

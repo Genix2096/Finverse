@@ -140,14 +140,6 @@ public class CommunityPostService {
         return toDetailDto(post, currentUser);
     }
 
-    // ── User Posts ────────────────────────────────────────────────
-
-    public Page<CommunityPostSummaryDto> getUserPosts(UUID userId, int page, int size, User currentUser) {
-        Pageable pageable = PageRequest.of(page, size);
-        Page<CommunityPost> posts = postRepository.findByUserId(userId, pageable);
-        return enrichPage(posts, currentUser);
-    }
-
     // ── Stats ─────────────────────────────────────────────────────
 
     public CommunityStatsDto getStats() {
@@ -269,13 +261,20 @@ public class CommunityPostService {
     }
 
     public static CommunityUserDto toUserDto(User u) {
-        boolean deleted = User.DELETED_USER_ID.equals(u.getId());
+        // Also during the 15 days in which the user can still come back
+        if (User.DELETED_USER_ID.equals(u.getId()) || u.isDeletionRequested()) {
+            return CommunityUserDto.builder()
+                    .username("Anonymous")
+                    .avatarBg(AvatarBackground.MIST)
+                    .level(1)
+                    .build();
+        }
         return CommunityUserDto.builder()
-                .id(u.getId())
-                .firstName(u.getFirstName())
-                .displayName(deleted ? u.getFullName() : u.getFirstName() + " " + u.getLastName().charAt(0) + ".")
+                .username(u.getHandle())
+                .avatarId(u.getAvatarId())
+                .avatarBg(u.getAvatarBackground())
+                .selectedFrame(u.getSelectedFrame())
                 .level(u.getLevel())
-                .xp(u.getXpPoints())
                 .build();
     }
 }

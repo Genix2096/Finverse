@@ -37,7 +37,7 @@ export default function XPAnimation({ xp }: XPAnimationProps) {
         <div className="relative z-10 px-8 py-6 rounded-2xl bg-reward-tint border border-reward shadow-popover">
           <motion.p
             animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 0.6, repeat: 2 }}
+            transition={{ duration: 0.6, repeat: 1 }}
             className="text-4xl font-mono font-medium text-reward-tint-foreground text-center"
           >
             +{xp} XP

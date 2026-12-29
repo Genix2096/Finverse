@@ -5,6 +5,7 @@ import com.finverse.entity.User;
 import com.finverse.repository.LessonProgressRepository;
 import com.finverse.repository.LessonRepository;
 import com.finverse.repository.QuizAttemptRepository;
+import com.finverse.repository.UserLearningPathRepository;
 import com.finverse.repository.UserRepository;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -32,6 +33,7 @@ class MilestoneServiceTest {
     @Mock LessonRepository         lessonRepository;
     @Mock LessonProgressRepository lessonProgressRepository;
     @Mock QuizAttemptRepository    attemptRepository;
+    @Mock UserLearningPathRepository userLearningPathRepository;
     @Mock StreakService            streakService;
     @Mock BadgeService             badgeService;
     @Mock AchievementService       achievementService;

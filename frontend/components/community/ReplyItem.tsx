@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Flag, Reply, ChevronDown, ChevronUp } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { UserAvatar } from "@/components/profile/UserAvatar";
 import { cn } from "@/lib/utils";
 import type { CommunityReply } from "@/types/community";
 import LikeButton from "./LikeButton";
@@ -57,12 +58,10 @@ export default function ReplyItem({
         {/* Author row */}
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-xs font-semibold text-primary">
-              {reply.author.firstName.charAt(0)}
-            </div>
+            <UserAvatar look={reply.author} size={40} />
             <div>
               <p className="text-sm font-semibold text-foreground leading-none mb-0.5">
-                {reply.author.displayName}
+                {reply.author.username}
               </p>
               <p className="text-xs text-muted-foreground">
                 Level {reply.author.level} ·{" "}

@@ -28,6 +28,7 @@ public class QuizAttemptResultDto {
     private double percentage;
     private LocalDateTime completedAt;
     private List<QuizResultItemDto> results;
+    private Integer newStreak; // only set when this quiz made the streak go up
     private List<BadgeDto> newBadgesUnlocked;
     private List<AchievementDto> newAchievementsUnlocked;
 }

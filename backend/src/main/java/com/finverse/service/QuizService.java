@@ -193,7 +193,7 @@ public class QuizService {
         }
 
         // Record streak activity
-        streakService.recordActivity(userId);
+        boolean streakWentUp = streakService.recordActivity(userId);
 
         // Unlock badges and achievements
         MilestoneService.Unlocked unlocked = milestoneService.unlockEarned(userId);
@@ -215,6 +215,7 @@ public class QuizService {
             .percentage(Math.round(percentage * 10.0) / 10.0)
             .completedAt(attempt.getCompletedAt())
             .results(resultItems)
+            .newStreak(streakWentUp ? streakService.getStreak(userId).getCurrentStreak() : null)
             .newBadgesUnlocked(unlocked.badges())
             .newAchievementsUnlocked(unlocked.achievements())
             .build();

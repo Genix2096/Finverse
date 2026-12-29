@@ -57,6 +57,50 @@ public class User extends BaseEntity implements UserDetails {
     @Builder.Default
     private boolean active = true;
 
+    // ─── Profile (V33) ────────────────────────────────────────────
+
+    /**
+     * The public username. Not called "username" because {@link #getUsername()}
+     * returns the email address, which Spring Security logs people in with.
+     */
+    @Column(name = "username", nullable = false, unique = true, length = 20)
+    private String handle;
+
+    /** Null until the user changes the generated username. */
+    @Column(name = "username_changed_at")
+    private java.time.Instant handleChangedAt;
+
+    /** Private: only ever returned to the user themselves. */
+    @Column(name = "date_of_birth")
+    private java.time.LocalDate dateOfBirth;
+
+    @Column(name = "avatar_id", nullable = false)
+    @Builder.Default
+    private int avatarId = 1;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "avatar_bg", nullable = false, length = 20)
+    @Builder.Default
+    private AvatarBackground avatarBackground = AvatarBackground.GREEN;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "selected_frame", length = 20)
+    private AvatarFrame selectedFrame;
+
+    // ─── Account deletion (V34) ───────────────────────────────────
+
+    /**
+     * When the user deleted the account, or null. Only AccountDeletionRepository
+     * writes it, so that saving a user loaded earlier can't undo the request.
+     */
+    @Column(name = "deletion_requested_at", insertable = false, updatable = false)
+    private java.time.Instant deletionRequestedAt;
+
+    /** Inactive, and erased 15 days after the request unless the user logs in. */
+    public boolean isDeletionRequested() {
+        return deletionRequestedAt != null;
+    }
+
     // ─── Legal Consent (V27 Persistent Columns) ───────────────────
     @Column(name = "terms_accepted", nullable = false)
     @Builder.Default

@@ -6,14 +6,40 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
 import org.springframework.data.repository.query.Param;
 
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 /** The steps of deleting an account. Call them through AccountDeletionService only. */
 public interface AccountDeletionRepository extends Repository<User, UUID> {
 
-    /** Makes new posts, likes and other rows of this user wait until the deletion is done. */
+    // ── Requesting and undoing ─────────────────────────────────────
+
     @Query(value = "SELECT password FROM users WHERE id = :userId FOR UPDATE", nativeQuery = true)
     String lockAndGetPassword(@Param("userId") UUID userId);
+
+    @Modifying
+    @Query(value = "UPDATE users SET deletion_requested_at = :now WHERE id = :userId", nativeQuery = true)
+    void markForDeletion(@Param("userId") UUID userId, @Param("now") Instant now);
+
+    /** @return 1 if the account is active again, 0 if it was requested at or before the cutoff */
+    @Modifying(clearAutomatically = true)
+    @Query(value = """
+            UPDATE users SET deletion_requested_at = NULL
+            WHERE id = :userId AND deletion_requested_at > :cutoff
+            """, nativeQuery = true)
+    int restore(@Param("userId") UUID userId, @Param("cutoff") Instant cutoff);
+
+    // ── Erasing ────────────────────────────────────────────────────
+
+    @Query(value = "SELECT id FROM users WHERE deletion_requested_at <= :cutoff", nativeQuery = true)
+    List<UUID> findDue(@Param("cutoff") Instant cutoff);
+
+    /** Makes likes and other new rows that point to this user wait until the account is erased. */
+    @Query(value = "SELECT id FROM users WHERE id = :userId AND deletion_requested_at <= :cutoff FOR UPDATE",
+           nativeQuery = true)
+    Optional<UUID> lockIfDue(@Param("userId") UUID userId, @Param("cutoff") Instant cutoff);
 
     @Modifying
     @Query(value = """

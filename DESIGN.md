@@ -134,6 +134,16 @@ as text. That is automatic.
 - Only things that float above the page (menus, dialogs, the mobile drawer) have
   a shadow: `shadow-popover`.
 
+## Avatars
+
+- Show a user with `UserAvatar` (`components/profile/UserAvatar.tsx`), always next
+  to their name or username. In the community, show the username, never the real name.
+- The ten pictures are `public/avatars/1.svg` to `10.svg`. They have a light outline
+  like a sticker, so they read on every background. Only the pictures have colours
+  of their own (skin, hair, fur); the eight backgrounds are theme colours.
+- Frames are rewards, so they are orange. They differ by shape, not by colour. A
+  locked frame is shown in grey with how to earn it.
+
 ## Screen sizes
 
 Every page must fit from 320px to 2560px wide with nothing cut off, overlapping
@@ -187,3 +197,4 @@ new needs the same: use `useReducedMotion`, or a CSS media query.
 - Anything clickable is a `<button>` or a link.
 - Quizzes: arrow keys or 1–4 pick an answer, Enter continues and finally submits.
 - Header search: `/` or Ctrl+K opens it.
+- Pick one from a grid (`OptionGrid`): arrow keys move, Enter or Space chooses.

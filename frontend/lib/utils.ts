@@ -27,6 +27,15 @@ export function formatCurrency(value: number): string {
 }
 
 /**
+ * Formats a day (yyyy-mm-dd) or a moment from the API, e.g. "21 December 2026"
+ */
+export function formatDate(iso: string): string {
+  // Without a time, JavaScript reads a day as UTC and can show the day before
+  const date = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso);
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+}
+
+/**
  * Truncates a string to a given length with ellipsis
  */
 export function truncate(str: string, length: number): string {

@@ -47,7 +47,7 @@ class GlobalExceptionHandlerTest {
     @ValueSource(strings = {
         "/lessons?page=-1", "/lessons?size=0", "/lessons?page=2147483647", "/lessons?page=abc",
         "/lessons?difficulty=EXPERT", "/dictionary?page=-1", "/dictionary/recent?limit=0",
-        "/dictionary/search", "/community/posts?page=-1", "/community/users/not-a-uuid/posts",
+        "/dictionary/search", "/community/posts?page=-1", "/community/posts?size=abc",
     })
     void badParameters_are400(String url) throws Exception {
         mvc.perform(get(url))

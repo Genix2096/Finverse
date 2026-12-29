@@ -9,9 +9,11 @@ import {
   Zap,
   Map,
   Settings,
+  User,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { HeaderSearch } from "@/components/layout/HeaderSearch";
+import { HeaderStreak } from "@/components/layout/HeaderStreak";
 import {
   Dropdown,
   DropdownItem,
@@ -20,6 +22,8 @@ import {
   DropdownTrigger,
 } from "@/components/ui/Dropdown";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { UserAvatar } from "@/components/profile/UserAvatar";
+import { FLY_TO } from "@/lib/rewards";
 
 interface AppHeaderProps {
   onToggleMobileSidebar: () => void;
@@ -37,6 +41,7 @@ const SECTION_LABELS: Record<string, string> = {
   dictionary: "Dictionary",
   community: "Community",
   achievements: "Achievements",
+  profile: "Profile",
   settings: "Settings",
 };
 
@@ -54,17 +59,17 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-border bg-background px-4 sm:px-6 md:px-8 transition-colors">
       {/* Left: Mobile Toggle & Breadcrumb */}
-      <div className="flex items-center gap-3">
+      <div className="flex min-w-0 items-center gap-3">
         <button
           onClick={onToggleMobileSidebar}
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground hover:text-foreground lg:hidden transition-colors cursor-pointer"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground hover:text-foreground lg:hidden transition-colors cursor-pointer"
           aria-label="Toggle navigation menu"
         >
           <Menu size={18} />
         </button>
 
         {/* Breadcrumb Hierarchy */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
+        <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-sm">
           <Link
             href="/dashboard"
             className="text-muted-foreground hover:text-foreground font-medium transition-colors hidden sm:inline"
@@ -74,15 +79,17 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
           <span className="text-muted-foreground/40 hidden sm:inline" aria-hidden="true">
             /
           </span>
-          <span className="font-semibold text-foreground">
+          <span className="truncate font-semibold text-foreground">
             {formattedSection}
           </span>
         </nav>
       </div>
 
-      {/* Right Controls: Search, Theme Toggle, Profile */}
-      <div className="flex items-center gap-2.5 sm:gap-3">
+      {/* Right Controls: Search, Streak, Theme Toggle, Profile */}
+      <div className="flex shrink-0 items-center gap-2 pl-2 sm:gap-3">
         <HeaderSearch />
+
+        <HeaderStreak />
 
         {/* Global Dark / Light Theme Toggle */}
         <ThemeToggle />
@@ -91,13 +98,12 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
         <Dropdown>
           <DropdownTrigger>
             <button
+              {...FLY_TO.avatar}
               type="button"
-              className="flex items-center rounded-lg p-0.5 cursor-pointer"
+              className="flex items-center rounded-full p-0.5 cursor-pointer"
               aria-label="User account menu"
             >
-              <span className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center text-xs font-semibold">
-                {user?.firstName?.[0]?.toUpperCase() || "U"}
-              </span>
+              <UserAvatar look={user} size={36} />
             </button>
           </DropdownTrigger>
           <DropdownMenu
@@ -112,6 +118,7 @@ export function AppHeader({ onToggleMobileSidebar }: AppHeaderProps) {
               </div>
             }
           >
+            <DropdownItem href="/profile" icon={<User size={14} />}>Profile</DropdownItem>
             <DropdownItem href="/agent" icon={<Sparkles size={14} />}>Finance Agent</DropdownItem>
             <DropdownItem href="/roadmap" icon={<Map size={14} />}>Learning Roadmap</DropdownItem>
             <DropdownItem href="/achievements" icon={<Zap size={14} />}>Achievements</DropdownItem>

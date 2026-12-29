@@ -38,6 +38,10 @@ public class UserBadge {
     @JoinColumn(name = "badge_id", nullable = false)
     private Badge badge;
 
+    /** 1 to 3 if the badge is at the top of the profile, otherwise null. */
+    @Column(name = "pinned_position")
+    private Integer pinnedPosition;
+
     @Column(name = "earned_at", nullable = false)
     @Builder.Default
     private LocalDateTime earnedAt = LocalDateTime.now();

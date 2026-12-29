@@ -48,6 +48,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     isLoading: true,
   });
 
+  const [accountRestored, setAccountRestored] = useState(false);
+  const dismissAccountRestored = useCallback(() => setAccountRestored(false), []);
+
   // ─── Refresh (/me) ───────────────────────────────────────────
 
   const refresh = useCallback(async () => {
@@ -102,6 +105,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { user } = res.data;
 
     startLogin(user);
+    setAccountRestored(res.data.accountRestored === true);
     setState({ user, isAuthenticated: true, isLoading: false });
     router.push("/dashboard");
   }, [router]);
@@ -117,6 +121,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     endLogin();
+    setAccountRestored(false);
     setState({ user: null, isAuthenticated: false, isLoading: false });
     router.push("/");
   }, [router]);
@@ -124,8 +129,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // ─── Context Value ───────────────────────────────────────────
 
   const value = useMemo<AuthContextType>(
-    () => ({ ...state, login, register, logout, refresh }),
-    [state, login, register, logout, refresh]
+    () => ({ ...state, login, register, logout, refresh, accountRestored, dismissAccountRestored }),
+    [state, login, register, logout, refresh, accountRestored, dismissAccountRestored]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

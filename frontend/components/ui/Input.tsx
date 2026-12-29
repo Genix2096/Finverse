@@ -47,6 +47,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             type={type}
             ref={ref}
             disabled={disabled}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={id && (error || helperText) ? `${id}-hint` : undefined}
             className={cn(
               "flex h-9 w-full rounded-lg border border-border bg-input px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 transition-colors",
               leftIcon && "pl-9",
@@ -63,9 +65,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
         </div>
         {error ? (
-          <p className="text-xs text-destructive">{error}</p>
+          <p id={id && `${id}-hint`} className="text-xs text-destructive">{error}</p>
         ) : helperText ? (
-          <p className="text-xs text-muted-foreground">{helperText}</p>
+          <p id={id && `${id}-hint`} className="text-xs text-muted-foreground">{helperText}</p>
         ) : null}
       </div>
     );

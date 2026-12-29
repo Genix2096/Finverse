@@ -1,3 +1,5 @@
+import type { AvatarBackground, AvatarFrame } from "@/types/profile";
+
 // ─── User Role ───────────────────────────────────────────────────
 export type UserRole = "USER" | "PREMIUM" | "ADMIN";
 
@@ -7,6 +9,11 @@ export interface UserProfile {
   firstName: string;
   lastName: string;
   email: string;
+  /** Public name in the community. Missing, like the avatar, if this browser remembered the user before they existed */
+  username?: string;
+  avatarId?: number;
+  avatarBg?: AvatarBackground;
+  selectedFrame?: AvatarFrame | null;
   xp: number;
   level: number;
   role: UserRole;
@@ -36,6 +43,8 @@ export interface LoginRequest {
 // ─── Auth Response ───────────────────────────────────────────────
 export interface AuthResponse {
   user: UserProfile;
+  /** This login brought back an account that was going to be deleted */
+  accountRestored?: boolean;
 }
 
 // ─── API Wrapper ─────────────────────────────────────────────────
@@ -59,4 +68,7 @@ export interface AuthContextType extends AuthState {
   register: (request: RegisterRequest) => Promise<void>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
+  /** Whether to say that this login brought the account back */
+  accountRestored: boolean;
+  dismissAccountRestored: () => void;
 }

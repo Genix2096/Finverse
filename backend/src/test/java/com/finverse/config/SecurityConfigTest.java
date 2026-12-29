@@ -245,6 +245,14 @@ class SecurityConfigTest {
     }
 
     @Test
+    void profilesAndOtherPeoplesPosts_needALogin() throws Exception {
+        for (String url : new String[] {"/users/me/profile", "/users/me/profile/progress",
+                "/users/me/username-availability?username=asha", "/community/users/" + USER.getId() + "/posts"}) {
+            mvc.perform(get(url)).andExpect(status().isUnauthorized());
+        }
+    }
+
+    @Test
     void apiDocs_areNotPublicByDefault() throws Exception {
         mvc.perform(get("/v3/api-docs")).andExpect(status().isUnauthorized());
         mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isUnauthorized());

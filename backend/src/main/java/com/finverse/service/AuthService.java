@@ -15,6 +15,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -23,7 +25,9 @@ public class AuthService {
 
     private final UserRepository  userRepository;
     private final UserService     userService;
+    private final UsernameService usernameService;
     private final SessionService  sessionService;
+    private final AccountDeletionService accountDeletionService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
 
@@ -60,6 +64,8 @@ public class AuthService {
             .lastName(request.getLastName().trim())
             .email(request.getEmail().toLowerCase().trim())
             .password(passwordEncoder.encode(request.getPassword()))
+            .handle(usernameService.generate(request.getFirstName()))
+            .avatarId(ThreadLocalRandom.current().nextInt(1, 11))
             .role(User.Role.USER)
             .termsAccepted(true)
             .privacyAccepted(true)
@@ -105,7 +111,8 @@ public class AuthService {
     // ─── Login ───────────────────────────────────────────────────
 
     /**
-     * Authenticate a user with email and password.
+     * Authenticate a user with email and password. This also brings back an
+     * account that the user deleted less than 15 days ago.
      *
      * @param request Login credentials (email, password)
      * @return AuthResponse containing a JWT token and the user's public profile
@@ -123,6 +130,7 @@ public class AuthService {
         }
 
         User user  = userService.findByEmail(request.getEmail().toLowerCase().trim());
+        boolean restored = accountDeletionService.restore(user);
         String token = sessionService.start(user);
 
         log.info("User logged in: {}", user.getId());
@@ -130,6 +138,7 @@ public class AuthService {
         return AuthResponse.builder()
             .token(token)
             .user(userService.toDto(user))
+            .accountRestored(restored)
             .build();
     }
 }

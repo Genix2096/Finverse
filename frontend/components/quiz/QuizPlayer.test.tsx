@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@/lib/api";
 import { quizApi } from "@/lib/quiz-api";
+import * as rewards from "@/lib/rewards";
 import type { QuizAttemptResult, QuizDto } from "@/types/quiz";
 import QuizPlayer from "./QuizPlayer";
 
@@ -45,6 +46,7 @@ const result: QuizAttemptResult = {
   percentage: 100,
   completedAt: "2026-01-01T00:00:00Z",
   results: [],
+  newStreak: null,
   newBadgesUnlocked: [],
   newAchievementsUnlocked: [],
 };
@@ -72,6 +74,18 @@ describe("QuizPlayer", () => {
       lessonSlug: "budgeting",
       answers: [{ questionId: "q1", selectedOptionId: "a" }],
     });
+  });
+
+  it("shows the XP first, then announces the streak and badges", async () => {
+    const announce = vi.spyOn(rewards, "announceRewards");
+    vi.spyOn(quizApi, "submit").mockResolvedValue({ ...result, totalXpGained: 50, newStreak: 2 });
+
+    answerAndSubmit();
+
+    expect(await screen.findByText("+50 XP")).toBeTruthy();
+    expect(announce).not.toHaveBeenCalled();
+    await waitFor(() => expect(announce).toHaveBeenCalledWith({ streak: 2, badges: [] }), { timeout: 3000 });
+    expect(screen.queryByText("+50 XP")).toBeNull();
   });
 
   it("keeps the answers when submitting fails", async () => {

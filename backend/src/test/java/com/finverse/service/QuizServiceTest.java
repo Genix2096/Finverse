@@ -3,6 +3,7 @@ package com.finverse.service;
 import com.finverse.dto.LessonSummaryWithQuizDto;
 import com.finverse.dto.QuizAnswerDto;
 import com.finverse.dto.QuizAttemptResultDto;
+import com.finverse.dto.StreakDto;
 import com.finverse.dto.QuizSubmitRequest;
 import com.finverse.entity.Lesson;
 import com.finverse.entity.QuizOption;
@@ -155,6 +156,7 @@ class QuizServiceTest {
     void totalXpGained_includesStreakAndAchievementXp() {
         previousXp(100); // the quiz itself gives nothing this time
         when(streakService.recordActivity(user.getId())).thenAnswer(i -> gainXp(25, true));
+        when(streakService.getStreak(user.getId())).thenReturn(StreakDto.builder().currentStreak(4).build());
         when(milestoneService.unlockEarned(user.getId())).thenAnswer(i ->
             gainXp(150, new MilestoneService.Unlocked(List.of(), List.of())));
 
@@ -162,6 +164,12 @@ class QuizServiceTest {
 
         assertThat(result.getXpAwarded()).isZero();
         assertThat(result.getTotalXpGained()).isEqualTo(175);
+        assertThat(result.getNewStreak()).isEqualTo(4);
+    }
+
+    @Test
+    void aSecondQuizOnTheSameDay_hasNoNewStreak() {
+        assertThat(submit(answers(5)).getNewStreak()).isNull();
     }
 
     private <T> T gainXp(int xp, T returned) {
