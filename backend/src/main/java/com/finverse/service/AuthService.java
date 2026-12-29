@@ -50,7 +50,9 @@ public class AuthService {
             );
         }
 
-        if (userRepository.existsByEmail(request.getEmail())) {
+        // Emails are saved like this, so the check has to use the same form
+        String email = request.getEmail().toLowerCase().trim();
+        if (userRepository.existsByEmail(email)) {
             throw new FinVerseException("Email already exists.", HttpStatus.CONFLICT);
         }
 
@@ -62,7 +64,7 @@ public class AuthService {
         User user = User.builder()
             .firstName(request.getFirstName().trim())
             .lastName(request.getLastName().trim())
-            .email(request.getEmail().toLowerCase().trim())
+            .email(email)
             .password(passwordEncoder.encode(request.getPassword()))
             .handle(usernameService.generate(request.getFirstName()))
             .avatarId(ThreadLocalRandom.current().nextInt(1, 11))
