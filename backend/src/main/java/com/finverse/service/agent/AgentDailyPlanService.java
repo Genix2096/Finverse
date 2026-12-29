@@ -7,6 +7,7 @@ import com.finverse.dto.AgentDailyPlanItemDto;
 import com.finverse.entity.AgentDailyPlan;
 import com.finverse.entity.User;
 import com.finverse.repository.AgentDailyPlanRepository;
+import com.finverse.util.IndiaTime;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -36,7 +37,7 @@ public class AgentDailyPlanService {
 
     @Transactional
     public AgentDailyPlanDto getTodaysPlan(User user, UserLearningContext ctx) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = IndiaTime.today();
         Optional<AgentDailyPlan> existing = planRepo.findByUserIdAndPlanDate(user.getId(), today);
         if (existing.isPresent()) {
             return toDto(existing.get());
@@ -46,7 +47,7 @@ public class AgentDailyPlanService {
 
     @Transactional
     public AgentDailyPlanDto regenerate(User user, UserLearningContext ctx) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = IndiaTime.today();
         planRepo.findByUserIdAndPlanDate(user.getId(), today)
                 .ifPresent(p -> planRepo.deleteById(p.getId()));
         return generateAndSave(user, ctx, today);

@@ -8,6 +8,7 @@ import com.finverse.dto.ProfileProgressDto.Topic;
 import com.finverse.repository.QuizAttemptRepository;
 import com.finverse.repository.UserActivityRepository;
 import com.finverse.repository.UserLearningPathRepository;
+import com.finverse.util.IndiaTime;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,7 +29,7 @@ public class ProfileProgressService {
     private final BadgeService               badgeService;
 
     public ProfileProgressDto getProgress(UUID userId) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = IndiaTime.today();
         LocalDate from  = today.minusYears(1).plusDays(1);
 
         return ProfileProgressDto.builder()

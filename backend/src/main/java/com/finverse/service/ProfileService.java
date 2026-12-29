@@ -9,6 +9,7 @@ import com.finverse.exception.FinVerseException;
 import com.finverse.repository.UserAchievementRepository;
 import com.finverse.repository.UserLearningPathRepository;
 import com.finverse.repository.UserRepository;
+import com.finverse.util.IndiaTime;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -61,7 +62,7 @@ public class ProfileService {
 
     @Transactional
     public void updateDetails(UUID userId, UpdateProfileRequest request) {
-        checkDateOfBirth(request.getDateOfBirth(), LocalDate.now());
+        checkDateOfBirth(request.getDateOfBirth(), IndiaTime.today());
         userRepository.updateDetails(userId,
             request.getFirstName().trim(), request.getLastName().trim(), request.getDateOfBirth());
     }

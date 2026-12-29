@@ -10,6 +10,7 @@ import com.finverse.entity.User;
 import com.finverse.exception.FinVerseException;
 import com.finverse.repository.UserRepository;
 import com.finverse.support.DatabaseTestConfig;
+import com.finverse.util.IndiaTime;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -58,15 +59,15 @@ class ProfileProgressServiceTest {
         streaks.recordActivity(asha);
 
         ProfileProgressDto.Activity activity = progress.getProgress(asha).getActivity();
-        assertThat(activity.activeDays()).containsExactly(LocalDate.now());
-        assertThat(activity.to()).isEqualTo(LocalDate.now());
-        assertThat(activity.from()).isEqualTo(LocalDate.now().minusYears(1).plusDays(1));
+        assertThat(activity.activeDays()).containsExactly(IndiaTime.today());
+        assertThat(activity.to()).isEqualTo(IndiaTime.today());
+        assertThat(activity.from()).isEqualTo(IndiaTime.today().minusYears(1).plusDays(1));
     }
 
     @Test
     void theCalendar_leavesOutOlderDaysAndOtherUsers() {
         UUID ravi = DatabaseTestConfig.addUser(db, "ravi2222");
-        LocalDate today = LocalDate.now();
+        LocalDate today = IndiaTime.today();
         for (LocalDate day : List.of(today.minusYears(1), today.minusMonths(3))) {
             db.update("INSERT INTO user_activity_days VALUES (?, ?)", asha, day);
         }
@@ -78,10 +79,10 @@ class ProfileProgressServiceTest {
     @Test
     void aStreak_isStillShownTheDayAfter_butNotAfterAMissedDay() {
         db.update("INSERT INTO daily_streaks (user_id, current_streak, longest_streak, last_activity_date) VALUES (?, 5, 8, ?)",
-            asha, LocalDate.now().minusDays(1));
+            asha, IndiaTime.today().minusDays(1));
         assertThat(streaks.getStreak(asha).getCurrentStreak()).isEqualTo(5);
 
-        db.update("UPDATE daily_streaks SET last_activity_date = ? WHERE user_id = ?", LocalDate.now().minusDays(2), asha);
+        db.update("UPDATE daily_streaks SET last_activity_date = ? WHERE user_id = ?", IndiaTime.today().minusDays(2), asha);
         assertThat(streaks.getStreak(asha).getCurrentStreak()).isZero();
         assertThat(streaks.getStreak(asha).getLongestStreak()).isEqualTo(8);
     }
@@ -135,7 +136,7 @@ class ProfileProgressServiceTest {
         finish(all.subList(all.size() - 1, all.size()));
         assertThat(progress.getProgress(asha).getCertificates()).singleElement().satisfies(c -> {
             assertThat(c.pathTitle()).isEqualTo("Insurance Essentials");
-            assertThat(c.completedAt().toLocalDate()).isEqualTo(LocalDate.now());
+            assertThat(IndiaTime.dayOf(c.completedAt())).isEqualTo(IndiaTime.today());
         });
         assertThat(hasPathfinder()).isTrue();
         assertThat(achievement("COMPLETE_ANY_PATH")).isOne();
