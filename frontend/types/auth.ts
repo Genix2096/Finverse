@@ -43,6 +43,8 @@ export interface LoginRequest {
 // ─── Auth Response ───────────────────────────────────────────────
 export interface AuthResponse {
   user: UserProfile;
+  /** This login brought back an account that was going to be deleted */
+  accountRestored?: boolean;
 }
 
 // ─── API Wrapper ─────────────────────────────────────────────────
@@ -66,4 +68,7 @@ export interface AuthContextType extends AuthState {
   register: (request: RegisterRequest) => Promise<void>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
+  /** Whether to say that this login brought the account back */
+  accountRestored: boolean;
+  dismissAccountRestored: () => void;
 }

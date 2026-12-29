@@ -16,7 +16,7 @@ import { api, ApiError } from "@/lib/api";
 import { endLogin } from "@/lib/auth";
 
 interface DeleteAccountProps {
-  /** Called once the account is gone. Reloads the site at the home page by default. */
+  /** Called once the account is inactive. Reloads the site at the home page by default. */
   onDeleted?: () => void;
 }
 
@@ -52,10 +52,13 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
     <section aria-labelledby="delete-heading" className="rounded-2xl border border-destructive/40 bg-card p-5 space-y-3">
       <h2 id="delete-heading" className="text-base font-semibold text-foreground">Delete account</h2>
       <p className="text-sm text-muted-foreground">
-        This permanently deletes your profile (name, username, date of birth and avatar), email address, password,
-        progress, XP, achievements and bookmarks.
-        Your community posts and replies stay, shown as written by &quot;Deleted user&quot;. To remove any of them,
-        delete them before you delete your account.
+        Your account becomes inactive straight away and you are signed out on every device. Changed your mind? Log in
+        within 15 days and everything is back.
+      </p>
+      <p className="text-sm text-muted-foreground">
+        After 15 days we permanently delete your profile (name, username, date of birth and avatar), email address,
+        password, progress, XP, achievements and bookmarks. Your community posts and replies stay, shown as written by
+        &quot;Anonymous&quot; from the moment you delete your account. To remove any of them, delete them first.
       </p>
       <Button variant="destructive" onClick={() => setOpen(true)}>Delete my account</Button>
 
@@ -70,7 +73,8 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
           >
             <DialogHeader>
               <DialogTitle id="delete-dialog-title">Delete your account?</DialogTitle>
-              <DialogDescription>This can&apos;t be undone. Enter your password, then press and hold the red button.</DialogDescription>
+              <DialogDescription>You can undo this by logging in within 15 days. After that, your account is gone for good. Enter your
+                password, then press and hold the red button.</DialogDescription>
             </DialogHeader>
             <PasswordInput
               id="delete-password"

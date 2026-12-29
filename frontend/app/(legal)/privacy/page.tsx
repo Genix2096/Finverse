@@ -138,7 +138,7 @@ export default function PrivacyPage() {
                 You have the right to access your account profile, correct outdated personal information, or delete your account. You can correct your name, username and date of birth yourself on the Profile page. To correct anything else, contact us through our official project repository.
               </p>
               <p>
-                You can delete your account yourself on the Settings page. This permanently erases your name, username, avatar, date of birth, email address, password, learning progress, achievements, and bookmarks. Your community posts and replies stay visible, without your username or avatar, as written by &quot;Deleted user&quot;. If you want them removed, delete them before you delete your account.
+                You can delete your account yourself on the Settings page. Your account then becomes inactive and you are signed out on every device. We keep your data for 15 days so that you can change your mind: logging in during that time makes your account active again. After 15 days we permanently erase your name, username, avatar, date of birth, email address, password, learning progress, achievements, and bookmarks. Your community posts and replies stay visible, but from the moment you delete your account they are shown without your username or avatar, as written by &quot;Anonymous&quot;. If you want them removed, delete them before you delete your account.
               </p>
             </section>
           </div>
