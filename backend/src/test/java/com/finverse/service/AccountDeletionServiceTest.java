@@ -36,6 +36,9 @@ class AccountDeletionServiceTest {
         }
     }
 
+    /** Not exactly 15 days: the clocks of the database and Java can differ by some milliseconds. */
+    private static final String JUST_OVER_15_DAYS = "15 days 1 minute";
+
     @Autowired AccountDeletionService service;
     @Autowired UserRepository         users;
     @Autowired PasswordEncoder        encoder;
@@ -111,7 +114,7 @@ class AccountDeletionServiceTest {
 
     @Test
     void after15Days_loggingInIsRefused_evenBeforeTheAccountIsErased() {
-        requestedAgo(asha, "15 days");
+        requestedAgo(asha, JUST_OVER_15_DAYS);
         User user = load(asha);
         assertThatThrownBy(() -> service.restore(user))
             .isInstanceOf(FinVerseException.class)
@@ -130,7 +133,7 @@ class AccountDeletionServiceTest {
         db.update("INSERT INTO community_replies (post_id, user_id, content) VALUES (?, ?, 'His reply')", post, ravi);
         db.update("INSERT INTO community_post_likes (post_id, user_id) VALUES (?, ?)", other, asha);
         db.update("UPDATE community_posts SET like_count = 1 WHERE id = ?", other);
-        requestedAgo(asha, "15 days");
+        requestedAgo(asha, JUST_OVER_15_DAYS);
 
         assertThat(service.findDue()).containsExactly(asha);
         service.erase(asha);
