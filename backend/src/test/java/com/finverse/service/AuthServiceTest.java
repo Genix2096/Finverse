@@ -205,6 +205,20 @@ class AuthServiceTest {
         verify(userRepository, never()).saveAndFlush(any(User.class));
     }
 
+    @Test
+    @DisplayName("An email that is already registered is also recognised when written with capital letters")
+    void register_duplicateEmailInCapitals() {
+        AuthRequest.Register request = createValidRegisterRequest();
+        request.setEmail("Rahul.Sharma@Example.com");
+        when(userRepository.existsByEmail("rahul.sharma@example.com")).thenReturn(true);
+
+        assertThatThrownBy(() -> authService.register(request))
+            .isInstanceOf(FinVerseException.class)
+            .hasFieldOrPropertyWithValue("status", HttpStatus.CONFLICT);
+
+        verify(userRepository, never()).saveAndFlush(any(User.class));
+    }
+
     // ─── Login Coverage ──────────────────────────────────────────
 
     @Test
