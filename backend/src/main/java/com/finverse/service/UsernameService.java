@@ -122,11 +122,18 @@ public class UsernameService {
 
     /** What a word can be read as: without its numbers, or with numbers in place of letters. */
     private static Stream<String> readings(String word) {
-        String withoutLastDigits = word.replaceAll("[0-9]+$", "");
+        int start = 0;
+        int end = word.length();
+        while (end > 0 && isDigit(word.charAt(end - 1))) end--;
+        while (start < end && isDigit(word.charAt(start))) start++;
         return Stream.of(
             simplify(lettersOf(word)),
-            simplify(withoutLastDigits),
-            simplify(withoutLastDigits.replaceAll("^[0-9]+", "")));
+            simplify(word.substring(0, end)),
+            simplify(word.substring(start, end)));
+    }
+
+    private static boolean isDigit(char c) {
+        return c >= '0' && c <= '9';
     }
 
     /** Replaces numbers by the letters they look like, and l by i because 1 looks like both. */
