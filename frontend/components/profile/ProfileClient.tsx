@@ -76,16 +76,13 @@ function Content({ profile, progress, onSaved, onBadgesChange }: ContentProps) {
         onSaved={onSaved}
       />
       <ActivityCalendar activity={progress.activity} />
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0 space-y-6">
-          <BadgeShelf badges={progress.badges} onChange={onBadgesChange} />
-          <Certificates certificates={progress.certificates} fullName={`${profile.firstName} ${profile.lastName}`} />
-          <QuizStatsCard stats={progress.quizStats} />
-        </div>
-        <div className="min-w-0 space-y-6">
-          <DetailsForm profile={profile} onSaved={onSaved} />
-          <UsernameForm profile={profile} onSaved={onSaved} />
-        </div>
+      {/* Cards next to each other are equally tall; on small screens they follow each other */}
+      <div className="grid grid-cols-1 gap-6 *:min-w-0 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <DetailsForm profile={profile} onSaved={onSaved} />
+        <UsernameForm profile={profile} onSaved={onSaved} />
+        <Certificates certificates={progress.certificates} fullName={`${profile.firstName} ${profile.lastName}`} />
+        <BadgeShelf badges={progress.badges} onChange={onBadgesChange} />
+        <QuizStatsCard stats={progress.quizStats} />
       </div>
     </div>
   );
