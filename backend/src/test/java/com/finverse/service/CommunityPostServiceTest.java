@@ -2,6 +2,8 @@ package com.finverse.service;
 
 import com.finverse.dto.CommunityPostDetailDto;
 import com.finverse.dto.CommunityUserDto;
+import com.finverse.entity.AvatarBackground;
+import com.finverse.entity.AvatarFrame;
 import com.finverse.entity.Category;
 import com.finverse.entity.CommunityPost;
 import com.finverse.entity.Lesson;
@@ -19,6 +21,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import java.time.Instant;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -75,8 +78,18 @@ class CommunityPostServiceTest {
         deleted.setId(User.DELETED_USER_ID);
 
         assertThat(CommunityPostService.toUserDto(author).getUsername()).isEqualTo("priya1234");
-        assertThat(CommunityPostService.toUserDto(deleted).getUsername()).isEqualTo("Deleted user");
+        assertThat(CommunityPostService.toUserDto(deleted).getUsername()).isEqualTo("Anonymous");
         assertThat(CommunityPostService.toUserDto(deleted).getAvatarId()).isNull();
+    }
+
+    @Test
+    void anInactiveAccount_isAnonymousAtOnce_withNothingThatGivesItAway() {
+        User leaving = User.builder().handle("asha1111").avatarId(3).level(7)
+            .avatarBackground(AvatarBackground.PEACH).selectedFrame(AvatarFrame.WEEK_FLAME)
+            .deletionRequestedAt(Instant.now()).build();
+
+        assertThat(CommunityPostService.toUserDto(leaving)).isEqualTo(CommunityUserDto.builder()
+            .username("Anonymous").avatarBg(AvatarBackground.MIST).level(1).build());
     }
 
     /** Forum pages are public. Add a field here only if everyone on the internet may see it. */

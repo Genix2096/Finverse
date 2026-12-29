@@ -79,8 +79,9 @@ public class UserController {
     @PreAuthorize("isAuthenticated()")
     @Operation(
         summary = "Delete my account",
-        description = "Permanently deletes the account and its personal data after checking the password. "
-            + "Community posts and replies stay, shown as written by \"Deleted user\". "
+        description = "Makes the account inactive after checking the password, and signs the user out everywhere. "
+            + "Logging in within 15 days brings it back; after that it is permanently deleted. "
+            + "Community posts and replies stay, shown as written by \"Anonymous\". "
             + "Wrong passwords count towards the login attempt limit."
     )
     public ResponseEntity<ApiResponse<Void>> deleteAccount(
@@ -91,7 +92,7 @@ public class UserController {
     ) {
         try {
             loginRateLimiter.attempt(currentUser.getEmail(), clientIpResolver.resolve(httpRequest), () -> {
-                accountDeletionService.delete(currentUser, request.getPassword());
+                accountDeletionService.request(currentUser, request.getPassword());
                 return null;
             });
         } catch (FinVerseException ex) {
@@ -100,6 +101,6 @@ public class UserController {
             throw ex;
         }
         sessionCookie.clear(httpResponse);
-        return ResponseEntity.ok(ApiResponse.success("Your account has been deleted.", null));
+        return ResponseEntity.ok(ApiResponse.success("Your account is now inactive and will be deleted in 15 days. Log in before then to keep it.", null));
     }
 }

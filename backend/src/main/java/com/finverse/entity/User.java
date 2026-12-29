@@ -87,6 +87,20 @@ public class User extends BaseEntity implements UserDetails {
     @Column(name = "selected_frame", length = 20)
     private AvatarFrame selectedFrame;
 
+    // ─── Account deletion (V34) ───────────────────────────────────
+
+    /**
+     * When the user deleted the account, or null. Only AccountDeletionRepository
+     * writes it, so that saving a user loaded earlier can't undo the request.
+     */
+    @Column(name = "deletion_requested_at", insertable = false, updatable = false)
+    private java.time.Instant deletionRequestedAt;
+
+    /** Inactive, and erased 15 days after the request unless the user logs in. */
+    public boolean isDeletionRequested() {
+        return deletionRequestedAt != null;
+    }
+
     // ─── Legal Consent (V27 Persistent Columns) ───────────────────
     @Column(name = "terms_accepted", nullable = false)
     @Builder.Default

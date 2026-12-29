@@ -69,7 +69,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     private User findSignedInUser(String token) {
         try {
             User user = (User) userDetailsService.loadUserByUsername(jwtService.extractUsername(token));
-            return jwtService.isTokenValid(token, user) && sessionService.isActive(token, user) ? user : null;
+            // Only logging in brings back an account that is being deleted
+            return !user.isDeletionRequested()
+                && jwtService.isTokenValid(token, user) && sessionService.isActive(token, user) ? user : null;
         } catch (JwtException | IllegalArgumentException | UsernameNotFoundException ex) {
             log.debug("Login token rejected: {}", ex.getMessage());
             return null;

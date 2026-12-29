@@ -35,9 +35,10 @@ public class UsernameService {
 
     private static final Pattern FORMAT = Pattern.compile("[a-z0-9_]{3,20}");
 
-    /** Compared without numbers and underscores, so "admin_1" is reserved too. V33 has the same list. */
+    /** Compared without numbers and underscores, so "admin_1" is reserved too. */
     private static final Set<String> RESERVED = Set.of(
-        "admin", "administrator", "finverse", "support", "moderator", "system", "root", "help", "deleteduser");
+        "admin", "administrator", "finverse", "support", "moderator", "system", "root", "help",
+        "deleteduser", "anonymous");
 
     private static final String FALLBACK_NAME = "learner";
     /** Leaves room for the four digits within the limit of 20 characters. */

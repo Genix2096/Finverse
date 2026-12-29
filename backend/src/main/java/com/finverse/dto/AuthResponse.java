@@ -12,7 +12,8 @@ import lombok.ToString;
  *
  * <pre>
  * {
- *   "user": { ... }
+ *   "user": { ... },
+ *   "accountRestored": false
  * }
  * </pre>
  */
@@ -29,4 +30,7 @@ public class AuthResponse {
 
     /** Authenticated user's public profile. */
     private UserDto user;
+
+    /** Whether this login brought back an account that was going to be deleted. */
+    private boolean accountRestored;
 }

@@ -261,10 +261,17 @@ public class CommunityPostService {
     }
 
     public static CommunityUserDto toUserDto(User u) {
-        boolean deleted = User.DELETED_USER_ID.equals(u.getId());
+        // Also during the 15 days in which the user can still come back
+        if (User.DELETED_USER_ID.equals(u.getId()) || u.isDeletionRequested()) {
+            return CommunityUserDto.builder()
+                    .username("Anonymous")
+                    .avatarBg(AvatarBackground.MIST)
+                    .level(1)
+                    .build();
+        }
         return CommunityUserDto.builder()
-                .username(deleted ? u.getFullName() : u.getHandle())
-                .avatarId(deleted ? null : u.getAvatarId())
+                .username(u.getHandle())
+                .avatarId(u.getAvatarId())
                 .avatarBg(u.getAvatarBackground())
                 .selectedFrame(u.getSelectedFrame())
                 .level(u.getLevel())

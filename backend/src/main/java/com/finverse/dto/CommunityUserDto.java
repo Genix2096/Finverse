@@ -15,7 +15,7 @@ import lombok.Data;
 public class CommunityUserDto {
 
     private String           username;
-    /** Null for a deleted account. */
+    /** Null for "Anonymous", the author of everything written by deleted accounts. */
     private Integer          avatarId;
     private AvatarBackground avatarBg;
     private AvatarFrame      selectedFrame;

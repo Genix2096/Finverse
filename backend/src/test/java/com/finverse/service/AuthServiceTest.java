@@ -37,6 +37,7 @@ class AuthServiceTest {
     private UserRepository userRepository;
     private UserService userService;
     private SessionService sessionService;
+    private final AccountDeletionService deletionService = mock(AccountDeletionService.class);
     private PasswordEncoder passwordEncoder;
     private AuthenticationManager authenticationManager;
 
@@ -58,6 +59,7 @@ class AuthServiceTest {
             userService,
             new UsernameService(userRepository),
             sessionService,
+            deletionService,
             passwordEncoder,
             authenticationManager
         );
@@ -232,7 +234,26 @@ class AuthServiceTest {
         assertThat(response.getToken()).isNotBlank();
         assertThat(response.getUser()).isNotNull();
         assertThat(response.getUser().getEmail()).isEqualTo("rahul.sharma@example.com");
+        assertThat(response.isAccountRestored()).isFalse();
         verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+    }
+
+    @Test
+    @DisplayName("Logging in brings back an account that was being deleted, but not after 15 days")
+    void login_restoresAnInactiveAccount() {
+        AuthRequest.Login request = new AuthRequest.Login();
+        request.setEmail("rahul.sharma@example.com");
+        request.setPassword("SecurePass123!");
+        User user = User.builder().email("rahul.sharma@example.com").build();
+        when(userRepository.findByEmail("rahul.sharma@example.com")).thenReturn(Optional.of(user));
+
+        when(deletionService.restore(user)).thenReturn(true);
+        assertThat(authService.login(request).isAccountRestored()).isTrue();
+
+        clearInvocations(sessionService);
+        when(deletionService.restore(user)).thenThrow(new FinVerseException("no", HttpStatus.UNAUTHORIZED));
+        assertThatThrownBy(() -> authService.login(request)).isInstanceOf(FinVerseException.class);
+        verify(sessionService, never()).start(any());
     }
 
     @Test

@@ -36,7 +36,7 @@ class DeleteAccountTest {
         limits.setMaxFailuresPerAccount(2);
         controller = new UserController(null, null, deletion, new LoginRateLimiter(limits),
             new ClientIpResolver(""), new SessionCookie(new AuthCookieProperties(), new JwtConfig()));
-        doThrow(new FinVerseException("no", HttpStatus.UNAUTHORIZED)).when(deletion).delete(user, "wrong");
+        doThrow(new FinVerseException("no", HttpStatus.UNAUTHORIZED)).when(deletion).request(user, "wrong");
     }
 
     private void delete(String password) {

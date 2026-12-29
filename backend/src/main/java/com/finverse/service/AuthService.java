@@ -27,6 +27,7 @@ public class AuthService {
     private final UserService     userService;
     private final UsernameService usernameService;
     private final SessionService  sessionService;
+    private final AccountDeletionService accountDeletionService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
 
@@ -110,7 +111,8 @@ public class AuthService {
     // ─── Login ───────────────────────────────────────────────────
 
     /**
-     * Authenticate a user with email and password.
+     * Authenticate a user with email and password. This also brings back an
+     * account that the user deleted less than 15 days ago.
      *
      * @param request Login credentials (email, password)
      * @return AuthResponse containing a JWT token and the user's public profile
@@ -128,6 +130,7 @@ public class AuthService {
         }
 
         User user  = userService.findByEmail(request.getEmail().toLowerCase().trim());
+        boolean restored = accountDeletionService.restore(user);
         String token = sessionService.start(user);
 
         log.info("User logged in: {}", user.getId());
@@ -135,6 +138,7 @@ public class AuthService {
         return AuthResponse.builder()
             .token(token)
             .user(userService.toDto(user))
+            .accountRestored(restored)
             .build();
     }
 }

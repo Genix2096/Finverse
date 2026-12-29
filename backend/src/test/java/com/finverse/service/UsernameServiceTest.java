@@ -72,7 +72,7 @@ class UsernameServiceTest {
     @ValueSource(strings = {
         "", "ab", "arjun_rao_12345678901", "Arjun", "arjun rao", "arjun-rao", "arjun.rao", "arjún", "arjun\n",
         "admin", "administrator", "finverse", "support", "moderator", "system", "root", "help",
-        "admin_1", "_support_", "f1i2n3verse", "deleted_user",
+        "admin_1", "_support_", "f1i2n3verse", "deleted_user", "anonymous_7",
     })
     void badOrReservedNames_are400(String name) {
         assertThat(UsernameService.problemWith(name)).isNotNull();
