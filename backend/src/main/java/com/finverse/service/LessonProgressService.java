@@ -79,14 +79,18 @@ public class LessonProgressService {
 
         LessonProgress saved = progressRepository.save(progress);
 
+        LessonProgressDto dto = toDto(saved);
+
         // Completion is never undone, so this runs once per user and lesson
         if (saved.isCompleted() && !wasCompleted) {
             xpService.awardXp(user.getId(), XpService.XP_LESSON_READ);
-            streakService.recordActivity(user.getId());
+            if (streakService.recordActivity(user.getId())) {
+                dto.setNewStreak(streakService.getStreak(user.getId()).getCurrentStreak());
+            }
             learningPathService.completeFinishedPaths(user.getId());
-            milestoneService.unlockEarned(user.getId());
+            dto.setNewBadgesUnlocked(milestoneService.unlockEarned(user.getId()).badges());
         }
-        return toDto(saved);
+        return dto;
     }
 
     // ─── Mapping ──────────────────────────────────────────────────

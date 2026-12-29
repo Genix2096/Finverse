@@ -1,7 +1,9 @@
 package com.finverse.service;
 
+import com.finverse.dto.BadgeDto;
 import com.finverse.dto.LessonProgressDto;
 import com.finverse.dto.ProgressRequest;
+import com.finverse.dto.StreakDto;
 import com.finverse.entity.Lesson;
 import com.finverse.entity.LessonProgress;
 import com.finverse.entity.User;
@@ -16,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -78,6 +81,7 @@ class LessonProgressServiceTest {
 
         assertThat(service.upsertProgress(user, request(94, false)).isCompleted()).isFalse();
 
+        unlocks();
         LessonProgressDto dto = service.upsertProgress(user, request(95, false));
         assertThat(dto.isCompleted()).isTrue();
         assertThat(dto.getProgressPercentage()).isEqualTo(95);
@@ -86,6 +90,7 @@ class LessonProgressServiceTest {
     @Test
     void finishingALessonForTheFirstTime_awardsXpThenStreakThenPathsThenMilestones() {
         when(progressRepository.findByUserIdAndLessonId(userId, lessonId)).thenReturn(Optional.empty());
+        unlocks();
 
         service.upsertProgress(user, request(100, true));
 
@@ -94,6 +99,31 @@ class LessonProgressServiceTest {
         order.verify(streakService).recordActivity(userId);
         order.verify(learningPathService).completeFinishedPaths(userId);
         order.verify(milestoneService).unlockEarned(userId);
+    }
+
+    @Test
+    void finishingALesson_tellsTheNewStreakAndBadges() {
+        savedProgress(60, false);
+        BadgeDto badge = BadgeDto.builder().code("STREAK_3").build();
+        unlocks(badge);
+        when(streakService.recordActivity(userId)).thenReturn(true);
+        when(streakService.getStreak(userId)).thenReturn(StreakDto.builder().currentStreak(3).build());
+
+        LessonProgressDto dto = service.upsertProgress(user, request(100, true));
+
+        assertThat(dto.getNewStreak()).isEqualTo(3);
+        assertThat(dto.getNewBadgesUnlocked()).containsExactly(badge);
+    }
+
+    @Test
+    void finishingASecondLessonOnTheSameDay_hasNoNewStreak() {
+        savedProgress(60, false);
+        unlocks();
+
+        LessonProgressDto dto = service.upsertProgress(user, request(100, true));
+
+        assertThat(dto.getNewStreak()).isNull();
+        assertThat(dto.getNewBadgesUnlocked()).isEmpty();
     }
 
     @Test
@@ -112,6 +142,11 @@ class LessonProgressServiceTest {
         service.upsertProgress(user, request(50, false));
 
         verifyNoInteractions(xpService, streakService, milestoneService);
+    }
+
+    private void unlocks(BadgeDto... badges) {
+        when(milestoneService.unlockEarned(userId))
+            .thenReturn(new MilestoneService.Unlocked(List.of(badges), List.of()));
     }
 
     private void savedProgress(int percentage, boolean completed) {
