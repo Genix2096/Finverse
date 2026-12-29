@@ -145,6 +145,15 @@ public class BadgeService {
         addIfNew(userId, "LESSON_25",      ctx.getLessonsCompleted() >= 25, newlyUnlocked);
         addIfNew(userId, "LESSON_ALL",     ctx.isAllLessonsCompleted(),     newlyUnlocked);
 
+        // Subjects: every published lesson of the category
+        Set<String> categories = ctx.getCompletedCategories();
+        addIfNew(userId, "BUDGETING_EXPERT",     categories.contains("budgeting"),           newlyUnlocked);
+        addIfNew(userId, "INVESTOR",             categories.contains("stocks") || categories.contains("etfs"), newlyUnlocked);
+        addIfNew(userId, "MUTUAL_FUND_EXPLORER", categories.contains("mutual-funds"),        newlyUnlocked);
+        addIfNew(userId, "TAX_WIZARD",           categories.contains("taxation"),            newlyUnlocked);
+        addIfNew(userId, "INSURANCE_GUARDIAN",   categories.contains("insurance"),           newlyUnlocked);
+        addIfNew(userId, "RETIREMENT_PLANNER",   categories.contains("retirement-planning"), newlyUnlocked);
+
         // Quiz milestones
         addIfNew(userId, "FIRST_QUIZ",     ctx.getQuizzesCompleted() >= 1,  newlyUnlocked);
         addIfNew(userId, "QUIZ_5",         ctx.getQuizzesCompleted() >= 5,  newlyUnlocked);
@@ -185,6 +194,8 @@ public class BadgeService {
     public static class BadgeEvaluationContext {
         private long lessonsCompleted;
         private boolean allLessonsCompleted;
+        @lombok.Builder.Default
+        private Set<String> completedCategories = Set.of();
         private long quizzesCompleted;
         private long perfectScores;
         private int currentStreak;

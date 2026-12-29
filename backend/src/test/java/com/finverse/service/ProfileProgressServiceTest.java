@@ -12,6 +12,8 @@ import com.finverse.repository.UserRepository;
 import com.finverse.support.DatabaseTestConfig;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -163,6 +165,34 @@ class ProfileProgressServiceTest {
         db.update("UPDATE user_learning_paths SET completed_at = NOW() WHERE user_id = ?", asha);
         assertThat(achievement("COMPLETE_ANY_PATH")).isZero();
         assertThat(hasPathfinder()).isTrue();
+    }
+
+    // ─── Subject badges ───────────────────────────────────────────
+
+    @ParameterizedTest
+    @CsvSource({
+        "budgeting, BUDGETING_EXPERT", "stocks, INVESTOR", "etfs, INVESTOR", "mutual-funds, MUTUAL_FUND_EXPLORER",
+        "taxation, TAX_WIZARD", "insurance, INSURANCE_GUARDIAN", "retirement-planning, RETIREMENT_PLANNER",
+    })
+    void aSubjectBadge_comesWithTheLastLessonOfItsCategory(String category, String badge) {
+        List<UUID> all = db.queryForList("""
+            SELECT l.id FROM lessons l JOIN categories c ON c.id = l.category_id
+            WHERE c.slug = ? AND l.published
+            """, UUID.class, category);
+        assertThat(all).hasSizeGreaterThan(1);
+
+        finish(all.subList(1, all.size()));
+        assertThat(subjectBadges()).isEmpty();
+
+        finish(all.subList(0, 1));
+        assertThat(subjectBadges()).containsExactly(badge);
+    }
+
+    private List<String> subjectBadges() {
+        return badges.getEarnedBadges(asha).stream().map(BadgeDto::getCode)
+            .filter(List.of("BUDGETING_EXPERT", "INVESTOR", "MUTUAL_FUND_EXPLORER", "TAX_WIZARD",
+                "INSURANCE_GUARDIAN", "RETIREMENT_PLANNER")::contains)
+            .toList();
     }
 
     // ─── Pinned badges ────────────────────────────────────────────

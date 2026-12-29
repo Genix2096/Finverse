@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @Repository
@@ -26,6 +27,16 @@ public interface LessonProgressRepository extends JpaRepository<LessonProgress, 
 
     @Query("SELECT COUNT(lp) FROM LessonProgress lp WHERE lp.user.id = :userId AND lp.completed = true AND lp.lesson.published = true")
     long countCompletedPublishedLessons(@Param("userId") UUID userId);
+
+    /** The slugs of the categories in which the user has completed every published lesson. */
+    @Query("""
+            SELECT c.slug FROM Lesson l JOIN l.category c
+            LEFT JOIN LessonProgress lp ON lp.lesson = l AND lp.user.id = :userId AND lp.completed = true
+            WHERE l.published = true
+            GROUP BY c.slug
+            HAVING COUNT(lp) = COUNT(l)
+            """)
+    Set<String> findCompletedCategorySlugs(@Param("userId") UUID userId);
 
     boolean existsByUserIdAndLessonId(UUID userId, UUID lessonId);
 }
