@@ -6,6 +6,7 @@ import com.finverse.entity.User;
 import com.finverse.repository.DailyStreakRepository;
 import com.finverse.repository.UserActivityRepository;
 import com.finverse.repository.UserRepository;
+import com.finverse.util.IndiaTime;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -31,7 +32,7 @@ public class StreakService {
      */
     @Transactional
     public boolean recordActivity(UUID userId) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = IndiaTime.today();
 
         DailyStreak streak = streakRepository.findByUserId(userId)
             .orElseGet(() -> {
@@ -86,7 +87,7 @@ public class StreakService {
                 .build();
         }
 
-        LocalDate today = LocalDate.now();
+        LocalDate today = IndiaTime.today();
         LocalDate last  = streak.getLastActivityDate();
         boolean activeToday = today.equals(last);
         // The saved number only changes on the next activity, so a missed day has to be noticed here

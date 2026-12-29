@@ -5,6 +5,7 @@ import com.finverse.dto.UsernameAvailabilityDto.Status;
 import com.finverse.entity.User;
 import com.finverse.exception.FinVerseException;
 import com.finverse.repository.UserRepository;
+import com.finverse.util.IndiaTime;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -14,7 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.text.Normalizer;
 import java.time.Duration;
 import java.time.Instant;
-import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Locale;
@@ -190,7 +190,7 @@ public class UsernameService {
     private static FinVerseException tooSoon(Instant next) {
         return new FinVerseException(
             "You can change your username once every 30 days. The next change is possible on "
-                + DATE.format(next.atZone(ZoneId.systemDefault())) + ".",
+                + DATE.format(next.atZone(IndiaTime.ZONE)) + ".",
             HttpStatus.TOO_MANY_REQUESTS);
     }
 }

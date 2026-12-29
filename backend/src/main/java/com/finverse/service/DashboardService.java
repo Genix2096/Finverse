@@ -6,6 +6,7 @@ import com.finverse.entity.User;
 import com.finverse.entity.UserBadge;
 import com.finverse.entity.UserAchievement;
 import com.finverse.repository.*;
+import com.finverse.util.IndiaTime;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -187,16 +188,16 @@ public class DashboardService {
      * Lessons read are counted from XP awards (10 XP each).
      */
     private List<WeeklyActivityDto> buildWeeklyActivity(List<QuizAttempt> attempts) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = IndiaTime.today();
         DateTimeFormatter fmt = DateTimeFormatter.ISO_LOCAL_DATE;
 
         // Build quiz lookup: date → list of attempts
         Map<LocalDate, List<QuizAttempt>> attemptsByDate = attempts.stream()
             .filter(a -> {
-                LocalDate d = a.getCompletedAt().toLocalDate();
+                LocalDate d = IndiaTime.dayOf(a.getCompletedAt());
                 return !d.isBefore(today.minusDays(6));
             })
-            .collect(Collectors.groupingBy(a -> a.getCompletedAt().toLocalDate()));
+            .collect(Collectors.groupingBy(a -> IndiaTime.dayOf(a.getCompletedAt())));
 
         List<WeeklyActivityDto> result = new ArrayList<>();
         for (int i = 6; i >= 0; i--) {
