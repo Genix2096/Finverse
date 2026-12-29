@@ -20,7 +20,6 @@ import {
   ChevronRight,
   X,
   LogOut,
-  User,
 } from "lucide-react";
 import { UserAvatar } from "@/components/profile/UserAvatar";
 import { LogoMark } from "@/components/ui/Logo";
@@ -45,7 +44,6 @@ const navGroups: NavGroup[] = [
       { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
       { label: "Curriculum", href: "/learn", icon: BookOpen },
       { label: "Roadmap", href: "/roadmap", icon: Map },
-      { label: "Profile", href: "/profile", icon: User },
     ],
   },
   {
@@ -92,6 +90,7 @@ export function Sidebar({
   useFocusTrap(drawerRef, mobileOpen, () => onCloseMobile?.());
 
   const isExpanded = !collapsed || mobileOpen;
+  const onProfile = pathname.startsWith("/profile");
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground overflow-hidden [--ring:var(--sidebar-ring)]">
@@ -185,24 +184,38 @@ export function Sidebar({
         {user && (
           <div
             className={cn(
-              "flex items-center gap-2.5 p-2 rounded-xl bg-sidebar-accent/50",
-              !isExpanded && "justify-center p-1.5"
+              "flex items-center rounded-xl transition-colors",
+              onProfile ? "bg-sidebar-accent" : "bg-sidebar-accent/50 hover:bg-sidebar-accent",
+              isExpanded && "pr-2"
             )}
           >
-            <UserAvatar look={user} size={36} />
-            {isExpanded && (
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-sidebar-foreground truncate">
-                  {user.firstName ? `${user.firstName} ${user.lastName || ""}` : "Learner"}
-                </p>
-                <p className="text-xs text-sidebar-muted truncate">{user.email}</p>
-              </div>
-            )}
+            <Link
+              href="/profile"
+              onClick={onCloseMobile}
+              aria-label={isExpanded ? undefined : "Your profile"}
+              aria-current={onProfile ? "page" : undefined}
+              title="Your profile"
+              className={cn(
+                "flex min-w-0 flex-1 items-center gap-2.5 rounded-xl p-2",
+                !isExpanded && "justify-center p-1.5"
+              )}
+            >
+              <UserAvatar look={user} size={36} />
+              {isExpanded && (
+                <span className="min-w-0 flex-1">
+                  <span className="sr-only">Your profile: </span>
+                  <span className="block truncate text-sm font-medium text-sidebar-foreground">
+                    {user.firstName ? `${user.firstName} ${user.lastName || ""}` : "Learner"}
+                  </span>
+                  <span className="block truncate text-xs text-sidebar-muted">{user.email}</span>
+                </span>
+              )}
+            </Link>
             {isExpanded && (
               <button
                 onClick={() => logout()}
                 title="Sign out"
-                className="p-1.5 rounded-lg text-sidebar-muted hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-sidebar-muted hover:text-sidebar-foreground hover:bg-sidebar transition-colors cursor-pointer"
                 aria-label="Sign out"
               >
                 <LogOut size={14} />
