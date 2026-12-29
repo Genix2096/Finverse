@@ -53,6 +53,7 @@ public class MilestoneService {
             BadgeService.BadgeEvaluationContext.builder()
                 .lessonsCompleted(lessonsCompleted)
                 .allLessonsCompleted(allLessonsCompleted)
+                .completedCategories(lessonProgressRepository.findCompletedCategorySlugs(userId))
                 .quizzesCompleted(quizzesCompleted)
                 .perfectScores(perfectScores)
                 .currentStreak(currentStreak)
