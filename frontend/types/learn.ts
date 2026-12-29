@@ -1,3 +1,5 @@
+import type { Badge } from "@/types/quiz";
+
 // ─── Difficulty ──────────────────────────────────────────────────
 export type Difficulty = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
 
@@ -50,6 +52,9 @@ export interface LessonProgress {
   completed: boolean;
   lastReadPosition: number;
   lastOpened: string;
+  /** Streak length, only set when finishing this lesson made it go up */
+  newStreak: number | null;
+  newBadgesUnlocked: Badge[];
 }
 
 // ─── Progress Request (to POST /progress) ────────────────────────

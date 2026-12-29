@@ -74,6 +74,8 @@ export interface QuizAttemptResult {
   percentage: number;
   completedAt: string;
   results: QuizResultItem[];
+  /** Streak length, only set when this quiz made it go up */
+  newStreak: number | null;
   newBadgesUnlocked: Badge[];
   newAchievementsUnlocked: Achievement[];
 }

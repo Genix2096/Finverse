@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setStoredUser } from "@/lib/auth";
 import * as learnApi from "@/lib/learn-api";
+import * as rewards from "@/lib/rewards";
 import type { UserProfile } from "@/types/auth";
 import type { LessonProgress } from "@/types/learn";
 import { ReadingProgress } from "./ReadingProgress";
@@ -44,6 +45,18 @@ describe("ReadingProgress", () => {
       expect.objectContaining({ progressPercentage: 100, completed: true })
     );
     expect(onComplete).toHaveBeenCalledOnce();
+  });
+
+  it("announces the streak and badges that the lesson earned", async () => {
+    setStoredUser({ id: "u1" } as UserProfile);
+    const badges = [{ id: "b1" }] as LessonProgress["newBadgesUnlocked"];
+    vi.spyOn(learnApi, "upsertProgress").mockResolvedValue({ newStreak: 3, newBadgesUnlocked: badges } as LessonProgress);
+    const announce = vi.spyOn(rewards, "announceRewards");
+    render(<ReadingProgress lessonId="l1" />);
+
+    await scrollTo(1000);
+
+    expect(announce).toHaveBeenCalledExactlyOnceWith({ streak: 3, badges });
   });
 
   it("saves nothing for guests", async () => {

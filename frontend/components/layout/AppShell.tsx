@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { AccountRestoredNotice } from "@/components/layout/AccountRestoredNotice";
 import { AppHeader } from "@/components/layout/AppHeader";
+import { RewardsOverlay } from "@/components/rewards/RewardsOverlay";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -30,6 +31,7 @@ export function AppShell({ children }: AppShellProps) {
           {children}
         </main>
       </div>
+      <RewardsOverlay />
     </div>
   );
 }

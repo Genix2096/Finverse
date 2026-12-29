@@ -4,6 +4,7 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import { upsertProgress } from "@/lib/learn-api";
 import { getStoredUser } from "@/lib/auth";
 import { ApiError } from "@/lib/api";
+import { announceRewards } from "@/lib/rewards";
 
 interface ReadingProgressProps {
   lessonId: string;
@@ -21,12 +22,13 @@ export function ReadingProgress({ lessonId, onComplete }: ReadingProgressProps) 
       if (!getStoredUser()) return; // guests: no save
       const completed = pct >= 95;
       try {
-        await upsertProgress({
+        const saved = await upsertProgress({
           lessonId,
           progressPercentage: Math.round(pct),
           completed,
           lastReadPosition: Math.round(pct),
         });
+        announceRewards({ streak: saved.newStreak, badges: saved.newBadgesUnlocked });
         if (completed && !completedRef.current) {
           completedRef.current = true;
           onComplete?.();

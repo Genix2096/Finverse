@@ -8,6 +8,7 @@ import type { QuizDto, QuizAttemptResult } from "@/types/quiz";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
 import { quizApi } from "@/lib/quiz-api";
+import { announceRewards } from "@/lib/rewards";
 import QuestionCard from "./QuestionCard";
 import QuizProgress from "./QuizProgress";
 import ScoreCard from "./ScoreCard";
@@ -16,6 +17,9 @@ import XPAnimation from "./XPAnimation";
 interface QuizPlayerProps {
   quiz: QuizDto;
 }
+
+/** How long the XP is shown, before the streak and the badges get their turn */
+const XP_SHOWN_MS = 1500;
 
 type Phase = "quiz" | "review" | "result";
 
@@ -81,8 +85,11 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
 
       if (res.totalXpGained > 0) {
         setShowXp(true);
-        setTimeout(() => setShowXp(false), 3000);
       }
+      setTimeout(() => {
+        setShowXp(false);
+        announceRewards({ streak: res.newStreak, badges: res.newBadgesUnlocked });
+      }, res.totalXpGained > 0 ? XP_SHOWN_MS : 0);
 
       setPhase("result");
     } catch (err) {
