@@ -3,6 +3,7 @@ package com.finverse.service;
 import com.finverse.config.JwtConfig;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.MalformedJwtException;
 import io.jsonwebtoken.security.Keys;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -54,6 +55,11 @@ public class JwtService {
     }
 
     private Claims extractAllClaims(String token) {
+        // Encrypted tokens have five parts. Never let the library read them: unpacking
+        // one can use up the memory (CVE-2026-142242, not fixed in 0.13.0)
+        if (token.chars().filter(c -> c == '.').count() != 2) {
+            throw new MalformedJwtException("Not a signed token");
+        }
         return Jwts.parser()
             .verifyWith(getSigningKey())
             .build()
