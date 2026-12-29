@@ -16,11 +16,14 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Rules for the public username shown in the forum. It has nothing to do with
@@ -35,10 +38,16 @@ public class UsernameService {
 
     private static final Pattern FORMAT = Pattern.compile("[a-z0-9_]{3,20}");
 
-    /** Compared without numbers and underscores, so "admin_1" is reserved too. */
-    private static final Set<String> RESERVED = Set.of(
-        "admin", "administrator", "finverse", "support", "moderator", "system", "root", "help",
-        "deleteduser", "anonymous");
+    /** Not allowed as the whole name. */
+    private static final Set<String> RESERVED = simplified(
+        "admin", "administrator", "finverse", "support", "moderator", "mod", "staff", "official",
+        "system", "root", "help", "deleteduser", "anonymous");
+
+    /** Not allowed as a word of the name either, as in "support_team". */
+    private static final Set<String> STAFF_WORDS = simplified("admin", "support", "mod", "staff", "official");
+
+    /** Not allowed anywhere in the name. "admin" can't be here because of names like Padmini. */
+    private static final Set<String> NEVER = simplified("finverse", "moderator");
 
     private static final String FALLBACK_NAME = "learner";
     /** Leaves room for the four digits within the limit of 20 characters. */
@@ -103,8 +112,31 @@ public class UsernameService {
         return isReserved(username) ? RESERVED_MESSAGE : null;
     }
 
+    /** Whether the name could be mistaken for FinVerse or its staff, also when written like "adm1n". */
     private static boolean isReserved(String username) {
-        return RESERVED.contains(lettersOf(username));
+        return readings(username.replace("_", "")).anyMatch(name ->
+                RESERVED.contains(name) || NEVER.stream().anyMatch(name::contains))
+            || Arrays.stream(username.split("_")).flatMap(UsernameService::readings).anyMatch(word ->
+                STAFF_WORDS.contains(word) || word.startsWith("admin"));
+    }
+
+    /** What a word can be read as: without its numbers, or with numbers in place of letters. */
+    private static Stream<String> readings(String word) {
+        String withoutLastDigits = word.replaceAll("[0-9]+$", "");
+        return Stream.of(
+            simplify(lettersOf(word)),
+            simplify(withoutLastDigits),
+            simplify(withoutLastDigits.replaceAll("^[0-9]+", "")));
+    }
+
+    /** Replaces numbers by the letters they look like, and l by i because 1 looks like both. */
+    private static String simplify(String word) {
+        return word.replace('0', 'o').replace('1', 'i').replace('3', 'e').replace('4', 'a')
+            .replace('5', 's').replace('7', 't').replace('l', 'i');
+    }
+
+    private static Set<String> simplified(String... words) {
+        return Arrays.stream(words).map(UsernameService::simplify).collect(Collectors.toUnmodifiableSet());
     }
 
     private static String lettersOf(String username) {
