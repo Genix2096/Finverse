@@ -63,7 +63,8 @@ class UsernameServiceTest {
     // ─── Rules ────────────────────────────────────────────────────
 
     @ParameterizedTest
-    @ValueSource(strings = {"abc", "a_1", "arjun_rao_1234567890", "123", "helper", "root_beer"})
+    @ValueSource(strings = {"abc", "a_1", "arjun_rao_1234567890", "123", "helper", "root_beer",
+        "padmini", "padmini_rao", "badminton_fan", "modi_fan", "supporter", "h3llo_w0rld", "ali_1990"})
     void validNames(String name) {
         assertThat(UsernameService.problemWith(name)).isNull();
     }
@@ -73,6 +74,8 @@ class UsernameServiceTest {
         "", "ab", "arjun_rao_12345678901", "Arjun", "arjun rao", "arjun-rao", "arjun.rao", "arjún", "arjun\n",
         "admin", "administrator", "finverse", "support", "moderator", "system", "root", "help",
         "admin_1", "_support_", "f1i2n3verse", "deleted_user", "anonymous_7",
+        "adm1n", "4dm1n", "1adm1n", "ad_min", "r00t", "he1p", "5upport", "m0derator", "flnverse", "f1nverse_app",
+        "finverse_help", "support_team", "the_admin", "adminteam", "official_ravi", "staff_2", "mod_asha",
     })
     void badOrReservedNames_are400(String name) {
         assertThat(UsernameService.problemWith(name)).isNotNull();
@@ -176,7 +179,7 @@ class UsernameServiceTest {
     @ParameterizedTest
     @CsvSource({
         "Arjun, arjun", "José María, josemaria", "D'Souza, dsouza", "Bartholomew-Maximilian, bartholomewmaxim",
-        "అర్జున్, learner", "42, learner", "Admin, learner", "Q, q",
+        "అర్జున్, learner", "42, learner", "Admin, learner", "Padmini, padmini", "Q, q",
     })
     void generatedNames_comeFromTheFirstName(String firstName, String base) {
         String name = usernames.generate(firstName);
