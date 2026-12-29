@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { X } from "lucide-react";
+import { Portal } from "@/components/ui/Portal";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { cn } from "@/lib/utils";
 
@@ -26,16 +27,18 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/60 transition-opacity"
-        onClick={() => onOpenChange(false)}
-        aria-hidden="true"
-      />
-      {/* Dialog container */}
-      <div ref={containerRef} tabIndex={-1} className="relative z-50 max-h-full w-full max-w-lg overflow-y-auto rounded-2xl outline-none">{children}</div>
-    </div>
+    <Portal>
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        {/* Backdrop */}
+        <div
+          className="fixed inset-0 bg-black/60 transition-opacity"
+          onClick={() => onOpenChange(false)}
+          aria-hidden="true"
+        />
+        {/* Dialog container */}
+        <div ref={containerRef} tabIndex={-1} className="relative z-50 max-h-full w-full max-w-lg overflow-y-auto rounded-2xl outline-none">{children}</div>
+      </div>
+    </Portal>
   );
 }
 
