@@ -12,6 +12,7 @@ import com.finverse.repository.CommunityBookmarkRepository;
 import com.finverse.repository.CommunityCategoryRepository;
 import com.finverse.repository.CommunityPostLikeRepository;
 import com.finverse.repository.CommunityPostRepository;
+import com.finverse.repository.CommunityReplyRepository;
 import com.finverse.repository.LessonRepository;
 import com.finverse.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -30,6 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class CommunityPostServiceTest {
 
     @Mock CommunityPostRepository     postRepository;
+    @Mock CommunityReplyRepository    replyRepository;
     @Mock CommunityCategoryRepository categoryRepository;
     @Mock LessonRepository            lessonRepository;
     @Mock CommunityPostLikeRepository likeRepository;

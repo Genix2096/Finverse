@@ -37,6 +37,20 @@ class XpServiceTest {
     }
 
     @Test
+    void takeBackXp_lowersTheLevel_butNeverBelowZero() {
+        UUID userId = UUID.randomUUID();
+        User user = User.builder().xpPoints(105).level(2).build();
+        when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+
+        service.takeBackXp(userId, 10);
+        assertThat(user.getXpPoints()).isEqualTo(95);
+        assertThat(user.getLevel()).isEqualTo(1);
+
+        service.takeBackXp(userId, 500);
+        assertThat(user.getXpPoints()).isZero();
+    }
+
+    @Test
     void awardXp_movesAUserPastLevel10() {
         UUID userId = UUID.randomUUID();
         User user = User.builder().xpPoints(4880).level(10).build();

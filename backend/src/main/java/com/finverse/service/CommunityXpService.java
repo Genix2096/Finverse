@@ -26,6 +26,8 @@ import java.util.UUID;
  *  +2   Receive a like (once per person and post or reply)
  *  +20  Reply accepted as answer (once per reply, never for your own)
  *  +5   Mark own discussion solved
+ *
+ * Deleting a discussion or reply takes the XP for writing and solving it back.
  */
 @Service
 @RequiredArgsConstructor
@@ -59,6 +61,17 @@ public class CommunityXpService {
     public void awardReplyCreated(User user) {
         xpService.awardXp(user.getId(), XP_REPLY_CREATE);
         log.debug("Reply created +{} XP for user {}", XP_REPLY_CREATE, user.getId());
+    }
+
+    /** Takes back what its author got for writing and solving a post, now that they delete it. */
+    public void takeBackPost(CommunityPost post) {
+        int xp = XP_POST_CREATE + (post.isSolved() ? XP_POST_SOLVED : 0);
+        xpService.takeBackXp(post.getUser().getId(), xp);
+    }
+
+    /** Takes back what its author got for writing a reply, now that they delete it. */
+    public void takeBackReply(CommunityReply reply) {
+        xpService.takeBackXp(reply.getUser().getId(), XP_REPLY_CREATE);
     }
 
     /** Awards XP to the post's author. Liking it again after unliking awards nothing. */

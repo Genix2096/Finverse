@@ -63,6 +63,18 @@ public class XpService {
         return newXp;
     }
 
+    /** Takes XP back, for example for a deleted post. The total never goes below zero. */
+    @Transactional
+    public void takeBackXp(UUID userId, int xp) {
+        User user = userRepository.findById(userId)
+            .orElseThrow(() -> new RuntimeException("User not found: " + userId));
+
+        user.setXpPoints(Math.max(0, user.getXpPoints() - xp));
+        user.setLevel(computeLevel(user.getXpPoints()));
+        userRepository.save(user);
+        log.debug("Took back {} XP from user {}. Total: {}", xp, userId, user.getXpPoints());
+    }
+
     /** Compute the user level for a given XP total. */
     public int computeLevel(int xp) {
         if (xp < 0) return 1;

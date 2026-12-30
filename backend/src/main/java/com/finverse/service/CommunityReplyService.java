@@ -62,8 +62,7 @@ public class CommunityReplyService {
 
         CommunityReply parent = null;
         if (req.getParentReplyId() != null) {
-            parent = replyRepository.findById(req.getParentReplyId())
-                    .orElseThrow(() -> FinVerseException.notFound("Parent reply"));
+            parent = getReplyOrThrow(req.getParentReplyId());
 
             // Enforce max nesting depth
             if (parent.getParentReply() != null) {
@@ -106,8 +105,10 @@ public class CommunityReplyService {
         CommunityReply reply = getReplyOrThrow(replyId);
         assertOwner(reply, currentUser);
         reply.setDeleted(true);
+        reply.setAccepted(false);
         replyRepository.save(reply);
         postRepository.incrementReplyCount(reply.getPost().getId(), -1);
+        xpService.takeBackReply(reply);
     }
 
     // ── Accept Reply ─────────────────────────────────────────────
@@ -159,6 +160,19 @@ public class CommunityReplyService {
             children = replyRepository.findChildReplies(r.getId()).stream()
                     .map(child -> toDto(child, currentUser, likedIds, false))
                     .toList();
+        }
+
+        if (r.isDeleted()) {
+            return CommunityReplyDto.builder()
+                    .id(r.getId())
+                    .postId(r.getPost().getId())
+                    .deleted(true)
+                    .author(CommunityPostService.anonymous())
+                    .content("")
+                    .children(children)
+                    .createdAt(r.getCreatedAt())
+                    .updatedAt(r.getUpdatedAt())
+                    .build();
         }
 
         boolean liked = likedIds.contains(r.getId());

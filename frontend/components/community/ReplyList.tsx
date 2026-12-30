@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { MessageSquare } from "lucide-react";
 import type { CommunityReply } from "@/types/community";
 import { acceptReply } from "@/lib/community-api";
+import { addReply, changeContent, removeReply } from "@/lib/community-replies";
 import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
 import { RepliesSkeleton } from "./CommunitySkeleton";
 import ReplyItem from "./ReplyItem";
@@ -29,6 +30,7 @@ export default function ReplyList({
 }: ReplyListProps) {
   const [replies, setReplies] = useState<CommunityReply[]>(initialReplies);
   const [loadedReplies, setLoadedReplies] = useState(initialReplies);
+  const [count, setCount] = useState(totalReplies);
 
   // The replies arrive after the post, so this list has already been drawn empty
   if (initialReplies !== loadedReplies) {
@@ -37,10 +39,17 @@ export default function ReplyList({
   }
 
   const handleNewReply = useCallback((newReply: CommunityReply) => {
-    setReplies((prev) => [
-      ...prev,
-      { ...newReply, children: [] },
-    ]);
+    setReplies((prev) => addReply(prev, newReply));
+    setCount((c) => c + 1);
+  }, []);
+
+  const handleEdited = useCallback((id: string, content: string) => {
+    setReplies((prev) => changeContent(prev, id, content));
+  }, []);
+
+  const handleDeleted = useCallback((id: string) => {
+    setReplies((prev) => removeReply(prev, id));
+    setCount((c) => c - 1);
   }, []);
 
   const handleAccept = useCallback(async (replyId: string) => {
@@ -63,7 +72,7 @@ export default function ReplyList({
       <div className="flex items-center gap-2 mb-6">
         <MessageSquare size={16} className="text-primary" />
         <h2 className="text-base font-semibold text-foreground">
-          {totalReplies} {totalReplies === 1 ? "Reply" : "Replies"}
+          {count} {count === 1 ? "Reply" : "Replies"}
         </h2>
       </div>
 
@@ -97,6 +106,8 @@ export default function ReplyList({
               canAccept={isPostOwner}
               onAccept={handleAccept}
               onReplyAdded={handleNewReply}
+              onEdited={handleEdited}
+              onDeleted={handleDeleted}
             />
           ))}
         </div>

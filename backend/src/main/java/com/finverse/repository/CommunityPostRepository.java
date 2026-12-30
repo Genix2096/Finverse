@@ -66,6 +66,10 @@ public interface CommunityPostRepository extends JpaRepository<CommunityPost, UU
     /** Includes deleted posts. */
     long countByUserId(UUID userId);
 
+    long countByDeletedFalse();
+
+    long countByDeletedFalseAndSolvedTrue();
+
     // ── Denormalized counter updates ───────────────────────────────
 
     @Modifying

@@ -5,6 +5,7 @@ import com.finverse.dto.CommunityReplyDto;
 import com.finverse.dto.CreateReplyRequest;
 import com.finverse.dto.UpdateReplyRequest;
 import com.finverse.entity.User;
+import com.finverse.security.CommunityRateLimiter;
 import com.finverse.service.CommunityReplyService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -28,6 +29,7 @@ import java.util.UUID;
 public class CommunityReplyController {
 
     private final CommunityReplyService replyService;
+    private final CommunityRateLimiter rateLimiter;
 
     @GetMapping("/posts/{postId}/replies")
     @Operation(summary = "Get replies for a post")
@@ -42,11 +44,13 @@ public class CommunityReplyController {
     @PostMapping("/posts/{postId}/replies")
     @PreAuthorize("isAuthenticated()")
     @SecurityRequirement(name = "bearerAuth")
-    @Operation(summary = "Reply to a discussion post")
+    @Operation(summary = "Reply to a discussion post",
+               description = "Returns 429 with a Retry-After header at the daily limit.")
     public ResponseEntity<ApiResponse<CommunityReplyDto>> create(
             @AuthenticationPrincipal User user,
             @PathVariable UUID postId,
             @Valid @RequestBody CreateReplyRequest request) {
+        rateLimiter.acquireReply(user.getId());
         return ResponseEntity.ok(ApiResponse.success("Reply posted",
                 replyService.create(postId, request, user)));
     }
@@ -65,7 +69,7 @@ public class CommunityReplyController {
     @DeleteMapping("/replies/{id}")
     @PreAuthorize("isAuthenticated()")
     @SecurityRequirement(name = "bearerAuth")
-    @Operation(summary = "Soft-delete own reply")
+    @Operation(summary = "Soft-delete own reply", description = "Takes the XP for the reply back.")
     public ResponseEntity<ApiResponse<Void>> delete(
             @AuthenticationPrincipal User user,
             @PathVariable UUID id) {

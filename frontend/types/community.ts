@@ -77,6 +77,8 @@ export interface CommunityReply {
   author: CommunityUser;
   content: string;
   accepted: boolean;
+  /** Deleted by its author, but still listed without its text because others have answered it */
+  deleted: boolean;
   likeCount: number;
   likedByCurrentUser: boolean;
   ownedByCurrentUser: boolean;

@@ -22,6 +22,7 @@ import java.util.stream.Collectors;
 public class CommunityPostService {
 
     private final CommunityPostRepository     postRepository;
+    private final CommunityReplyRepository    replyRepository;
     private final CommunityCategoryRepository  categoryRepository;
     private final LessonRepository            lessonRepository;
     private final CommunityPostLikeRepository  likeRepository;
@@ -123,6 +124,7 @@ public class CommunityPostService {
         assertOwner(post, currentUser);
         post.setDeleted(true);
         postRepository.save(post);
+        xpService.takeBackPost(post);
     }
 
     // ── Mark Solved ───────────────────────────────────────────────
@@ -142,9 +144,10 @@ public class CommunityPostService {
     // ── Stats ─────────────────────────────────────────────────────
 
     public CommunityStatsDto getStats() {
-        long totalPosts = postRepository.count();
         return CommunityStatsDto.builder()
-                .totalPosts(totalPosts)
+                .totalPosts(postRepository.countByDeletedFalse())
+                .totalReplies(replyRepository.countVisible())
+                .solvedPosts(postRepository.countByDeletedFalseAndSolvedTrue())
                 .totalMembers(userRepository.count())
                 .build();
     }
@@ -259,14 +262,18 @@ public class CommunityPostService {
                 .build();
     }
 
+    static CommunityUserDto anonymous() {
+        return CommunityUserDto.builder()
+                .username("Anonymous")
+                .avatarBg(AvatarBackground.MIST)
+                .level(1)
+                .build();
+    }
+
     public static CommunityUserDto toUserDto(User u) {
         // Also during the 15 days in which the user can still come back
         if (User.DELETED_USER_ID.equals(u.getId()) || u.isDeletionRequested()) {
-            return CommunityUserDto.builder()
-                    .username("Anonymous")
-                    .avatarBg(AvatarBackground.MIST)
-                    .level(1)
-                    .build();
+            return anonymous();
         }
         return CommunityUserDto.builder()
                 .username(u.getHandle())
