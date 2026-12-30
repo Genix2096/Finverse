@@ -42,6 +42,8 @@ export interface LessonDetail extends LessonSummary {
   markdownContent: string;
   previousLesson: LessonNavRef | null;
   nextLesson: LessonNavRef | null;
+  /** Whether the signed-in user has bookmarked this lesson */
+  bookmarked: boolean;
 }
 
 // ─── Lesson Progress ──────────────────────────────────────────────

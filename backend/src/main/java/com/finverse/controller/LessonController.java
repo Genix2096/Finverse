@@ -4,6 +4,8 @@ import com.finverse.dto.ApiResponse;
 import com.finverse.dto.LessonDetailDto;
 import com.finverse.dto.LessonSummaryDto;
 import com.finverse.entity.Lesson.Difficulty;
+import com.finverse.entity.User;
+import com.finverse.service.BookmarkService;
 import com.finverse.service.LessonService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -14,6 +16,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,7 +27,8 @@ import java.util.List;
 @Tag(name = "Lessons", description = "Finance learning lessons")
 public class LessonController {
 
-    private final LessonService lessonService;
+    private final LessonService   lessonService;
+    private final BookmarkService bookmarkService;
 
     @GetMapping
     @Operation(summary = "Get all published lessons", description = "Paginated list of published lessons with optional difficulty filter and sort.")
@@ -47,10 +51,13 @@ public class LessonController {
     }
 
     @GetMapping("/{slug}")
-    @Operation(summary = "Get lesson by slug", description = "Returns full lesson detail including Markdown content and prev/next navigation.")
+    @Operation(summary = "Get lesson by slug", description = "Returns full lesson detail including Markdown content, prev/next navigation and whether the signed-in user bookmarked it.")
     public ResponseEntity<ApiResponse<LessonDetailDto>> getLessonBySlug(
+            @AuthenticationPrincipal User user,
             @PathVariable String slug) {
-        return ResponseEntity.ok(ApiResponse.success(lessonService.getLessonBySlug(slug)));
+        LessonDetailDto lesson = lessonService.getLessonBySlug(slug);
+        lesson.setBookmarked(user != null && bookmarkService.isBookmarked(user.getId(), lesson.getId()));
+        return ResponseEntity.ok(ApiResponse.success(lesson));
     }
 
     // ─── Sort resolver ────────────────────────────────────────────
