@@ -12,9 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // These scripts are CommonJS Playwright verification utilities. They are
-    // executed directly by Node and are not part of the Next.js application.
-    "scripts/**",
   ]),
   {
     // Existing client data-loading effects intentionally reset loading state
