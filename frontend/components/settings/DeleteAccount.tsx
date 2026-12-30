@@ -16,7 +16,7 @@ import { api, ApiError } from "@/lib/api";
 import { endLogin } from "@/lib/auth";
 
 interface DeleteAccountProps {
-  /** Called once the account is inactive. Reloads the site at the home page by default. */
+  /** Called once the user has read that the account is inactive. Reloads the site at the home page by default. */
   onDeleted?: () => void;
 }
 
@@ -25,10 +25,12 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [deleted, setDeleted] = useState(false);
   const holdButton = useRef<HTMLButtonElement>(null);
 
   function close() {
     if (loading) return;
+    if (deleted) return onDeleted();
     setOpen(false);
     setPassword("");
     setError(null);
@@ -41,9 +43,10 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
     try {
       await api.post("/users/me/delete", { password });
       endLogin();
-      onDeleted();
+      setDeleted(true);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "An unexpected error occurred. Please try again.");
+    } finally {
       setLoading(false);
     }
   }
@@ -64,41 +67,54 @@ export function DeleteAccount({ onDeleted = () => window.location.replace("/") }
 
       <Dialog open={open} onOpenChange={close}>
         <DialogContent onClose={close} aria-labelledby="delete-dialog-title">
-          <form
-            onSubmit={(e) => {
-              // Enter in the password field moves on to the hold button; it never deletes
-              e.preventDefault();
-              holdButton.current?.focus();
-            }}
-          >
-            <DialogHeader>
-              <DialogTitle id="delete-dialog-title">Delete your account?</DialogTitle>
-              <DialogDescription>You can undo this by logging in within 15 days. After that, your account is gone for good. Enter your
-                password, then press and hold the red button.</DialogDescription>
-            </DialogHeader>
-            <PasswordInput
-              id="delete-password"
-              name="password"
-              label="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              disabled={loading}
-              error={error ?? undefined}
-            />
-            <DialogFooter>
-              <Button type="button" variant="secondary" onClick={close} disabled={loading}>Keep my account</Button>
-              <HoldButton
-                buttonRef={holdButton}
-                label="Press and hold to delete your account"
-                onHoldComplete={deleteAccount}
-                disabled={!password}
-                isLoading={loading}
-              >
-                Hold to delete
-              </HoldButton>
-            </DialogFooter>
-          </form>
+          {deleted ? (
+            <>
+              <DialogHeader>
+                <DialogTitle id="delete-dialog-title">Your account is deleted</DialogTitle>
+                <DialogDescription>You are signed out on every device. Changed your mind? Log in within 15 days and
+                  everything is back. After that, your account is gone for good.</DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <Button autoFocus onClick={close}>Go to the homepage</Button>
+              </DialogFooter>
+            </>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                // Enter in the password field moves on to the hold button; it never deletes
+                e.preventDefault();
+                holdButton.current?.focus();
+              }}
+            >
+              <DialogHeader>
+                <DialogTitle id="delete-dialog-title">Delete your account?</DialogTitle>
+                <DialogDescription>You can undo this by logging in within 15 days. After that, your account is gone for good. Enter your
+                  password, then press and hold the red button.</DialogDescription>
+              </DialogHeader>
+              <PasswordInput
+                id="delete-password"
+                name="password"
+                label="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                disabled={loading}
+                error={error ?? undefined}
+              />
+              <DialogFooter>
+                <Button type="button" variant="secondary" onClick={close} disabled={loading}>Keep my account</Button>
+                <HoldButton
+                  buttonRef={holdButton}
+                  label="Press and hold to delete your account"
+                  onHoldComplete={deleteAccount}
+                  disabled={!password}
+                  isLoading={loading}
+                >
+                  Hold to delete
+                </HoldButton>
+              </DialogFooter>
+            </form>
+          )}
         </DialogContent>
       </Dialog>
     </section>
