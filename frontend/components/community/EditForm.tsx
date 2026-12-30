@@ -78,7 +78,7 @@ export default function EditForm({
       )}
       <div>
         <label htmlFor={`${id}-content`} className="mb-2 block text-sm font-medium text-foreground">
-          {hasTitle ? "Description" : "Your reply"}
+          {hasTitle ? "Description" : "Edit your reply"}
         </label>
         <textarea
           id={`${id}-content`}

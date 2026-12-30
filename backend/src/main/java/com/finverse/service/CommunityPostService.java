@@ -148,7 +148,7 @@ public class CommunityPostService {
                 .totalPosts(postRepository.countByDeletedFalse())
                 .totalReplies(replyRepository.countVisible())
                 .solvedPosts(postRepository.countByDeletedFalseAndSolvedTrue())
-                .totalMembers(userRepository.count())
+                .totalMembers(userRepository.countByIdNot(User.DELETED_USER_ID))
                 .build();
     }
 

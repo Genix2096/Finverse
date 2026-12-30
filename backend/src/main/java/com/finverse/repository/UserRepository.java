@@ -25,6 +25,8 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     boolean existsByHandleAndIdNot(String handle, UUID id);
 
+    long countByIdNot(UUID id);
+
     // ── Profile changes ────────────────────────────────────────────
     // Each one updates only its own columns, so that it can't undo XP earned at the same moment.
 
