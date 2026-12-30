@@ -15,9 +15,11 @@ import java.util.UUID;
 @Repository
 public interface CommunityReplyRepository extends JpaRepository<CommunityReply, UUID> {
 
-    /** Top-level replies for a post (no parent). */
+    /** Top-level replies for a post (no parent). A deleted one stays while others have answered it. */
     @Query("SELECT r FROM CommunityReply r JOIN FETCH r.user " +
-           "WHERE r.post.id = :postId AND r.parentReply IS NULL AND r.deleted = false " +
+           "WHERE r.post.id = :postId AND r.parentReply IS NULL " +
+           "AND (r.deleted = false OR EXISTS (" +
+           "     SELECT child FROM CommunityReply child WHERE child.parentReply = r AND child.deleted = false)) " +
            "ORDER BY r.accepted DESC, r.createdAt ASC")
     Page<CommunityReply> findTopLevelByPostId(@Param("postId") UUID postId, Pageable pageable);
 
@@ -26,6 +28,9 @@ public interface CommunityReplyRepository extends JpaRepository<CommunityReply, 
            "WHERE r.parentReply.id = :parentId AND r.deleted = false " +
            "ORDER BY r.createdAt ASC")
     List<CommunityReply> findChildReplies(@Param("parentId") UUID parentId);
+
+    @Query("SELECT COUNT(r) FROM CommunityReply r WHERE r.deleted = false AND r.post.deleted = false")
+    long countVisible();
 
     @Modifying
     @Query("UPDATE CommunityReply r SET r.likeCount = r.likeCount + :delta WHERE r.id = :id")

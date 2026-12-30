@@ -6,6 +6,7 @@ import com.finverse.controller.LessonController;
 import com.finverse.controller.QuizController;
 import com.finverse.repository.LessonRepository;
 import com.finverse.service.BookmarkService;
+import com.finverse.security.CommunityRateLimiter;
 import com.finverse.service.CommunityPostService;
 import com.finverse.service.CommunityReplyService;
 import com.finverse.service.DictionaryService;
@@ -38,7 +39,7 @@ class GlobalExceptionHandlerTest {
         .standaloneSetup(
             new LessonController(mock(LessonService.class), mock(BookmarkService.class)),
             new DictionaryController(mock(DictionaryService.class)),
-            new CommunityPostController(postService, mock(CommunityReplyService.class)),
+            new CommunityPostController(postService, mock(CommunityReplyService.class), new CommunityRateLimiter()),
             new QuizController(quizService))
         .setControllerAdvice(new GlobalExceptionHandler())
         .setCustomArgumentResolvers(new AuthenticationPrincipalArgumentResolver())

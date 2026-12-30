@@ -16,6 +16,8 @@ public class CommunityReplyDto {
     private CommunityUserDto author;
     private String           content;
     private boolean          accepted;
+    /** Deleted by its author, but still shown without its text because others have answered it. */
+    private boolean          deleted;
     private int              likeCount;
     private boolean          likedByCurrentUser;
     private boolean          ownedByCurrentUser;

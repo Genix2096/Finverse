@@ -2,20 +2,23 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
-  ChevronRight, Eye, Flag, Lock, Pin, Share2, CheckCircle2
+  ChevronRight, Eye, Flag, Lock, Pencil, Pin, Share2, CheckCircle2, Trash2
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { UserAvatar } from "@/components/profile/UserAvatar";
 import type { CommunityPostDetail, CommunityReply } from "@/types/community";
-import { markPostSolved } from "@/lib/community-api";
+import { deletePost, markPostSolved, updatePost, MAX_POST_LENGTH } from "@/lib/community-api";
 import SolvedBadge from "./SolvedBadge";
 import LikeButton from "./LikeButton";
 import CommunityBookmarkButton from "./CommunityBookmarkButton";
 import RelatedLessonCard from "./RelatedLessonCard";
 import ReplyList from "./ReplyList";
 import ReportDialog from "./ReportDialog";
+import DeleteDialog from "./DeleteDialog";
+import EditForm, { type EditedText } from "./EditForm";
 
 interface CommunityPostDetailProps {
   post: CommunityPostDetail;
@@ -32,6 +35,9 @@ export default function CommunityPostDetail({
 }: CommunityPostDetailProps) {
   const [post, setPost] = useState(initialPost);
   const [showReport, setShowReport] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [showDelete, setShowDelete] = useState(false);
+  const router = useRouter();
   const [copySuccess, setCopySuccess] = useState(false);
 
   const handleCopyLink = () => {
@@ -47,6 +53,16 @@ export default function CommunityPostDetail({
     } catch (err) {
       console.error("Mark solved failed", err);
     }
+  };
+
+  const handleSave = async (text: EditedText) => {
+    setPost(await updatePost(post.id, text));
+    setIsEditing(false);
+  };
+
+  const handleDelete = async () => {
+    await deletePost(post.id);
+    router.replace("/community");
   };
 
   return (
@@ -92,9 +108,11 @@ export default function CommunityPostDetail({
         </div>
 
         {/* Title */}
-        <h1 className="text-2xl md:text-3xl font-semibold text-foreground leading-snug mb-4">
-          {post.title}
-        </h1>
+        {!isEditing && (
+          <h1 className="text-2xl md:text-3xl font-semibold text-foreground leading-snug mb-4">
+            {post.title}
+          </h1>
+        )}
 
         {/* Author row */}
         <div className="flex items-center gap-3 mb-6">
@@ -112,9 +130,20 @@ export default function CommunityPostDetail({
         </div>
 
         {/* Content */}
-        <div className="prose dark:prose-invert prose-sm max-w-none text-foreground leading-relaxed mb-6 whitespace-pre-wrap">
-          {post.content}
-        </div>
+        {isEditing ? (
+          <EditForm
+            title={post.title}
+            content={post.content}
+            minContentLength={10}
+            maxContentLength={MAX_POST_LENGTH}
+            onSave={handleSave}
+            onCancel={() => setIsEditing(false)}
+          />
+        ) : (
+          <div className="prose dark:prose-invert prose-sm max-w-none text-foreground leading-relaxed mb-6 whitespace-pre-wrap">
+            {post.content}
+          </div>
+        )}
 
         {/* Related Lesson */}
         {post.relatedLessonTitle && post.relatedLessonSlug && (
@@ -134,6 +163,7 @@ export default function CommunityPostDetail({
             postId={post.id}
             liked={post.likedByCurrentUser}
             count={post.likeCount}
+            isOwn={post.ownedByCurrentUser}
             size="md"
           />
 
@@ -162,13 +192,33 @@ export default function CommunityPostDetail({
             </button>
           )}
 
-          <button
-            onClick={() => setShowReport(true)}
-            className="ml-auto flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground hover:text-destructive transition-colors"
-            aria-label="Report this post"
-          >
-            <Flag size={14} />
-          </button>
+          {post.ownedByCurrentUser ? (
+            <div className="ml-auto flex items-center">
+              <button
+                onClick={() => setIsEditing(true)}
+                disabled={isEditing}
+                className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
+              >
+                <Pencil size={14} />
+                Edit
+              </button>
+              <button
+                onClick={() => setShowDelete(true)}
+                className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground hover:text-destructive transition-colors"
+              >
+                <Trash2 size={14} />
+                Delete
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => setShowReport(true)}
+              className="ml-auto flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground hover:text-destructive transition-colors"
+              aria-label="Report this post"
+            >
+              <Flag size={14} />
+            </button>
+          )}
         </div>
       </motion.div>
 
@@ -181,6 +231,15 @@ export default function CommunityPostDetail({
         isPostOwner={post.ownedByCurrentUser}
         isLoading={isLoadingReplies}
       />
+
+      {showDelete && (
+        <DeleteDialog
+          title="Delete this discussion?"
+          description="It disappears for everyone, together with its replies, and can't be brought back. The XP you got for writing it is taken back too."
+          onDelete={handleDelete}
+          onClose={() => setShowDelete(false)}
+        />
+      )}
 
       {showReport && (
         <ReportDialog postId={post.id} onClose={() => setShowReport(false)} />

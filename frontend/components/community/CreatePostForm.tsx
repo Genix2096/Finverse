@@ -1,22 +1,25 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { BookOpen, ChevronDown, Info } from "lucide-react";
 import { createPost, getCommunityCategories, MAX_POST_LENGTH } from "@/lib/community-api";
-import { api } from "@/lib/api";
+import { searchLessons } from "@/lib/learn-api";
 import type { CommunityCategory } from "@/types/community";
 import type { LessonSummary } from "@/types/learn";
 import { cn } from "@/lib/utils";
+
+const MAX_LESSONS = 6;
 
 export default function CreatePostForm() {
   const router = useRouter();
   const [categories, setCategories] = useState<CommunityCategory[]>([]);
   const [lessonQuery, setLessonQuery] = useState("");
-  const [lessonResults, setLessonResults] = useState<LessonSummary[]>([]);
+  const [lessonResults, setLessonResults] = useState<LessonSummary[] | null>(null);
   const [selectedLesson, setSelectedLesson] = useState<LessonSummary | null>(null);
   const [showLessonDropdown, setShowLessonDropdown] = useState(false);
+  const lessonField = useRef<HTMLDivElement>(null);
 
   const [form, setForm] = useState({
     title: "",
@@ -32,22 +35,30 @@ export default function CreatePostForm() {
   }, []);
 
   useEffect(() => {
-    if (!lessonQuery || lessonQuery.length < 2) {
-      setLessonResults([]);
+    const query = lessonQuery.trim();
+    if (query.length < 2) {
+      setLessonResults(null);
       return;
     }
+    let current = true;
     const t = setTimeout(async () => {
-      try {
-        const res = await api.get<{ content: LessonSummary[] }>(
-          `/lessons?search=${encodeURIComponent(lessonQuery)}&size=8`
-        );
-        setLessonResults(res.data?.content ?? []);
-      } catch {
-        setLessonResults([]);
-      }
+      const found = await searchLessons(query).catch(() => null);
+      if (current) setLessonResults(found?.slice(0, MAX_LESSONS) ?? null);
     }, 300);
-    return () => clearTimeout(t);
+    return () => {
+      current = false;
+      clearTimeout(t);
+    };
   }, [lessonQuery]);
+
+  useEffect(() => {
+    if (!showLessonDropdown) return;
+    const closeOutside = (e: PointerEvent) => {
+      if (!lessonField.current?.contains(e.target as Node)) setShowLessonDropdown(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [showLessonDropdown]);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -178,7 +189,14 @@ export default function CreatePostForm() {
             </button>
           </div>
         ) : (
-          <div className="relative">
+          <div
+            ref={lessonField}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setShowLessonDropdown(false);
+              // Enter would post the unfinished question
+              if (e.key === "Enter" && e.target instanceof HTMLInputElement) e.preventDefault();
+            }}
+          >
             <input
               id="lesson-search"
               type="text"
@@ -188,11 +206,17 @@ export default function CreatePostForm() {
               placeholder="Search for a related lesson…"
               className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-all"
             />
-            {showLessonDropdown && lessonResults.length > 0 && (
+            {showLessonDropdown && lessonResults?.length === 0 && (
+              <p role="status" className="mt-2 text-sm text-muted-foreground">
+                No lessons found for &quot;{lessonQuery.trim()}&quot;.
+              </p>
+            )}
+            {/* Pushes the buttons below down instead of covering them */}
+            {showLessonDropdown && lessonResults && lessonResults.length > 0 && (
               <motion.ul
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="absolute z-20 mt-1 w-full rounded-xl border border-border bg-popover shadow-popover overflow-hidden"
+                className="mt-1 w-full rounded-xl border border-border bg-popover overflow-hidden"
               >
                 {lessonResults.map((lesson) => (
                   <li key={lesson.id}>
