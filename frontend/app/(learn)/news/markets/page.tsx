@@ -6,7 +6,7 @@ import { MarketOverview } from "@/components/news/MarketOverview";
 import { TradingViewTickerTape } from "@/components/news/tradingview";
 
 export const metadata: Metadata = {
-  title: "Markets Dashboard & Live Overview | FinVerse",
+  title: "Markets Dashboard & Live Overview",
   description:
     "Real-time and delayed financial market overview for Indian and international equities, commodities, forex, and digital assets powered by TradingView widgets and FinVerse educational context.",
   openGraph: {

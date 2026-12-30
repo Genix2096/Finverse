@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ExternalLink, ArrowLeft } from "lucide-react";
-import { newsServerApi } from "@/lib/news-api";
+import { loadPageData } from "@/lib/server-fetch";
 import { AiNewsAnalysis } from "@/components/news/AiNewsAnalysis";
 import { RelatedNews } from "@/components/news/RelatedNews";
 import { RelatedLessonCard } from "@/components/news/RelatedLessonCard";
@@ -10,7 +9,9 @@ import { NEWS_TOPIC_LESSON_MAP } from "@/lib/news-lessons";
 import { NewsImpactBadge } from "@/components/news/NewsImpactBadge";
 import { NewsCategoryBadge } from "@/components/news/NewsSourceBadge";
 import { NewsBookmarkButton } from "@/components/news/NewsBookmarkButton";
-import type { NewsCategory, NewsImpact } from "@/types/news";
+import { ButtonLink } from "@/components/ui/Button";
+import { Notice } from "@/components/ui/Notice";
+import type { NewsArticle, NewsCategory, NewsImpact } from "@/types/news";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -18,14 +19,11 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article  = await newsServerApi.getBySlug(slug);
-
-  if (!article) {
-    return { title: "Article Not Found | FinVerse" };
-  }
+  const article  = await loadPageData<NewsArticle>(`/news/${slug}`);
+  if (!article) return { title: "Finance News" };
 
   return {
-    title: `${article.title} | FinVerse`,
+    title: article.title,
     description: article.description ?? "Read this finance news article on FinVerse.",
     openGraph: {
       title: article.title,
@@ -47,9 +45,15 @@ function formatDate(iso: string | null): string {
 
 export default async function NewsDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const article  = await newsServerApi.getBySlug(slug);
+  const article  = await loadPageData<NewsArticle>(`/news/${slug}`);
 
-  if (!article) notFound();
+  if (!article) {
+    return (
+      <Notice title="This article didn't load" action={<ButtonLink href="/news">Back to the news</ButtonLink>}>
+        Please try again in a moment.
+      </Notice>
+    );
+  }
 
   const relatedLessons = NEWS_TOPIC_LESSON_MAP[article.category as string] ?? [];
 

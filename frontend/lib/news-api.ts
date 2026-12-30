@@ -1,7 +1,6 @@
 import { api } from "@/lib/api";
-import { BACKEND_URL } from "@/lib/backend-url";
+import { serverFetch } from "@/lib/server-fetch";
 import type {
-  NewsArticle,
   NewsArticleSummary,
   NewsAnalysis,
   NewsBookmark,
@@ -39,20 +38,6 @@ export const newsApi = {
 
 // ─── Server-side helpers (for Next.js server components) ─────────────────────
 
-async function serverFetch<T>(path: string): Promise<T | null> {
-  try {
-    const res = await fetch(`${BACKEND_URL}${path}`, {
-      next: { revalidate: 300 }, // 5 minute cache
-      headers: { "Content-Type": "application/json" },
-    });
-    if (!res.ok) return null;
-    const body = await res.json();
-    return body.data as T;
-  } catch {
-    return null;
-  }
-}
-
 export const newsServerApi = {
   getLatest: (page = 0, size = 20) =>
     serverFetch<NewsPage>(`${BASE}?page=${page}&size=${size}`),
@@ -62,7 +47,4 @@ export const newsServerApi = {
 
   getMarketNews: () =>
     serverFetch<NewsArticleSummary[]>(`${BASE}/markets`),
-
-  getBySlug: (slug: string) =>
-    serverFetch<NewsArticle>(`${BASE}/${slug}`),
 };

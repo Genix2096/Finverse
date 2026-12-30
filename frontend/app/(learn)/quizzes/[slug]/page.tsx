@@ -1,30 +1,34 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { quizApi } from "@/lib/quiz-api";
+import { loadPageData } from "@/lib/server-fetch";
+import { plural } from "@/lib/utils";
 import QuizPlayer from "@/components/quiz/QuizPlayer";
+import { ButtonLink } from "@/components/ui/Button";
+import { Notice } from "@/components/ui/Notice";
+import type { QuizDto } from "@/types/quiz";
 
 interface Params { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  try {
-    const { slug } = await params;
-    const quiz = await quizApi.getQuiz(slug);
-    return {
-      title: `Quiz: ${quiz.lessonTitle} — FinVerse`,
-      description: `Test your knowledge on ${quiz.lessonTitle} with ${quiz.totalQuestions} questions.`,
-    };
-  } catch {
-    return { title: "Quiz — FinVerse" };
-  }
+  const { slug } = await params;
+  const quiz = await loadPageData<QuizDto>(`/quizzes/${slug}`);
+  if (!quiz) return { title: "Quiz" };
+
+  return {
+    title: `Quiz: ${quiz.lessonTitle}`,
+    description: `Test your knowledge on ${quiz.lessonTitle} with ${plural(quiz.totalQuestions, "question")}.`,
+  };
 }
 
 export default async function QuizPage({ params }: Params) {
-  let quiz;
-  try {
-    const { slug } = await params;
-    quiz = await quizApi.getQuiz(slug);
-  } catch {
-    notFound();
+  const { slug } = await params;
+  const quiz = await loadPageData<QuizDto>(`/quizzes/${slug}`);
+
+  if (!quiz) {
+    return (
+      <Notice title="This quiz didn't load" action={<ButtonLink href="/quizzes">Back to the quizzes</ButtonLink>}>
+        Please try again in a moment.
+      </Notice>
+    );
   }
 
   return (
@@ -38,7 +42,7 @@ export default async function QuizPage({ params }: Params) {
           {quiz.lessonTitle}
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground mt-2">
-          {quiz.totalQuestions} questions · {quiz.totalPoints} points · Pass threshold 60%
+          {plural(quiz.totalQuestions, "question")} · {plural(quiz.totalPoints, "point")} · Pass threshold 60%
         </p>
       </div>
 

@@ -4,7 +4,7 @@ import { CommunityPageSkeleton } from "@/components/ui/PageSkeletons";
 import CommunityPageClient from "./_page";
 
 export const metadata: Metadata = {
-  title: "Finance Community | FinVerse",
+  title: "Finance Community",
   description:
     "Connect with the FinVerse learning community to ask questions, share insights, and discuss personal finance, investing, taxes, and more.",
   openGraph: {

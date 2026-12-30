@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { ShieldAlert, FileText } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | FinVerse",
+  title: "Terms and Conditions",
   description: "Terms and Conditions governing the use of the FinVerse financial education platform.",
 };
 

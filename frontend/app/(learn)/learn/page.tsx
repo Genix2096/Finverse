@@ -4,7 +4,7 @@ import CurriculumHubClient from "./CurriculumHubClient";
 import type { Category, LessonSummary } from "@/types/learn";
 
 export const metadata: Metadata = {
-  title: "Curriculum Hub | FinVerse",
+  title: "Curriculum Hub",
   description:
     "Explore structured finance lessons across 16 core tracks — from budgeting basics to advanced wealth building.",
 };

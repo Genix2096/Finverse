@@ -4,7 +4,7 @@ import QuizListClient from "./QuizListClient";
 import type { LessonSummaryWithQuiz } from "@/types/quiz";
 
 export const metadata: Metadata = {
-  title: "Quizzes — FinVerse",
+  title: "Quizzes",
   description:
     "Test your financial knowledge with interactive quizzes on investing, taxes, insurance, and more.",
 };
