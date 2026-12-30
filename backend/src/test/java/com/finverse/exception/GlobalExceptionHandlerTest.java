@@ -5,6 +5,7 @@ import com.finverse.controller.DictionaryController;
 import com.finverse.controller.LessonController;
 import com.finverse.controller.QuizController;
 import com.finverse.repository.LessonRepository;
+import com.finverse.service.BookmarkService;
 import com.finverse.service.CommunityPostService;
 import com.finverse.service.CommunityReplyService;
 import com.finverse.service.DictionaryService;
@@ -35,7 +36,7 @@ class GlobalExceptionHandlerTest {
 
     private final MockMvc mvc = MockMvcBuilders
         .standaloneSetup(
-            new LessonController(mock(LessonService.class)),
+            new LessonController(mock(LessonService.class), mock(BookmarkService.class)),
             new DictionaryController(mock(DictionaryService.class)),
             new CommunityPostController(postService, mock(CommunityReplyService.class)),
             new QuizController(quizService))

@@ -8,10 +8,10 @@ import { ApiError } from "@/lib/api";
 
 interface BookmarkButtonProps {
   lessonId: string;
-  initialBookmarked?: boolean;
+  initialBookmarked: boolean;
 }
 
-export function BookmarkButton({ lessonId, initialBookmarked = false }: BookmarkButtonProps) {
+export function BookmarkButton({ lessonId, initialBookmarked }: BookmarkButtonProps) {
   const [bookmarked, setBookmarked] = useState(initialBookmarked);
   const [loading, setLoading] = useState(false);
   const [showPrompt, setShowPrompt] = useState(false);

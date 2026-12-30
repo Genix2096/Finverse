@@ -35,6 +35,9 @@ public class LessonDetailDto {
     /** Lightweight reference to the next lesson in this category. */
     private LessonNavDto nextLesson;
 
+    /** Whether the signed-in user has bookmarked this lesson. Always false for guests. */
+    private boolean bookmarked;
+
     @Data
     @Builder
     @NoArgsConstructor

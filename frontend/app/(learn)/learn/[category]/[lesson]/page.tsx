@@ -153,7 +153,11 @@ export default function LessonPage() {
               </div>
 
               <div className="shrink-0 flex items-center gap-3">
-                <BookmarkButton lessonId={lesson.id} />
+                <BookmarkButton
+                  key={lesson.id}
+                  lessonId={lesson.id}
+                  initialBookmarked={lesson.bookmarked}
+                />
               </div>
             </div>
           </div>
