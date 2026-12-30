@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { ScrollRow } from "@/components/ui/ScrollRow";
+import { plural } from "@/lib/utils";
 import type { LearningPath } from "@/types/roadmap";
 
 interface LearningPathSelectorProps {
@@ -74,7 +75,7 @@ export function LearningPathSelector({
 
               {/* Meta */}
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <span>{path.nodeCount} lessons</span>
+                <span>{plural(path.nodeCount, "lesson")}</span>
                 <span>·</span>
                 <span>
                   {Math.ceil(path.estimatedTotalMinutes / 60)}h

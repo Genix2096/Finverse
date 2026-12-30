@@ -10,15 +10,15 @@ interface CommunityStatsBarProps {
 }
 
 const items = [
-  { label: "Discussions",   key: "totalPosts",   icon: MessageSquare },
-  { label: "Members",       key: "totalMembers", icon: Users },
-  { label: "Solved",        key: "solvedPosts",  icon: CheckCircle2 },
+  { one: "Discussion", many: "Discussions", key: "totalPosts",   icon: MessageSquare },
+  { one: "Member",     many: "Members",     key: "totalMembers", icon: Users },
+  { one: "Solved",     many: "Solved",      key: "solvedPosts",  icon: CheckCircle2 },
 ] as const;
 
 export default function CommunityStatsBar({ stats }: CommunityStatsBarProps) {
   return (
     <div className="grid grid-cols-3 gap-3">
-      {items.map(({ label, key, icon: Icon }, i) => (
+      {items.map(({ one, many, key, icon: Icon }, i) => (
         <motion.div
           key={key}
           initial={{ opacity: 0, y: 8 }}
@@ -32,7 +32,7 @@ export default function CommunityStatsBar({ stats }: CommunityStatsBarProps) {
             <Icon size={16} />
           </div>
           <p className="text-lg font-mono font-medium text-foreground">{formatNumber(stats[key])}</p>
-          <p className="text-xs text-muted-foreground">{label}</p>
+          <p className="text-xs text-muted-foreground">{stats[key] === 1 ? one : many}</p>
         </motion.div>
       ))}
     </div>

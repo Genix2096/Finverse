@@ -22,7 +22,7 @@ import { DictionaryTermCard } from "@/components/dictionary/DictionaryTermCard";
 import { DictionaryCategoryCard } from "@/components/dictionary/DictionaryCategoryCard";
 import { FeaturedTermCard } from "@/components/dictionary/FeaturedTermCard";
 import { AlphabetNav } from "@/components/dictionary/AlphabetNav";
-import { sentenceCase } from "@/lib/utils";
+import { plural, sentenceCase } from "@/lib/utils";
 import { ScrollRow } from "@/components/ui/ScrollRow";
 import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
 import { Button } from "@/components/ui/Button";
@@ -322,12 +322,12 @@ export default function DictionaryPage() {
                 {failed ? null : isSearchMode ? (
                   <p className="text-sm text-muted-foreground">
                     <span className="text-foreground font-semibold">{searchResults?.length ?? 0}</span>{" "}
-                    results for{" "}
+                    {searchResults?.length === 1 ? "result" : "results"} for{" "}
                     <span className="text-primary font-semibold">"{searchQuery}"</span>
                   </p>
                 ) : (
                   <p className="text-sm text-muted-foreground">
-                    {terms ? `${terms.totalElements} terms` : "Loading terms"}
+                    {terms ? plural(terms.totalElements, "term") : "Loading terms"}
                     {activeCategory && ` · ${activeCategory}`}
                     {activeDifficulty && ` · ${activeDifficulty}`}
                     {activeLetter && ` · Starting with ${activeLetter}`}
