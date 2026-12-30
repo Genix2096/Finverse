@@ -68,8 +68,11 @@ public class CommunityPostService {
         CommunityPost post = postRepository.findBySlugWithDetails(slug)
                 .orElseThrow(() -> FinVerseException.notFound("Post"));
 
-        // Increment view count (non-blocking on failure)
-        try { postRepository.incrementViewCount(post.getId()); } catch (Exception ignored) {}
+        // Authors' own visits don't count. A failure here must not hide the post
+        boolean isAuthor = currentUser != null && currentUser.getId().equals(post.getUser().getId());
+        if (!isAuthor) {
+            try { postRepository.incrementViewCount(post.getId()); } catch (Exception ignored) {}
+        }
 
         return toDetailDto(post, currentUser);
     }

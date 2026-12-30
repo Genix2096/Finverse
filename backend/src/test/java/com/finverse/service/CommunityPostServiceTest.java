@@ -23,9 +23,15 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class CommunityPostServiceTest {
@@ -63,6 +69,24 @@ class CommunityPostServiceTest {
 
         assertThat(dto.getRelatedLessonSlug()).isNull();
         assertThat(dto.getRelatedLessonCategorySlug()).isNull();
+    }
+
+    @Test
+    void getDetail_countsVisitsOfOthersOnly() {
+        CommunityPost post = post(null);
+        User author = post.getUser();
+        ReflectionTestUtils.setField(author, "id", UUID.randomUUID());
+        ReflectionTestUtils.setField(post, "id", UUID.randomUUID());
+        User reader = User.builder().firstName("Ravi").lastName("Das").build();
+        ReflectionTestUtils.setField(reader, "id", UUID.randomUUID());
+        when(postRepository.findBySlugWithDetails("a-question")).thenReturn(Optional.of(post));
+
+        service.getDetail("a-question", author);
+        verify(postRepository, never()).incrementViewCount(any());
+
+        service.getDetail("a-question", reader);
+        service.getDetail("a-question", null); // not signed in
+        verify(postRepository, times(2)).incrementViewCount(post.getId());
     }
 
     private static CommunityPost post(Lesson lesson) {
