@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { plural } from "@/lib/utils";
 import type { RoadmapStats } from "@/types/roadmap";
 
 interface EstimatedCompletionCardProps {
@@ -51,7 +52,7 @@ export function EstimatedCompletionCard({
 
       <p className="text-xs text-muted-foreground">
         {daysLeft > 0
-          ? `~${daysLeft} day${daysLeft > 1 ? "s" : ""} at ${dailyStudyMinutes} min/day`
+          ? `~${plural(daysLeft, "day")} at ${dailyStudyMinutes} min/day`
           : "Path completed!"}
       </p>
 

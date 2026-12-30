@@ -11,7 +11,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Notice";
 import { useAuth } from "@/context/AuthContext";
 import { useLoginHref } from "@/lib/login-redirect";
-import { formatNumber } from "@/lib/utils";
+import { formatNumber, plural } from "@/lib/utils";
 
 export default function AchievementsPage() {
   const [badges, setBadges]             = useState<Badge[]>([]);
@@ -133,7 +133,7 @@ export default function AchievementsPage() {
                       <p className="text-reward text-xs font-semibold">Daily Streak</p>
                       <div className="flex items-end gap-1.5">
                         <span className="text-2xl sm:text-3xl font-medium text-foreground font-mono leading-none">{streak.currentStreak}</span>
-                        <span className="text-xs text-muted-foreground mb-0.5">days</span>
+                        <span className="text-xs text-muted-foreground mb-0.5">{streak.currentStreak === 1 ? "day" : "days"}</span>
                       </div>
                     </div>
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary border border-border text-reward">
@@ -142,7 +142,7 @@ export default function AchievementsPage() {
                   </div>
                   <div className="space-y-1.5 pt-2 border-t border-border">
                     <p className="text-xs text-muted-foreground">
-                      Record: <span className="text-foreground font-medium font-mono">{streak.longestStreak} days</span>
+                      Record: <span className="text-foreground font-medium font-mono">{plural(streak.longestStreak, "day")}</span>
                     </p>
                     <p className={`text-xs font-semibold ${streak.activeToday ? "text-positive" : "text-reward"}`}>
                       {streak.activeToday ? "✓ Active today" : "Complete an assessment today to maintain streak"}

@@ -11,6 +11,7 @@ import { formatDistanceToNow } from "date-fns";
 import { UserAvatar } from "@/components/profile/UserAvatar";
 import type { CommunityPostDetail, CommunityReply } from "@/types/community";
 import { deletePost, markPostSolved, updatePost, MAX_POST_LENGTH } from "@/lib/community-api";
+import { plural } from "@/lib/utils";
 import SolvedBadge from "./SolvedBadge";
 import LikeButton from "./LikeButton";
 import CommunityBookmarkButton from "./CommunityBookmarkButton";
@@ -125,7 +126,7 @@ export default function CommunityPostDetail({
             </p>
           </div>
           <div className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Eye size={13} /> {post.viewCount} views
+            <Eye size={13} /> {plural(post.viewCount, "view")}
           </div>
         </div>
 

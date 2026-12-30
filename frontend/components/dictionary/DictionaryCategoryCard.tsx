@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { plural } from "@/lib/utils";
 import type { DictionaryCategoryDto } from "@/types/dictionary";
 
 interface DictionaryCategoryCardProps {
@@ -31,7 +32,7 @@ export function DictionaryCategoryCard({ category, isActive = false, onClick, in
             {category.name}
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">
-            {category.termCount} term{category.termCount !== 1 ? "s" : ""}
+            {plural(category.termCount, "term")}
           </p>
         </div>
       </div>

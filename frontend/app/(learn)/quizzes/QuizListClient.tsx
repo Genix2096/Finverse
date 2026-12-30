@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Trophy, Search, ArrowRight, HelpCircle } from "lucide-react";
 import type { LessonSummaryWithQuiz } from "@/types/quiz";
-import { sentenceCase } from "@/lib/utils";
+import { plural, sentenceCase } from "@/lib/utils";
 
 const DIFFICULTY_BADGE: Record<string, { bg: string; text: string; border: string }> = {
   BEGINNER: {
@@ -63,7 +63,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
 
           <div className="shrink-0 flex items-center gap-3">
             <span className="text-xs font-semibold text-foreground px-3.5 py-2 rounded-xl bg-secondary border border-border">
-              {quizzes.length} Quizzes Available
+              {plural(quizzes.length, "Quiz", "Quizzes")} Available
             </span>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
 
                 <div className="pt-3.5 border-t border-border flex items-center justify-between mt-auto">
                   <span className="text-xs text-muted-foreground">
-                    {quiz.questionCount} Questions
+                    {plural(quiz.questionCount, "Question")}
                   </span>
 
                   <Link
