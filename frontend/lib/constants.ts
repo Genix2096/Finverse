@@ -47,7 +47,7 @@ export const navLinks: NavItem[] = [
 // ─── Hero Stats ───────────────────────────────────────────────────
 export const heroStats: Stat[] = [
   { value: "16", label: "Learning Categories", suffix: "" },
-  { value: "5", label: "Smart Calculators", suffix: "+" },
+  { value: "4", label: "Smart Calculators", suffix: "" },
   { value: "24/7", label: "AI Finance Tutor", suffix: "" },
   { value: "100%", label: "Free Educational Access", suffix: "" },
 ];
@@ -115,7 +115,7 @@ export const features: Feature[] = [
     icon: "BookMarked",
     title: "Finance Dictionary",
     description:
-      "Instantly look up definitions for 500+ finance terms with clear, jargon-free explanations.",
+      "Instantly look up definitions for 100+ finance terms with clear, jargon-free explanations.",
     tag: "Reference",
   },
 ];

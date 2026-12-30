@@ -30,8 +30,8 @@ const platformPillars = [
     badge: "Guided Path",
   },
   {
-    title: "5 Financial Calculators",
-    description: "Interactive tools for SIP, EMI, Compound Interest, Lumpsum, and Retirement with real-time projections.",
+    title: "4 Financial Calculators",
+    description: "Interactive tools for SIP, EMI, Compound Interest, and Retirement with real-time projections.",
     icon: Calculator,
     href: "/calculators",
     badge: "Interactive Tools",
@@ -52,7 +52,7 @@ const platformPillars = [
   },
   {
     title: "Finance Dictionary",
-    description: "Searchable glossary of 500+ financial terms explained clearly in accessible, jargon-free language.",
+    description: "Searchable glossary of 100+ financial terms explained clearly in accessible, jargon-free language.",
     icon: BookMarked,
     href: "/dictionary",
     badge: "Reference",

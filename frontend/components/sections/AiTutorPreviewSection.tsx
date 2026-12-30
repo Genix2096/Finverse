@@ -59,7 +59,7 @@ export function AiTutorPreviewSection() {
 
           <ul className="mt-8 flex flex-col gap-3">
             {[
-              "Answers 500+ finance topics instantly",
+              "Answers your finance questions instantly",
               "Personalized advice based on your profile",
               "Explains complex terms in simple language",
               "Cites sources and calculations transparently",
