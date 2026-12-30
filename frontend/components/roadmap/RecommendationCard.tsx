@@ -94,7 +94,7 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
         <Link
           href={`/learn/${nextLesson.categorySlug}/${nextLesson.slug}`}
           id="recommendation-start-btn"
-          className="pressable group flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm text-primary-foreground bg-primary hover:bg-primary/90 transition-all"
+          className="pressable group flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm text-primary-foreground bg-primary hover:bg-primary-hover transition-all"
         >
           <span>Start Learning</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

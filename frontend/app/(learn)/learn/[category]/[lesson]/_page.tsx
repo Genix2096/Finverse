@@ -172,7 +172,7 @@ export default function LessonPage() {
                 </p>
                 <Link
                   href={`/quizzes/${lesson.slug}`}
-                  className="pressable flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 transition-all"
+                  className="pressable flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary-hover transition-all"
                 >
                   <span>Take Comprehension Quiz</span>
                   <ArrowRight size={13} />

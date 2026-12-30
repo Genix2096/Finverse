@@ -157,7 +157,7 @@ export default function AgentDashboard() {
             onClick={handleRunAgent}
             disabled={running || loading}
             className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm
-              bg-primary hover:bg-primary/90 text-primary-foreground transition-all
+              bg-primary hover:bg-primary-hover text-primary-foreground transition-all
               disabled:opacity-50 disabled:cursor-not-allowed 
               shrink-0 cursor-pointer"
           >

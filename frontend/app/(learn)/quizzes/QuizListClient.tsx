@@ -144,7 +144,7 @@ export default function QuizListClient({ quizzes }: QuizListClientProps) {
 
                   <Link
                     href={`/quizzes/${quiz.lessonSlug}`}
-                    className="pressable inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 transition-all"
+                    className="pressable inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary-hover transition-all"
                   >
                     <span>Start</span>
                     <ArrowRight size={12} />

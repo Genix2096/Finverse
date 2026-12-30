@@ -228,7 +228,7 @@ export default function AgentRecommendationCard({
                 onClick={handleAccept}
                 disabled={acting}
                 className="flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold
-                  bg-primary hover:bg-primary/90 text-primary-foreground transition-all
+                  bg-primary hover:bg-primary-hover text-primary-foreground transition-all
                   disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />

@@ -100,7 +100,7 @@
   --sidebar-primary: #FFFFFF;
   --sidebar-ring: #FFFFFF;
 
-  --primary: #168765;
+  --primary: #148260;
   --primary-hover: #127054;
   --primary-foreground: #FFFFFF;
   --primary-tint: #E2F2EC;
@@ -118,14 +118,14 @@
   --skeleton-shimmer: rgb(255 255 255 / 0.65);
   --reward-tint-foreground: #944A05;
 
-  --positive: #168765;
+  --positive: #148260;
   --positive-foreground: #FFFFFF;
   --warning: #F58220;
   --destructive: #C0392B;
   --destructive-foreground: #FFFFFF;
   --info: #2F6690;
   --marker: #F58220;
-  --chart-1: #168765;
+  --chart-1: #148260;
   --chart-2: #4A63D0;
   --chart-3: #C2590A;
 
@@ -142,7 +142,7 @@
   --border-subtle: #E8EEEC;
   --border-strong: #B4C4BF;
   --input: #FFFFFF;
-  --ring: #168765;
+  --ring: #148260;
 
   --shadow-panel: 0 1px 2px rgba(30, 41, 51, 0.04);
   --shadow-popover: 0 12px 32px -8px rgba(30, 41, 51, 0.22);
@@ -165,7 +165,7 @@
   --sidebar-border: #17403A;
   --sidebar-accent: #14645E;
   --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-muted: #A9BFB9;
+  --sidebar-muted: #C4D9D5;
   --sidebar-primary: #FFFFFF;
   --sidebar-ring: #34C08F;
 
