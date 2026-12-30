@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { ShieldCheck, Lock, Database, EyeOff } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | FinVerse",
+  title: "Privacy Policy",
   description: "Learn how FinVerse collects, uses, and protects your personal information.",
 };
 

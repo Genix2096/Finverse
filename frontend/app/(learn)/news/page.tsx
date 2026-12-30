@@ -5,7 +5,7 @@ import NewsPageClient from "./_page";
 import { NewsSkeleton } from "@/components/ui/PageSkeletons";
 
 export const metadata: Metadata = {
-  title: "Finance News & Market Intelligence | FinVerse",
+  title: "Finance News & Market Intelligence",
   description:
     "Latest Indian finance news explained simply — markets, stocks, mutual funds, economy, tax, and banking. Educational context for Indian investors.",
   openGraph: {

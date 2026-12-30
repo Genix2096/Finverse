@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Cookie, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy | FinVerse",
+  title: "Cookie Policy",
   description: "Understand the local storage and session technologies used by FinVerse.",
 };
 

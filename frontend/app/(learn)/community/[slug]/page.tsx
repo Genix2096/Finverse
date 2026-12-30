@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .join(" ");
 
   return {
-    title: `${readableTitle} | FinVerse Community`,
+    title: readableTitle,
     description: `Join the discussion: ${readableTitle}. Learn finance, ask questions, and get answers from the FinVerse community.`,
     openGraph: {
       title: `${readableTitle} | FinVerse Community`,

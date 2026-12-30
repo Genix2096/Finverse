@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import {
-  ChevronRight, BookOpen, Volume2, ArrowLeft,
+  ChevronRight, BookOpen, Volume2,
   Lightbulb, AlertCircle, BookMarked
 } from "lucide-react";
 import { getTermDetail } from "@/lib/dictionary-api";
@@ -14,6 +14,8 @@ import { RelatedTermCard } from "@/components/dictionary/RelatedTermCard";
 import { DictionaryBookmarkButton } from "@/components/dictionary/DictionaryBookmarkButton";
 import { sentenceCase } from "@/lib/utils";
 import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
+import { ButtonLink } from "@/components/ui/Button";
+import { Notice } from "@/components/ui/Notice";
 
 interface Props {
   slug: string;
@@ -36,18 +38,16 @@ const CATEGORY_ICONS: Record<string, string> = {
 export function DictionaryTermDetailClient({ slug }: Props) {
   const [term, setTerm] = useState<DictionaryTermDetail | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [bookmarked, setBookmarked] = useState(false);
 
   useEffect(() => {
     setLoading(true);
-    setError(null);
     getTermDetail(slug)
       .then((t) => {
         setTerm(t);
         setBookmarked(t.bookmarked);
       })
-      .catch(() => setError("Term not found"))
+      .catch(() => setTerm(null))
       .finally(() => setLoading(false));
   }, [slug]);
 
@@ -58,24 +58,11 @@ export function DictionaryTermDetailClient({ slug }: Props) {
   );
 
   function renderPage() {
-  if (error || !term) {
+  if (!term) {
       return (
-        <div className="flex min-h-[50vh] items-center justify-center">
-          <div className="text-center rounded-2xl border border-border bg-card p-8 max-w-md">
-            <p className="text-4xl mb-3">📚</p>
-            <h1 className="text-xl font-semibold text-foreground mb-2">Term Not Found</h1>
-            <p className="text-muted-foreground text-xs sm:text-sm mb-5">
-              The term &ldquo;<span className="text-foreground">{slug}</span>&rdquo; doesn&apos;t exist in our dictionary.
-            </p>
-            <Link
-              href="/dictionary"
-              className="pressable inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary/90 transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Dictionary</span>
-            </Link>
-          </div>
-        </div>
+        <Notice title="This term didn't load" action={<ButtonLink href="/dictionary">Back to the dictionary</ButtonLink>}>
+          Please check your connection and try again.
+        </Notice>
       );
     }
 
