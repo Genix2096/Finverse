@@ -1,6 +1,6 @@
 import { Progress } from "@/components/ui/Progress";
 import type { DashboardStats } from "@/types/dashboard";
-import { cn, formatNumber } from "@/lib/utils";
+import { cn, formatNumber, plural } from "@/lib/utils";
 
 interface KpiCardProps {
   label: string;
@@ -27,9 +27,6 @@ function KpiCard({ label, value, caption, progress, valueClassName, reward = fal
     </div>
   );
 }
-
-const plural = (count: number, one: string, many = `${one}s`) =>
-  `${formatNumber(count)} ${count === 1 ? one : many}`;
 
 export default function ExecutiveKpiBar({ stats }: { stats: DashboardStats }) {
   const { xpSummary, streak } = stats;
