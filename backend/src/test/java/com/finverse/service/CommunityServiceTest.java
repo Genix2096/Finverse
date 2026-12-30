@@ -93,6 +93,7 @@ class CommunityServiceTest {
         assertThat(stats.getTotalPosts()).isEqualTo(1);
         assertThat(stats.getSolvedPosts()).isEqualTo(1);
         assertThat(stats.getTotalReplies()).isEqualTo(1);
+        assertThat(stats.getTotalMembers()).isEqualTo(2); // not the stand-in for deleted users
     }
 
     // ─── Deleted replies ──────────────────────────────────────────

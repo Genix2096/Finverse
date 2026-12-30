@@ -52,6 +52,7 @@ export default function CreatePostPage() {
           <li>• Link a related lesson if your question came from learning</li>
           <li>• Choose the most relevant category</li>
           <li>• Avoid duplicate questions — search first!</li>
+          <li>• You can start 5 discussions a day</li>
         </ul>
       </motion.div>
 
