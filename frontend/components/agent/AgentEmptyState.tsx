@@ -36,7 +36,7 @@ export default function AgentEmptyState({ onRun, isRunning }: Props) {
         onClick={onRun}
         disabled={isRunning}
         className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-primary-foreground
-          bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed
+          bg-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed
           transition-all cursor-pointer"
       >
         <Zap className={`w-4 h-4 ${isRunning ? "animate-spin" : ""}`} />

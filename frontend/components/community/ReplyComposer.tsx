@@ -45,7 +45,7 @@ export default function ReplyComposer({
         <p className="text-sm text-muted-foreground mb-3">Sign in to reply to this discussion</p>
         <button
           onClick={() => router.push(loginHref())}
-          className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-all"
+          className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-hover transition-all"
         >
           Sign In
         </button>
@@ -110,7 +110,7 @@ export default function ReplyComposer({
         <button
           type="submit"
           disabled={isLoading || content.trim().length < 2}
-          className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2 text-sm font-semibold text-primary-foreground transition-all disabled:opacity-50"
+          className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary-hover px-4 py-2 text-sm font-semibold text-primary-foreground transition-all disabled:opacity-50"
         >
           <Send size={14} />
           {isLoading ? "Posting…" : parentReplyId ? "Reply" : "Post Reply"}

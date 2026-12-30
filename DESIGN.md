@@ -13,7 +13,7 @@ colors:
     border: "#DCE5E2"
     text: "#1E2933"
     text-muted: "#64736F"
-    primary: "#168765"
+    primary: "#148260"
     primary-hover: "#127054"
     on-primary: "#FFFFFF"
     primary-tint: "#E2F2EC"
@@ -21,13 +21,13 @@ colors:
     reward: "#F58220"
     reward-tint: "#FEECDD"
     on-reward-tint: "#944A05"
-    gain: "#168765"
+    gain: "#148260"
     loss: "#C0392B"
   dark:
     sidebar: "#061513"
     sidebar-active: "#14645E"
     sidebar-text: "#EEF5F3"
-    sidebar-muted: "#A9BFB9"
+    sidebar-muted: "#C4D9D5"
     page: "#0A1F1C"
     card: "#102B27"
     border: "#24504A"
@@ -71,14 +71,14 @@ components (`bg-card`, `text-muted-foreground`), never hex codes.
 | Sidebar | `bg-sidebar` | `#0B4740` | `#061513` |
 | Sidebar, active item | `bg-sidebar-accent` | `#14645E` | `#14645E` |
 | Sidebar text | `text-sidebar-foreground` | `#FFFFFF` | `#EEF5F3` |
-| Sidebar text, quiet | `text-sidebar-muted` | `#C4D9D5` | `#A9BFB9` |
+| Sidebar text, quiet | `text-sidebar-muted` | `#C4D9D5` | `#C4D9D5` |
 | Page | `bg-background` | `#FAFCFD` | `#0A1F1C` |
 | Card | `bg-card` | `#FFFFFF` | `#102B27` |
 | Quiet fill (hover, chips) | `bg-secondary` | `#F1F5F6` | `#183934` |
 | Border | `border-border` | `#DCE5E2` | `#24504A` |
 | Text | `text-foreground` | `#1E2933` | `#EEF5F3` |
 | Text, quiet | `text-muted-foreground` | `#64736F` | `#9DB3AD` |
-| Primary (green) | `bg-primary` | `#168765` | `#34C08F` |
+| Primary (green) | `bg-primary` | `#148260` | `#34C08F` |
 | Primary, hover | `bg-primary-hover` | `#127054` | `#58D1A7` |
 | Text on primary | `text-primary-foreground` | `#FFFFFF` | `#04140E` |
 | Primary tint | `bg-primary-tint` | `#E2F2EC` | `#143D33` |
@@ -86,12 +86,12 @@ components (`bg-card`, `text-muted-foreground`), never hex codes.
 | Reward (orange) | `bg-reward` | `#F58220` | `#F58220` |
 | Reward tint | `bg-reward-tint` | `#FEECDD` | `#3B2614` |
 | Text on reward tint | `text-reward-tint-foreground` | `#944A05` | `#FFBE8A` |
-| Gain | `bg-positive` | `#168765` | `#34C08F` |
+| Gain | `bg-positive` | `#148260` | `#34C08F` |
 | Loss, error, delete | `bg-destructive` | `#C0392B` | `#F0958A` |
 | Warning | `bg-warning` | `#F58220` | `#F58220` |
 | Information | `bg-info` | `#2F6690` | `#7FB8DC` |
 | Current roadmap lesson | `bg-marker` | `#F58220` | `#F58220` |
-| Lesson chart, 1st series | `bg-chart-1` | `#168765` | `#22A579` |
+| Lesson chart, 1st series | `bg-chart-1` | `#148260` | `#22A579` |
 | Lesson chart, 2nd series | `bg-chart-2` | `#4A63D0` | `#7488EE` |
 | Lesson chart, 3rd series | `bg-chart-3` | `#C2590A` | `#D9752B` |
 

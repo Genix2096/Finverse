@@ -263,7 +263,7 @@ export function OnboardingModal({ onComplete, onDismiss }: OnboardingModalProps)
               <button
                 onClick={handleNext}
                 disabled={!canNext() || loading}
-                className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all"
               >
                 {loading ? (
                   <div className="w-4 h-4 rounded-full border-2 border-primary-foreground border-t-transparent animate-spin" />

@@ -162,7 +162,7 @@ export default function AiTutorPage() {
               <Link
                 href={loginHref}
                 id="ai-tutor-signin-btn"
-                className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:bg-primary/90 transition-all"
+                className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:bg-primary-hover transition-all"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Sign In Free</span>

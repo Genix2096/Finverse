@@ -172,7 +172,7 @@ export default function ScoreCard({ result, onRetry }: ScoreCardProps) {
         </button>
         <Link
           href="/quizzes"
-          className="pressable flex-1 text-center px-5 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-all cursor-pointer"
+          className="pressable flex-1 text-center px-5 py-3 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm transition-all cursor-pointer"
         >
           Browse All Quizzes →
         </Link>
