@@ -35,34 +35,6 @@ export function formatDate(iso: string): string {
   return date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 }
 
-/**
- * Truncates a string to a given length with ellipsis
- */
-export function truncate(str: string, length: number): string {
-  return str.length > length ? `${str.slice(0, length)}…` : str;
-}
-
-/**
- * Delays execution by ms milliseconds
- */
-export function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-/**
- * Returns a random integer between min and max (inclusive)
- */
-export function randomInt(min: number, max: number): number {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-/**
- * Clamps a number between min and max
- */
-export function clamp(value: number, min: number, max: number): number {
-  return Math.min(Math.max(value, min), max);
-}
-
 /** "BEGINNER" → "Beginner", for labels the API sends in capitals */
 export function sentenceCase(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase().replace(/_/g, " ");

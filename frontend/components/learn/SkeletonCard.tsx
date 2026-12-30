@@ -1,17 +1,5 @@
 import { Skeleton, SkeletonCard } from "@/components/ui/Skeleton";
 
-export function CategoryCardSkeleton() {
-  return (
-    <div className="p-6 rounded-xl border border-border bg-card flex flex-col gap-3">
-      <Skeleton className="w-11 h-11 rounded-lg" />
-      <Skeleton className="w-2/3 h-5" />
-      <Skeleton className="w-full h-3.5" />
-      <Skeleton className="w-4/5 h-3.5" />
-      <Skeleton className="w-20 h-6 rounded-full" />
-    </div>
-  );
-}
-
 export function LessonCardSkeleton() {
   return (
     <SkeletonCard className="p-5 sm:p-5">

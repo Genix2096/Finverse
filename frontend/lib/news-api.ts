@@ -16,21 +16,11 @@ export const newsApi = {
   getLatest: (page = 0, size = 20) =>
     api.get<NewsPage>(`${BASE}?page=${page}&size=${size}`),
 
-  getFeatured: () =>
-    api.get<NewsArticleSummary[]>(`${BASE}/featured`),
-
   getByCategory: (category: NewsCategory, page = 0, size = 20) =>
     api.get<NewsPage>(`${BASE}/category/${category}?page=${page}&size=${size}`),
 
   search: (q: string, page = 0, size = 20) =>
     api.get<NewsPage>(`${BASE}/search?q=${encodeURIComponent(q)}&page=${page}&size=${size}`),
-
-  getMarketNews: () =>
-    api.get<NewsArticleSummary[]>(`${BASE}/markets`),
-
-  // ── Detail ───────────────────────────────────────────────────────────────
-  getBySlug: (slug: string) =>
-    api.get<NewsArticle>(`${BASE}/${slug}`),
 
   // ── Bookmarks ─────────────────────────────────────────────────────────────
   getBookmarks: () =>
@@ -38,9 +28,6 @@ export const newsApi = {
 
   toggleBookmark: (articleId: string) =>
     api.post<boolean>(`${BASE}/bookmarks/${articleId}`, {}),
-
-  removeBookmark: (articleId: string) =>
-    api.delete<boolean>(`${BASE}/bookmarks/${articleId}`),
 
   // ── AI Analysis ──────────────────────────────────────────────────────────
   analyze: (slug: string) =>
@@ -69,9 +56,6 @@ export const newsServerApi = {
 
   getFeatured: () =>
     serverFetch<NewsArticleSummary[]>(`${BASE}/featured`),
-
-  getByCategory: (category: NewsCategory, page = 0, size = 20) =>
-    serverFetch<NewsPage>(`${BASE}/category/${category}?page=${page}&size=${size}`),
 
   getMarketNews: () =>
     serverFetch<NewsArticleSummary[]>(`${BASE}/markets`),

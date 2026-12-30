@@ -4,7 +4,6 @@ import type {
   Feature,
   LearningCategory,
   RoadmapStep,
-  Testimonial,
   Stat,
   CalculatorPreview,
   FooterSection,
@@ -246,76 +245,6 @@ export const calculatorPreviews: CalculatorPreview[] = [
     title: "Retirement Planner",
     description: "Build your retirement corpus step by step",
     icon: "Sunset",
-  },
-];
-
-// ─── Testimonials ─────────────────────────────────────────────────
-export const testimonials: Testimonial[] = [
-  {
-    id: "1",
-    name: "Priya Sharma",
-    role: "Software Engineer",
-    company: "Infosys",
-    avatar: "PS",
-    quote:
-      "FinVerse completely changed how I think about money. Within 3 months of following the roadmap, I paid off my credit card debt and started my first SIP!",
-    rating: 5,
-    achievement: "Cleared ₹1.2L debt",
-  },
-  {
-    id: "2",
-    name: "Rahul Mehta",
-    role: "Product Manager",
-    company: "Flipkart",
-    avatar: "RM",
-    quote:
-      "The AI Tutor is incredible. I asked 50+ questions about ELSS vs PPF and got instant, accurate answers. Better than any book I've read.",
-    rating: 5,
-    achievement: "Saved ₹60K in taxes",
-  },
-  {
-    id: "3",
-    name: "Ananya Krishnan",
-    role: "Marketing Lead",
-    company: "Swiggy",
-    avatar: "AK",
-    quote:
-      "I went from knowing nothing about investing to confidently managing a ₹5L portfolio. The calculators and quizzes made it addictive to learn!",
-    rating: 5,
-    achievement: "Portfolio up 18%",
-  },
-  {
-    id: "4",
-    name: "Vikram Nair",
-    role: "Freelance Designer",
-    company: "Independent",
-    avatar: "VN",
-    quote:
-      "As a freelancer, financial planning felt overwhelming. FinVerse's structured modules broke it down perfectly. Now I file my own ITR!",
-    rating: 5,
-    achievement: "50% tax savings",
-  },
-  {
-    id: "5",
-    name: "Sneha Patel",
-    role: "Data Scientist",
-    company: "PhonePe",
-    avatar: "SP",
-    quote:
-      "The community forum is a gem. Real people sharing real experiences. And the XP system kept me motivated to complete every module.",
-    rating: 5,
-    achievement: "Reached Level 15",
-  },
-  {
-    id: "6",
-    name: "Arjun Gupta",
-    role: "Startup Founder",
-    company: "TechVenture",
-    avatar: "AG",
-    quote:
-      "Every entrepreneur should use FinVerse. The modules on business finance, taxation, and cash flow management are gold.",
-    rating: 5,
-    achievement: "30% better margins",
   },
 ];
 

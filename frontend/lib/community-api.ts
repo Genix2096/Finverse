@@ -178,16 +178,3 @@ export async function getCommunityStats(): Promise<CommunityStats> {
   const res = await api.get<CommunityStats>(`${BASE}/stats`);
   return res.data;
 }
-
-// ─── User Activity ────────────────────────────────────────────────
-
-export async function getUserCommunityPosts(
-  userId: string,
-  page = 0,
-  size = 20
-): Promise<CommunityPage<CommunityPostSummary>> {
-  const res = await api.get<CommunityPage<CommunityPostSummary>>(
-    `${BASE}/users/${userId}/posts?page=${page}&size=${size}`
-  );
-  return res.data;
-}
