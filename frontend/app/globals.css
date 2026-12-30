@@ -40,6 +40,10 @@
   --color-reward-tint-foreground: var(--reward-tint-foreground);
   /* "You are here", e.g. the current roadmap lesson */
   --color-marker: var(--marker);
+  /* Lines, bars and slices in lesson charts, always used in this order */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
   --color-info: var(--info);
   --color-positive: var(--positive);
   --color-positive-foreground: var(--positive-foreground);
@@ -129,6 +133,9 @@
   --destructive-foreground: #FFFFFF;
   --info: #2F6690;
   --marker: #F58220;
+  --chart-1: #168765;
+  --chart-2: #4A63D0;
+  --chart-3: #C2590A;
 
   /* Text versions: at least 4.5:1 on the page, on cards and on their own 10% tints */
   --primary-text: #137457;
@@ -199,6 +206,9 @@
   --destructive-foreground: #1F0B08;
   --info: #7FB8DC;
   --marker: #F58220;
+  --chart-1: #22A579;
+  --chart-2: #7488EE;
+  --chart-3: #D9752B;
 
   --primary-text: #45CC9C;
   --reward-text: #FFB273;

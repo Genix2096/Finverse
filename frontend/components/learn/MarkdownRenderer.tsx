@@ -1,8 +1,13 @@
 "use client";
 
 import ReactMarkdown from "react-markdown";
+import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import { isValidElement } from "react";
 import type { Components } from "react-markdown";
+import "katex/dist/katex.min.css";
+import { LessonVisual } from "./visuals/LessonVisual";
 
 interface MarkdownRendererProps {
   content: string;
@@ -75,11 +80,19 @@ const components: Components = {
       </code>
     );
   },
-  pre: ({ children }) => (
-    <pre className="bg-secondary/60 border border-border rounded-xl p-5 overflow-x-auto mb-6 text-foreground font-mono text-sm leading-relaxed">
-      {children}
-    </pre>
-  ),
+  pre: ({ children }) => {
+    if (
+      isValidElement<{ className?: string; children?: unknown }>(children) &&
+      children.props.className === "language-visual"
+    ) {
+      return <LessonVisual source={String(children.props.children)} />;
+    }
+    return (
+      <pre className="bg-secondary/60 border border-border rounded-xl p-5 overflow-x-auto mb-6 text-foreground font-mono text-sm leading-relaxed">
+        {children}
+      </pre>
+    );
+  },
   strong: ({ children }) => (
     <strong className="font-semibold text-foreground">{children}</strong>
   ),
@@ -118,11 +131,33 @@ const components: Components = {
   ),
 };
 
+/**
+ * Gets lesson text ready for the formula plugin.
+ *
+ * Formulas sit between dollar signs, and a few lessons also mention US dollars. An
+ * amount such as "$0, wiping out" or "$40 billion" is money, so it is escaped.
+ * A formula alone on its line, "$$...$$", is moved to a block of its own.
+ */
+export function prepareFormulas(content: string) {
+  return content
+    // "&" has a special meaning in formulas, even in words such as "Groceries & Utilities"
+    .replace(/\\text\{[^}]*\}/g, (words) => words.replace(/(?<!\\)&/g, "\\&"))
+    .replace(/^\$\$(.+)\$\$[ \t]*$/gm, (_, formula) => `$$$$\n${formula}\n$$$$`)
+    .replace(/(?<![\\$])\$(?=\d[\d,.]*(?:\)|\s+[A-Za-z]))/g, "\\$");
+}
+
+// Lessons use the ₹ sign and other Unicode inside formulas, which KaTeX warns about
+const katexOptions = { strict: false };
+
 export function MarkdownRenderer({ content }: MarkdownRendererProps) {
   return (
-    <div className="max-w-full break-words">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-        {content}
+    <div className="max-w-full break-words [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-1 max-sm:[&_.katex-display]:text-sm">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[[rehypeKatex, katexOptions]]}
+        components={components}
+      >
+        {prepareFormulas(content)}
       </ReactMarkdown>
     </div>
   );
