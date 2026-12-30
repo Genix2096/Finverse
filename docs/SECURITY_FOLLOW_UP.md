@@ -23,12 +23,23 @@ Historical notes reported 18 advisories (8 moderate, 8 high, 2 critical). This c
 
 No dependency or lockfile changes are part of this documentation update.
 
+## Library updates
+
+Dependabot is not used. Libraries are updated by hand, about every two months, on a normal branch with a pull request. GitHub does not send warnings about unsafe libraries, so check for them at each update:
+
+- Website, in `frontend/`: `npm audit` lists known security problems and `npm outdated` lists newer versions.
+- Backend, in `backend/`: `mvn versions:display-dependency-updates versions:display-parent-updates versions:display-property-updates` lists newer versions. It does not show security problems, so look up the libraries in the [GitHub Advisory Database](https://github.com/advisories).
+
+Known points as of 2026-12-30:
+
+- `katex` stays on 0.16 while `rehype-katex` (7.0.1) uses 0.16. Updating only `katex` shows powers in formulas too big. A low-rated advisory (GHSA-238p-pmpm-9mq7) stays open until then.
+- `jjwt` 0.13.0 has a high-rated advisory (GHSA-j78m-9g88-c867) without a fixed version. `JwtService` refuses encrypted tokens before the library reads them. Update when a fixed version is released.
+- `typescript` stays below 6.1 while `eslint-config-next` requires it.
+
 ## Settings awaiting owner confirmation
 
 The following repository security features remain unverified. Do not describe them as enabled until confirmed in repository settings:
 
 - Secret scanning.
 - Push protection.
-- Dependabot alerts.
-- Dependabot security updates.
 - Private vulnerability reporting.

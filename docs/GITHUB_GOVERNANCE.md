@@ -43,9 +43,9 @@ Do not assume these features are enabled until the owner checks repository setti
 
 - Secret scanning.
 - Push protection.
-- Dependabot alerts.
-- Dependabot security updates.
 - Private vulnerability reporting.
+
+Dependabot is not used. The owner removed it on 2026-12-30, and libraries are updated by hand; see [Library updates](SECURITY_FOLLOW_UP.md#library-updates).
 
 ## Releases
 
