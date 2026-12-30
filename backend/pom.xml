@@ -24,7 +24,6 @@
     <java.version>21</java.version>
     <jjwt.version>0.13.0</jjwt.version>
     <springdoc.version>3.2.1</springdoc.version>
-    <mapstruct.version>1.6.3</mapstruct.version>
     <lombok.version>1.18.48</lombok.version>
     <embedded-postgres.version>2.2.3</embedded-postgres.version>
     <!-- Same major version as the Supabase database -->
@@ -132,13 +131,6 @@
       <optional>true</optional>
     </dependency>
 
-    <!-- ── MapStruct ─────────────────────────────────────── -->
-    <dependency>
-      <groupId>org.mapstruct</groupId>
-      <artifactId>mapstruct</artifactId>
-      <version>${mapstruct.version}</version>
-    </dependency>
-
     <!-- ── DevTools ──────────────────────────────────────── -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -205,11 +197,6 @@
               <groupId>org.projectlombok</groupId>
               <artifactId>lombok</artifactId>
               <version>${lombok.version}</version>
-            </path>
-            <path>
-              <groupId>org.mapstruct</groupId>
-              <artifactId>mapstruct-processor</artifactId>
-              <version>${mapstruct.version}</version>
             </path>
           </annotationProcessorPaths>
         </configuration>
