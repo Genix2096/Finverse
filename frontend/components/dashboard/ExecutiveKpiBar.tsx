@@ -49,7 +49,7 @@ export default function ExecutiveKpiBar({ stats }: { stats: DashboardStats }) {
       />
       <KpiCard
         label="Average quiz score"
-        value={stats.totalQuizAttempts > 0 ? `${stats.avgQuizScore}%` : "No quizzes yet"}
+        value={stats.totalQuizAttempts > 0 ? `${Math.round(stats.avgQuizScore)}%` : "No quizzes yet"}
         valueClassName={stats.totalQuizAttempts > 0 ? "text-positive" : "text-xl leading-9"}
         progress={stats.avgQuizScore}
         caption={`${plural(stats.totalQuizAttempts, "quiz", "quizzes")} taken, ${stats.quizzesPassed} passed`}
