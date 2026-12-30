@@ -2,7 +2,6 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
-  as?: "div" | "section" | "main" | "article" | "aside";
   size?: "sm" | "md" | "lg" | "xl" | "full";
 }
 
@@ -15,14 +14,13 @@ const sizeMap = {
 };
 
 export function Container({
-  as: Tag = "div",
   size = "xl",
   className,
   children,
   ...props
 }: ContainerProps) {
   return (
-    <Tag
+    <div
       className={cn(
         "mx-auto w-full px-4 sm:px-6 lg:px-8",
         sizeMap[size],
@@ -31,6 +29,6 @@ export function Container({
       {...props}
     >
       {children}
-    </Tag>
+    </div>
   );
 }

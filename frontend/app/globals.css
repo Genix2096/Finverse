@@ -8,8 +8,6 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-surface-elevated: var(--surface-elevated);
-  --color-surface-elevated-foreground: var(--surface-elevated-foreground);
 
   --color-sidebar: var(--sidebar-bg);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -31,7 +29,6 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
 
   /* Orange: highlights such as XP, streaks and "today". Never buttons or errors */
   --color-reward: var(--reward);
@@ -48,7 +45,6 @@
   --color-positive: var(--positive);
   --color-positive-foreground: var(--positive-foreground);
   --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
@@ -91,8 +87,6 @@
 
   --card: #FFFFFF;
   --card-foreground: #1E2933;
-  --surface-elevated: #FFFFFF;
-  --surface-elevated-foreground: #1E2933;
   --popover: #FFFFFF;
   --popover-foreground: #1E2933;
 
@@ -117,7 +111,6 @@
   --muted: #F1F5F6;
   --muted-foreground: #64736F;
   --accent: #F1F5F6;
-  --accent-foreground: #1E2933;
 
   --reward: #F58220;
   --reward-tint: #FEECDD;
@@ -128,7 +121,6 @@
   --positive: #168765;
   --positive-foreground: #FFFFFF;
   --warning: #F58220;
-  --warning-foreground: #1E2933;
   --destructive: #C0392B;
   --destructive-foreground: #FFFFFF;
   --info: #2F6690;
@@ -165,8 +157,6 @@
 
   --card: #102B27;
   --card-foreground: #EEF5F3;
-  --surface-elevated: #102B27;
-  --surface-elevated-foreground: #EEF5F3;
   --popover: #102B27;
   --popover-foreground: #EEF5F3;
 
@@ -190,7 +180,6 @@
   --muted: #183934;
   --muted-foreground: #9DB3AD;
   --accent: #183934;
-  --accent-foreground: #EEF5F3;
 
   --reward: #F58220;
   --reward-tint: #3B2614;
@@ -201,7 +190,6 @@
   --positive: #34C08F;
   --positive-foreground: #04140E;
   --warning: #F58220;
-  --warning-foreground: #0A1F1C;
   --destructive: #F0958A;
   --destructive-foreground: #1F0B08;
   --info: #7FB8DC;

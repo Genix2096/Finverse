@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import type { NewsArticleSummary } from "@/types/news";
 import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
 import { NewsCard } from "./NewsCard";
@@ -10,7 +9,6 @@ import { AlertCircle, RotateCcw, ArrowLeft } from "lucide-react";
 interface NewsGridProps {
   articles: NewsArticleSummary[];
   loading?: boolean;
-  compact?: boolean;
   emptyTitle?: string;
   emptyMessage?: string;
   error?: boolean;
@@ -22,7 +20,6 @@ interface NewsGridProps {
 export function NewsGrid({
   articles,
   loading = false,
-  compact = false,
   emptyTitle = "No articles available",
   emptyMessage = "No matching articles are currently available in this view.",
   error = false,
@@ -86,7 +83,6 @@ export function NewsGrid({
             key={article.id}
             article={article}
             index={i}
-            compact={compact}
           />
         ))}
       </div>

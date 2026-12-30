@@ -6,6 +6,8 @@ import { Loader2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
+const HOLD_MS = 1800;
+
 interface HoldButtonProps {
   /** Runs once, and only after the full hold */
   onHoldComplete: () => void;
@@ -13,7 +15,6 @@ interface HoldButtonProps {
   label: string;
   /** Visible text at rest */
   children: React.ReactNode;
-  holdMs?: number;
   disabled?: boolean;
   isLoading?: boolean;
   buttonRef?: React.Ref<HTMLButtonElement>;
@@ -25,7 +26,6 @@ export function HoldButton({
   onHoldComplete,
   label,
   children,
-  holdMs = 1800,
   disabled = false,
   isLoading = false,
   buttonRef,
@@ -48,7 +48,7 @@ export function HoldButton({
     timer.current = setTimeout(() => {
       cancel();
       onHoldComplete();
-    }, holdMs);
+    }, HOLD_MS);
   }
 
   // A hold must not outlive the button, or carry on once it is disabled
@@ -86,7 +86,7 @@ export function HoldButton({
         style={{
           transform: reduceMotion || holding ? "scaleX(1)" : "scaleX(0)",
           opacity: reduceMotion && !holding ? 0 : 1,
-          transition: `transform ${holding ? holdMs : 180}ms linear, opacity ${holding ? holdMs : 180}ms linear`,
+          transition: `transform ${holding ? HOLD_MS : 180}ms linear, opacity ${holding ? HOLD_MS : 180}ms linear`,
         }}
       />
       <span className="relative inline-flex items-center gap-2">

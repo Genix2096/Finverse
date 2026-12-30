@@ -10,7 +10,6 @@ interface ChatInputProps {
   onChange: (value: string) => void;
   onSend: () => void;
   disabled?: boolean;
-  placeholder?: string;
 }
 
 export function ChatInput({
@@ -18,7 +17,6 @@ export function ChatInput({
   onChange,
   onSend,
   disabled,
-  placeholder = "Ask anything about personal finance…",
 }: ChatInputProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -49,7 +47,7 @@ export function ChatInput({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={handleKeyDown}
         disabled={disabled}
-        placeholder={placeholder}
+        placeholder="Ask anything about personal finance…"
         maxLength={MAX_MESSAGE_LENGTH}
         className="flex-1 resize-none bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none leading-relaxed min-h-[22px] max-h-[160px] py-0.5 scrollbar-none"
       />

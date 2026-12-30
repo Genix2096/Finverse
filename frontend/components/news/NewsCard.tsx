@@ -13,7 +13,6 @@ import { NewsBookmarkButton } from "./NewsBookmarkButton";
 interface NewsCardProps {
   article: NewsArticleSummary;
   index?: number;
-  compact?: boolean;
 }
 
 function formatTimeAgo(iso: string | null): string {
@@ -27,7 +26,7 @@ function formatTimeAgo(iso: string | null): string {
   return `${days}d ago`;
 }
 
-export function NewsCard({ article, index = 0, compact = false }: NewsCardProps) {
+export function NewsCard({ article, index = 0 }: NewsCardProps) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 16 }}
@@ -37,7 +36,7 @@ export function NewsCard({ article, index = 0, compact = false }: NewsCardProps)
                  hover:border-border-strong hover:bg-secondary/40 transition-all duration-200 overflow-hidden"
     >
       {/* Thumbnail */}
-      {!compact && article.imageUrl && (
+      {article.imageUrl && (
         <div className="relative w-full h-44 bg-muted overflow-hidden">
           <Image
             src={article.imageUrl}
@@ -57,11 +56,10 @@ export function NewsCard({ article, index = 0, compact = false }: NewsCardProps)
         </div>
       )}
 
-      <div className={`flex flex-col flex-1 p-4 ${compact ? "" : "pt-4"}`}>
+      <div className="flex flex-col flex-1 p-4">
         {/* Header row */}
         <div className="flex items-start justify-between gap-2 mb-2">
           <div className="flex items-center flex-wrap gap-2">
-            {compact && <NewsCategoryBadge category={article.category} />}
             <NewsSourceBadge source={article.sourceName} />
             <span className="flex items-center gap-1 text-xs text-muted-foreground">
               <Clock className="w-3 h-3" />
@@ -80,16 +78,15 @@ export function NewsCard({ article, index = 0, compact = false }: NewsCardProps)
           className="group/title flex-1"
         >
           <h3
-            className={`font-semibold text-foreground leading-snug mb-2
-                        group-hover/title:text-primary transition-colors line-clamp-3
-                        ${compact ? "text-sm" : "text-base"}`}
+            className="font-semibold text-base text-foreground leading-snug mb-2
+                       group-hover/title:text-primary transition-colors line-clamp-3"
           >
             {article.title}
           </h3>
         </Link>
 
         {/* Description */}
-        {!compact && article.description && (
+        {article.description && (
           <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed line-clamp-2 mb-3">
             {article.description}
           </p>

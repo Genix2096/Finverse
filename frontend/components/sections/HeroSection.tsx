@@ -10,7 +10,6 @@ import {
   Bot,
   Sparkles,
 } from "lucide-react";
-import Link from "next/link";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { heroStats } from "@/lib/constants";

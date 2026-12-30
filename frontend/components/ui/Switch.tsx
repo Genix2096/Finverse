@@ -9,9 +9,7 @@ interface SwitchProps {
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
   disabled?: boolean;
-  id?: string;
   className?: string;
-  "aria-label"?: string;
   "aria-labelledby"?: string;
   "aria-describedby"?: string;
 }

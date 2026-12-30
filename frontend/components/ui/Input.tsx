@@ -6,7 +6,6 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   helperText?: string;
-  leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
 }
 
@@ -18,7 +17,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       label,
       error,
       helperText,
-      leftIcon,
       rightIcon,
       id,
       disabled,
@@ -37,11 +35,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           </label>
         )}
         <div className="relative flex items-center">
-          {leftIcon && (
-            <div className="pointer-events-none absolute left-3 flex items-center text-muted-foreground">
-              {leftIcon}
-            </div>
-          )}
           <input
             id={id}
             type={type}
@@ -51,7 +44,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-describedby={id && (error || helperText) ? `${id}-hint` : undefined}
             className={cn(
               "flex h-9 w-full rounded-lg border border-border bg-input px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 transition-colors",
-              leftIcon && "pl-9",
               rightIcon && "pr-9",
               error && "border-destructive",
               className

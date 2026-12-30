@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import type { NewsArticleSummary } from "@/types/news";
 import { NewsCard } from "./NewsCard";
 import {
