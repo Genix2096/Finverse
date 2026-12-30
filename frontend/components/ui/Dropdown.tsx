@@ -62,12 +62,11 @@ export function DropdownTrigger({ children }: DropdownTriggerProps) {
 }
 
 export interface DropdownMenuProps extends React.HTMLAttributes<HTMLDivElement> {
-  align?: "left" | "right";
   /** Shown above the items, and not one of them */
   header?: React.ReactNode;
 }
 
-export function DropdownMenu({ align = "right", header, className, children, ...props }: DropdownMenuProps) {
+export function DropdownMenu({ header, className, children, ...props }: DropdownMenuProps) {
   const { open, setOpen } = useDropdown();
   const menuRef = React.useRef<HTMLDivElement>(null);
   useFocusTrap(menuRef, open, () => setOpen(false), { arrowKeys: true });
@@ -77,8 +76,7 @@ export function DropdownMenu({ align = "right", header, className, children, ...
   return (
     <div
       className={cn(
-        "absolute z-50 mt-2 min-w-[180px] rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-popover animate-in fade-in-0 zoom-in-95",
-        align === "right" ? "right-0" : "left-0",
+        "absolute right-0 z-50 mt-2 min-w-[180px] rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-popover animate-in fade-in-0 zoom-in-95",
         className
       )}
     >

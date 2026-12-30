@@ -13,25 +13,14 @@ const badgeVariants = cva(
           "bg-primary/10 text-primary border-primary/25",
         success:
           "bg-positive/10 text-positive border-positive/25",
-        positive:
-          "bg-positive/10 text-positive border-positive/25",
         warning:
           "bg-warning/10 text-warning border-warning/25",
         destructive:
           "bg-destructive/10 text-destructive border-destructive/25",
-        outline:
-          "border-border text-foreground bg-transparent",
-        info:
-          "bg-info/10 text-info border-info/25",
-        purple:
-          "bg-primary/10 text-primary border-primary/25",
-        pink:
-          "bg-primary/10 text-primary border-primary/25",
       },
       size: {
         sm: "px-2 py-0.5 text-xs",
         md: "px-2.5 py-0.5 text-xs",
-        lg: "px-3 py-1 text-sm",
       },
     },
     defaultVariants: {
@@ -41,33 +30,14 @@ const badgeVariants = cva(
   }
 );
 
-export interface BadgeProps
-  extends HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof badgeVariants> {
-  dot?: boolean;
-  dotColor?: string;
-}
+type BadgeProps = HTMLAttributes<HTMLSpanElement> & VariantProps<typeof badgeVariants>;
 
-export function Badge({
-  variant,
-  size,
-  dot = false,
-  dotColor,
-  className,
-  children,
-  ...props
-}: BadgeProps) {
+export function Badge({ variant, size, className, children, ...props }: BadgeProps) {
   return (
     <span
       className={cn(badgeVariants({ variant, size }), className)}
       {...props}
     >
-      {dot && (
-        <span
-          className="h-1.5 w-1.5 rounded-full shrink-0"
-          style={{ backgroundColor: dotColor ?? "currentColor" }}
-        />
-      )}
       {children}
     </span>
   );

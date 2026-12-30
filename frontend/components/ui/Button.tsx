@@ -21,21 +21,14 @@ const buttonVariants = cva(
           "border border-border bg-card text-foreground hover:bg-secondary hover:text-foreground",
         ghost:
           "text-muted-foreground hover:text-foreground hover:bg-secondary/70",
-        positive:
-          "bg-positive text-positive-foreground hover:opacity-90",
-        emerald:
-          "bg-positive text-positive-foreground hover:opacity-90",
         destructive:
           "bg-destructive text-destructive-foreground hover:opacity-90",
-        link:
-          "text-primary underline-offset-4 hover:underline p-0 h-auto font-normal",
       },
       size: {
         sm: "h-8 px-3 text-sm rounded-md",
         md: "h-10 px-5 text-sm rounded-lg",
         lg: "h-11 px-5 text-base rounded-xl",
         xl: "h-12 px-6 text-base rounded-xl",
-        icon: "h-10 w-10 rounded-lg",
       },
     },
     defaultVariants: {

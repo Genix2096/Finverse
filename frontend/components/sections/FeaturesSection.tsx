@@ -50,7 +50,6 @@ export function FeaturesSection() {
               transition={{ duration: 0.5, delay: idx * 0.07, ease: "easeOut" }}
             >
               <Card
-                variant="default"
                 hoverable
                 className="group h-full flex flex-col"
               >

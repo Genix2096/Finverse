@@ -1,16 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Clock, Bookmark, ChevronRight, CheckCircle2 } from "lucide-react";
+import { Clock, ChevronRight, CheckCircle2 } from "lucide-react";
 import type { LessonSummary } from "@/types/learn";
 
 interface LessonCardProps {
   lesson: LessonSummary;
-  showBookmark?: boolean;
-  isBookmarked?: boolean;
-  onBookmarkToggle?: (lessonId: string) => void;
   isCompleted?: boolean;
-  progressPercent?: number;
 }
 
 const difficultyConfig: Record<
@@ -39,11 +35,7 @@ const difficultyConfig: Record<
 
 export function LessonCard({
   lesson,
-  showBookmark,
-  isBookmarked,
-  onBookmarkToggle,
   isCompleted = false,
-  progressPercent = 0,
 }: LessonCardProps) {
   const diff = difficultyConfig[lesson.difficulty] ?? difficultyConfig.BEGINNER;
 
@@ -57,16 +49,12 @@ export function LessonCard({
           </span>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            {isCompleted ? (
+            {isCompleted && (
               <span className="flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-md border bg-positive/10 text-positive border-positive/25">
                 <CheckCircle2 size={10} />
                 Completed
               </span>
-            ) : progressPercent > 0 ? (
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-md border bg-primary/10 text-primary border-primary/25">
-                {progressPercent}% Done
-              </span>
-            ) : null}
+            )}
 
             <span
               className={`text-xs font-semibold px-2 py-0.5 rounded-md border ${diff.bgClass} ${diff.colorClass} ${diff.borderClass}`}
@@ -98,27 +86,11 @@ export function LessonCard({
         </div>
 
         <div className="flex items-center gap-2">
-          {showBookmark && onBookmarkToggle && (
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                onBookmarkToggle(lesson.id);
-              }}
-              className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
-              aria-label="Bookmark lesson"
-            >
-              <Bookmark
-                size={15}
-                className={isBookmarked ? "text-primary fill-primary" : ""}
-              />
-            </button>
-          )}
-
           <Link
             href={`/learn/${lesson.categorySlug}/${lesson.slug}`}
             className="flex items-center gap-1 text-xs font-semibold text-primary group-hover:translate-x-0.5 transition-transform"
           >
-            <span>{isCompleted ? "Review" : progressPercent > 0 ? "Resume" : "Start"}</span>
+            <span>{isCompleted ? "Review" : "Start"}</span>
             <ChevronRight size={14} />
           </Link>
         </div>

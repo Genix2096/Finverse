@@ -9,7 +9,6 @@ import type { DictionaryTermSummary } from "@/types/dictionary";
 
 interface DictionarySearchBarProps {
   onSearch?: (query: string) => void;
-  autofocus?: boolean;
   fullPage?: boolean;
 }
 
@@ -19,7 +18,7 @@ const DIFFICULTY_COLORS: Record<string, string> = {
   ADVANCED:     "text-destructive bg-destructive/10 border-destructive/20",
 };
 
-export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = false }: DictionarySearchBarProps) {
+export function DictionarySearchBar({ onSearch, fullPage = false }: DictionarySearchBarProps) {
   const [query, setQuery]     = useState("");
   const [results, setResults] = useState<DictionaryTermSummary[]>([]);
   const [loading, setLoading] = useState(false);
@@ -102,7 +101,6 @@ export function DictionarySearchBar({ onSearch, autofocus = false, fullPage = fa
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => { setFocused(true); if (results.length > 0) setOpen(true); }}
           onBlur={() => setFocused(false)}
-          autoFocus={autofocus}
           placeholder="Search a financial term…"
           className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground outline-none text-sm"
           aria-label="Search financial terms"

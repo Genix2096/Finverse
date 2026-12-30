@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { Bot, Send, Sparkles, ChevronRight, User } from "lucide-react";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { ButtonLink } from "@/components/ui/Button";
