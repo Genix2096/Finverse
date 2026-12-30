@@ -27,9 +27,9 @@ export async function selectLearningPath(
 
 // ─── Roadmap ──────────────────────────────────────────────────────
 
+/** Without a slug: the path the user chose last, or the default path for guests. */
 export async function getRoadmap(pathSlug?: string): Promise<RoadmapData> {
-  const slug = pathSlug ?? "personal-finance-fundamentals";
-  const res = await api.get<RoadmapData>(`/roadmap?path=${slug}`);
+  const res = await api.get<RoadmapData>(pathSlug ? `/roadmap?path=${pathSlug}` : "/roadmap");
   return res.data;
 }
 

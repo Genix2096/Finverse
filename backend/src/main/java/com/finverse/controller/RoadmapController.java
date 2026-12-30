@@ -55,10 +55,10 @@ public class RoadmapController {
     @GetMapping("/roadmap")
     @Operation(summary = "Get full roadmap for a learning path",
                description = "Returns all nodes with computed states. Guest users see all nodes as UNLOCKED. "
-                             + "Requires ?path={slug} query parameter.")
+                             + "Without ?path={slug}, returns the path the user chose last.")
     public ResponseEntity<ApiResponse<RoadmapDto>> getRoadmap(
             @AuthenticationPrincipal User user,
-            @RequestParam(defaultValue = "personal-finance-fundamentals") String path) {
+            @RequestParam(required = false) String path) {
         return ResponseEntity.ok(ApiResponse.success(roadmapService.getRoadmap(user, path)));
     }
 
