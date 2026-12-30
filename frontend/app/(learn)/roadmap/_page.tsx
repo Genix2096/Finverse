@@ -34,10 +34,14 @@ import type {
 import { LearningPathsSkeleton, RoadmapSkeleton } from "@/components/ui/PageSkeletons";
 import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
 
+/** Keeps the id of the user who closed the setup questions, so that they open by themselves only once */
+const SETUP_CLOSED_KEY = "finverse_roadmap_setup";
+
 export default function RoadmapPage() {
   const { user, isLoading: authLoading } = useAuth();
   const loginHref = useLoginHref();
   const isAuthenticated = !!user;
+  const userId = user?.id;
 
   const [paths, setPaths] = useState<LearningPath[] | null>(null);
   const [activePath, setActivePath] = useState<string | null>(null);
@@ -89,7 +93,7 @@ export default function RoadmapPage() {
 
   // ─── Load recommendation + onboarding + weak topics ────────────
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!userId) {
       setRecommendation(null);
       setOnboarding(null);
       setWeakTopicData(null);
@@ -103,14 +107,14 @@ export default function RoadmapPage() {
     getOnboardingStatus()
       .then((status) => {
         setOnboarding(status);
-        if (!status.completed) setShowOnboarding(true);
+        if (!status.completed && localStorage.getItem(SETUP_CLOSED_KEY) !== userId) setShowOnboarding(true);
       })
       .catch(() => {});
 
     getWeakTopics()
       .then(setWeakTopicData)
       .catch(() => {});
-  }, [isAuthenticated]);
+  }, [userId]);
 
   // ─── Path selection ─────────────────────────────────────────────
   const handlePathSelect = async (slug: string) => {
@@ -129,6 +133,11 @@ export default function RoadmapPage() {
     }
   };
 
+  const handleOnboardingDismiss = () => {
+    if (userId) localStorage.setItem(SETUP_CLOSED_KEY, userId);
+    setShowOnboarding(false);
+  };
+
   const handleOnboardingComplete = (status: OnboardingStatus) => {
     setOnboarding(status);
     setShowOnboarding(false);
@@ -144,7 +153,7 @@ export default function RoadmapPage() {
       {showOnboarding && isAuthenticated && (
         <OnboardingModal
           onComplete={handleOnboardingComplete}
-          onDismiss={() => setShowOnboarding(false)}
+          onDismiss={handleOnboardingDismiss}
         />
       )}
 
