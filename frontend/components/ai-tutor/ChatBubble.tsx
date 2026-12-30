@@ -1,9 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { Bot } from "lucide-react";
+import { AiAnswer } from "@/components/ui/AiAnswer";
 import type { ChatMessage } from "@/types/ai-tutor";
 
 interface ChatBubbleProps {
@@ -49,20 +48,7 @@ export function ChatBubble({ message, index }: ChatBubbleProps) {
           {isUser ? (
             <p className="whitespace-pre-wrap break-words">{message.content}</p>
           ) : (
-            <div className="prose dark:prose-invert prose-sm max-w-none break-words
-              [&_p]:mb-2 [&_p:last-child]:mb-0
-              [&_ul]:pl-4 [&_ul]:mb-2 [&_ul]:space-y-1
-              [&_ol]:pl-4 [&_ol]:mb-2 [&_ol]:space-y-1
-              [&_li]:text-foreground
-              [&_strong]:text-foreground [&_strong]:font-semibold
-              [&_code]:bg-secondary [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-xs [&_code]:text-primary
-              [&_h1]:text-base [&_h2]:text-sm [&_h3]:text-sm [&_h1]:font-semibold [&_h2]:font-semibold [&_h3]:font-semibold
-              [&_blockquote]:border-l-2 [&_blockquote]:border-positive [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground"
-            >
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                {message.content}
-              </ReactMarkdown>
-            </div>
+            <AiAnswer>{message.content}</AiAnswer>
           )}
         </div>
         <span className="text-xs text-muted-foreground px-1 font-mono">
