@@ -7,7 +7,7 @@ import type { LearningPath } from "@/types/roadmap";
 
 interface LearningPathSelectorProps {
   paths: LearningPath[];
-  activePath: string;
+  activePath: string | null;
   onSelect: (slug: string) => void;
   isAuthenticated: boolean;
 }

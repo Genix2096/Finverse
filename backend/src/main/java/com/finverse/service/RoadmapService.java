@@ -26,6 +26,8 @@ import java.util.stream.Collectors;
 @Transactional(readOnly = true)
 public class RoadmapService {
 
+    private static final String DEFAULT_PATH = "personal-finance-fundamentals";
+
     private final LearningPathService          learningPathService;
     private final RoadmapNodeRepository        roadmapNodeRepository;
     private final UserLearningPathRepository   userLearningPathRepository;
@@ -35,11 +37,13 @@ public class RoadmapService {
     // ─── Public API ───────────────────────────────────────────────
 
     /**
-     * Build the full roadmap for a given path.
+     * Build the full roadmap for a given path, or for the user's own path if the slug is null.
      * If user is null (guest), all required-first nodes are UNLOCKED.
      */
     public RoadmapDto getRoadmap(User user, String pathSlug) {
-        LearningPath path    = learningPathService.findPublishedBySlug(pathSlug);
+        LearningPath path    = pathSlug != null
+                ? learningPathService.findPublishedBySlug(pathSlug)
+                : resolveOwnPath(user);
         List<RoadmapNode> nodes = roadmapNodeRepository
                 .findByLearningPathIdOrderByDisplayOrderAsc(path.getId());
 
@@ -56,6 +60,16 @@ public class RoadmapService {
                 .stats(stats)
                 .enrollment(enrollment)
                 .build();
+    }
+
+    /** The path the user chose last. Guests and new users get the default path. */
+    private LearningPath resolveOwnPath(User user) {
+        if (user != null) {
+            for (UserLearningPath chosen : userLearningPathRepository.findByUserIdOrderByStartedAtDesc(user.getId())) {
+                if (chosen.getLearningPath().isPublished()) return chosen.getLearningPath();
+            }
+        }
+        return learningPathService.findPublishedBySlug(DEFAULT_PATH);
     }
 
     // ─── Roadmap Engine ───────────────────────────────────────────

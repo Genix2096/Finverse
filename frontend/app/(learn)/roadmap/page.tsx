@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
 import { Map, Sparkles, LogIn, AlertTriangle, ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+import { useLoginHref } from "@/lib/login-redirect";
 import {
   getLearningPaths,
   getRoadmap,
@@ -33,14 +34,13 @@ import type {
 import { LearningPathsSkeleton, RoadmapSkeleton } from "@/components/ui/PageSkeletons";
 import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
 
-const DEFAULT_PATH = "personal-finance-fundamentals";
-
 export default function RoadmapPage() {
   const { user, isLoading: authLoading } = useAuth();
+  const loginHref = useLoginHref();
   const isAuthenticated = !!user;
 
   const [paths, setPaths] = useState<LearningPath[] | null>(null);
-  const [activePath, setActivePath] = useState<string>(DEFAULT_PATH);
+  const [activePath, setActivePath] = useState<string | null>(null);
   const [roadmap, setRoadmap] = useState<RoadmapData | null>(null);
   const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
   const [loading, setLoading] = useState(true);
@@ -62,26 +62,30 @@ export default function RoadmapPage() {
       .catch(() => setError("Failed to load learning paths"));
   }, []);
 
-  // ─── Load roadmap when path or auth changes ─────────────────────
-  const loadRoadmap = useCallback(
-    async (slug: string) => {
-      setLoading(true);
-      setError(null);
-      try {
-        const data = await getRoadmap(slug);
-        setRoadmap(data);
-      } catch {
-        setError("Failed to load roadmap");
-      } finally {
-        setLoading(false);
-      }
-    },
-    []
-  );
+  // ─── Load roadmap ───────────────────────────────────────────────
+  const latestRequest = useRef(0);
+
+  /** Without a slug, the backend picks the user's own path. */
+  const loadRoadmap = useCallback(async (slug?: string) => {
+    const request = ++latestRequest.current;
+    if (slug) setActivePath(slug);
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await getRoadmap(slug);
+      if (request !== latestRequest.current) return; // another path was chosen meanwhile
+      setRoadmap(data);
+      setActivePath(data.path.slug);
+    } catch {
+      if (request === latestRequest.current) setError("Failed to load roadmap");
+    } finally {
+      if (request === latestRequest.current) setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    loadRoadmap(activePath);
-  }, [activePath, loadRoadmap]);
+    loadRoadmap();
+  }, [loadRoadmap]);
 
   // ─── Load recommendation + onboarding + weak topics ────────────
   useEffect(() => {
@@ -99,11 +103,7 @@ export default function RoadmapPage() {
     getOnboardingStatus()
       .then((status) => {
         setOnboarding(status);
-        if (!status.completed) {
-          setShowOnboarding(true);
-        } else if (status.recommendedPathSlug) {
-          setActivePath(status.recommendedPathSlug);
-        }
+        if (!status.completed) setShowOnboarding(true);
       })
       .catch(() => {});
 
@@ -115,7 +115,7 @@ export default function RoadmapPage() {
   // ─── Path selection ─────────────────────────────────────────────
   const handlePathSelect = async (slug: string) => {
     if (slug === activePath) return;
-    setActivePath(slug);
+    loadRoadmap(slug);
 
     if (isAuthenticated) {
       setSwitchingPath(true);
@@ -132,10 +132,7 @@ export default function RoadmapPage() {
   const handleOnboardingComplete = (status: OnboardingStatus) => {
     setOnboarding(status);
     setShowOnboarding(false);
-    if (status.recommendedPathSlug) {
-      setActivePath(status.recommendedPathSlug);
-      loadRoadmap(status.recommendedPathSlug);
-    }
+    if (status.recommendedPathSlug) loadRoadmap(status.recommendedPathSlug);
   };
 
   const weakTopics = weakTopicData?.weakTopics ?? [];
@@ -204,13 +201,13 @@ export default function RoadmapPage() {
             >
               <Sparkles className="w-4 h-4 text-primary flex-shrink-0" />
               <p className="text-sm text-muted-foreground">
-                <Link href="/login" className="text-primary font-semibold hover:underline">
+                <Link href={loginHref} className="text-primary font-semibold hover:underline">
                   Sign in
                 </Link>{" "}
                 to track progress, unlock AI recommendations, and get a personalised roadmap.
               </p>
               <Link
-                href="/login"
+                href={loginHref}
                 id="roadmap-signin-btn"
                 className="ml-auto flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 border border-primary/20 text-primary text-xs font-semibold transition-all"
               >
@@ -343,7 +340,8 @@ export default function RoadmapPage() {
                   {isAuthenticated && (
                     <EstimatedCompletionCard
                       stats={roadmap.stats}
-                      dailyStudyMinutes={onboarding?.dailyStudyMinutes ?? 30}
+                      // 0 until the setup questions are answered
+                      dailyStudyMinutes={onboarding?.dailyStudyMinutes || undefined}
                     />
                   )}
 
@@ -383,7 +381,7 @@ export default function RoadmapPage() {
                         and continue where you left off.
                       </p>
                       <Link
-                        href="/login"
+                        href={loginHref}
                         id="roadmap-cta-signin"
                         className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-all"
                       >
