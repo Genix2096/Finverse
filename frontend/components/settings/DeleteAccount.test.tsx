@@ -37,8 +37,14 @@ describe("DeleteAccount", () => {
     await wait(FULL_HOLD);
 
     expect(post).toHaveBeenCalledExactlyOnceWith("/users/me/delete", { password: "secret-password" });
-    expect(onDeleted).toHaveBeenCalledOnce();
     expect(getStoredUser()).toBeNull();
+    expect(screen.getByRole("dialog", { name: "Your account is deleted" }).textContent).toContain("within 15 days");
+    expect(onDeleted).not.toHaveBeenCalled();
+
+    const goOn = screen.getByRole("button", { name: "Go to the homepage" });
+    expect(document.activeElement).toBe(goOn);
+    fireEvent.click(goOn);
+    expect(onDeleted).toHaveBeenCalledOnce();
   });
 
   it.each([
