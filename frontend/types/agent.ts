@@ -121,10 +121,3 @@ export function getRecommendationUrl(rec: AgentRecommendation): string {
   if (rec.targetLessonSlug) return "/learn";
   return "/dashboard";
 }
-
-export function scoreToPriorityLabel(score: number): AgentPriority {
-  if (score >= 80) return "CRITICAL";
-  if (score >= 60) return "HIGH";
-  if (score >= 40) return "MEDIUM";
-  return "LOW";
-}

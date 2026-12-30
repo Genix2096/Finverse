@@ -149,7 +149,3 @@ export function useAuth(): AuthContextType {
 export function useUser() {
   return useAuth().user;
 }
-
-export function useIsAuthenticated() {
-  return useAuth().isAuthenticated;
-}

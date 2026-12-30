@@ -2,7 +2,6 @@ import { api } from "@/lib/api";
 import type {
   LearningPath,
   RoadmapData,
-  RoadmapNode,
   Recommendation,
   UserLearningPath,
   OnboardingRequest,
@@ -14,11 +13,6 @@ import type {
 
 export async function getLearningPaths(): Promise<LearningPath[]> {
   const res = await api.get<LearningPath[]>("/learning-paths");
-  return res.data;
-}
-
-export async function getLearningPath(slug: string): Promise<LearningPath> {
-  const res = await api.get<LearningPath>(`/learning-paths/${slug}`);
   return res.data;
 }
 
@@ -36,14 +30,6 @@ export async function selectLearningPath(
 export async function getRoadmap(pathSlug?: string): Promise<RoadmapData> {
   const slug = pathSlug ?? "personal-finance-fundamentals";
   const res = await api.get<RoadmapData>(`/roadmap?path=${slug}`);
-  return res.data;
-}
-
-export async function getCurrentLesson(
-  pathSlug?: string
-): Promise<RoadmapNode> {
-  const slug = pathSlug ?? "personal-finance-fundamentals";
-  const res = await api.get<RoadmapNode>(`/roadmap/current?path=${slug}`);
   return res.data;
 }
 

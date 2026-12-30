@@ -18,20 +18,6 @@ export async function runAgent(): Promise<AgentRunResult> {
   return (await api.post<AgentRunResult>("/agent/run")).data;
 }
 
-/** Get all current active recommendations. */
-export async function getAgentRecommendations(): Promise<AgentRecommendation[]> {
-  return (await api.get<AgentRecommendation[]>("/agent/recommendations")).data;
-}
-
-/** Get the top-priority recommendation (marks it as VIEWED). */
-export async function getTopRecommendation(): Promise<AgentRecommendation | null> {
-  try {
-    return (await api.get<AgentRecommendation>("/agent/recommendations/next")).data;
-  } catch {
-    return null;
-  }
-}
-
 /** Accept a recommendation. */
 export async function acceptRecommendation(
   id: string

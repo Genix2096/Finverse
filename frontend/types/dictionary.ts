@@ -2,22 +2,6 @@
 
 export type DifficultyLevel = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
 
-export type DictionaryCategoryName =
-  | "Personal Finance"
-  | "Banking"
-  | "Saving"
-  | "Investing"
-  | "Stocks"
-  | "Mutual Funds"
-  | "ETFs"
-  | "Bonds"
-  | "Loans"
-  | "Insurance"
-  | "Taxation"
-  | "Retirement"
-  | "Credit"
-  | "Economics";
-
 export interface DictionaryTermSummary {
   id: string;
   term: string;

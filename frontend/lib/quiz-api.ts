@@ -4,7 +4,6 @@ import type {
   LessonSummaryWithQuiz,
   QuizSubmitRequest,
   QuizAttemptResult,
-  QuizAttemptSummary,
   Badge,
   Achievement,
   StreakDto,
@@ -25,10 +24,6 @@ export const quizApi = {
   /** Submit answers (auth required) */
   submit: (request: QuizSubmitRequest) =>
     api.post<QuizAttemptResult>("/quizzes/submit", request).then((r) => r.data!),
-
-  /** Get quiz history for logged-in user */
-  getHistory: () =>
-    api.get<QuizAttemptSummary[]>("/quizzes/results").then((r) => r.data!),
 };
 
 // ─── Gamification Endpoints ──────────────────────────────────────

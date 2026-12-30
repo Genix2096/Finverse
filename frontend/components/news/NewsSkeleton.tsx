@@ -28,25 +28,3 @@ export function NewsGridSkeleton({ count = 6 }: { count?: number }) {
     </div>
   );
 }
-
-export function NewsDetailSkeleton() {
-  return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      <Skeleton className="h-4 w-32" />
-      <div className="space-y-3">
-        <Skeleton className="h-8 w-full" />
-        <Skeleton className="h-8 w-5/6" />
-      </div>
-      <div className="flex gap-3">
-        <Skeleton className="h-5 w-24 rounded-full" />
-        <Skeleton className="h-5 w-20 rounded-full" />
-      </div>
-      <Skeleton className="h-[300px] rounded-2xl" />
-      <div className="space-y-2">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <Skeleton key={i} className="h-4" style={{ width: `${80 + (i % 3) * 7}%` }} />
-        ))}
-      </div>
-    </div>
-  );
-}

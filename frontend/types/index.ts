@@ -2,9 +2,6 @@
 export interface NavItem {
   label: string;
   href: string;
-  icon?: string;
-  badge?: string;
-  children?: NavItem[];
 }
 
 // ─── Features ───────────────────────────────────────────────────
@@ -37,18 +34,6 @@ export interface RoadmapStep {
   estimatedTime: string;
 }
 
-// ─── Testimonials ────────────────────────────────────────────────
-export interface Testimonial {
-  id: string;
-  name: string;
-  role: string;
-  company: string;
-  avatar: string;
-  quote: string;
-  rating: number;
-  achievement?: string;
-}
-
 // ─── Stats ───────────────────────────────────────────────────────
 export interface Stat {
   value: string;
@@ -73,14 +58,6 @@ export interface CalculatorPreview {
   icon: string;
 }
 
-// ─── AI Tutor ────────────────────────────────────────────────────
-export interface ChatMessage {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-  timestamp: Date;
-}
-
 // ─── Site Config ─────────────────────────────────────────────────
 export interface SiteConfig {
   name: string;
@@ -89,10 +66,7 @@ export interface SiteConfig {
   url: string;
   keywords: string[];
   social: {
-    twitter?: string;
     github?: string;
-    linkedin?: string;
-    discord?: string;
   };
 }
 
