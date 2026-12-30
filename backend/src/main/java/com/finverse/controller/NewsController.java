@@ -105,14 +105,24 @@ public class NewsController {
 
     @PostMapping("/bookmarks/{articleId}")
     @PreAuthorize("isAuthenticated()")
-    @Operation(summary = "Toggle a news bookmark (auth required)")
-    public ResponseEntity<ApiResponse<Boolean>> toggleBookmark(
+    @Operation(summary = "Bookmark a news article (auth required). Repeating it changes nothing.")
+    public ResponseEntity<ApiResponse<Void>> addBookmark(
             @AuthenticationPrincipal User user,
             @PathVariable UUID articleId) {
 
-        boolean bookmarked = newsService.toggleBookmark(user, articleId);
-        String message = bookmarked ? "Article bookmarked" : "Bookmark removed";
-        return ResponseEntity.ok(ApiResponse.success(message, bookmarked));
+        newsService.addBookmark(user, articleId);
+        return ResponseEntity.ok(ApiResponse.success("Article bookmarked", null));
+    }
+
+    @DeleteMapping("/bookmarks/{articleId}")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Remove a news bookmark (auth required)")
+    public ResponseEntity<ApiResponse<Void>> removeBookmark(
+            @AuthenticationPrincipal User user,
+            @PathVariable UUID articleId) {
+
+        newsService.removeBookmark(user, articleId);
+        return ResponseEntity.ok(ApiResponse.success("Bookmark removed", null));
     }
 
     // ── Authenticated: AI analysis ────────────────────────────────────────────

@@ -7,6 +7,7 @@ import com.finverse.repository.NewsArticleRepository;
 import com.finverse.repository.NewsBookmarkRepository;
 import com.finverse.service.news.NewsCategoryClassifier;
 import com.finverse.service.news.NewsProvider;
+import com.finverse.service.news.NewsText;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -176,9 +177,10 @@ public class NewsService {
 
         return NewsArticleDto.builder()
             .id(article.getId())
-            .title(article.getTitle())
+            // Also cleaned here, for articles saved before the feed reader did it
+            .title(NewsText.plain(article.getTitle()))
             .slug(article.getSlug())
-            .description(article.getDescription())
+            .description(NewsText.plain(article.getDescription()))
             .content(article.getContent())
             .sourceName(article.getSourceName())
             .sourceUrl(article.getSourceUrl())
@@ -215,7 +217,7 @@ public class NewsService {
             .map(b -> NewsBookmarkDto.builder()
                 .id(b.getId())
                 .articleId(b.getArticle().getId())
-                .articleTitle(b.getArticle().getTitle())
+                .articleTitle(NewsText.plain(b.getArticle().getTitle()))
                 .articleSlug(b.getArticle().getSlug())
                 .sourceName(b.getArticle().getSourceName())
                 .imageUrl(b.getArticle().getImageUrl())
@@ -226,21 +228,20 @@ public class NewsService {
     }
 
     @Transactional
-    public boolean toggleBookmark(User user, UUID articleId) {
+    public void addBookmark(User user, UUID articleId) {
         NewsArticle article = articleRepo.findById(articleId)
             .orElseThrow(() -> new FinVerseException("Article not found", HttpStatus.NOT_FOUND));
 
-        Optional<NewsBookmark> existing = bookmarkRepo.findByUserAndArticleId(user, articleId);
-        if (existing.isPresent()) {
-            bookmarkRepo.delete(existing.get());
-            return false; // now un-bookmarked
-        } else {
-            bookmarkRepo.save(NewsBookmark.builder()
-                .user(user)
-                .article(article)
-                .build());
-            return true; // now bookmarked
-        }
+        if (bookmarkRepo.existsByUserAndArticleId(user, articleId)) return;
+        bookmarkRepo.save(NewsBookmark.builder()
+            .user(user)
+            .article(article)
+            .build());
+    }
+
+    @Transactional
+    public void removeBookmark(User user, UUID articleId) {
+        bookmarkRepo.findByUserAndArticleId(user, articleId).ifPresent(bookmarkRepo::delete);
     }
 
     // ── AI Analysis ───────────────────────────────────────────────────────────
@@ -318,9 +319,9 @@ public class NewsService {
     private NewsArticleSummaryDto toSummary(NewsArticle a, Set<UUID> bookmarkedIds) {
         return NewsArticleSummaryDto.builder()
             .id(a.getId())
-            .title(a.getTitle())
+            .title(NewsText.plain(a.getTitle()))
             .slug(a.getSlug())
-            .description(a.getDescription())
+            .description(NewsText.plain(a.getDescription()))
             .sourceName(a.getSourceName())
             .sourceUrl(a.getSourceUrl())
             .imageUrl(a.getImageUrl())
