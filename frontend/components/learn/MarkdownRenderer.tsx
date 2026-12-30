@@ -7,6 +7,8 @@ import remarkMath from "remark-math";
 import { isValidElement } from "react";
 import type { Components } from "react-markdown";
 import "katex/dist/katex.min.css";
+import { escapeAmpersands } from "@/lib/ai-formulas";
+import { headingId, textOf } from "@/lib/headings";
 import { LessonVisual } from "./visuals/LessonVisual";
 
 interface MarkdownRendererProps {
@@ -21,7 +23,7 @@ const components: Components = {
   ),
   h2: ({ children }) => (
     <h2
-      id={String(children).toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")}
+      id={headingId(textOf(children))}
       className="text-2xl font-semibold text-foreground mt-10 mb-3 leading-snug scroll-mt-20"
     >
       {children}
@@ -29,7 +31,7 @@ const components: Components = {
   ),
   h3: ({ children }) => (
     <h3
-      id={String(children).toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")}
+      id={headingId(textOf(children))}
       className="text-lg font-semibold text-foreground mt-8 mb-2.5 leading-snug scroll-mt-20"
     >
       {children}
@@ -139,9 +141,7 @@ const components: Components = {
  * A formula alone on its line, "$$...$$", is moved to a block of its own.
  */
 export function prepareFormulas(content: string) {
-  return content
-    // "&" has a special meaning in formulas, even in words such as "Groceries & Utilities"
-    .replace(/\\text\{[^}]*\}/g, (words) => words.replace(/(?<!\\)&/g, "\\&"))
+  return escapeAmpersands(content)
     .replace(/^\$\$(.+)\$\$[ \t]*$/gm, (_, formula) => `$$$$\n${formula}\n$$$$`)
     .replace(/(?<![\\$])\$(?=\d[\d,.]*(?:\)|\s+[A-Za-z]))/g, "\\$");
 }
