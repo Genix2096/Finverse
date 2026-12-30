@@ -292,6 +292,15 @@ body {
   outline-offset: 2px;
 }
 
+/* iPhones zoom in on a text box if its letters are smaller than this. Outside a layer, so it wins over text-sm */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
 /* ─── Transitions ───────────────────────────────────────────────── */
 /* In a layer, so text colour and underline classes on links still apply */
 @layer base {
