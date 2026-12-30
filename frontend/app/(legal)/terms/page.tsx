@@ -61,7 +61,7 @@ export default function TermsPage() {
             <section className="space-y-3">
               <h2 className="text-lg font-semibold text-foreground">2. Purpose of the Platform</h2>
               <p>
-                FinVerse provides interactive financial education modules, calculators (SIP, EMI, Compound Interest, Lumpsum, Retirement), dictionary definitions, curated news summaries, and an educational AI Finance Tutor. All features are designed solely for self-directed personal learning and conceptual understanding.
+                FinVerse provides interactive financial education modules, calculators (SIP, EMI, Compound Interest, Retirement), dictionary definitions, curated news summaries, and an educational AI Finance Tutor. All features are designed solely for self-directed personal learning and conceptual understanding.
               </p>
               <p>
                 Calculators are mathematical models providing hypothetical simulations based on user-supplied parameters. They do not account for individual tax circumstances, fee structures, inflation variations, or unpredictable market volatility, and do not guarantee future returns.
