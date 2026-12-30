@@ -42,6 +42,15 @@ export async function regenerateDailyPlan(): Promise<AgentDailyPlan> {
   return (await api.post<AgentDailyPlan>("/agent/daily-plan/generate")).data;
 }
 
+/** Tick or untick one item of the plan. */
+export async function setPlanItemCompleted(
+  planId: string,
+  index: number,
+  completed: boolean
+): Promise<AgentDailyPlan> {
+  return (await api.put<AgentDailyPlan>(`/agent/daily-plan/${planId}/items/${index}`, { completed })).data;
+}
+
 /** Get recent recommendation history. */
 export async function getAgentHistory(): Promise<AgentHistory[]> {
   return (await api.get<AgentHistory[]>("/agent/history")).data;

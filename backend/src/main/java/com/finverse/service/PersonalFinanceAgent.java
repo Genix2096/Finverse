@@ -157,6 +157,11 @@ public class PersonalFinanceAgent {
         return dailyPlanService.regenerate(user, ctx);
     }
 
+    @Transactional
+    public AgentDailyPlanDto setPlanItemCompleted(User user, UUID planId, int index, boolean completed) {
+        return dailyPlanService.setItemCompleted(user.getId(), planId, index, completed);
+    }
+
     // ── Private Helpers ────────────────────────────────────────────────────────
 
     private UserLearningContext collectFullContext(User user) {

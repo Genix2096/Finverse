@@ -6,6 +6,7 @@ import com.finverse.dto.AgentDailyPlanDto;
 import com.finverse.dto.AgentDailyPlanItemDto;
 import com.finverse.entity.AgentDailyPlan;
 import com.finverse.entity.User;
+import com.finverse.exception.FinVerseException;
 import com.finverse.repository.AgentDailyPlanRepository;
 import com.finverse.util.IndiaTime;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Generates and retrieves the user's adaptive daily learning plan.
@@ -42,43 +44,51 @@ public class AgentDailyPlanService {
         if (existing.isPresent()) {
             return toDto(existing.get());
         }
-        return generateAndSave(user, ctx, today);
+        return fillAndSave(newPlan(user, today), ctx);
     }
 
+    /** Refills today's plan. The row is kept, because there can only be one per user and day. */
     @Transactional
     public AgentDailyPlanDto regenerate(User user, UserLearningContext ctx) {
         LocalDate today = IndiaTime.today();
-        planRepo.findByUserIdAndPlanDate(user.getId(), today)
-                .ifPresent(p -> planRepo.deleteById(p.getId()));
-        return generateAndSave(user, ctx, today);
+        AgentDailyPlan plan = planRepo.findByUserIdAndPlanDate(user.getId(), today)
+                .orElseGet(() -> newPlan(user, today));
+        return fillAndSave(plan, ctx);
+    }
+
+    /** Ticks or unticks one item of the user's own plan. */
+    @Transactional
+    public AgentDailyPlanDto setItemCompleted(UUID userId, UUID planId, int index, boolean completed) {
+        AgentDailyPlan plan = planRepo.findByIdAndUserId(planId, userId)
+                .orElseThrow(() -> FinVerseException.notFound("Study plan"));
+        List<AgentDailyPlanItemDto> items = readItems(plan);
+        if (index < 0 || index >= items.size()) {
+            throw FinVerseException.notFound("Study plan item");
+        }
+        items.get(index).setCompleted(completed);
+        plan.setItems(writeItems(items));
+        return toDto(planRepo.save(plan));
     }
 
     // ── Plan Generation ────────────────────────────────────────────────────────
 
-    private AgentDailyPlanDto generateAndSave(User user, UserLearningContext ctx, LocalDate date) {
+    private AgentDailyPlan newPlan(User user, LocalDate date) {
+        return AgentDailyPlan.builder().user(user).planDate(date).build();
+    }
+
+    private AgentDailyPlanDto fillAndSave(AgentDailyPlan plan, UserLearningContext ctx) {
         int budget = ctx.getDailyStudyMinutes() > 0 ? ctx.getDailyStudyMinutes() : 30;
         List<AgentDailyPlanItemDto> items = buildItems(ctx, budget);
         int total = items.stream().mapToInt(AgentDailyPlanItemDto::getEstimatedMinutes).sum();
 
-        String itemsJson;
-        try {
-            itemsJson = objectMapper.writeValueAsString(items);
-        } catch (Exception ex) {
-            itemsJson = "[]";
-        }
+        plan.setItems(writeItems(items));
+        plan.setTotalMinutes(total);
+        plan.setBudgetMinutes(budget);
 
-        AgentDailyPlan plan = AgentDailyPlan.builder()
-            .user(user)
-            .planDate(date)
-            .items(itemsJson)
-            .totalMinutes(total)
-            .budgetMinutes(budget)
-            .build();
-
-        plan = planRepo.save(plan);
+        AgentDailyPlan saved = planRepo.save(plan);
         log.info("AgentDailyPlanService: generated {}-min plan ({} items, budget={}m) for user {}",
-                 total, items.size(), budget, user.getId());
-        return toDto(plan);
+                 total, items.size(), budget, saved.getUser().getId());
+        return toDto(saved);
     }
 
     /**
@@ -224,14 +234,25 @@ public class AgentDailyPlanService {
 
     // ── Mapping ────────────────────────────────────────────────────────────────
 
-    private AgentDailyPlanDto toDto(AgentDailyPlan plan) {
-        List<AgentDailyPlanItemDto> items;
+    private String writeItems(List<AgentDailyPlanItemDto> items) {
         try {
-            items = objectMapper.readValue(
+            return objectMapper.writeValueAsString(items);
+        } catch (Exception ex) {
+            return "[]";
+        }
+    }
+
+    private List<AgentDailyPlanItemDto> readItems(AgentDailyPlan plan) {
+        try {
+            return objectMapper.readValue(
                 plan.getItems(), new TypeReference<List<AgentDailyPlanItemDto>>() {});
         } catch (Exception ex) {
-            items = List.of();
+            return List.of();
         }
+    }
+
+    private AgentDailyPlanDto toDto(AgentDailyPlan plan) {
+        List<AgentDailyPlanItemDto> items = readItems(plan);
 
         int completedMins = items.stream()
             .filter(AgentDailyPlanItemDto::isCompleted)
