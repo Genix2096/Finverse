@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 /** Turns the HTML in news feeds into plain text. */
 public final class NewsText {
 
-    private static final Pattern HTML_TAG   = Pattern.compile("<[^>]+>");
+    private static final Pattern HTML_TAG   = Pattern.compile("</?[a-zA-Z!][^>]*>");
     private static final Pattern WHITESPACE = Pattern.compile("[\\s\\u00A0]+");
     /** Some feeds escape their text twice, as in "&amp;amp;nbsp;". */
     private static final int     MAX_ESCAPES = 3;

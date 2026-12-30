@@ -17,6 +17,7 @@ class NewsTextTest {
         "&lt;p&gt;Gold &lt;b&gt;falls&lt;/b&gt;&lt;/p&gt; | Gold falls",
         "<a href='x'>Read</a>   more | Read more",
         "Up 5% to &#8377;100      | Up 5% to ₹100",
+        "Gold &lt; 70,000, oil > 80 | Gold < 70,000, oil > 80",
         "Plain text               | Plain text"
     })
     void plain_readsTheWayPeopleDo(String html, String expected) {
