@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { RefreshCw, CheckCircle2, Circle, Clock, ArrowUpRight } from "lucide-react";
 import type { AgentDailyPlan, AgentDailyPlanItem } from "@/types/agent";
-import { regenerateDailyPlan } from "@/lib/agent-api";
+import { regenerateDailyPlan, setPlanItemCompleted } from "@/lib/agent-api";
 import { sentenceCase } from "@/lib/utils";
 
 interface Props {
@@ -30,19 +30,23 @@ const PRIORITY_BADGE_COLORS: Record<string, string> = {
 export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
   const router = useRouter();
   const [regenerating, setRegenerating] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function handleRegenerate() {
     setRegenerating(true);
+    setError(null);
     try {
-      const newPlan = await regenerateDailyPlan();
-      onUpdate(newPlan);
+      onUpdate(await regenerateDailyPlan());
+    } catch {
+      setError("A new plan couldn't be made. Please try again in a moment.");
     } finally {
       setRegenerating(false);
     }
   }
 
-  function toggleItemCompleted(idx: number, e: React.MouseEvent) {
-    e.stopPropagation();
+  async function toggleItemCompleted(idx: number) {
+    if (saving || regenerating) return;
     const updatedItems = plan.items.map((it, i) =>
       i === idx ? { ...it, completed: !it.completed } : it
     );
@@ -53,12 +57,18 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
       plan.totalMinutes > 0
         ? Math.round((completedMinutes / plan.totalMinutes) * 1000) / 10
         : 0;
-    onUpdate({
-      ...plan,
-      items: updatedItems,
-      completedMinutes,
-      progressPercent,
-    });
+    // Shown at once, and taken back if it couldn't be saved
+    onUpdate({ ...plan, items: updatedItems, completedMinutes, progressPercent });
+    setSaving(true);
+    setError(null);
+    try {
+      onUpdate(await setPlanItemCompleted(plan.id, idx, updatedItems[idx].completed));
+    } catch {
+      onUpdate(plan);
+      setError("That couldn't be saved. Please try again in a moment.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   function handleItemClick(item: AgentDailyPlanItem) {
@@ -85,7 +95,7 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
           </div>
           <button
             onClick={handleRegenerate}
-            disabled={regenerating}
+            disabled={regenerating || saving}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary hover:bg-accent
               border border-border text-xs font-semibold text-foreground
               transition-colors disabled:opacity-50 cursor-pointer"
@@ -95,6 +105,12 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
             <span>Regenerate</span>
           </button>
         </div>
+
+        {error && (
+          <p role="alert" className="mb-3 text-xs text-destructive">
+            {error}
+          </p>
+        )}
 
         {/* Progress bar */}
         <div className="space-y-1.5">
@@ -134,7 +150,7 @@ export default function AgentDailyPlanComponent({ plan, onUpdate }: Props) {
             >
               <button
                 type="button"
-                onClick={(e) => toggleItemCompleted(idx, e)}
+                onClick={() => toggleItemCompleted(idx)}
                 className="relative z-10 mt-0.5 text-muted-foreground hover:text-positive transition-colors shrink-0 cursor-pointer"
                 aria-label={item.completed ? "Mark incomplete" : "Mark completed"}
               >

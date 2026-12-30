@@ -6,6 +6,7 @@ import com.finverse.security.AiRateLimiter;
 import com.finverse.service.PersonalFinanceAgent;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -92,6 +93,18 @@ public class AgentController {
             @AuthenticationPrincipal User user) {
 
         return ResponseEntity.ok(ApiResponse.success("Daily plan regenerated", agent.regenerateDailyPlan(user)));
+    }
+
+    @PutMapping("/daily-plan/{planId}/items/{index}")
+    @Operation(summary = "Tick or untick one item of the user's own learning plan")
+    public ResponseEntity<ApiResponse<AgentDailyPlanDto>> setPlanItemCompleted(
+            @AuthenticationPrincipal User user,
+            @PathVariable UUID planId,
+            @PathVariable int index,
+            @Valid @RequestBody PlanItemRequest request) {
+
+        return ResponseEntity.ok(ApiResponse.success(
+            agent.setPlanItemCompleted(user, planId, index, request.getCompleted())));
     }
 
     // ── History ───────────────────────────────────────────────────────────────
