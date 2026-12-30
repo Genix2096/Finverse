@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, ChevronDown, AlertCircle } from "lucide-react";
+import { AiAnswer } from "@/components/ui/AiAnswer";
 import { newsApi } from "@/lib/news-api";
 import { useAuth } from "@/context/AuthContext";
+import { loginHref } from "@/lib/login-redirect";
 import { useRouter } from "next/navigation";
 import type { NewsAnalysis } from "@/types/news";
 
@@ -22,7 +24,7 @@ export function AiNewsAnalysis({ slug }: AiNewsAnalysisProps) {
 
   const handleAnalyze = async () => {
     if (!isAuthenticated) {
-      router.push("/login");
+      router.push(loginHref());
       return;
     }
     if (analysis) {
@@ -122,13 +124,7 @@ export function AiNewsAnalysis({ slug }: AiNewsAnalysisProps) {
                 </p>
               </div>
 
-              {/* Raw analysis as markdown-like text */}
-              <div className="prose dark:prose-invert prose-sm max-w-none">
-                <pre className="whitespace-pre-wrap font-sans text-sm text-foreground
-                                leading-relaxed bg-transparent border-0 p-0">
-                  {analysis.rawAnalysis}
-                </pre>
-              </div>
+              <AiAnswer>{analysis.rawAnalysis}</AiAnswer>
             </div>
           </motion.div>
         )}
