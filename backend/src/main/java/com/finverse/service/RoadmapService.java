@@ -7,7 +7,6 @@ import com.finverse.dto.RoadmapNodeDto.NodeState;
 import com.finverse.dto.RoadmapStatsDto;
 import com.finverse.dto.UserLearningPathDto;
 import com.finverse.entity.LearningPath;
-import com.finverse.entity.LessonPrerequisite;
 import com.finverse.entity.RoadmapNode;
 import com.finverse.entity.User;
 import com.finverse.entity.UserLearningPath;
@@ -20,7 +19,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 

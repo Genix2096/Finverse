@@ -31,7 +31,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class NewsService {
 
-    private static final int DEFAULT_PAGE_SIZE   = 20;
     private static final int MAX_FEATURED        = 6;
     private static final int MAX_RELATED         = 5;
 

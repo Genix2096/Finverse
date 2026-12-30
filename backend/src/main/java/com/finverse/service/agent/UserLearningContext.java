@@ -79,7 +79,6 @@ public class UserLearningContext {
     // ── Lesson Progress ───────────────────────────────────────────────────────
     int     completedLessonsCount;
     int     inProgressLessonsCount;
-    int     pendingLessonsCount;
     int     totalLessonsCount;
     boolean currentLessonCompleted;
 

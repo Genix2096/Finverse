@@ -7,7 +7,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -15,8 +14,6 @@ import java.util.UUID;
 public interface CommunityBookmarkRepository extends JpaRepository<CommunityBookmark, UUID> {
 
     boolean existsByUserIdAndPostId(UUID userId, UUID postId);
-
-    Optional<CommunityBookmark> findByUserIdAndPostId(UUID userId, UUID postId);
 
     void deleteByUserIdAndPostId(UUID userId, UUID postId);
 

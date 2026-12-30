@@ -4,7 +4,6 @@ import com.finverse.dto.CommunityPostSummaryDto;
 import com.finverse.entity.CommunityBookmark;
 import com.finverse.entity.CommunityPost;
 import com.finverse.entity.User;
-import com.finverse.exception.FinVerseException;
 import com.finverse.repository.CommunityBookmarkRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

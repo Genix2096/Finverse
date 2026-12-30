@@ -16,6 +16,4 @@ public interface CategoryRepository extends JpaRepository<Category, UUID> {
 
     @Query("SELECT c FROM Category c ORDER BY c.displayOrder ASC, c.name ASC")
     List<Category> findAllOrdered();
-
-    boolean existsBySlug(String slug);
 }

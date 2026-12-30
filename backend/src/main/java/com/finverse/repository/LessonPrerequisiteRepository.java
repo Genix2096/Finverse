@@ -18,19 +18,4 @@ public interface LessonPrerequisiteRepository extends JpaRepository<LessonPrereq
             WHERE lp.lesson.id = :lessonId
             """)
     List<LessonPrerequisite> findByLessonId(@Param("lessonId") UUID lessonId);
-
-    @Query("""
-            SELECT lp.requiredLesson.id FROM LessonPrerequisite lp
-            WHERE lp.lesson.id IN :lessonIds
-            """)
-    List<UUID> findRequiredLessonIdsByLessonIds(@Param("lessonIds") List<UUID> lessonIds);
-
-    @Query("""
-            SELECT lp FROM LessonPrerequisite lp
-            JOIN FETCH lp.lesson l
-            JOIN FETCH l.category
-            JOIN FETCH lp.requiredLesson rl
-            JOIN FETCH rl.category
-            """)
-    List<LessonPrerequisite> findAllWithLessons();
 }

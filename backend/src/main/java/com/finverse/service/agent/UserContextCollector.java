@@ -35,7 +35,6 @@ public class UserContextCollector {
     private final UserLearningPathRepository   learningPathRepo;
     private final RoadmapService               roadmapService;
     private final WeakTopicService             weakTopicService;
-    private final QuizAttemptRepository        quizAttemptRepo;
     private final LessonProgressRepository     lessonProgressRepo;
     private final LessonRepository             lessonRepo;
     private final LessonPrerequisiteRepository prerequisiteRepo;
@@ -316,11 +315,9 @@ public class UserContextCollector {
             int total = allLessons.size();
             int completed = completedIds.size();
             int inProgress = inProgressList.size();
-            int pending = Math.max(0, total - completed);
 
             ctx.completedLessonsCount(completed)
                .inProgressLessonsCount(inProgress)
-               .pendingLessonsCount(pending)
                .totalLessonsCount(total);
 
             return completedIds;
@@ -328,7 +325,6 @@ public class UserContextCollector {
             log.debug("UserContextCollector: progress error for {}: {}", user.getId(), ex.getMessage());
             ctx.completedLessonsCount(0)
                .inProgressLessonsCount(0)
-               .pendingLessonsCount(allLessons.size())
                .totalLessonsCount(allLessons.size());
             return Set.of();
         }

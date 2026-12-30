@@ -1,7 +1,6 @@
 package com.finverse.service.agent;
 
 import com.finverse.entity.AgentRecommendationType;
-import com.finverse.entity.UserOnboarding;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -30,7 +29,6 @@ public class AgentDecisionEngine {
 
     private static final double WEAK_SCORE_THRESHOLD       = 70.0;
     private static final double QUIZ_FAIL_THRESHOLD        = 60.0;
-    private static final double QUIZ_BORDERLINE_THRESHOLD  = 74.0;
 
     /**
      * Score all applicable actions for the given user context.

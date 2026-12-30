@@ -27,8 +27,6 @@ public interface CommunityReplyRepository extends JpaRepository<CommunityReply, 
            "ORDER BY r.createdAt ASC")
     List<CommunityReply> findChildReplies(@Param("parentId") UUID parentId);
 
-    long countByPostIdAndDeletedFalse(UUID postId);
-
     @Modifying
     @Query("UPDATE CommunityReply r SET r.likeCount = r.likeCount + :delta WHERE r.id = :id")
     void incrementLikeCount(@Param("id") UUID id, @Param("delta") int delta);

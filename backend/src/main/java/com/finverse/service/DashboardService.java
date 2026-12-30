@@ -3,8 +3,6 @@ package com.finverse.service;
 import com.finverse.dto.*;
 import com.finverse.entity.QuizAttempt;
 import com.finverse.entity.User;
-import com.finverse.entity.UserBadge;
-import com.finverse.entity.UserAchievement;
 import com.finverse.repository.*;
 import com.finverse.util.IndiaTime;
 import lombok.RequiredArgsConstructor;
@@ -32,8 +30,6 @@ public class DashboardService {
     private final StreakService             streakService;
     private final LessonProgressService     lessonProgressService;
     private final BookmarkService           bookmarkService;
-    private final AchievementService        achievementService;
-    private final BadgeService              badgeService;
     private final RecommendationService     recommendationService;
 
     private final LessonRepository          lessonRepository;

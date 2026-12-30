@@ -14,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -44,11 +43,6 @@ public class LessonProgressService {
         return progressRepository.findInProgressByUserId(userId).stream()
                 .map(this::toDto)
                 .toList();
-    }
-
-    public Optional<LessonProgressDto> getProgressForLesson(UUID userId, UUID lessonId) {
-        return progressRepository.findByUserIdAndLessonId(userId, lessonId)
-                .map(this::toDto);
     }
 
     // ─── Upsert ───────────────────────────────────────────────────

@@ -44,13 +44,6 @@ public class LearningPathService {
         return toDto(path, loadNodes(path.getId()));
     }
 
-    public List<UserLearningPathDto> getUserEnrollments(UUID userId) {
-        return userLearningPathRepository.findByUserIdOrderByStartedAtDesc(userId)
-                .stream()
-                .map(this::toUserPathDto)
-                .toList();
-    }
-
     // ─── Mutations ────────────────────────────────────────────────
 
     @Transactional

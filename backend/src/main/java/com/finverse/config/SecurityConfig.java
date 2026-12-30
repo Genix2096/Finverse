@@ -71,7 +71,6 @@ public class SecurityConfig {
         "/news/search",
         "/news/markets",
         "/news/category/**",
-        "/news/related/**",
         "/news/*",
     };
 

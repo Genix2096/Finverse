@@ -37,6 +37,4 @@ public interface LessonProgressRepository extends JpaRepository<LessonProgress, 
             HAVING COUNT(lp) = COUNT(l)
             """)
     Set<String> findCompletedCategorySlugs(@Param("userId") UUID userId);
-
-    boolean existsByUserIdAndLessonId(UUID userId, UUID lessonId);
 }

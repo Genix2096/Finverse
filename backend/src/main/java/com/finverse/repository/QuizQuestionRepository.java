@@ -13,9 +13,6 @@ import java.util.UUID;
 @Repository
 public interface QuizQuestionRepository extends JpaRepository<QuizQuestion, UUID> {
 
-    @Query("SELECT q FROM QuizQuestion q WHERE q.lesson.id = :lessonId ORDER BY q.displayOrder ASC")
-    List<QuizQuestion> findByLessonId(@Param("lessonId") UUID lessonId);
-
     @Query("SELECT q FROM QuizQuestion q WHERE q.lesson.slug = :slug ORDER BY q.displayOrder ASC")
     List<QuizQuestion> findByLessonSlug(@Param("slug") String slug);
 

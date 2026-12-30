@@ -4,7 +4,6 @@ import com.finverse.dto.CommunityCategoryDto;
 import com.finverse.entity.CommunityCategory;
 import com.finverse.exception.FinVerseException;
 import com.finverse.repository.CommunityCategoryRepository;
-import com.finverse.repository.CommunityPostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,7 +17,6 @@ import java.util.UUID;
 public class CommunityCategoryService {
 
     private final CommunityCategoryRepository categoryRepository;
-    private final CommunityPostRepository     postRepository;
 
     public List<CommunityCategoryDto> getActiveCategories() {
         return categoryRepository.findByActiveTrueOrderByDisplayOrderAsc()
@@ -29,11 +27,6 @@ public class CommunityCategoryService {
 
     public CommunityCategory getById(UUID id) {
         return categoryRepository.findById(id)
-                .orElseThrow(() -> FinVerseException.notFound("Community category"));
-    }
-
-    public CommunityCategory getBySlug(String slug) {
-        return categoryRepository.findBySlug(slug)
                 .orElseThrow(() -> FinVerseException.notFound("Community category"));
     }
 
