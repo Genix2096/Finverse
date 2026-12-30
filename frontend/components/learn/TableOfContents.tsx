@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import { headingId, withoutMarks } from "@/lib/headings";
 
 interface Heading {
   id: string;
@@ -18,12 +19,8 @@ function extractHeadings(markdown: string): Heading[] {
   let match;
   while ((match = regex.exec(markdown)) !== null) {
     const level = match[1].length;
-    const text = match[2].trim();
-    const id = text
-      .toLowerCase()
-      .replace(/\s+/g, "-")
-      .replace(/[^a-z0-9-]/g, "");
-    headings.push({ id, text, level });
+    const text = withoutMarks(match[2].trim());
+    headings.push({ id: headingId(text), text, level });
   }
   return headings;
 }
