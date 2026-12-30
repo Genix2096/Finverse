@@ -34,17 +34,6 @@ public class CommunityLikeController {
         return ResponseEntity.ok(ApiResponse.success(Map.of("liked", liked)));
     }
 
-    @DeleteMapping("/posts/{postId}/like")
-    @PreAuthorize("isAuthenticated()")
-    @SecurityRequirement(name = "bearerAuth")
-    @Operation(summary = "Unlike a post")
-    public ResponseEntity<ApiResponse<Void>> unlikePost(
-            @AuthenticationPrincipal User user,
-            @PathVariable UUID postId) {
-        likeService.unlikePost(postId, user);
-        return ResponseEntity.ok(ApiResponse.success("Post unliked", null));
-    }
-
     @PostMapping("/replies/{replyId}/like")
     @PreAuthorize("isAuthenticated()")
     @SecurityRequirement(name = "bearerAuth")
@@ -54,16 +43,5 @@ public class CommunityLikeController {
             @PathVariable UUID replyId) {
         boolean liked = likeService.toggleReplyLike(replyId, user);
         return ResponseEntity.ok(ApiResponse.success(Map.of("liked", liked)));
-    }
-
-    @DeleteMapping("/replies/{replyId}/like")
-    @PreAuthorize("isAuthenticated()")
-    @SecurityRequirement(name = "bearerAuth")
-    @Operation(summary = "Unlike a reply")
-    public ResponseEntity<ApiResponse<Void>> unlikeReply(
-            @AuthenticationPrincipal User user,
-            @PathVariable UUID replyId) {
-        likeService.unlikeReply(replyId, user);
-        return ResponseEntity.ok(ApiResponse.success("Reply unliked", null));
     }
 }

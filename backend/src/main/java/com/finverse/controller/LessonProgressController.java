@@ -35,14 +35,6 @@ public class LessonProgressController {
                 progressService.getProgressForUser(currentUser.getId())));
     }
 
-    @GetMapping("/in-progress")
-    @Operation(summary = "Get in-progress lessons", description = "Returns lessons the user has started but not yet completed.")
-    public ResponseEntity<ApiResponse<List<LessonProgressDto>>> getInProgress(
-            @AuthenticationPrincipal User currentUser) {
-        return ResponseEntity.ok(ApiResponse.success(
-                progressService.getInProgressForUser(currentUser.getId())));
-    }
-
     @PostMapping
     @Operation(summary = "Save reading progress", description = "Create or update reading progress for a lesson. Auto-marks complete at 95%.")
     public ResponseEntity<ApiResponse<LessonProgressDto>> upsertProgress(

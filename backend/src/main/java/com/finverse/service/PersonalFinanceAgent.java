@@ -117,26 +117,6 @@ public class PersonalFinanceAgent {
         return buildRunResultDto(ctx, 0, dtos, top, false, summary);
     }
 
-    @Transactional(readOnly = true)
-    public List<AgentRecommendationDto> getRecommendations(User user) {
-        return recommendationRepo.findActiveByUserId(user.getId())
-            .stream().map(this::toDto).collect(Collectors.toList());
-    }
-
-    @Transactional
-    public AgentRecommendationDto getTopRecommendation(User user) {
-        expireOldRecommendations();
-        List<AgentRecommendation> recs = recommendationRepo
-            .findTopByUserId(user.getId(), PageRequest.of(0, 1));
-        if (recs.isEmpty()) return null;
-        AgentRecommendation rec = recs.get(0);
-        if (rec.getStatus() == AgentRecommendationStatus.PENDING) {
-            rec.setStatus(AgentRecommendationStatus.VIEWED);
-            rec = recommendationRepo.save(rec);
-        }
-        return toDto(rec);
-    }
-
     // ── WRITE: accept / dismiss ────────────────────────────────────────────────
 
     @Transactional

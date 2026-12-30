@@ -115,17 +115,6 @@ public class NewsController {
         return ResponseEntity.ok(ApiResponse.success(message, bookmarked));
     }
 
-    @DeleteMapping("/bookmarks/{articleId}")
-    @PreAuthorize("isAuthenticated()")
-    @Operation(summary = "Remove a news bookmark (auth required)")
-    public ResponseEntity<ApiResponse<Boolean>> removeBookmark(
-            @AuthenticationPrincipal User user,
-            @PathVariable UUID articleId) {
-
-        newsService.toggleBookmark(user, articleId);
-        return ResponseEntity.ok(ApiResponse.success("Bookmark removed", false));
-    }
-
     // ── Authenticated: AI analysis ────────────────────────────────────────────
 
     @PostMapping("/{slug}/analyze")

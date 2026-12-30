@@ -22,11 +22,6 @@ public interface AgentRecommendationRepository extends JpaRepository<AgentRecomm
            "AND r.status IN ('PENDING','VIEWED') ORDER BY r.priorityScore DESC, r.createdAt DESC")
     List<AgentRecommendation> findActiveByUserId(@Param("userId") UUID userId);
 
-    /** Top-priority recommendation (first result). */
-    @Query("SELECT r FROM AgentRecommendation r WHERE r.user.id = :userId " +
-           "AND r.status IN ('PENDING','VIEWED') ORDER BY r.priorityScore DESC, r.createdAt DESC")
-    List<AgentRecommendation> findTopByUserId(@Param("userId") UUID userId, Pageable pageable);
-
     /** Recent history (all terminal statuses), newest first. */
     @Query("SELECT r FROM AgentRecommendation r WHERE r.user.id = :userId " +
            "AND r.status IN ('COMPLETED','DISMISSED','EXPIRED','ACCEPTED') " +

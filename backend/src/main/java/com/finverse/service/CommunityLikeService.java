@@ -49,14 +49,6 @@ public class CommunityLikeService {
         }
     }
 
-    public void unlikePost(UUID postId, User currentUser) {
-        if (!postLikeRepository.existsByUserIdAndPostId(currentUser.getId(), postId)) {
-            throw new FinVerseException("You have not liked this post");
-        }
-        postLikeRepository.deleteByUserIdAndPostId(currentUser.getId(), postId);
-        postRepository.incrementLikeCount(postId, -1);
-    }
-
     // ── Reply likes ───────────────────────────────────────────────
 
     public boolean toggleReplyLike(UUID replyId, User currentUser) {
@@ -81,13 +73,5 @@ public class CommunityLikeService {
             xpService.awardReplyLiked(reply, currentUser);
             return true;
         }
-    }
-
-    public void unlikeReply(UUID replyId, User currentUser) {
-        if (!replyLikeRepository.existsByUserIdAndReplyId(currentUser.getId(), replyId)) {
-            throw new FinVerseException("You have not liked this reply");
-        }
-        replyLikeRepository.deleteByUserIdAndReplyId(currentUser.getId(), replyId);
-        replyRepository.incrementLikeCount(replyId, -1);
     }
 }

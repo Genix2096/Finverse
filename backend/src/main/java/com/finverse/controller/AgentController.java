@@ -58,22 +58,6 @@ public class AgentController {
 
     // ── Recommendations ───────────────────────────────────────────────────────
 
-    @GetMapping("/recommendations")
-    @Operation(summary = "Get all current active recommendations")
-    public ResponseEntity<ApiResponse<List<AgentRecommendationDto>>> getRecommendations(
-            @AuthenticationPrincipal User user) {
-
-        return ResponseEntity.ok(ApiResponse.success(agent.getRecommendations(user)));
-    }
-
-    @GetMapping("/recommendations/next")
-    @Operation(summary = "Get the top-priority recommendation (marks as VIEWED)")
-    public ResponseEntity<ApiResponse<AgentRecommendationDto>> getNextRecommendation(
-            @AuthenticationPrincipal User user) {
-
-        return ResponseEntity.ok(ApiResponse.success(agent.getTopRecommendation(user)));
-    }
-
     @PostMapping("/recommendations/{id}/accept")
     @Operation(summary = "Accept a recommendation")
     public ResponseEntity<ApiResponse<AgentRecommendationDto>> accept(
