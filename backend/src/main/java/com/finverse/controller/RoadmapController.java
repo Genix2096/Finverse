@@ -39,14 +39,6 @@ public class RoadmapController {
         return ResponseEntity.ok(ApiResponse.success(learningPathService.getAllPublished()));
     }
 
-    @GetMapping("/learning-paths/{slug}")
-    @Operation(summary = "Get a learning path by slug",
-               description = "Returns a single published learning path with metadata.")
-    public ResponseEntity<ApiResponse<LearningPathDto>> getPath(
-            @PathVariable String slug) {
-        return ResponseEntity.ok(ApiResponse.success(learningPathService.getBySlug(slug)));
-    }
-
     @PostMapping("/learning-paths/select")
     @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Enroll in a learning path",
@@ -68,16 +60,6 @@ public class RoadmapController {
             @AuthenticationPrincipal User user,
             @RequestParam(defaultValue = "personal-finance-fundamentals") String path) {
         return ResponseEntity.ok(ApiResponse.success(roadmapService.getRoadmap(user, path)));
-    }
-
-    @GetMapping("/roadmap/current")
-    @SecurityRequirement(name = "bearerAuth")
-    @Operation(summary = "Get current lesson node",
-               description = "Returns the current CURRENT-state node for the authenticated user.")
-    public ResponseEntity<ApiResponse<RoadmapNodeDto>> getCurrentNode(
-            @AuthenticationPrincipal User user,
-            @RequestParam(defaultValue = "personal-finance-fundamentals") String path) {
-        return ResponseEntity.ok(ApiResponse.success(roadmapService.getCurrentNode(user, path)));
     }
 
     @GetMapping("/roadmap/recommended")

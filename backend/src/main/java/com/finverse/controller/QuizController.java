@@ -8,7 +8,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -46,13 +45,5 @@ public class QuizController {
             "Quiz submitted successfully",
             quizService.submitQuiz(userId, request)
         ));
-    }
-
-    @GetMapping("/results")
-    @PreAuthorize("isAuthenticated()")
-    @Operation(summary = "Get quiz history for authenticated user")
-    public ResponseEntity<ApiResponse<List<QuizAttemptSummaryDto>>> getResults(
-            @AuthenticationPrincipal User user) {
-        return ResponseEntity.ok(ApiResponse.success(quizService.getQuizHistory(user.getId())));
     }
 }

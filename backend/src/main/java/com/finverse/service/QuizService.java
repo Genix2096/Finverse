@@ -224,29 +224,4 @@ public class QuizService {
     private int currentXp(UUID userId) {
         return userRepository.findById(userId).orElseThrow().getXpPoints();
     }
-
-    // ─── Quiz history for user ────────────────────────────────────
-
-    @Transactional(readOnly = true)
-    public List<QuizAttemptSummaryDto> getQuizHistory(UUID userId) {
-        return attemptRepository.findByUserIdOrderByCompletedAtDesc(userId)
-            .stream()
-            .map(a -> {
-                double pct = a.getMaxScore() > 0 ? (double) a.getScore() / a.getMaxScore() * 100 : 0;
-                return QuizAttemptSummaryDto.builder()
-                    .attemptId(a.getId())
-                    .lessonSlug(a.getLesson().getSlug())
-                    .lessonTitle(a.getLesson().getTitle())
-                    .score(a.getScore())
-                    .maxScore(a.getMaxScore())
-                    .correctCount(a.getCorrectCount())
-                    .totalQuestions(a.getTotalQuestions())
-                    .percentage(Math.round(pct * 10.0) / 10.0)
-                    .passed(a.isPassed())
-                    .perfectScore(a.isPerfectScore())
-                    .xpAwarded(a.getXpAwarded())
-                    .completedAt(a.getCompletedAt())
-                    .build();
-            }).collect(Collectors.toList());
-    }
 }

@@ -200,9 +200,10 @@ class PersonalFinanceAgentServiceTest {
 
         when(recommendationRepo.findActiveByUserId(userA.getId())).thenReturn(List.of(recA));
         when(recommendationRepo.findActiveByUserId(userB.getId())).thenReturn(List.of());
+        stubbedContext = UserLearningContext.builder().build();
 
-        List<AgentRecommendationDto> listA = agent.getRecommendations(userA);
-        List<AgentRecommendationDto> listB = agent.getRecommendations(userB);
+        List<AgentRecommendationDto> listA = agent.getOverview(userA).getRecommendations();
+        List<AgentRecommendationDto> listB = agent.getOverview(userB).getRecommendations();
 
         assertThat(listA).hasSize(1);
         assertThat(listA.get(0).getTitle()).isEqualTo("User A Lesson");

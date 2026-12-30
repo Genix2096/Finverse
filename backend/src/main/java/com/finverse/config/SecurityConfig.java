@@ -54,7 +54,6 @@ public class SecurityConfig {
         "/categories/**",
         "/lessons/**",
         "/learning-paths",
-        "/learning-paths/**",
         "/roadmap",
         "/quizzes",
         "/quizzes/**",

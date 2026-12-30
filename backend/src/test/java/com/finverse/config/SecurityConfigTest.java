@@ -135,8 +135,9 @@ class SecurityConfigTest {
     }
 
     @Test
-    void signedOutOnAMethodSecuredPublicPath_is401() throws Exception {
+    void aMethodSecuredPublicPath_needsALogin() throws Exception {
         mvc.perform(get("/news/bookmarks")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/news/bookmarks").cookie(login())).andExpect(status().isOk());
     }
 
     @Test
@@ -149,12 +150,6 @@ class SecurityConfigTest {
     @Test
     void healthCheck_isPublic() throws Exception {
         mvc.perform(get("/health")).andExpect(status().isOk()).andExpect(jsonPath("$.data.status").value("UP"));
-    }
-
-    @Test
-    void quizHistory_needsALogin() throws Exception {
-        mvc.perform(get("/quizzes/results")).andExpect(status().isUnauthorized());
-        mvc.perform(get("/quizzes/results").cookie(login())).andExpect(status().isOk());
     }
 
     @Test

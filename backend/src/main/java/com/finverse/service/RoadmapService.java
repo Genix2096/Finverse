@@ -10,7 +10,6 @@ import com.finverse.entity.LearningPath;
 import com.finverse.entity.RoadmapNode;
 import com.finverse.entity.User;
 import com.finverse.entity.UserLearningPath;
-import com.finverse.exception.FinVerseException;
 import com.finverse.repository.LessonPrerequisiteRepository;
 import com.finverse.repository.RoadmapNodeRepository;
 import com.finverse.repository.UserLearningPathRepository;
@@ -57,20 +56,6 @@ public class RoadmapService {
                 .stats(stats)
                 .enrollment(enrollment)
                 .build();
-    }
-
-    /**
-     * Returns the CURRENT node for the user's active path enrollment.
-     */
-    public RoadmapNodeDto getCurrentNode(User user, String pathSlug) {
-        RoadmapDto roadmap = getRoadmap(user, pathSlug);
-        return roadmap.getNodes().stream()
-                .filter(n -> n.getState() == NodeState.CURRENT)
-                .findFirst()
-                .orElseGet(() -> roadmap.getNodes().stream()
-                        .filter(n -> n.getState() == NodeState.UNLOCKED)
-                        .findFirst()
-                        .orElseThrow(() -> FinVerseException.notFound("Available lesson")));
     }
 
     // ─── Roadmap Engine ───────────────────────────────────────────
