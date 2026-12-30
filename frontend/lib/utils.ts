@@ -15,6 +15,11 @@ export function formatNumber(value: number): string {
   return new Intl.NumberFormat("en-IN").format(value);
 }
 
+/** "1 day", "2 days". Words with their own plural need it, as in plural(2, "quiz", "quizzes") */
+export function plural(count: number, one: string, many = `${one}s`): string {
+  return `${formatNumber(count)} ${count === 1 ? one : many}`;
+}
+
 /**
  * Formats currency in Indian Rupees
  */
