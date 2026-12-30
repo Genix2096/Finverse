@@ -39,7 +39,7 @@ const TABS: Record<Tab, { label: string; empty: string; browse: string; href: st
   },
   terms: {
     label: "Dictionary terms",
-    empty: "Press the bookmark sign on a term to find it here again.",
+    empty: "Press Save on a term to find it here again.",
     browse: "Open the dictionary",
     href: "/dictionary",
   },
