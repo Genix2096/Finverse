@@ -59,8 +59,6 @@ public interface CommunityPostRepository extends JpaRepository<CommunityPost, UU
            "WHERE p.slug = :slug AND p.deleted = false")
     Optional<CommunityPost> findBySlugWithDetails(@Param("slug") String slug);
 
-    Optional<CommunityPost> findBySlug(String slug);
-
     boolean existsBySlug(String slug);
 
     // ── Counts ─────────────────────────────────────────────────────

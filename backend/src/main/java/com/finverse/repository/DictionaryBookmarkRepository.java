@@ -7,7 +7,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -16,8 +15,6 @@ public interface DictionaryBookmarkRepository extends JpaRepository<DictionaryBo
 
     @Query("SELECT b FROM DictionaryBookmark b JOIN FETCH b.term t WHERE b.user.id = :userId ORDER BY b.createdAt DESC")
     List<DictionaryBookmark> findByUserIdWithTerm(@Param("userId") UUID userId);
-
-    Optional<DictionaryBookmark> findByUserIdAndTermId(UUID userId, UUID termId);
 
     boolean existsByUserIdAndTermId(UUID userId, UUID termId);
 

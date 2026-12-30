@@ -1,7 +1,6 @@
 package com.finverse.service.agent;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.finverse.entity.AgentRecommendationType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

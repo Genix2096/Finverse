@@ -69,7 +69,7 @@ class PersonalFinanceAgentServiceTest {
         dailyPlanRepo      = Mockito.mock(AgentDailyPlanRepository.class);
 
         contextCollector = new UserContextCollector(
-            null, null, null, null, quizAttemptRepo, lessonProgressRepo,
+            null, null, null, null, lessonProgressRepo,
             null, null, null, null, newsArticleRepo, null
         ) {
             @Override

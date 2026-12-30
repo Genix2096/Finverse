@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -14,8 +13,6 @@ import java.util.UUID;
 public interface CommunityPostLikeRepository extends JpaRepository<CommunityPostLike, UUID> {
 
     boolean existsByUserIdAndPostId(UUID userId, UUID postId);
-
-    Optional<CommunityPostLike> findByUserIdAndPostId(UUID userId, UUID postId);
 
     void deleteByUserIdAndPostId(UUID userId, UUID postId);
 

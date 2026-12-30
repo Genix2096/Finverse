@@ -18,8 +18,6 @@ public interface NewsArticleRepository extends JpaRepository<NewsArticle, UUID> 
 
     Optional<NewsArticle> findBySlugAndPublishedTrue(String slug);
 
-    boolean existsByExternalId(String externalId);
-
     Optional<NewsArticle> findByExternalId(String externalId);
 
     Page<NewsArticle> findByPublishedTrueOrderByPublishedAtDesc(Pageable pageable);

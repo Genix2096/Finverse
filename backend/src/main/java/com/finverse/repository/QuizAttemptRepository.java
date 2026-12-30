@@ -7,7 +7,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -15,9 +14,6 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, UUID> 
 
     @Query("SELECT a FROM QuizAttempt a JOIN FETCH a.lesson l JOIN FETCH l.category WHERE a.user.id = :userId ORDER BY a.completedAt DESC")
     List<QuizAttempt> findByUserIdOrderByCompletedAtDesc(@Param("userId") UUID userId);
-
-    @Query("SELECT a FROM QuizAttempt a JOIN FETCH a.lesson l JOIN FETCH l.category WHERE a.user.id = :userId AND l.id = :lessonId ORDER BY a.completedAt DESC")
-    List<QuizAttempt> findByUserIdAndLessonId(@Param("userId") UUID userId, @Param("lessonId") UUID lessonId);
 
     @Query("SELECT a FROM QuizAttempt a JOIN FETCH a.lesson l JOIN FETCH l.category WHERE a.user.id = :userId AND l.slug = :slug ORDER BY a.completedAt DESC")
     List<QuizAttempt> findByUserIdAndLessonSlug(@Param("userId") UUID userId, @Param("slug") String slug);
@@ -27,8 +23,6 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, UUID> 
     long countByUserIdAndPerfectScoreTrue(UUID userId);
 
     long countByUserId(UUID userId);
-
-    boolean existsByUserIdAndLessonId(UUID userId, UUID lessonId);
 
     /** Total quiz XP a user has already been given for one lesson's quiz. */
     @Query("SELECT COALESCE(SUM(a.xpAwarded), 0) FROM QuizAttempt a WHERE a.user.id = :userId AND a.lesson.id = :lessonId")

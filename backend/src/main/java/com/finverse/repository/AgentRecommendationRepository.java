@@ -1,7 +1,6 @@
 package com.finverse.repository;
 
 import com.finverse.entity.AgentRecommendation;
-import com.finverse.entity.AgentRecommendationStatus;
 import com.finverse.entity.AgentRecommendationType;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -58,17 +57,6 @@ public interface AgentRecommendationRepository extends JpaRepository<AgentRecomm
             @Param("targetSlug")       String targetSlug,
             @Param("since")            LocalDateTime since);
 
-    /** Overload for backward compatibility in tests/callers. */
-    default boolean existsDuplicate(
-            UUID userId,
-            AgentRecommendationType type,
-            UUID targetLessonId,
-            UUID targetCategoryId,
-            UUID targetNewsId,
-            LocalDateTime since) {
-        return existsDuplicate(userId, type, targetLessonId, targetCategoryId, targetNewsId, null, null, since);
-    }
-
     /** Find a specific recommendation owned by a user (security check). */
     Optional<AgentRecommendation> findByIdAndUserId(UUID id, UUID userId);
 
@@ -78,9 +66,4 @@ public interface AgentRecommendationRepository extends JpaRepository<AgentRecomm
            "WHERE r.status IN ('PENDING', 'VIEWED') " +
            "AND (r.createdAt < :cutoff OR (r.expiresAt IS NOT NULL AND r.expiresAt < :now))")
     int expireOldRecommendations(@Param("cutoff") LocalDateTime cutoff, @Param("now") LocalDateTime now);
-
-    /** Count active (PENDING/VIEWED) recommendations for a user. */
-    @Query("SELECT COUNT(r) FROM AgentRecommendation r WHERE r.user.id = :userId " +
-           "AND r.status IN ('PENDING','VIEWED')")
-    long countActiveByUserId(@Param("userId") UUID userId);
 }

@@ -3,8 +3,6 @@ package com.finverse.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.UUID;
-
 /**
  * A Finance Dictionary term.
  *

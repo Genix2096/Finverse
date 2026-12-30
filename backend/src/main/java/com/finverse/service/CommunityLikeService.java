@@ -49,22 +49,6 @@ public class CommunityLikeService {
         }
     }
 
-    public void likePost(UUID postId, User currentUser) {
-        CommunityPost post = postRepository.findById(postId)
-                .filter(p -> !p.isDeleted())
-                .orElseThrow(() -> FinVerseException.notFound("Post"));
-
-        if (post.getUser().getId().equals(currentUser.getId())) {
-            throw new FinVerseException("You cannot like your own post");
-        }
-        if (postLikeRepository.existsByUserIdAndPostId(currentUser.getId(), postId)) {
-            throw FinVerseException.conflict("You already liked this post");
-        }
-        postLikeRepository.save(CommunityPostLike.builder().user(currentUser).post(post).build());
-        postRepository.incrementLikeCount(postId, 1);
-        xpService.awardPostLiked(post, currentUser);
-    }
-
     public void unlikePost(UUID postId, User currentUser) {
         if (!postLikeRepository.existsByUserIdAndPostId(currentUser.getId(), postId)) {
             throw new FinVerseException("You have not liked this post");
@@ -97,22 +81,6 @@ public class CommunityLikeService {
             xpService.awardReplyLiked(reply, currentUser);
             return true;
         }
-    }
-
-    public void likeReply(UUID replyId, User currentUser) {
-        CommunityReply reply = replyRepository.findById(replyId)
-                .filter(r -> !r.isDeleted())
-                .orElseThrow(() -> FinVerseException.notFound("Reply"));
-
-        if (reply.getUser().getId().equals(currentUser.getId())) {
-            throw new FinVerseException("You cannot like your own reply");
-        }
-        if (replyLikeRepository.existsByUserIdAndReplyId(currentUser.getId(), replyId)) {
-            throw FinVerseException.conflict("You already liked this reply");
-        }
-        replyLikeRepository.save(CommunityReplyLike.builder().user(currentUser).reply(reply).build());
-        replyRepository.incrementLikeCount(replyId, 1);
-        xpService.awardReplyLiked(reply, currentUser);
     }
 
     public void unlikeReply(UUID replyId, User currentUser) {
