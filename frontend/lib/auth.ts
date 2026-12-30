@@ -36,7 +36,7 @@ export function removeStoredUser(): void {
 export const SESSION_EXPIRED_EVENT = "finverse:session-expired";
 
 /** Routes that need a login. Shared with middleware.ts. */
-export const PROTECTED_ROUTES = ["/dashboard", "/agent", "/profile", "/settings"];
+export const PROTECTED_ROUTES = ["/dashboard", "/agent", "/profile", "/saved", "/settings"];
 
 let loginCount = 0;
 
