@@ -5,6 +5,7 @@ import { Bookmark } from "lucide-react";
 import { addBookmark, removeBookmark } from "@/lib/learn-api";
 import { getStoredUser } from "@/lib/auth";
 import { ApiError } from "@/lib/api";
+import { useLoginHref } from "@/lib/login-redirect";
 
 interface BookmarkButtonProps {
   lessonId: string;
@@ -15,6 +16,7 @@ export function BookmarkButton({ lessonId, initialBookmarked }: BookmarkButtonPr
   const [bookmarked, setBookmarked] = useState(initialBookmarked);
   const [loading, setLoading] = useState(false);
   const [showPrompt, setShowPrompt] = useState(false);
+  const loginHref = useLoginHref();
 
   const handleClick = async () => {
     if (!getStoredUser()) {
@@ -64,7 +66,7 @@ export function BookmarkButton({ lessonId, initialBookmarked }: BookmarkButtonPr
 
       {showPrompt && (
         <div className="absolute bottom-[115%] left-1/2 -translate-x-1/2 rounded-xl border border-border bg-popover text-popover-foreground px-3 py-2 text-xs font-medium shadow-popover whitespace-nowrap z-50 animate-in fade-in-0 zoom-in-95">
-          <a href="/login" className="text-primary font-semibold hover:underline">
+          <a href={loginHref} className="text-primary font-semibold hover:underline">
             Sign in
           </a>{" "}
           to save bookmarks

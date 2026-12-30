@@ -9,7 +9,7 @@ import QuizPlayer from "./QuizPlayer";
 const auth = vi.hoisted(() => ({ isAuthenticated: true, isLoading: false }));
 const push = vi.hoisted(() => vi.fn());
 vi.mock("@/context/AuthContext", () => ({ useAuth: () => auth }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/quizzes/budgeting" }));
 
 const quiz: QuizDto = {
   lessonSlug: "budgeting",
@@ -113,7 +113,7 @@ describe("QuizPlayer", () => {
 
     render(<QuizPlayer quiz={quiz} />);
 
-    expect(screen.getByRole("link", { name: "log in" }).getAttribute("href")).toBe("/login");
+    expect(screen.getByRole("link", { name: "log in" }).getAttribute("href")).toBe("/login?redirect=%2Fquizzes%2Fbudgeting");
   });
 
   it("shows no login notice when signed in", () => {

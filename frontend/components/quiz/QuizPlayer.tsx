@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { QuizDto, QuizAttemptResult } from "@/types/quiz";
 import { useAuth } from "@/context/AuthContext";
+import { useLoginHref } from "@/lib/login-redirect";
 import { ApiError } from "@/lib/api";
 import { quizApi } from "@/lib/quiz-api";
 import { announceRewards } from "@/lib/rewards";
@@ -25,6 +26,7 @@ type Phase = "quiz" | "review" | "result";
 
 export default function QuizPlayer({ quiz }: QuizPlayerProps) {
   const router = useRouter();
+  const loginHref = useLoginHref();
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string | null>>({});
@@ -63,7 +65,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
 
   const handleSubmit = async () => {
     if (!isAuthenticated) {
-      router.push("/login");
+      router.push(loginHref);
       return;
     }
 
@@ -154,7 +156,7 @@ export default function QuizPlayer({ quiz }: QuizPlayerProps) {
           className="p-4 rounded-xl border border-border bg-secondary text-sm text-foreground"
         >
           You can try the questions, but you need to{" "}
-          <Link href="/login" className="font-semibold text-primary underline underline-offset-2">
+          <Link href={loginHref} className="font-semibold text-primary underline underline-offset-2">
             log in
           </Link>{" "}
           to submit this quiz. Log in before you start, because your answers aren&apos;t kept.

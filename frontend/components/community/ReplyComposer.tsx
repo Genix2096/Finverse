@@ -5,6 +5,7 @@ import { UserAvatar } from "@/components/profile/UserAvatar";
 import type { CommunityReply } from "@/types/community";
 import { createReply, MAX_REPLY_LENGTH } from "@/lib/community-api";
 import { useAuth } from "@/context/AuthContext";
+import { loginHref } from "@/lib/login-redirect";
 import { useRouter } from "next/navigation";
 import { Send } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -43,7 +44,7 @@ export default function ReplyComposer({
       <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 text-center">
         <p className="text-sm text-muted-foreground mb-3">Sign in to reply to this discussion</p>
         <button
-          onClick={() => router.push("/login")}
+          onClick={() => router.push(loginHref())}
           className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-all"
         >
           Sign In

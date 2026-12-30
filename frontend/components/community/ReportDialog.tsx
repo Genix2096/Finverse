@@ -8,6 +8,7 @@ import type { ReportReason } from "@/types/community";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { Portal } from "@/components/ui/Portal";
 import { useAuth } from "@/context/AuthContext";
+import { loginHref } from "@/lib/login-redirect";
 import { useRouter } from "next/navigation";
 
 interface ReportDialogProps {
@@ -40,7 +41,7 @@ export default function ReportDialog({ postId, replyId, onClose }: ReportDialogP
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!reason) { setError("Please select a reason"); return; }
-    if (!isAuthenticated) { router.push("/login"); return; }
+    if (!isAuthenticated) { router.push(loginHref()); return; }
 
     setIsLoading(true);
     setError("");
