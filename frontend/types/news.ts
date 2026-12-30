@@ -100,24 +100,3 @@ export const NEWS_CATEGORIES: NewsCategoryMeta[] = [
 export function getCategoryMeta(cat: NewsCategory): NewsCategoryMeta {
   return NEWS_CATEGORIES.find((c) => c.value === cat) ?? NEWS_CATEGORIES[7];
 }
-
-// ─── Market context (educational) ────────────────────────────────────────────
-
-export interface MarketIndex {
-  name: string;
-  symbol: string;
-  region: "india" | "global" | "other";
-  description: string;
-}
-
-export const MARKET_INDICES: MarketIndex[] = [
-  { name: "NIFTY 50",     symbol: "NSEI",    region: "india",  description: "Top 50 companies on NSE" },
-  { name: "SENSEX",       symbol: "BSESN",   region: "india",  description: "Top 30 companies on BSE" },
-  { name: "NIFTY Bank",   symbol: "NSEBANK", region: "india",  description: "Top banking sector stocks" },
-  { name: "S&P 500",      symbol: "GSPC",    region: "global", description: "500 large US companies" },
-  { name: "NASDAQ",       symbol: "IXIC",    region: "global", description: "US technology index" },
-  { name: "Dow Jones",    symbol: "DJI",     region: "global", description: "30 major US companies" },
-  { name: "Gold",         symbol: "GC=F",    region: "other",  description: "Gold futures (USD/oz)" },
-  { name: "Crude Oil",    symbol: "CL=F",    region: "other",  description: "WTI crude oil (USD/bbl)" },
-  { name: "USD/INR",      symbol: "USDINR",  region: "other",  description: "US Dollar to Indian Rupee" },
-];
