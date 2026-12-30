@@ -41,8 +41,6 @@ public class RssNewsProvider implements NewsProvider {
     private static final int MAX_ARTICLES_PER_FEED   = 25;
     private static final Pattern SLUG_NON_ALNUM = Pattern.compile("[^a-z0-9]+");
     private static final Pattern SLUG_TRIM      = Pattern.compile("^-+|-+$");
-    private static final Pattern HTML_TAG       = Pattern.compile("<[^>]+>");
-    private static final Pattern WHITESPACE     = Pattern.compile("\\s+");
 
     private final NewsCategoryClassifier classifier;
 
@@ -230,9 +228,9 @@ public class RssNewsProvider implements NewsProvider {
     }
 
     private NewsArticle mapItem(Element item, FeedConfig feed) {
-        String title       = text(item, "title");
+        String title       = NewsText.plain(text(item, "title"));
         String link        = text(item, "link");
-        String description = text(item, "description");
+        String description = NewsText.plain(text(item, "description"));
         String pubDate     = text(item, "pubDate");
         String guid        = text(item, "guid");
         String author      = text(item, "author");
@@ -250,19 +248,17 @@ public class RssNewsProvider implements NewsProvider {
             externalId = externalId.substring(0, 500);
         }
 
-        String cleanDescription = description != null
-            ? stripHtml(description) : null;
-        if (cleanDescription != null && cleanDescription.length() > 2000) {
-            cleanDescription = cleanDescription.substring(0, 2000) + "…";
+        if (description != null && description.length() > 2000) {
+            description = description.substring(0, 2000) + "…";
         }
 
         String slug = generateSlug(title, externalId);
-        NewsCategory category = classifier.classify(title, cleanDescription, link, feed.category());
+        NewsCategory category = classifier.classify(title, description, link, feed.category());
 
         return NewsArticle.builder()
             .title(truncate(title, 500))
             .slug(slug)
-            .description(cleanDescription)
+            .description(description)
             .sourceName(feed.sourceName())
             .sourceUrl(link)
             .imageUrl(imageUrl)
@@ -322,13 +318,6 @@ public class RssNewsProvider implements NewsProvider {
             } catch (Exception ignored) {}
         }
         return Instant.now();
-    }
-
-    private String stripHtml(String html) {
-        if (html == null) return null;
-        String stripped = HTML_TAG.matcher(html).replaceAll(" ");
-        stripped = WHITESPACE.matcher(stripped).replaceAll(" ").trim();
-        return stripped;
     }
 
     private String generateSlug(String title, String fallback) {

@@ -26,8 +26,11 @@ export const newsApi = {
   getBookmarks: () =>
     api.get<NewsBookmark[]>(`${BASE}/bookmarks`),
 
-  toggleBookmark: (articleId: string) =>
-    api.post<boolean>(`${BASE}/bookmarks/${articleId}`, {}),
+  addBookmark: (articleId: string) =>
+    api.post<void>(`${BASE}/bookmarks/${articleId}`, {}),
+
+  removeBookmark: (articleId: string) =>
+    api.delete<void>(`${BASE}/bookmarks/${articleId}`),
 
   // ── AI Analysis ──────────────────────────────────────────────────────────
   analyze: (slug: string) =>

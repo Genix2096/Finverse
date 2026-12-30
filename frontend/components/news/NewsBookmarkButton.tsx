@@ -2,8 +2,9 @@
 
 import { useState, useCallback } from "react";
 import { Bookmark, BookmarkCheck } from "lucide-react";
-import { newsApi } from "@/lib/news-api";
+import { setNewsSaved, useSavedNews } from "@/lib/saved-news";
 import { useAuth } from "@/context/AuthContext";
+import { loginHref } from "@/lib/login-redirect";
 import { useRouter } from "next/navigation";
 
 interface NewsBookmarkButtonProps {
@@ -17,26 +18,26 @@ export function NewsBookmarkButton({
   initialBookmarked,
   className = "",
 }: NewsBookmarkButtonProps) {
-  const [bookmarked, setBookmarked] = useState(initialBookmarked);
   const [loading, setLoading]       = useState(false);
-  const { isAuthenticated }         = useAuth();
+  const { user, isAuthenticated }   = useAuth();
+  const savedNews                   = useSavedNews(user?.id);
   const router                      = useRouter();
+  const bookmarked                  = savedNews?.has(articleId) ?? initialBookmarked;
 
   const handleToggle = useCallback(async () => {
     if (!isAuthenticated) {
-      router.push("/login");
+      router.push(loginHref());
       return;
     }
     setLoading(true);
     try {
-      const res = await newsApi.toggleBookmark(articleId);
-      setBookmarked(res.data);
+      await setNewsSaved(articleId, !bookmarked);
     } catch {
       // ignore
     } finally {
       setLoading(false);
     }
-  }, [articleId, isAuthenticated, router]);
+  }, [articleId, bookmarked, isAuthenticated, router]);
 
   const Icon = bookmarked ? BookmarkCheck : Bookmark;
 
