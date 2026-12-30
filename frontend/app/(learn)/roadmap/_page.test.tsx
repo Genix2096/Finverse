@@ -25,7 +25,8 @@ describe("the roadmap's setup questions", () => {
 
   it("open by themselves until the user closes them once", async () => {
     render(<RoadmapPage />);
-    await waitFor(() => expect(setupWindow()).not.toBeNull());
+    // The window listens for Escape from the moment it takes the focus, slightly after it appears
+    await waitFor(() => expect(setupWindow()?.contains(document.activeElement)).toBe(true));
     fireEvent.keyDown(document, { key: "Escape" });
     await waitFor(() => expect(setupWindow()).toBeNull());
     cleanup();
