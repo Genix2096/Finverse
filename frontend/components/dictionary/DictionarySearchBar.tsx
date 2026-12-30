@@ -44,11 +44,11 @@ export function DictionarySearchBar({ onSearch, fullPage = false }: DictionarySe
         const res = await searchDictionary(query.trim());
         setResults(res.results.slice(0, 8));
         setOpen(true);
-        onSearch?.(query.trim());
       } catch {
         setResults([]);
       } finally {
         setLoading(false);
+        onSearch?.(query.trim()); // also after an error, which the page then shows
       }
     }, 300);
 

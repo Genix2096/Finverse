@@ -25,6 +25,8 @@ import { AlphabetNav } from "@/components/dictionary/AlphabetNav";
 import { sentenceCase } from "@/lib/utils";
 import { ScrollRow } from "@/components/ui/ScrollRow";
 import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
+import { Button } from "@/components/ui/Button";
+import { Notice } from "@/components/ui/Notice";
 import { DictionaryTermSkeleton, FeaturedTermsSkeleton, DictionaryCategorySkeleton } from "@/components/dictionary/DictionarySkeletons";
 
 type Difficulty = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
@@ -46,6 +48,7 @@ export default function DictionaryPage() {
   const [terms, setTerms]         = useState<DictionaryPage<DictionaryTermSummary> | null>(null);
   const [loading, setLoading]     = useState(true);
   const [catLoading, setCatLoading] = useState(true);
+  const [failed, setFailed]       = useState(false);
 
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [activeDifficulty, setActiveDifficulty] = useState<Difficulty | null>(null);
@@ -55,7 +58,7 @@ export default function DictionaryPage() {
   const [searchResults, setSearchResults] = useState<DictionaryTermSummary[] | null>(null);
 
   // ── Load static data once ─────────────────────────────────────
-  useEffect(() => {
+  const loadOverview = useCallback(() => {
     setCatLoading(true);
     Promise.all([
       getFeaturedTerms(),
@@ -70,9 +73,14 @@ export default function DictionaryPage() {
     }).catch(() => {}).finally(() => setCatLoading(false));
   }, []);
 
+  useEffect(() => {
+    loadOverview();
+  }, [loadOverview]);
+
   // ── Load terms when filters change ───────────────────────────
   const loadTerms = useCallback(async () => {
     setLoading(true);
+    setFailed(false);
     try {
       if (activeLetter) {
         const letterTerms = await getTermsByLetter(activeLetter);
@@ -97,6 +105,7 @@ export default function DictionaryPage() {
       }
     } catch {
       setTerms(null);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -114,13 +123,21 @@ export default function DictionaryPage() {
       setSearchResults(null);
       return;
     }
+    setFailed(false);
     try {
       const res = await searchDictionary(q);
       setSearchResults(res.results);
     } catch {
       setSearchResults([]);
+      setFailed(true);
     }
   }, []);
+
+  const handleRetry = () => {
+    if (categories.length === 0) loadOverview();
+    if (searchQuery.trim()) handleSearch(searchQuery);
+    else loadTerms();
+  };
 
   const clearFilters = () => {
     setActiveCategory(null);
@@ -302,7 +319,7 @@ export default function DictionaryPage() {
             {/* Results header */}
             <div className="flex items-center justify-between mb-4">
               <div>
-                {isSearchMode ? (
+                {failed ? null : isSearchMode ? (
                   <p className="text-sm text-muted-foreground">
                     <span className="text-foreground font-semibold">{searchResults?.length ?? 0}</span>{" "}
                     results for{" "}
@@ -327,7 +344,11 @@ export default function DictionaryPage() {
                 ))}
               </div>
               }>
-              {() => displayTerms.length > 0 ? (
+              {() => failed ? (
+              <Notice title="The dictionary didn&apos;t load" action={<Button onClick={handleRetry}>Try again</Button>}>
+                Please try again in a moment.
+              </Notice>
+            ) : displayTerms.length > 0 ? (
               <div className="space-y-3">
                 {displayTerms.map((term, i) => (
                   <DictionaryTermCard key={term.id} term={term} index={i} />

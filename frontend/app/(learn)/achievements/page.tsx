@@ -1,12 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Award, Zap, Flame } from "lucide-react";
 import { gamificationApi } from "@/lib/quiz-api";
 import type { Badge, Achievement, StreakDto, XpSummary } from "@/types/quiz";
 import { AchievementsSkeleton } from "@/components/ui/PageSkeletons";
 import { SkeletonSwap } from "@/components/ui/SkeletonSwap";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { Notice } from "@/components/ui/Notice";
+import { useAuth } from "@/context/AuthContext";
+import { useLoginHref } from "@/lib/login-redirect";
 import { formatNumber } from "@/lib/utils";
 
 export default function AchievementsPage() {
@@ -15,29 +19,46 @@ export default function AchievementsPage() {
   const [streak, setStreak]             = useState<StreakDto | null>(null);
   const [xp, setXp]                     = useState<XpSummary | null>(null);
   const [loading, setLoading]           = useState(true);
+  const [failed, setFailed]             = useState(false);
   const [tab, setTab]                   = useState<"badges" | "achievements">("badges");
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const [b, a, s, x] = await Promise.all([
-          gamificationApi.getBadges(),
-          gamificationApi.getAchievements(),
-          gamificationApi.getStreak(),
-          gamificationApi.getXpSummary(),
-        ]);
-        setBadges(b);
-        setAchievements(a);
-        setStreak(s);
-        setXp(x);
-      } catch {
-        // user not authenticated
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
+  const loginHref = useLoginHref();
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setFailed(false);
+    try {
+      const [b, a, s, x] = await Promise.all([
+        gamificationApi.getBadges(),
+        gamificationApi.getAchievements(),
+        gamificationApi.getStreak(),
+        gamificationApi.getXpSummary(),
+      ]);
+      setBadges(b);
+      setAchievements(a);
+      setStreak(s);
+      setXp(x);
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) void load();
+  }, [isAuthenticated, load]);
+
+  const notice = !isAuthenticated ? (
+    <Notice title="Sign in to see your achievements" action={<ButtonLink href={loginHref}>Sign in</ButtonLink>}>
+      Finish lessons and quizzes to earn XP and badges, and keep a daily streak.
+    </Notice>
+  ) : failed ? (
+    <Notice title="Your achievements didn&apos;t load" action={<Button onClick={load}>Try again</Button>}>
+      Please try again in a moment.
+    </Notice>
+  ) : null;
 
   const earnedBadges  = badges.filter((b) => b.earned);
   const lockedBadges  = badges.filter((b) => !b.earned);
@@ -64,8 +85,8 @@ export default function AchievementsPage() {
         </p>
       </motion.div>
 
-      <SkeletonSwap loading={loading} skeleton={<AchievementsSkeleton />}>
-        {() => (
+      <SkeletonSwap loading={authLoading || (isAuthenticated && loading)} skeleton={<AchievementsSkeleton />}>
+        {() => notice ?? (
           <div className="space-y-6 sm:space-y-8">
             {/* XP & Streak banner */}
             {xp && streak && (
