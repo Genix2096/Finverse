@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function CookiesPage() {
-  const lastUpdated = "November 2026";
+  const lastUpdated = "December 2026";
 
   return (
     <div className="relative flex min-h-screen flex-col bg-background text-foreground">
@@ -90,6 +90,12 @@ export default function CookiesPage() {
                       <td className="p-3">localStorage</td>
                       <td className="p-3">Caches basic user profile (name, XP) for responsive client-side UI rendering.</td>
                       <td className="p-3">Until sign out</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-mono font-medium text-foreground">finverse_roadmap_setup</td>
+                      <td className="p-3">localStorage</td>
+                      <td className="p-3">Remembers that you closed the roadmap&apos;s setup questions, so they don&apos;t open again.</td>
+                      <td className="p-3">Persistent</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-mono font-medium text-foreground">theme</td>
