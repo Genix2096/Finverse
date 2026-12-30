@@ -91,6 +91,9 @@ components (`bg-card`, `text-muted-foreground`), never hex codes.
 | Warning | `bg-warning` | `#F58220` | `#F58220` |
 | Information | `bg-info` | `#2F6690` | `#7FB8DC` |
 | Current roadmap lesson | `bg-marker` | `#F58220` | `#F58220` |
+| Lesson chart, 1st series | `bg-chart-1` | `#168765` | `#22A579` |
+| Lesson chart, 2nd series | `bg-chart-2` | `#4A63D0` | `#7488EE` |
+| Lesson chart, 3rd series | `bg-chart-3` | `#C2590A` | `#D9752B` |
 
 `text-primary`, `text-reward`, `text-positive`, `text-warning`, `text-info` and
 `text-destructive` use slightly darker shades in light mode, so they can be read
