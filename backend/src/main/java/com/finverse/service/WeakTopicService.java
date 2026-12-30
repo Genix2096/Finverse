@@ -68,34 +68,35 @@ public class WeakTopicService {
                 .filter(WeakTopicDto::isWeak)
                 .collect(Collectors.toList());
 
-        double overall = topics.stream()
-                .mapToDouble(WeakTopicDto::getAvgScore)
-                .average()
-                .orElse(0);
+        // Of all quizzes, as on the dashboard. An average of the topics would count rare topics too much
+        double overall = averagePercent(attempts);
 
         return WeakTopicAnalysisDto.builder()
                 .topics(topics)
                 .weakTopics(weakTopics)
                 .totalAttempts(attempts.size())
-                .overallAvgScore(Math.round(overall * 10.0) / 10.0)
+                .overallAvgScore(overall)
                 .hasData(true)
                 .build();
     }
 
     // ─── Private helpers ──────────────────────────────────────────
 
-    private WeakTopicDto toWeakTopic(List<QuizAttempt> catAttempts) {
-        QuizAttempt first = catAttempts.get(0);
-        var category = first.getLesson().getCategory();
-
-        // Average score percentage for this category
-        double avg = catAttempts.stream()
+    /** Average score in percent, with one decimal. */
+    private static double averagePercent(List<QuizAttempt> attempts) {
+        double avg = attempts.stream()
                 .mapToDouble(a -> a.getMaxScore() > 0
                         ? (double) a.getScore() / a.getMaxScore() * 100 : 0)
                 .average()
                 .orElse(0);
-        avg = Math.round(avg * 10.0) / 10.0;
+        return Math.round(avg * 10.0) / 10.0;
+    }
 
+    private WeakTopicDto toWeakTopic(List<QuizAttempt> catAttempts) {
+        QuizAttempt first = catAttempts.get(0);
+        var category = first.getLesson().getCategory();
+
+        double avg = averagePercent(catAttempts);
         boolean isWeak = avg < WEAK_THRESHOLD;
 
         // Find the lesson with the lowest score to recommend for revision
