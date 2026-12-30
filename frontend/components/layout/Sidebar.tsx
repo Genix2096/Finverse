@@ -15,6 +15,7 @@ import {
   Award,
   Users,
   BookMarked,
+  Bookmark,
   Newspaper,
   ChevronLeft,
   ChevronRight,
@@ -44,6 +45,7 @@ const navGroups: NavGroup[] = [
       { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
       { label: "Curriculum", href: "/learn", icon: BookOpen },
       { label: "Roadmap", href: "/roadmap", icon: Map },
+      { label: "Saved", href: "/saved", icon: Bookmark },
     ],
   },
   {

@@ -33,6 +33,7 @@ const SECTION_LABELS: Record<string, string> = {
   dashboard: "Dashboard",
   learn: "Curriculum",
   roadmap: "Roadmap",
+  saved: "Saved",
   agent: "Finance Agent",
   "ai-tutor": "AI Tutor",
   news: "News and Intel",
