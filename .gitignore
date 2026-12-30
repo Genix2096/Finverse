@@ -42,3 +42,8 @@ creds.json
 
 # Development screenshots and verification artifacts
 shots/
+
+# Local notes and tool settings
+reports/
+.claude/
+.agent/bugfix-progress.md
