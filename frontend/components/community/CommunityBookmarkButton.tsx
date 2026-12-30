@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { addCommunityBookmark, removeCommunityBookmark } from "@/lib/community-api";
 import { useAuth } from "@/context/AuthContext";
+import { loginHref } from "@/lib/login-redirect";
 import { useRouter } from "next/navigation";
 
 interface CommunityBookmarkButtonProps {
@@ -30,7 +31,7 @@ export default function CommunityBookmarkButton({
     e.preventDefault();
     e.stopPropagation();
     if (!isAuthenticated) {
-      router.push("/login");
+      router.push(loginHref());
       return;
     }
     if (isLoading) return;

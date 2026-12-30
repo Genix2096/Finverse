@@ -4,9 +4,11 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Users, MessageSquare, TrendingUp, Plus } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useLoginHref } from "@/lib/login-redirect";
 
 export default function CommunityHeader() {
   const { isAuthenticated } = useAuth();
+  const loginHref = useLoginHref();
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8">
@@ -57,7 +59,7 @@ export default function CommunityHeader() {
             </Link>
           ) : (
             <Link
-              href="/login"
+              href={loginHref}
               className="pressable flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition-all"
             >
               <span>Sign in to participate</span>

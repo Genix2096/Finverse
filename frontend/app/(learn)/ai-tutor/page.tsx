@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Bot, Sparkles, LogIn, RotateCcw, Info } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useLoginHref } from "@/lib/login-redirect";
 import { sendMessage } from "@/lib/ai-tutor-api";
 import { ChatBubble, TypingIndicator } from "@/components/ai-tutor/ChatBubble";
 import { ChatInput } from "@/components/ai-tutor/ChatInput";
@@ -38,6 +39,7 @@ function nanoid() {
 
 export default function AiTutorPage() {
   const { user } = useAuth();
+  const loginHref = useLoginHref();
   const isAuthenticated = !!user;
 
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME]);
@@ -158,7 +160,7 @@ export default function AiTutorPage() {
             </div>
             <div className="flex gap-3">
               <Link
-                href="/login"
+                href={loginHref}
                 id="ai-tutor-signin-btn"
                 className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:bg-primary/90 transition-all"
               >

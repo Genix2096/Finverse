@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { MessageSquare, Plus } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useLoginHref } from "@/lib/login-redirect";
 
 interface EmptyCommunityStateProps {
   message?: string;
@@ -13,6 +14,7 @@ export default function EmptyCommunityState({
   message = "No discussions found. Be the first to start one!",
 }: EmptyCommunityStateProps) {
   const { isAuthenticated } = useAuth();
+  const loginHref = useLoginHref();
 
   return (
     <motion.div
@@ -35,7 +37,7 @@ export default function EmptyCommunityState({
         </Link>
       ) : (
         <Link
-          href="/login"
+          href={loginHref}
           className="pressable rounded-xl border border-primary/40 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 transition-all"
         >
           Sign in to participate

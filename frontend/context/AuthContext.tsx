@@ -20,6 +20,7 @@ import {
   setStoredUser,
   startLogin,
 } from "@/lib/auth";
+import { loginHref, pageAfterLogin } from "@/lib/login-redirect";
 import type {
   AuthContextType,
   AuthResponse,
@@ -72,7 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const onExpired = () => {
       setState({ user: null, isAuthenticated: false, isLoading: false });
       if (onProtectedRoute()) {
-        router.replace("/login");
+        router.replace(loginHref());
       }
     };
     window.addEventListener(SESSION_EXPIRED_EVENT, onExpired);
@@ -107,7 +108,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     startLogin(user);
     setAccountRestored(res.data.accountRestored === true);
     setState({ user, isAuthenticated: true, isLoading: false });
-    router.push("/dashboard");
+    router.push(pageAfterLogin(window.location.search));
   }, [router]);
 
   // ─── Logout ──────────────────────────────────────────────────
